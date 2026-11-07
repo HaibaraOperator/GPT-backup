@@ -1,13 +1,14 @@
 # GPT 本地资料备份
 
-2026-11-07 从 Mac 导出的资料快照，目标设备为 Windows 11。
+2026-11-07 从 Mac 导出的资料快照，目标设备为 Windows 11。2026-11-08 追加 research sources 项目四个对话的 TXT 与结构化 Markdown 全文存档。
 
 ## 内容
 
 - `S-matrix bootstrap/`：原文件夹的全部资料，包括六个视频。
 - `ChatGPT/婚礼筹备/output/`：指定 output 文件夹。
 - `ChatGPT/research sources/`：原 research sources 文件夹。
-- `conversations/`：AI for Satellite Recognition 项目和 Develop string integral recursions 的可见对话 TXT；具体范围与导出限制见该目录的说明。
+- `conversations/`：六个对话的 TXT 与结构化 Markdown 全文；包括 AI for Satellite Recognition、Develop string integral recursions 和 research sources 下四个对话。统一入口见 [对话索引](conversations/README.md)，机器索引见 `conversations/index.json`。
+- [`conversations/research-sources/`](conversations/research-sources/README.md)：research sources 项目四个对话的 TXT、结构化 Markdown、机器读取索引和逐条校验记录；当前同步对话截止到 2026-11-08 本次导出请求。
 - `backup-metadata/files.json`：逐文件原路径、字节数和 SHA-256。
 - `backup-metadata/excluded.json`：排除的 `.git` 元数据、`.DS_Store` 和 Python 缓存记录。研究资料的 tmp、渲染图片、中间成果、旧版本均保留。
 
@@ -48,7 +49,7 @@ TXT 可用记事本或 VS Code 以 UTF-8 打开。对话备份用于阅读和提
 
 ## 完整性
 
-仓库禁用文本换行自动转换，保留来源文件字节。`git lfs fsck` 检查本地 LFS 对象，Python 校验脚本覆盖全部资料与导出的 TXT。
+仓库禁用文本换行自动转换，保留来源文件字节。`git lfs fsck` 检查本地 LFS 对象，Python 校验脚本覆盖全部资料、导出的 TXT / Markdown 和对话索引。
 
 ## 当前 Mac 的命令行工具
 

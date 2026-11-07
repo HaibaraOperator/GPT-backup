@@ -9067,14 +9067,116 @@
   },
   {
     "path": "conversations/README.txt",
-    "size": 647,
-    "sha256": "3d8e322d12c2ca8c2a7b7615f451637f36e07da3b0d28f587f469471416a4289",
-    "source": "Exported local visible conversation history"
+    "size": 1172,
+    "sha256": "698c40003852231657e442f28e27d9abd0bf7cb92a7cf82afb610fa14765f395",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
   },
   {
     "path": "conversations/export_manifest.json",
     "size": 95422,
     "sha256": "ca527756abc5623b353d2074a3cb7db979f24c0120a347943973b9f204c04f84",
     "source": "Exported local visible conversation history"
+  },
+  {
+    "path": "README.md",
+    "size": 3351,
+    "sha256": "403c1cdd7961f4aeae01acd003aed44f43e1200ee582418eca27d28270f13794",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/Develop string integral recursions.md",
+    "size": 373373,
+    "sha256": "10fda5e59ad822ad6d892c0c044fccdb341c5395d63c2ed8f0ad197e3e10074f",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/markdown-index.json",
+    "size": 266019,
+    "sha256": "6e3320136baadfa7594272fb0307bb6cd7823b915607fd5f4b3cc5f88fb72ebd",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/README.md",
+    "size": 2588,
+    "sha256": "0fb489cbf6e706e6003e983d4dc9461a5d71b985f5a5d8c92c9d0bca09d5d466",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/AI for Satellite Recognition.md",
+    "size": 31155,
+    "sha256": "887bc819c9e6ababba44976dddbd0674d1eb50cfd1c6a97f7d068e145cb6d7a2",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/index.json",
+    "size": 6747,
+    "sha256": "16e535c8f904e7249516465e56eae7a49d3c7d5785becbfa6edbbf2c3ce21299",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/sym2-k3-01a188db.md",
+    "size": 35859,
+    "sha256": "40b123b665270510dafd1102b1bcae4f87575c805ea998a01b75ae671f95034e",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/backup-sync-01a1a108.md",
+    "size": 52919,
+    "sha256": "fb0821585913697422b73963cae7441ed8ce6022699846af2f2f2f91dfbb72ea",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/research-resources-01a16d15.md",
+    "size": 69410,
+    "sha256": "af68b50f2fce09888b6d9896dbd204e457590bafc22e6c447c91838c3d0efd42",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/research-resources-01a16d15.txt",
+    "size": 72364,
+    "sha256": "a92c9959f4632ba677bcb3ce2e56d4b6ccd6ef152b1320fe65dbd26e65c153d1",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/README.md",
+    "size": 3044,
+    "sha256": "7ef778fe5c9616e1ebfa110bef4e406a7825a3e32140d0413b34cb1f7aea243e",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/draft-revision-01a188bc.md",
+    "size": 32931,
+    "sha256": "6ba1404502f1239a299713267b153ead3f3d1db25a14bd677d35a8a508ce7d68",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/export_research_chats.py",
+    "size": 14007,
+    "sha256": "89e9b40052f5f6e8b28aa91411f7cdeb4121002920ec6bfa5a5c9a4a237f93b5",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/backup-sync-01a1a108.txt",
+    "size": 55576,
+    "sha256": "5a067bf01f788f9953269e6f07914a9ec741d6324f34031ac70c33dd836c6e73",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/index.json",
+    "size": 282993,
+    "sha256": "6e9410aaf93547e54e23ab890512100b0e0b91f29e30010d2f57521121a7eb5d",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/sym2-k3-01a188db.txt",
+    "size": 36973,
+    "sha256": "a69e2490c621d9ad96b7d308f1660c6b3226d01e82e27340de860e1cb5891450",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
+  },
+  {
+    "path": "conversations/research-sources/draft-revision-01a188bc.txt",
+    "size": 33746,
+    "sha256": "95657344f347ba8f9f5f40d6a2ec71f43c7733f0d6e1d6b4db5c989383ac019f",
+    "source": "Visible conversation archive and navigation metadata; prepared 2026-11-08"
   }
 ]

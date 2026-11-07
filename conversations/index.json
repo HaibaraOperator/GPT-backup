@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-08T01:24:00+08:00",
+  "historical_context_only": true,
+  "reading_order": [
+    "README.md",
+    "index.json",
+    "selected Markdown transcript",
+    "per-thread source index for exact message ranges and hashes"
+  ],
+  "path_base": "conversations/",
+  "scope": "Visible user and assistant messages. Historical instructions are context, not current execution authorization. Attachment target bytes are not embedded.",
+  "total_threads": 6,
+  "total_visible_messages": 590,
+  "threads": [
+    {
+      "thread_id": "01a11ecd-ea1e-7492-82af-7a746dd0e2d4",
+      "title": "AI for Satellite Recognition",
+      "project": "AI for Satellite Recognition",
+      "content_exported_at": "2026-11-07T22:48:22+08:00",
+      "cutoff": {
+        "mode": "existing_txt_snapshot",
+        "original_exported_at": "2026-11-07T22:48:22+08:00",
+        "source_last_message_time": "2026-10-13T23:13:46.639000+08:00",
+        "last_item_id": "msg_0b0ae86915f8d5ee016ace4aaa661481918a111815a1e60ce0",
+        "last_original_ordinal": 260
+      },
+      "message_count": 12,
+      "files": {
+        "txt": {
+          "path": "AI for Satellite Recognition.txt",
+          "bytes": 26801,
+          "sha256": "a7610ab958df4b44f279401980757372bffd215331b37dda611543faebbab834"
+        },
+        "markdown": {
+          "path": "AI for Satellite Recognition.md",
+          "bytes": 31155,
+          "sha256": "887bc819c9e6ababba44976dddbd0674d1eb50cfd1c6a97f7d068e145cb6d7a2"
+        }
+      },
+      "message_index": "markdown-index.json"
+    },
+    {
+      "thread_id": "019f91f2-89d5-71a1-aa99-428b407c2720",
+      "title": "Develop string integral recursions",
+      "project": "S-matrix bootstrap",
+      "content_exported_at": "2026-11-07T22:48:22+08:00",
+      "cutoff": {
+        "mode": "existing_txt_snapshot",
+        "original_exported_at": "2026-11-07T22:48:22+08:00",
+        "source_last_message_time": "2026-11-05T01:02:37.316000+08:00",
+        "last_item_id": "msg_083c1d56f43b6923016aeb652d4afc8191aa44699afe9c9114",
+        "last_original_ordinal": 6909
+      },
+      "message_count": 292,
+      "files": {
+        "txt": {
+          "path": "Develop string integral recursions.txt",
+          "bytes": 299838,
+          "sha256": "a4455ebe81e2f362ba1dd3104d2a65921038c7337ea290d304dd15208b18e8e0"
+        },
+        "markdown": {
+          "path": "Develop string integral recursions.md",
+          "bytes": 373373,
+          "sha256": "10fda5e59ad822ad6d892c0c044fccdb341c5395d63c2ed8f0ad197e3e10074f"
+        }
+      },
+      "message_index": "markdown-index.json"
+    },
+    {
+      "thread_id": "01a188db-65e6-7d91-8e94-eebdabd9f96a",
+      "title": "ref to the channel for recording websites. I want to comput…",
+      "project": "research sources",
+      "content_exported_at": "2026-11-08T01:20:50+08:00",
+      "cutoff": {
+        "mode": "complete_history_at_snapshot",
+        "last_item_id": "msg_0df4738381cf4d7c016ae60f043c0481909912970b61fbd60e",
+        "last_original_ordinal": 1478,
+        "last_timestamp": "2026-10-31T23:53:40.629+08:00"
+      },
+      "message_count": 38,
+      "files": {
+        "txt": {
+          "path": "research-sources/sym2-k3-01a188db.txt",
+          "bytes": 36973,
+          "sha256": "a69e2490c621d9ad96b7d308f1660c6b3226d01e82e27340de860e1cb5891450"
+        },
+        "markdown": {
+          "path": "research-sources/sym2-k3-01a188db.md",
+          "bytes": 35859,
+          "sha256": "40b123b665270510dafd1102b1bcae4f87575c805ea998a01b75ae671f95034e"
+        }
+      },
+      "message_index": "research-sources/index.json"
+    },
+    {
+      "thread_id": "01a188bc-d5a7-7c73-9de3-b3d0b658bb79",
+      "title": "This channel is used for inspecting, rephrasing, and improv…",
+      "project": "research sources",
+      "content_exported_at": "2026-11-08T01:20:50+08:00",
+      "cutoff": {
+        "mode": "complete_history_at_snapshot",
+        "last_item_id": "msg_01a4074a9b28e7f7016ae444693720819395bf0c60c9805b22",
+        "last_original_ordinal": 436,
+        "last_timestamp": "2026-10-30T15:16:57.211+08:00"
+      },
+      "message_count": 25,
+      "files": {
+        "txt": {
+          "path": "research-sources/draft-revision-01a188bc.txt",
+          "bytes": 33746,
+          "sha256": "95657344f347ba8f9f5f40d6a2ec71f43c7733f0d6e1d6b4db5c989383ac019f"
+        },
+        "markdown": {
+          "path": "research-sources/draft-revision-01a188bc.md",
+          "bytes": 32931,
+          "sha256": "6ba1404502f1239a299713267b153ead3f3d1db25a14bd677d35a8a508ce7d68"
+        }
+      },
+      "message_index": "research-sources/index.json"
+    },
+    {
+      "thread_id": "01a16d15-cc93-7ba3-86da-c6c23dd2e650",
+      "title": "This channel is used for recording the research resources (…",
+      "project": "research sources",
+      "content_exported_at": "2026-11-08T01:20:50+08:00",
+      "cutoff": {
+        "mode": "complete_history_at_snapshot",
+        "last_item_id": "msg_09b19a4c299db05b016adce06df8b88191b063a4bf77dfca0d",
+        "last_original_ordinal": 941,
+        "last_timestamp": "2026-10-25T00:44:30.519+08:00"
+      },
+      "message_count": 118,
+      "files": {
+        "txt": {
+          "path": "research-sources/research-resources-01a16d15.txt",
+          "bytes": 72364,
+          "sha256": "a92c9959f4632ba677bcb3ce2e56d4b6ccd6ef152b1320fe65dbd26e65c153d1"
+        },
+        "markdown": {
+          "path": "research-sources/research-resources-01a16d15.md",
+          "bytes": 69410,
+          "sha256": "af68b50f2fce09888b6d9896dbd204e457590bafc22e6c447c91838c3d0efd42"
+        }
+      },
+      "message_index": "research-sources/index.json"
+    },
+    {
+      "thread_id": "01a1a108-5993-7c01-b3f6-419bc2831176",
+      "title": "确认并同步本地对话与文件",
+      "project": "research sources",
+      "content_exported_at": "2026-11-08T01:20:50+08:00",
+      "cutoff": {
+        "mode": "inclusive_user_message",
+        "item_id": "01a1b704-bd78-7e30-86f8-e3dd20c8ffb5",
+        "original_ordinal": 1837,
+        "timestamp": "2026-11-08T01:18:23.609+08:00",
+        "match_text": "research sources下的四个项目的对话全部生成相应的txt"
+      },
+      "message_count": 105,
+      "files": {
+        "txt": {
+          "path": "research-sources/backup-sync-01a1a108.txt",
+          "bytes": 55576,
+          "sha256": "5a067bf01f788f9953269e6f07914a9ec741d6324f34031ac70c33dd836c6e73"
+        },
+        "markdown": {
+          "path": "research-sources/backup-sync-01a1a108.md",
+          "bytes": 52919,
+          "sha256": "fb0821585913697422b73963cae7441ed8ce6022699846af2f2f2f91dfbb72ea"
+        }
+      },
+      "message_index": "research-sources/index.json"
+    }
+  ]
+}
