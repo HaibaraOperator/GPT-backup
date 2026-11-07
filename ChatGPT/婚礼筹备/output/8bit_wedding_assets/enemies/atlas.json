@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "name": "8bit_wedding_enemies",
+    "image": "enemies_atlas.png",
+    "format": "RGBA8888",
+    "scale": 1,
+    "pixel_art": true,
+    "filtering": "nearest",
+    "origin": "bottom_center"
+  },
+  "frames": {
+    "goomba_walk_a": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 140
+    },
+    "goomba_walk_b": {
+      "frame": {
+        "x": 36,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 140
+    },
+    "koopa_walk_a": {
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 150
+    },
+    "koopa_walk_b": {
+      "frame": {
+        "x": 104,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 150
+    },
+    "koopa_retract": {
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 100
+    },
+    "koopa_shell_idle": {
+      "frame": {
+        "x": 172,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "koopa_shell_move": {
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 80
+    },
+    "piranha_closed": {
+      "frame": {
+        "x": 240,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 220
+    },
+    "piranha_open": {
+      "frame": {
+        "x": 274,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 220
+    },
+    "bowser_mouth_closed": {
+      "frame": {
+        "x": 308,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 220
+    },
+    "bowser_mouth_open": {
+      "frame": {
+        "x": 374,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 220
+    }
+  },
+  "animations": {
+    "goomba_walk": {
+      "frames": [
+        "goomba_walk_a",
+        "goomba_walk_b"
+      ],
+      "loop": true
+    },
+    "koopa_walk": {
+      "frames": [
+        "koopa_walk_a",
+        "koopa_walk_b"
+      ],
+      "loop": true
+    },
+    "koopa_enter_shell": {
+      "frames": [
+        "koopa_walk_a",
+        "koopa_retract",
+        "koopa_shell_idle"
+      ],
+      "loop": false
+    },
+    "koopa_shell_move": {
+      "frames": [
+        "koopa_shell_idle",
+        "koopa_shell_move"
+      ],
+      "loop": true
+    },
+    "piranha_bite": {
+      "frames": [
+        "piranha_closed",
+        "piranha_open"
+      ],
+      "loop": true
+    },
+    "bowser_mouth": {
+      "frames": [
+        "bowser_mouth_closed",
+        "bowser_mouth_open"
+      ],
+      "loop": true
+    }
+  },
+  "source_reference": "NES - Super Mario Bros. - Enemies & Bosses - Enemies & Bosses.png"
+}

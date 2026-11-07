@@ -1,0 +1,99 @@
+{
+  "generic_leading_coefficients": 4,
+  "lagrange_identities": 9,
+  "individual_nonzero_residues": 17,
+  "vanishing_moments": 8,
+  "direct_14_diagram_amplitude_match": true,
+  "sample": [
+    {
+      "term": "16",
+      "source": "3",
+      "poles": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "residues": [
+        "1/2",
+        "1/4",
+        "1",
+        "-7/4"
+      ],
+      "moments": [
+        "0",
+        "-3"
+      ],
+      "power": 2
+    },
+    {
+      "term": "15",
+      "source": "8",
+      "poles": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "residues": [
+        "1/9",
+        "4/27",
+        "-4/9",
+        "5/27"
+      ],
+      "moments": [
+        "0",
+        "0",
+        "4/3"
+      ],
+      "power": 3
+    },
+    {
+      "term": "25",
+      "source": "18",
+      "poles": [
+        "2",
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "residues": [
+        "-19/600",
+        "7/120",
+        "-1/30",
+        "-1/120",
+        "3/200"
+      ],
+      "moments": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "power": 4
+    },
+    {
+      "term": "26",
+      "source": "12",
+      "poles": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ],
+      "residues": [
+        "-1/10",
+        "-1/4",
+        "1/2",
+        "-3/20"
+      ],
+      "moments": [
+        "0",
+        "0",
+        "-2"
+      ],
+      "power": 3
+    }
+  ]
+}

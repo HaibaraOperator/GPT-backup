@@ -1,0 +1,196 @@
+{
+  "constraints": [
+    "X36 + X46",
+    "X35 + X36",
+    "X15 + X26",
+    "X14 + X24",
+    "X13 + X14",
+    "X24 + X26 - X46"
+  ],
+  "quartic_graphs": [
+    {
+      "propagators": [
+        "X13",
+        "X14"
+      ],
+      "numerator": "-X15 - X46",
+      "restricted": "-1/(X26 - X46)"
+    },
+    {
+      "propagators": [
+        "X13",
+        "X15"
+      ],
+      "numerator": "-X14 - X35",
+      "restricted": "-1/(X26 - X46)"
+    },
+    {
+      "propagators": [
+        "X13",
+        "X35"
+      ],
+      "numerator": "-X15 - X36",
+      "restricted": "-(X26 + X46)/(X46*(X26 - X46))"
+    },
+    {
+      "propagators": [
+        "X13",
+        "X36"
+      ],
+      "numerator": "-X35 - X46",
+      "restricted": "-2/(X26 - X46)"
+    },
+    {
+      "propagators": [
+        "X13",
+        "X46"
+      ],
+      "numerator": "-X14 - X36",
+      "restricted": "(X26 - 2*X46)/(X46*(X26 - X46))"
+    },
+    {
+      "propagators": [
+        "X14",
+        "X15"
+      ],
+      "numerator": "-X13 - X24",
+      "restricted": "-2/X26"
+    },
+    {
+      "propagators": [
+        "X14",
+        "X24"
+      ],
+      "numerator": "-X15 - X46",
+      "restricted": "-1/(X26 - X46)"
+    },
+    {
+      "propagators": [
+        "X14",
+        "X46"
+      ],
+      "numerator": "-X13 - X24",
+      "restricted": "2/X46"
+    },
+    {
+      "propagators": [
+        "X15",
+        "X24"
+      ],
+      "numerator": "-X14 - X25",
+      "restricted": "-(X25 + X26 - X46)/(X26*(X26 - X46))"
+    },
+    {
+      "propagators": [
+        "X15",
+        "X25"
+      ],
+      "numerator": "-X24 - X35",
+      "restricted": "-(X26 - 2*X46)/(X25*X26)"
+    },
+    {
+      "propagators": [
+        "X15",
+        "X35"
+      ],
+      "numerator": "-X13 - X25",
+      "restricted": "(X25 - X26 + X46)/(X26*X46)"
+    },
+    {
+      "propagators": [
+        "X24",
+        "X25"
+      ],
+      "numerator": "-X15 - X26",
+      "restricted": "0"
+    },
+    {
+      "propagators": [
+        "X24",
+        "X26"
+      ],
+      "numerator": "-X25 - X46",
+      "restricted": "(X25 + X46)/(X26*(X26 - X46))"
+    },
+    {
+      "propagators": [
+        "X24",
+        "X46"
+      ],
+      "numerator": "-X14 - X26",
+      "restricted": "(2*X26 - X46)/(X46*(X26 - X46))"
+    },
+    {
+      "propagators": [
+        "X25",
+        "X26"
+      ],
+      "numerator": "-X24 - X35",
+      "restricted": "(X26 - 2*X46)/(X25*X26)"
+    },
+    {
+      "propagators": [
+        "X25",
+        "X35"
+      ],
+      "numerator": "-X15 - X26",
+      "restricted": "0"
+    },
+    {
+      "propagators": [
+        "X26",
+        "X35"
+      ],
+      "numerator": "-X25 - X36",
+      "restricted": "-(X25 - X46)/(X26*X46)"
+    },
+    {
+      "propagators": [
+        "X26",
+        "X36"
+      ],
+      "numerator": "-X35 - X46",
+      "restricted": "2/X26"
+    },
+    {
+      "propagators": [
+        "X26",
+        "X46"
+      ],
+      "numerator": "-X24 - X36",
+      "restricted": "1/X46"
+    },
+    {
+      "propagators": [
+        "X35",
+        "X36"
+      ],
+      "numerator": "-X13 - X26",
+      "restricted": "1/X46"
+    },
+    {
+      "propagators": [
+        "X36",
+        "X46"
+      ],
+      "numerator": "-X13 - X26",
+      "restricted": "1/X46"
+    }
+  ],
+  "Q": "6*(X26 - 2*X46)/(X46*(X26 - X46))",
+  "P": "6*(X26 - 2*X46)/(X46*(X26 - X46))",
+  "cleared_Q_minus_P_remainder": "0",
+  "cleared_Q_plus_P_remainder": "12*X25*X26**2*X46**2*(X26 - 2*X46)*(X26 - X46)**2",
+  "five_point_contact_from_beta_product": "3",
+  "witness": {
+    "X13": "-2",
+    "X14": "2",
+    "X15": "-3",
+    "X24": "-2",
+    "X25": "3",
+    "X26": "3",
+    "X35": "1",
+    "X36": "-1",
+    "X46": "1"
+  }
+}

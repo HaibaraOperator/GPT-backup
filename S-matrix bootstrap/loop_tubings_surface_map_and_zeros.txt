@@ -1,0 +1,730 @@
+
+
+===== PAGE 1 =====
+Routed Tubings at Loop Level
+Surface variables, cut-open on-shell charts, and explicit hidden-zero bootstraps
+Computational research note
+6 August 2026
+Abstract
+We investigate the loop-level analogue of the tree replacementSI 7→s I. The essential
+observation is that an order-sensitive loop tube is labelled not just by its enclosed sites but by
+the connected set of graph edges along which it is routed. For a connected loopless multigraph
+G, finite stripped routed tubes are therefore ordinary tubes of the line graphL(G). A ribbon
+embedding then upgrades this incidence label to a subsurfacePA, with an independent variable
+Z[PA] whose physical perimeter specialization is the cosmological energySA. This is a global
+and faithful map. A single standard Mandelstam invariant is generally not: one obtains instead
+a cut-open atlas of on-shell charts.
+We check four examples exactly. For the one-loop triangle and box, the published fac-
+torization or parametric zeros fix respectively all6and all20local tubing coefficients up to
+normalization. For a triangle with a leaf, the inherited zeros leave four directions. An articula-
+tion zero and one new routed linear zero raise the exact constraint rank to21out of22. For
+the two-loop three-edge banana, the familiar linear zero has rank only2out of6; a new family
+of routed quadratic conics has rank5and fixes the ansatz. All cancellations and ranks are
+obtained symbolically over the rationals. We distinguish these proved finite-graph statements
+from the conjectural extension to arbitrary handles, windings, and full loop integrands.
+Main conclusion.The useful loop-level replacement is
+routed tubeA7− →Z [PA]
+physical perimeter
+− − − − − − − − − − − →SA.
+For polygons, Z[PA] has the compatibility labelXij or Yi of a B/C cyclohedron, but it is
+not numerically equal to one ordinary propagator. On shell one should use chart-dependent
+cut pairs( q(c)
+L , q(c)
+R ), not one global forward-limit momentum. The explicit bootstrap ranks
+are
+C3 : 5/6, C 4 : 19/20, C 3 +leaf: 21/22, B 3 : 5/6.
+In every case the remaining null vector is the all-one coefficient vector.
+Contents
+1 Question, conventions, and scope 2
+2 The combinatorial map: routed tubes are line-graph tubes 3
+2.1 Finite-tube proposition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3 The global surface map and the local on-shell atlas 4
+3.1 Subsurface variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.2 Polygons and theX, Ylabels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.3 Why the on-shell replacement is an atlas . . . . . . . . . . . . . . . . . . . . . . . . 4
+1
+
+===== PAGE 2 =====
+Routed loop tubings and hidden zeros 2
+4 How the zero bootstrap is tested 5
+5 One-loop polygons:C 3 andC 4 5
+5.1 Triangle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+5.2 Box . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+6 A non-polygon one-loop graph: triangle plus leaf 7
+6.1 Known zeros do not finish the ansatz . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+6.2 New routed linear zeros . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+7 A two-loop graph: the three-edge banana 10
+7.1 Exact numerator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+7.2 New routed conic zeros . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+8 Pattern suggested for arbitrary loop topologies 11
+8.1 A practical all-graph computation . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+9 Relation to known one-loop and all-loop zeros 13
+10 Conclusions 13
+A The twenty-two lollipop tubings 14
+B Reproducibility and checks 14
+1 Question, conventions, and scope
+Let G = (V, E)be a connected graph contributing to a cosmological wavefunction coefficient. A
+tube carries the energy
+S=
+X
+vinside
+xv +
+X
+ecrossed
+ye,(1)
+where a crossed edge is counted with multiplicity. We work with thestrippedcoefficient: one-site
+tubes and the full tube have been removed. Thus, for a graph withm = |E| edges, a maximal
+stripped tubing hasm−1denominators.
+At tree level an enclosed connected site set fixes the route. Around a loop it does not. For example,
+on a triangle, the paths1→ 2 → 3and3 → 2 → 1use different pairs of internal edges and hence
+define different tubes even though both touch all three sites. This is the origin ofS123 ̸=S 321.
+The statements below have three different statuses.
+• Exact in this note:the edge-subgraph dictionary for finite tubes, every displayed small-graph
+identity, every zero cancellation, and every coefficient rank.
+• Known input:the polygon zeros and their factorization into an opened chain, the B/C
+cyclohedron combinatorics, surface kinematics, and the one-loop “mountain” zeros cited below.
+• Conjectural:that the new routed linear and conic zeros are members of a uniform all-topology
+family, or that they admit one global ordinary on-shell realization.
+
+===== PAGE 3 =====
+Routed loop tubings and hidden zeros 3
+We exclude graph-theoretic self-loops in the clean line-graph statement. Parallel edges are allowed.
+Self-loops, repeated windings, and a distinction between different ribbon thickenings require
+half-edge and homotopy data; we return to this limitation in Sec. 8.
+2 The combinatorial map: routed tubes are line-graph tubes
+Let A⊂E (G)be a nonempty edge set and letV (A)be the set of its incident vertices. For an
+omitted edgee=uv /∈A, define
+mA(e) =1 u∈V(A) +1 v∈V(A) ∈ {0,1,2}.(2)
+The routed tube energy is
+SA =
+X
+v∈V(A)
+xv +
+X
+e /∈A
+mA(e)ye. (3)
+An edge belonging toA is internal and contributes noye. An omitted edge with one selected
+endpoint is crossed once. An omitted chord with both endpoints selected is cut on both sides and
+contributes2y e.
+2.1 Finite-tube proposition
+Assume that a tube is a regular neighbourhood of a connected edge-subgraph, without an additional
+winding around an empty handle. Then
+(
+nontrivial stripped
+routed tubes ofG
+)
+← →
+(
+∅̸=A⊊E(G),
+Aconnected inL(G)
+)
+.(4)
+Here L(G)is the line graph: its vertices are the edges ofG, and two are adjacent when they share
+an endpoint. Two routed tubesA, Bare compatible precisely when
+A⊂B, B⊂A,orA∩B=∅and no edge ofL(G)joins them.(5)
+These are exactly the standard compatibility rules for graph-associahedron tubes ofL(G). Conse-
+quently, a maximal tubing containsm− 1tubes and the independent-variable rational function
+is
+FG(Z) =
+X
+T ∈MaxTub(L(G))
+Y
+A∈T
+1
+ZA
+, eΨG(x, y) =F G(Z)
+
+ZA=SA(x,y).(6)
+The proof is direct. A connected edge-subgraph is connected precisely when its edges form a
+connected vertex set inL(G). Nested regular neighbourhoods are compatible. Disjoint ones are
+compatible exactly when no selected edges meet at a graph vertex, which is the last condition in
+Eq. (5). The route is retained becauseA, not merelyV(A), labels the pole.
+This proposition explains several familiar cases at once:
+G L(G) independent-Zpolytope
+n-site chain Pn−1 An−2 associahedron
+three-edge star K3 Π3 permutohedron
+Cn Cn Bn−1/Cn−1 cyclohedron
+triangle+leaf K4 \e diamond graph associahedron
+three-edge banana K3 Π3 permutohedron.
+
+===== PAGE 4 =====
+Routed loop tubings and hidden zeros 4
+3 The global surface map and the local on-shell atlas
+3.1 Subsurface variables
+Fix a ribbon embedding ofG and a dual triangulated surface. ConstructPA from the dual cells at
+V (A), gluing two cells only across an arc dual to an edge inA. If an omitted edge joins two selected
+sites, its dual arc is deliberately left cut and occurs twice in∂PA. Introduce an independent
+variable for the isotopy class,
+A7− →P A, Z A :=Z [PA].(7)
+The physical perimeter specialization ofZ[PA] is exactly Eq.(3). This is the clean global answer to
+the map question.
+The variable Z[PA] is generallynotone chord variable. Its internal boundary can be a multiset of
+arcs and may have several components. Thus a notation such asXij can be an exact compatibility
+label but a false kinematic equality. The distinction matters already for a triangle: a spanning
+routed tube cuts the same spoke twice.
+The line graph by itself records incidence, not ribbon order. For example, the three-edge banana has
+L(G) = K3 for both a pair-of-pants thickening and a once-holed-torus thickening. The subsurface
+label[P A]distinguishes them;L(G)does not.
+3.2 Polygons and theX, Ylabels
+ForC n, writee i = (i, i+ 1)cyclically. Ak-site routed intervali:i+k−1contains
+A={e i, ei+1, . . . , ei+k−2},(8)
+and
+Si:i+k−1 =
+i+k−1X
+r=i
+xr +y i−1 +y i+k−1.(9)
+For k = n the two boundary edges coincide and the last term is2yi−1. Since L(Cn) = Cn, the
+independent-Z compatibility complex is theBn−1/Cn−1 cyclohedron. In the centrally symmetric
+2n-gon model,
+2≤k≤n−1 :Z i:i+k−1 is labelled byXi,i+k,
+k=n:Z i:i+n−1 is labelled by the folded spokeYi. (10)
+Equation (10) is a facet/compatibility isomorphism. The wavefunction pole remains the perimeter
+Z[P]; it should not be set equal to the numerical value of a singleX or Y propagator without an
+additional specialization.
+For n≥ 4, generic independentZ variables give a simple cyclohedron, whereas the physicalx, y
+relations can collide vertices and produce a non-simple cosmological degeneration. ForC4 the
+counts are
+(f0, f1, f2)independent = (20,30,12),(f 0, f1, f2)physical = (16,26,12).(11)
+The rational wavefunction is nevertheless represented by its original20maximal-tubing terms.
+3.3 Why the on-shell replacement is an atlas
+Choose a cycle edgeec and letF c =E(C n)\ {e c}. Cutting it opens the order
+(a1, . . . , an) = (c+ 1, c+ 2, . . . , c).(12)
+
+===== PAGE 5 =====
+Routed loop tubings and hidden zeros 5
+Introduce chart-dependent massless momenta
+(q(c)
+L , k(c)
+a1 , . . . , k(c)
+an , q(c)
+R ), q (c)
+L +q (c)
+R +
+X
+r
+k(c)
+ar = 0.(13)
+On the star of the capFc, the faithful replacement is
+ZFc 7→s a1···an = (q(c)
+L +q (c)
+R )2, Z ar···as 7→(k (c)
+ar +· · ·+k (c)
+as )2.(14)
+Every maximal tubing in this chart becomes a cubic(n + 2)-point tree diagram, and the chart
+sum is 1
+sa1···an
+Aϕ3
+n+1(a1, . . . , an;L, R).(15)
+Different caps require different cut pairs. If one prematurely imposes the forward limitqR = −qL,
+the cap channel vanishes and momentum conservation again identifies complementary routes.
+Hence there is no single ordinary on-shell configuration that keeps all routed tubes independent.
+At L loops the natural local construction usesL cut pairs(+ r,− r); only curves disjoint from the
+chosen cut system lift to unique tree chords.
+4 How the zero bootstrap is tested
+Let N be the number of maximal tubings and decorate every local term with an independent
+coefficient,
+BG =
+NX
+α=1
+cα
+Y
+A∈Tα
+1
+SA
+.(16)
+For a proposed zero locusL, we substitute its exact equations, multiply by the product of all
+distinct tube denominators, and equate every monomial in the remaining free variables to zero.
+This gives a rational linear system
+ML c= 0.(17)
+For several zero loci, the matrices are stacked. The local ansatz is fixed up to normalization
+precisely when
+rankM=N−1,kerM= span{(1,1, . . . ,1)}.(18)
+For a polynomial locus we reduce the cleared numerator modulo its defining ideal before reading
+off coefficients. No floating-point samples are used for the quoted ranks.
+The accompanying scriptcheck_loop_tubings.py enumerates the tubes and maximal tubings,
+constructs Eq. (16), verifies each physical all-one zero, and computes exact ranks overQ.
+5 One-loop polygons:C 3 andC 4
+5.1 Triangle
+Leta=S 12,b=S 23,c=S 31 andA=S 123,B=S 231,C=S 312. Explicitly,
+a x1 +x 2 +y 2 +y 3 A x1 +x 2 +x 3 + 2y3
+b x2 +x 3 +y 3 +y 1 B x1 +x 2 +x 3 + 2y1
+c x3 +x 1 +y 1 +y 2 C x1 +x 2 +x 3 + 2y2.
+(19)
+Their folded punctured-disk labels are
+(a, b, c;A, B, C)← →(X 13, X21, X32;Y 1, Y2, Y3),(20)
+
+===== PAGE 6 =====
+Routed loop tubings and hidden zeros 6
+again as compatibility labels for the six subsurface perimeters. The six maximal tubings give
+eΨC3 = 1
+A
+1
+a + 1
+b
+
++ 1
+B
+1
+b + 1
+c
+
++ 1
+C
+1
+c + 1
+a
+
+.(21)
+The first published factorization zero is
+E1 = 0, A+B= 0, a−c+B= 0,(22)
+whereE 1 =x 1 +y 1 +y 3. Eliminating the physical variables from this locus gives
+A=a−c, B=c−a, C=a+c,(23)
+withbfree. Direct substitution displays the cancellation:
+1
+a−c
+1
+a + 1
+b
+
++ 1
+c−a
+1
+b + 1
+c
+
++ 1
+a+c
+1
+c + 1
+a
+
+= 0.(24)
+The other two loci are cyclic images. One locus has coefficient rank4; all three have rank5, so the
+six coefficients are fixed. Independently, the three parametric loci
+Ei =E j =x 1 +x 2 +x 3 = 0, i̸=j,(25)
+also have combined rank5. Thus either published family bootstraps the triangle completely.
+5.2 Box
+There are twelve routed tubes. With cyclic indices,
+Si,i+1 =x i +x i+1 +y i−1 +y i+1,
+Si,i+1,i+2 =x i +x i+1 +x i+2 +y i−1 +y i+2,
+Fi :=S i,i+1,i+2,i+3 =
+4X
+r=1
+xr + 2yi−1.
+(26)
+They carry theB3 labels Xi,i+2, Xi,i+3, and Yi, respectively. The20terms can be written without
+abbreviation as four five-term cap blocks,
+eΨC4 =
+4X
+i=1
+1
+Fi
+eΨP4(i, i+ 1, i+ 2, i+ 3),(27)
+where
+eΨP4(a, b, c, d) = 1
+SabSabc
++ 1
+SbcSabc
++ 1
+SbcSbcd
++ 1
+ScdSbcd
++ 1
+SabScd
+.
+(28)
+For eachi, settingEi = xi + yi−1 + yi = 0opens the cycle to the five-site word(i, i+1 , i+2 , i+3 , i).
+The inherited chain zero is
+Ei = 0,
+Fi −S i,i+1 +S i+2,i+3,i = 0,
+Fi −S i,i+1,i+2 +S i+3,i = 0,
+Fi +F i+1 = 0.
+(29)
+Each one of the four loci has rank15on the20-coefficient ansatz. The four together have rank19.
+The six parametric loci
+Ei =E j =
+4X
+r=1
+xr = 0(30)
+also have combined rank19. This is a nontrivial explicit affirmative answer for closed polygons:
+the currently known zeros already fix the local maximal-tubing ansatz forC3 andC 4.
+
+===== PAGE 7 =====
+Routed loop tubings and hidden zeros 7
+Table 1: Exact polygon rank results. “One” means one representative zero locus; “family” means
+all cyclic images.
+graph terms zero family one-locus rank family rank
+C3 6factorization4 5
+C3 6parametric4 5
+C4 20factorization15 19
+C4 20parametric15or16 19
+1 2
+3
+4
+a
+bc
+d
+L(G) = K4 \ {bd}. The pair b, d is compati-
+ble because those edges are disjoint; all other
+edge pairs meet. The two pathsab and ac touch
+the same sites{1, 2, 3} but are distinct routed
+tubes.
+Figure 1: The triangle-with-leaf graph and the routing information retained by the line graph.
+6 A non-polygon one-loop graph: triangle plus leaf
+Consider a triangle1–2–3–1and a leaf1–4. Denote its edges by
+a= 12, b= 23, c= 31, d= 14.(31)
+The line graph is the diamondK4 \ {bd}. It has thirteen proper connected tubes and twenty-two
+maximal tubings.
+The physical tube energies are shown in Table 2. The coefficient is the sum of1/(SASBSC)over
+the twenty-two tubings listed in Appendix A.
+Table 2: All stripped tubes of the triangle with a leaf.
+tube physical energy
+a x 1 +x 2 +y b +y c +y d
+b x 2 +x 3 +y a +y c
+c x 1 +x 3 +y a +y b +y d
+d x 1 +x 4 +y a +y c
+ab x 1 +x 2 +x 3 + 2yc +y d
+ac x 1 +x 2 +x 3 + 2yb +y d
+ad x 1 +x 2 +x 4 +y b +y c
+
+===== PAGE 8 =====
+Routed loop tubings and hidden zeros 8
+tube physical energy
+bc x 1 +x 2 +x 3 + 2ya +y d
+cd x 1 +x 3 +x 4 +y a +y b
+abc x 1 +x 2 +x 3 +y d
+abd x 1 +x 2 +x 3 +x 4 + 2yc
+acd x 1 +x 2 +x 3 +x 4 + 2yb
+bcd x 1 +x 2 +x 3 +x 4 + 2ya
+This graph has a punctured-quadrilateral realization, but a single chord map already fails. For
+example, the internal boundary ofab is a multiset containing two copies of one spoke and the leaf
+chord. The independent-Zpolytope is the diamond graph associahedron with
+(f0, f1, f2) = (22,33,13),(32)
+not an irreducibleA/B/C/D cluster polytope. It is naturally a full-triangulation facet/refinement
+inside the one-loop cosmohedron.
+For completeness, one explicit surface chart uses the arcs
+T={ρ 1, ρ2, ρ4, q24}, a↔ρ 2, b↔ρ 1, c↔ρ 4, d↔q 24.(33)
+Writing only the internal part of the boundary (the outer segments are fixed byV (A)), the complete
+routed dictionary is
+A ∂intPA A ∂intPA
+a ρ1, ρ4, q b ρ2, ρ4
+c ρ2, ρ1, q d ρ2, ρ4
+ab ρ4, ρ4, q ac ρ1, ρ1, q
+ad ρ1, ρ4 bc ρ2, ρ2, q
+cd ρ2, ρ1 abc q
+abd ρ4, ρ4 acd ρ1, ρ1
+bcd ρ2, ρ2
+(34)
+where q = q24. Repetition means the two sides of a cut arc. This table makes precise whyZ[PA],
+rather than a singleXvariable, is the faithful global image.
+6.1 Known zeros do not finish the ansatz
+Define the small site energies and total energy
+E1 =x 1 +y a +y c +y d, E 2 =x 2 +y a +y b,
+E3 =x 3 +y b +y c, E 4 =x 4 +y d,
+T=x 1 +x 2 +x 3 +x 4.
+(35)
+The core parametric loci are
+L12 :E 1 =E 2 =T= 0, L 13 :E 1 =E 3 =T= 0, L 23 :E 2 =E 3 =T= 0.(36)
+They are genuine zeros of the twenty-two-term function. Their individual ranks are11, 11, 16, but
+together they have rank only18, leaving four coefficient directions. This gives an explicit version
+of the obstruction in the question: the direct polygon-style information is insufficient once a leaf is
+attached.
+
+===== PAGE 9 =====
+Routed loop tubings and hidden zeros 9
+There is a larger articulation zero,
+Zart :E 1 =T= 0.(37)
+It has rank16by itself. Together with Eq.(36), the rank becomes20, still one short of uniqueness.
+6.2 New routed linear zeros
+The missing information is supplied by either of the following directional loci:
+Z2 :E 1 =E 2 = 0, E 3 +S bc = 0,(38)
+Z3 :E 1 =E 3 = 0, E 2 +S ab = 0.(39)
+They distinguish the routes throughb, canda, b, respectively. Since
+E3 +S bc =E 1 +E 2 + 2x3, E 2 +S ab =E 1 +E 3 + 2x2,(40)
+the same loci can be written compactly as
+Z2 :E 1 =E 2 =x 3 = 0, Z 3 :E 1 =E 3 =x 2 = 0.(41)
+Here is an explicit proof ofZ2. On this locus set
+u=−2y a, q=y c −y b, w=−(y b +y c), r=x 4 −y d.(42)
+All thirteen tube energies reduce to
+Sa =u, S b =q, S c =−q, S d =r,
+Sab =u+q, S ac =u−q, S ad =u+r, S bc =w, S cd =r−q,
+Sabc =u+w, S abd =u+r+q, S acd =u+r−q, S bcd =r+w.
+(43)
+Group the terms by their three-edge cap. Theabcblock is
+1
+u+w
+ 1
+u(u+q) + 1
+u(u−q) + 1
+q(u+q) − 1
+q(u−q) + 1
+qw − 1
+qw
+
+= 0.(44)
+Similarly thebcdblock vanishes. For the two remaining caps,
+Babd = 1
+u+q+r
+ 1
+u(u+q) + 1
+u(u+r) + 1
+qr + 1
+q(u+q) + 1
+r(u+r)
+
+= 1
+uqr ,(45)
+Bacd = 1
+u−q+r
+ 1
+u(u−q) + 1
+u(u+r) − 1
+q(u−q) − 1
+q(r−q) + 1
+r(u+r) + 1
+r(r−q)
+
+=− 1
+uqr .
+(46)
+Thus eΨleaf |Z2 = 0. The graph reflection2↔3,a↔cprovesZ 3.
+The coefficient ranks are summarized in Table 3. Either routed zero, added to the core and
+articulation loci, fixes the full ansatz. The routed zeros are linear in the originalx, y variables and
+are strictly larger than their intersections with the older parametric loci.
+
+===== PAGE 10 =====
+Routed loop tubings and hidden zeros 10
+Table 3: Exact ranks for the22-term triangle-with-leaf ansatz.
+imposed zero loci rank nullity
+L12, L13, L23 18 4
+Zart alone16 6
+core+Z art 20 2
+Z2 alone (orZ 3 alone)16 6
+Z2, Z3 only20 2
+core+Z art +Z 2 21 1
+core+Z art +Z 3 21 1
+7 A two-loop graph: the three-edge banana
+Let two sites be joined by three parallel edgesa, b, c. This has loop orderL = 2and L(G) = K3.
+Put
+T=x 1 +x 2, q i = 2yi, Q=q a +q b +q c.(47)
+The six tubes are
+Ai :=S i =T+Q−q i, B i :=S {a,b,c}\i =T+q i.(48)
+For example,B a =S bc. The physical function is the permutohedron hexagon
+eΨB3 =
+X
+i̸=k
+1
+AiBk
+.(49)
+Its six maximal tubings area⊂ab,b⊂ab,a⊂ac,c⊂ac,b⊂bc, andc⊂bc.
+For a planar ribbon order the thickening is a pair of pants: singleton tubes are disks and pair
+tubes are annuli. A different orientable ribbon order can give a once-holed torus. In either case
+the repeated multicurve boundaries make a punctured-disk one-chord description inadequate.
+7.1 Exact numerator
+Define
+R=q aqb +q aqc +q bqc, P=q aqbqc.(50)
+After multiplication byAaAbAcBaBbBc, the all-one numerator is
+N= 2T(T+Q)(3T 2 + 3T Q+Q 2) + (2T2 + 2T Q+Q 2)R−QP. (51)
+This compact formula makes both the failure of the old zeros and the new zeros transparent. The
+inherited linear locus
+T=Q= 0(52)
+is a zero, but its coefficient rank is only2, leaving four directions. The symmetric conicQ = 0,
+R=−3T 2 is also a zero and has rank3.
+7.2 New routed conic zeros
+Choose distinct edges(i, j, k)and set
+qi =p, q j =r, q k =−p, p 2 = 3T 2 + 3T r+r 2.(53)
+
+===== PAGE 11 =====
+Routed loop tubings and hidden zeros 11
+On this locusQ=r, and Eq. (51) factorizes exactly:
+N= 2T(T+r)
+ 
+3T 2 + 3T r+r 2 −p 2
+= 0.(54)
+Away fromT = 0, T + r = 0, and the tube poles, this is a genuine numerator zero, not a pole-zero
+collision. In terms of the spanning routed poles it is
+Bi +B k = 2T, B i(Bi −2T) =B j(Bj +T).(55)
+It is therefore naturally expressed in theY-like routed variables, but it is quadratic rather than a
+linear surface-kinematic mesh condition.
+The conic is rational. One homogeneous parametrization is
+(T, r, p) =λ
+ 
+n2 −m 2, m 2 + 2mn−2n 2, m 2 −mn+n 2
+.(56)
+Now decorate Eq. (49) in the order
+B= c0
+AaBc
++ c1
+AaBb
++ c2
+AbBc
++ c3
+AbBa
++ c4
+AcBb
++ c5
+AcBa
+.
+(57)
+For one fixed middle edgej, reduction modulop2 − 3T 2 − 3T r−r 2 gives rank3. Two different
+choices ofjalready give rank5; all three choices also give rank5, with
+kerM= span{(1,1,1,1,1,1)}.(58)
+Thus the routed conics alone uniquely fix the two-loop banana ansatz.
+For a short independent rank certificate, evaluate five conics at
+(T;q a, qb, qc) = (3;−7,2,7),(3;−7,7,2),(3; 2,−7,7),
+(5;−7,−2,7),(5;−7,7,−2). (59)
+After clearing denominators and a common scale, the five coefficient rows are
+
+
+1 2 4−10−12 15
+2 1−12 15 4−10
+4−10 1 2 15−12
+1 4 2−12−10 15
+4 1−10 15 2−12
+
+
+.(60)
+Every row sums to zero, while the determinant of the first five columns is16128̸= 0. The rank is
+exactly five.
+Interpretation of the new banana zero.Equation (53) is an exact cosmological zero
+and an exact bootstrap constraint. It is not yet a known linearX, Y surface zero. The
+equivalent form
+(2p)2 −(2r+ 3T) 2 = 3T 2
+suggests a Gram-condition or auxiliary on-shell linearization, but that is a research direction,
+not a result established here.
+8 Pattern suggested for arbitrary loop topologies
+The examples suggest a hierarchy rather than one universal replacement.
+
+===== PAGE 12 =====
+Routed loop tubings and hidden zeros 12
+1. Global combinatorics.For a finite connected loopless multigraph, label the tube by its
+connected edge setA and use the graph associahedron ofL(G). This automatically retains loops,
+leaves, chains, stars, and parallel-edge bananas. It gives a finite local ansatz without choosing
+momenta.
+2. Global kinematics.Choose a ribbon embedding and map A to the subsurface variable
+Z[PA]. Only after the combinatorial calculation should one impose the physical perimeter map
+Z[PA] →S A(x, y). This avoids false identifications caused by complementary Mandelstam invariants.
+3. Local on-shell charts.Choose a cut system for the independent homology cycles. A tube
+whose lifted boundary is one chord maps to one Mandelstam invariant in that chart. A tube
+crossing a cut, repeating a cut, or having several boundary components does not. Different cut
+systems are glued as an atlas; taking all forward limits quotients out precisely the route information
+one wanted to keep.
+4. Zero search.Start with three increasingly strong families.
+1. Cut/factorization zerosinherited from an opened tree or polygon. They are sufficient forC3, C4
+but not for the lollipop or banana.
+2. Articulation and directional routed zeros.The exact lollipop relations (37)–(39) show that a
+tree attachment changes which side of the loop a blob may follow. A prospective all-graph rule
+must use the routed edge set or smoothed subsurface, not only the enclosed vertex set.
+3. Homology/Gram zeros.At two loops the exact banana constraints are quadratic. This is
+evidence that insisting on linear physicalx, y-loci may miss valid hidden-zero information.
+They may become linear only in a lifted surface or auxiliary on-shell space.
+A natural linear candidate upstairs in independent surface kinematics is a routed mesh defect
+c(P, Q) =Z P +Z Q −Z P∩Q −Z P∪Q ,(61)
+where intersections and unions are resolved by the local ribbon smoothing and disconnected
+components are treated separately. Setting a rectangular set of such defects to zero reproduces
+ordinary amplitude blob conditions in a disk chart. For general handles, Eq.(61) is only a candidate
+until the relevant smoothing, pole regularity, and cancellation are proved. The lollipop and banana
+calculations provide concrete tests that any such rule must pass.
+8.1 A practical all-graph computation
+For any proposed graph one can proceed algorithmically:
+1. enumerate connected proper edge setsAand maximal tubings ofL(G);
+2. attach one coefficient to each maximal tubing;
+3. constructS A from Eq. (3);
+4. impose known cut and parametric zeros, and compute the remaining coefficient nullspace
+exactly;
+5. search for routed linear loci suggested by articulation vertices and inequivalent cycle directions;
+6. if linear loci stall, factor the physical numerator in symmetric variables and search for low-degree
+ideals, as in Eq. (51);
+
+===== PAGE 13 =====
+Routed loop tubings and hidden zeros 13
+7. demand both regularity away from poles and rankN− 1before claiming a successful bootstrap.
+This scales much better than expanding the full rational function: the common denominator
+is manifest, and the problem is linear in the unknown coefficients even when the zero locus is
+nonlinear.
+9 Relation to known one-loop and all-loop zeros
+Several nearby results should not be conflated.
+• De et al. [1] give the ordered polygon energies, theCn recursion, factorization into an opened
+chain at Ei = 0, and the factorization/parametric zeros used in Sec. 5. They do not prove a
+general loop-level uniqueness theorem.
+• Backus and Rodina [2] prove “big mountain” zeros and local uniqueness for the full planar
+one-loop surface integrand. The fixed-cycle cosmological function is not simply a residue of that
+form: the relevantB/C object is obtained by a fold or a tadpole/UV facet, and zero restriction
+need not commute with a loop-cut residue when poles collide. Therefore their theorem cannot
+presently be quoted as a proof of the ranks found here.
+• The halohedron has a cyclohedral UV-tadpole facet [5], and the type-D surface polytope has
+B/C folds and ordinary single-cut facets [4]. These are crucial structural clues, but an explicit
+map of canonical forms to the physical ordered tube variables is still required.
+• Zhou [6] finds all-loop zeros of the full color-orderedTr(ϕ3)integrand, modulo scaleless sectors,
+on ka ·k b = ℓr ·k b = 0. This concerns the sum over Feynman graphs with a loop-momentum
+prescription, not one individual cosmological graph and not a maximal-tubing coefficient
+bootstrap.
+• Surface/curve variables are available at all loop order [7, 8], and cosmohedra organize subsurface
+perimeters and “Russian dolls” [3]. They support the globalZ[P] language advocated here, while
+leaving the new graph-by-graph zero classification open.
+10 Conclusions
+The order-sensitive obstruction is real but manageable. The correct global label is the routed
+connected edge-subgraph, or equivalently its ribbon subsurface. The correct kinematic object is
+an independent perimeter variableZ[P]. Ordinary X, Y variables label compatibility for special
+surfaces, and ordinary Mandelstams appear in cut-open charts, but neither is a single global
+numerical replacement for every loop tube.
+The explicit bootstrap results are stronger than a purely combinatorial analogy. Published polygon
+zeros uniquely fix the triangle and box. A triangle with a leaf exposes one missing route-sensitive
+coefficient direction, and the new linear zeroZ2 or Z3 closes it. A two-loop banana requires
+genuinely nonlinear information; its routed conics close all five relative coefficient directions. These
+are concrete targets for a general surface-blob theorem.
+The next decisive tests are: a one-loop polygon with two inequivalent tree attachments; the
+two-loop sunset with a leaf; a theta graph in both ribbon orders; and a genus-one one-boundary
+graph where two tubes share an edge set but differ by homotopy. The exact rank method used
+here is ready for all four.
+
+===== PAGE 14 =====
+Routed loop tubings and hidden zeros 14
+A The twenty-two lollipop tubings
+In the coefficient order used by the checker, the maximal tubings are
+0 : (a, ab, abc) 11 : (b, bc, bcd)
+1 : (a, ab, abd) 12 : (c, ac, abc)
+2 : (a, ac, abc) 13 : (c, ac, acd)
+3 : (a, ac, acd) 14 : (c, bc, abc)
+4 : (a, ad, abd) 15 : (c, bc, bcd)
+5 : (a, ad, acd) 16 : (c, cd, acd)
+6 : (b, d, abd) 17 : (c, cd, bcd)
+7 : (b, d, bcd) 18 : (d, ad, abd)
+8 : (b, ab, abc) 19 : (d, ad, acd)
+9 : (b, ab, abd) 20 : (d, cd, acd)
+10 : (b, bc, abc) 21 : (d, cd, bcd).
+(62)
+Every triple is pairwise compatible in the diamond line graph, and every maximal tubing appears
+once.
+B Reproducibility and checks
+The symbolic checker performs the following tests.
+• It enumerates all nonempty proper connected subsets ofL(G)and all pairwise-compatible
+maximal tubings.
+•It verifies the counts6,20,22,6forC 3, C4, the lollipop, and the banana.
+• It substitutes each linear locus into the cleared all-one numerator and requires the resulting
+polynomial to be identically zero.
+•It constructs the coefficient matrix monomial by monomial over exact integers/rationals.
+• For the banana it reduces every coefficient numerator modulop2 − 3T 2 − 3T r−r 2 and obtains
+rank five.
+The human-readable exact output is inexact_check_report.txt. The checker and report live
+beside this source file.
+References
+[1] S. De, S. Paranjape, A. Pokraka, M. Spradlin, and A. Volovich, “Hidden Zeros of the
+Cosmological Wavefunction,” arXiv:2503.23579, JHEP07(2025) 174.
+[2] J. V. Backus and L. Rodina, “Emergence of Unitarity and Locality from Hidden Zeros at
+One-Loop Order,” arXiv:2503.03805, Phys. Rev. Lett.135(2025) 131601.
+[3] N. Arkani-Hamed, C. Figueiredo, and F. Vazão, “Cosmohedra,” arXiv:2412.19881.
+[4] N. Arkani-Hamed, S. He, G. Salvatori, and H. Thomas, “Causal Diamonds, Cluster Polytopes
+and Scattering Amplitudes,” arXiv:1912.12948, JHEP11(2022) 049.
+[5] G. Salvatori, “1-loop Amplitudes from the Halohedron,” arXiv:1806.01842, JHEP12(2019)
+074.
+
+===== PAGE 15 =====
+Routed loop tubings and hidden zeros 15
+[6] K. Zhou, “Towards New Hidden Zero and 2-Split of Loop-Level Feynman Integrands inTr(ϕ3)
+Model,” arXiv:2604.13810.
+[7] N. Arkani-Hamed, H. Frost, G. Salvatori, P.-G. Plamondon, and H. Thomas, “All Loop
+Scattering For All Multiplicity,” arXiv:2311.09284.
+[8] N. Arkani-Hamed, Q. Cao, J. Dong, C. Figueiredo, and S. He, “Surface Kinematics and ‘The’
+Yang–Mills Integrand,” arXiv:2408.11891.
+[9] R. Glew and T. Łukowski, “Amplitubes: Graph Cosmohedra,” arXiv:2502.17564.

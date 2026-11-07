@@ -1,0 +1,240 @@
+[
+  {
+    "name": "current start=1, word_length=2",
+    "passed": true,
+    "detail": {
+      "power": 1,
+      "coefficient": "-1"
+    }
+  },
+  {
+    "name": "current start=1, word_length=3",
+    "passed": true,
+    "detail": {
+      "power": 2,
+      "coefficient": "-4"
+    }
+  },
+  {
+    "name": "current start=1, word_length=4",
+    "passed": true,
+    "detail": {
+      "power": 3,
+      "coefficient": "41/6"
+    }
+  },
+  {
+    "name": "current start=1, word_length=5",
+    "passed": true,
+    "detail": {
+      "power": 4,
+      "coefficient": "4687/360"
+    }
+  },
+  {
+    "name": "current start=1, word_length=6",
+    "passed": true,
+    "detail": {
+      "power": 5,
+      "coefficient": "-15899/1800"
+    }
+  },
+  {
+    "name": "current start=1, word_length=7",
+    "passed": true,
+    "detail": {
+      "power": 6,
+      "coefficient": "-205601/1800"
+    }
+  },
+  {
+    "name": "current start=1, word_length=8",
+    "passed": true,
+    "detail": {
+      "power": 7,
+      "coefficient": "4113829/11700"
+    }
+  },
+  {
+    "name": "current start=2, word_length=2",
+    "passed": true,
+    "detail": {
+      "power": 1,
+      "coefficient": "1"
+    }
+  },
+  {
+    "name": "current start=2, word_length=3",
+    "passed": true,
+    "detail": {
+      "power": 2,
+      "coefficient": "-23/6"
+    }
+  },
+  {
+    "name": "current start=2, word_length=4",
+    "passed": true,
+    "detail": {
+      "power": 3,
+      "coefficient": "-143/30"
+    }
+  },
+  {
+    "name": "current start=2, word_length=5",
+    "passed": true,
+    "detail": {
+      "power": 4,
+      "coefficient": "59/50"
+    }
+  },
+  {
+    "name": "current start=2, word_length=6",
+    "passed": true,
+    "detail": {
+      "power": 5,
+      "coefficient": "613/20"
+    }
+  },
+  {
+    "name": "current start=2, word_length=7",
+    "passed": true,
+    "detail": {
+      "power": 6,
+      "coefficient": "-176249/1560"
+    }
+  },
+  {
+    "name": "current start=2, word_length=8",
+    "passed": true,
+    "detail": {
+      "power": 7,
+      "coefficient": "-118976623/101400"
+    }
+  },
+  {
+    "name": "NLSM HOSF n=4, j=3",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=6, j=3",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=6, j=4",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=6, j=5",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=8, j=3",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=8, j=4",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=8, j=5",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=8, j=6",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=8, j=7",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=3",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=4",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=5",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=6",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=7",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=8",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "NLSM HOSF n=10, j=9",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "five-point disk two gauges",
+    "passed": true,
+    "detail": {
+      "new": "0.001388888888888888888888888888888888888889",
+      "standard": "0.001388888888888888888888888888888888888889"
+    }
+  },
+  {
+    "name": "six-point disk finite multinomial integral",
+    "passed": true,
+    "detail": {
+      "direct": "13/54000",
+      "expansion": "13/54000"
+    }
+  },
+  {
+    "name": "one-loop two-point cubic HOSF",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "one-loop two-point inverse KLT HOSF",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "one-loop inverse KLT mountain zero",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "one-loop missing contact remainder",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "one-loop two-point pion HOSF",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "one-loop two-point pion projection",
+    "passed": true,
+    "detail": null
+  }
+]

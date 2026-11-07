@@ -1,0 +1,1492 @@
+{
+  "meta": {
+    "name": "8bit_wedding_material_catalog",
+    "version": "1.6.0",
+    "cell_size": {
+      "width": 16,
+      "height": 32
+    },
+    "map_dimension_multiple": 32,
+    "anchor": "bottom_left_cell",
+    "pack_order": [
+      "scenes",
+      "items",
+      "enemies"
+    ],
+    "material_count": 39,
+    "characters_included": false
+  },
+  "materials": [
+    {
+      "id": "001",
+      "number": 1,
+      "pack": "scenes",
+      "key": "brick",
+      "display_name": "砖块",
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "002",
+      "number": 2,
+      "pack": "scenes",
+      "key": "question_block",
+      "display_name": "问号格子",
+      "representative_frame": "question_block",
+      "frames": [
+        {
+          "name": "question_block",
+          "file": "scenes/frames/question_block.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 180,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "003",
+      "number": 3,
+      "pack": "scenes",
+      "key": "pipe_classic",
+      "display_name": "经典管道",
+      "representative_frame": "pipe_classic",
+      "frames": [
+        {
+          "name": "pipe_classic",
+          "file": "scenes/frames/pipe_classic.png",
+          "width": 64,
+          "height": 128,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 128,
+      "footprint": {
+        "columns": 4,
+        "rows": 4
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "004",
+      "number": 4,
+      "pack": "scenes",
+      "key": "cloud",
+      "display_name": "云朵",
+      "representative_frame": "cloud",
+      "frames": [
+        {
+          "name": "cloud",
+          "file": "scenes/frames/cloud.png",
+          "width": 96,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 96,
+      "height": 48,
+      "footprint": {
+        "columns": 6,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "005",
+      "number": 5,
+      "pack": "scenes",
+      "key": "flag",
+      "display_name": "终点旗",
+      "representative_frame": "flag",
+      "frames": [
+        {
+          "name": "flag",
+          "file": "scenes/frames/flag.png",
+          "width": 64,
+          "height": 165,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 165,
+      "footprint": {
+        "columns": 4,
+        "rows": 6
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "006",
+      "number": 6,
+      "pack": "scenes",
+      "key": "castle_classic",
+      "display_name": "终点城堡",
+      "representative_frame": "castle_classic",
+      "frames": [
+        {
+          "name": "castle_classic",
+          "file": "scenes/frames/castle_classic.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "007",
+      "number": 7,
+      "pack": "scenes",
+      "key": "white_brick",
+      "display_name": "白色砖块",
+      "representative_frame": "white_brick",
+      "frames": [
+        {
+          "name": "white_brick",
+          "file": "scenes/frames/white_brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "008",
+      "number": 8,
+      "pack": "scenes",
+      "key": "lava",
+      "display_name": "岩浆",
+      "representative_frame": "lava_0",
+      "frames": [
+        {
+          "name": "lava_0",
+          "file": "scenes/frames/lava_0.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 120,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "lava_1",
+          "file": "scenes/frames/lava_1.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 120,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "lava_2",
+          "file": "scenes/frames/lava_2.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 120,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "lava_3",
+          "file": "scenes/frames/lava_3.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 120,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "lava_flow",
+          "frames": [
+            "lava_0",
+            "lava_1",
+            "lava_2",
+            "lava_3"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "009",
+      "number": 9,
+      "pack": "scenes",
+      "key": "coin",
+      "display_name": "金币",
+      "representative_frame": "coin_0",
+      "frames": [
+        {
+          "name": "coin_0",
+          "file": "scenes/frames/coin_0.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_1",
+          "file": "scenes/frames/coin_1.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_2",
+          "file": "scenes/frames/coin_2.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_3",
+          "file": "scenes/frames/coin_3.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "coin_spin",
+          "frames": [
+            "coin_0",
+            "coin_1",
+            "coin_2",
+            "coin_3"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "010",
+      "number": 10,
+      "pack": "scenes",
+      "key": "trinity_college_wedding_castle",
+      "display_name": "都柏林圣三一学院",
+      "representative_frame": "trinity_college_wedding_castle",
+      "frames": [
+        {
+          "name": "trinity_college_wedding_castle",
+          "file": "scenes/frames/trinity_college_wedding_castle.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "011",
+      "number": 11,
+      "pack": "scenes",
+      "key": "bristol_cathedral",
+      "display_name": "布里斯托教堂",
+      "representative_frame": "bristol_cathedral",
+      "frames": [
+        {
+          "name": "bristol_cathedral",
+          "file": "scenes/frames/bristol_cathedral.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "012",
+      "number": 12,
+      "pack": "scenes",
+      "key": "turkey_hot_air_balloon",
+      "display_name": "土耳其热气球",
+      "representative_frame": "turkey_hot_air_balloon",
+      "frames": [
+        {
+          "name": "turkey_hot_air_balloon",
+          "file": "scenes/frames/turkey_hot_air_balloon.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "013",
+      "number": 13,
+      "pack": "scenes",
+      "key": "chengdu_panda",
+      "display_name": "成都大熊猫",
+      "representative_frame": "chengdu_panda",
+      "frames": [
+        {
+          "name": "chengdu_panda",
+          "file": "scenes/frames/chengdu_panda.png",
+          "width": 48,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 48,
+      "height": 48,
+      "footprint": {
+        "columns": 3,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "014",
+      "number": 14,
+      "pack": "scenes",
+      "key": "chengdu_twin_towers",
+      "display_name": "成都双子塔",
+      "representative_frame": "chengdu_twin_towers",
+      "frames": [
+        {
+          "name": "chengdu_twin_towers",
+          "file": "scenes/frames/chengdu_twin_towers.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "015",
+      "number": 15,
+      "pack": "scenes",
+      "key": "orange_isle_mao_statue",
+      "display_name": "橘子洲头毛泽东像",
+      "representative_frame": "orange_isle_mao_statue",
+      "frames": [
+        {
+          "name": "orange_isle_mao_statue",
+          "file": "scenes/frames/orange_isle_mao_statue.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "016",
+      "number": 16,
+      "pack": "items",
+      "key": "super_mushroom",
+      "display_name": "超级蘑菇",
+      "representative_frame": "super_mushroom",
+      "frames": [
+        {
+          "name": "super_mushroom",
+          "file": "items/frames/super_mushroom.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "017",
+      "number": 17,
+      "pack": "items",
+      "key": "fire_flower",
+      "display_name": "火焰花",
+      "representative_frame": "fire_flower",
+      "frames": [
+        {
+          "name": "fire_flower",
+          "file": "items/frames/fire_flower.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "018",
+      "number": 18,
+      "pack": "items",
+      "key": "attack_fire",
+      "display_name": "攻击火焰",
+      "representative_frame": "attack_fire_0",
+      "frames": [
+        {
+          "name": "attack_fire_0",
+          "file": "items/frames/attack_fire_0.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 80,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "attack_fire_1",
+          "file": "items/frames/attack_fire_1.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 80,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "attack_fire_2",
+          "file": "items/frames/attack_fire_2.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 80,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "attack_fire_3",
+          "file": "items/frames/attack_fire_3.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 80,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack_fire_spin",
+          "frames": [
+            "attack_fire_0",
+            "attack_fire_1",
+            "attack_fire_2",
+            "attack_fire_3"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "019",
+      "number": 19,
+      "pack": "enemies",
+      "key": "goomba",
+      "display_name": "蘑菇怪",
+      "representative_frame": "goomba_walk_a",
+      "frames": [
+        {
+          "name": "goomba_walk_a",
+          "file": "enemies/frames/goomba_walk_a.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 140,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "goomba_walk_b",
+          "file": "enemies/frames/goomba_walk_b.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 140,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "goomba_walk",
+          "frames": [
+            "goomba_walk_a",
+            "goomba_walk_b"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "020",
+      "number": 20,
+      "pack": "enemies",
+      "key": "koopa",
+      "display_name": "乌龟",
+      "representative_frame": "koopa_walk_a",
+      "frames": [
+        {
+          "name": "koopa_walk_a",
+          "file": "enemies/frames/koopa_walk_a.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 150,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "koopa_walk_b",
+          "file": "enemies/frames/koopa_walk_b.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 150,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "koopa_retract",
+          "file": "enemies/frames/koopa_retract.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 100,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "koopa_shell_idle",
+          "file": "enemies/frames/koopa_shell_idle.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 160,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "koopa_shell_move",
+          "file": "enemies/frames/koopa_shell_move.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 80,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "koopa_walk",
+          "frames": [
+            "koopa_walk_a",
+            "koopa_walk_b"
+          ],
+          "loop": true
+        },
+        {
+          "name": "koopa_enter_shell",
+          "frames": [
+            "koopa_walk_a",
+            "koopa_retract",
+            "koopa_shell_idle"
+          ],
+          "loop": false
+        },
+        {
+          "name": "koopa_shell_move",
+          "frames": [
+            "koopa_shell_idle",
+            "koopa_shell_move"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 48,
+      "footprint": {
+        "columns": 2,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "021",
+      "number": 21,
+      "pack": "enemies",
+      "key": "piranha",
+      "display_name": "食人花",
+      "representative_frame": "piranha_closed",
+      "frames": [
+        {
+          "name": "piranha_closed",
+          "file": "enemies/frames/piranha_closed.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 220,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "piranha_open",
+          "file": "enemies/frames/piranha_open.png",
+          "width": 32,
+          "height": 48,
+          "duration_ms": 220,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "piranha_bite",
+          "frames": [
+            "piranha_closed",
+            "piranha_open"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 32,
+      "height": 48,
+      "footprint": {
+        "columns": 2,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "022",
+      "number": 22,
+      "pack": "enemies",
+      "key": "bowser",
+      "display_name": "库巴",
+      "representative_frame": "bowser_mouth_closed",
+      "frames": [
+        {
+          "name": "bowser_mouth_closed",
+          "file": "enemies/frames/bowser_mouth_closed.png",
+          "width": 64,
+          "height": 64,
+          "duration_ms": 220,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "bowser_mouth_open",
+          "file": "enemies/frames/bowser_mouth_open.png",
+          "width": 64,
+          "height": 64,
+          "duration_ms": 220,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "bowser_mouth",
+          "frames": [
+            "bowser_mouth_closed",
+            "bowser_mouth_open"
+          ],
+          "loop": true
+        }
+      ],
+      "width": 64,
+      "height": 64,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "023",
+      "number": 23,
+      "pack": "scenes",
+      "key": "yungang_grottoes_buddha",
+      "display_name": "云冈石窟佛像",
+      "representative_frame": "yungang_grottoes_buddha",
+      "frames": [
+        {
+          "name": "yungang_grottoes_buddha",
+          "file": "scenes/frames/yungang_grottoes_buddha.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "024",
+      "number": 24,
+      "pack": "scenes",
+      "key": "tokyo_tower",
+      "display_name": "东京塔",
+      "representative_frame": "tokyo_tower",
+      "frames": [
+        {
+          "name": "tokyo_tower",
+          "file": "scenes/frames/tokyo_tower.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "025",
+      "number": 25,
+      "pack": "scenes",
+      "key": "flag_uk",
+      "display_name": "英国国旗",
+      "representative_frame": "flag_uk",
+      "frames": [
+        {
+          "name": "flag_uk",
+          "file": "scenes/frames/flag_uk.png",
+          "width": 64,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 48,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "026",
+      "number": 26,
+      "pack": "scenes",
+      "key": "flag_ireland",
+      "display_name": "爱尔兰国旗",
+      "representative_frame": "flag_ireland",
+      "frames": [
+        {
+          "name": "flag_ireland",
+          "file": "scenes/frames/flag_ireland.png",
+          "width": 64,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 48,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "027",
+      "number": 27,
+      "pack": "scenes",
+      "key": "flag_turkey",
+      "display_name": "土耳其国旗",
+      "representative_frame": "flag_turkey",
+      "frames": [
+        {
+          "name": "flag_turkey",
+          "file": "scenes/frames/flag_turkey.png",
+          "width": 64,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 48,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "028",
+      "number": 28,
+      "pack": "scenes",
+      "key": "flag_japan",
+      "display_name": "日本国旗",
+      "representative_frame": "flag_japan",
+      "frames": [
+        {
+          "name": "flag_japan",
+          "file": "scenes/frames/flag_japan.png",
+          "width": 64,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 48,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "029",
+      "number": 29,
+      "pack": "scenes",
+      "key": "flag_china",
+      "display_name": "中国国旗",
+      "representative_frame": "flag_china",
+      "frames": [
+        {
+          "name": "flag_china",
+          "file": "scenes/frames/flag_china.png",
+          "width": 64,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 48,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "030",
+      "number": 30,
+      "pack": "scenes",
+      "key": "groom_787_airplane",
+      "display_name": "新郎乘坐787",
+      "representative_frame": "groom_787_airplane",
+      "frames": [
+        {
+          "name": "groom_787_airplane",
+          "file": "scenes/frames/groom_787_airplane.png",
+          "width": 256,
+          "height": 96,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 256,
+      "height": 96,
+      "footprint": {
+        "columns": 16,
+        "rows": 3
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "031",
+      "number": 31,
+      "pack": "scenes",
+      "key": "eurasia_world_map",
+      "display_name": "亚欧大陆世界地图",
+      "representative_frame": "eurasia_world_map",
+      "frames": [
+        {
+          "name": "eurasia_world_map",
+          "file": "scenes/frames/eurasia_world_map.png",
+          "width": 160,
+          "height": 96,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 96,
+      "footprint": {
+        "columns": 10,
+        "rows": 3
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "032",
+      "number": 32,
+      "pack": "scenes",
+      "key": "couple_high_speed_train",
+      "display_name": "新人乘坐高铁",
+      "representative_frame": "couple_high_speed_train",
+      "frames": [
+        {
+          "name": "couple_high_speed_train",
+          "file": "scenes/frames/couple_high_speed_train.png",
+          "width": 256,
+          "height": 96,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 256,
+      "height": 96,
+      "footprint": {
+        "columns": 16,
+        "rows": 3
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "033",
+      "number": 33,
+      "pack": "scenes",
+      "key": "tabby_cat_side",
+      "display_name": "侧面小花猫",
+      "representative_frame": "tabby_cat_side",
+      "frames": [
+        {
+          "name": "tabby_cat_side",
+          "file": "scenes/frames/tabby_cat_side.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "034",
+      "number": 34,
+      "pack": "scenes",
+      "key": "palm_tree",
+      "display_name": "椰树",
+      "representative_frame": "palm_tree",
+      "frames": [
+        {
+          "name": "palm_tree",
+          "file": "scenes/frames/palm_tree.png",
+          "width": 64,
+          "height": 128,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 128,
+      "footprint": {
+        "columns": 4,
+        "rows": 4
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "035",
+      "number": 35,
+      "pack": "scenes",
+      "key": "graduation_cap",
+      "display_name": "博士帽",
+      "representative_frame": "graduation_cap",
+      "frames": [
+        {
+          "name": "graduation_cap",
+          "file": "scenes/frames/graduation_cap.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "036",
+      "number": 36,
+      "pack": "scenes",
+      "key": "couple_hot_air_balloon",
+      "display_name": "热气球亲吻新人",
+      "representative_frame": "couple_hot_air_balloon",
+      "frames": [
+        {
+          "name": "couple_hot_air_balloon",
+          "file": "scenes/frames/couple_hot_air_balloon.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 160,
+      "height": 160,
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "background",
+      "allows_overlap": true
+    },
+    {
+      "id": "037",
+      "number": 37,
+      "pack": "scenes",
+      "key": "heart_red",
+      "display_name": "红色爱心",
+      "representative_frame": "heart_red",
+      "frames": [
+        {
+          "name": "heart_red",
+          "file": "scenes/frames/heart_red.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 32,
+      "height": 32,
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "038",
+      "number": 38,
+      "pack": "scenes",
+      "key": "heart_red_64",
+      "display_name": "红色爱心（64×64）",
+      "representative_frame": "heart_red_64",
+      "frames": [
+        {
+          "name": "heart_red_64",
+          "file": "scenes/frames/heart_red_64.png",
+          "width": 64,
+          "height": 64,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 64,
+      "height": 64,
+      "footprint": {
+        "columns": 4,
+        "rows": 2
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    },
+    {
+      "id": "039",
+      "number": 39,
+      "pack": "scenes",
+      "key": "heart_red_96",
+      "display_name": "红色爱心（96×96）",
+      "representative_frame": "heart_red_96",
+      "frames": [
+        {
+          "name": "heart_red_96",
+          "file": "scenes/frames/heart_red_96.png",
+          "width": 96,
+          "height": 96,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [],
+      "width": 96,
+      "height": 96,
+      "footprint": {
+        "columns": 6,
+        "rows": 3
+      },
+      "anchor": "bottom_left_cell",
+      "layer": "foreground",
+      "allows_overlap": false
+    }
+  ]
+}

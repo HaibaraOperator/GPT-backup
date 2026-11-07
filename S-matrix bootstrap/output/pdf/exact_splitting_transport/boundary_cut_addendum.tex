@@ -1,0 +1,625 @@
+\section{Illustrated addendum: boundary splits and cuts}
+\label{sec:cutaddendum}
+\textbf{Scope.} This addendum supplies the requested triangulations, their
+dual Feynman graphs, and explicit splitting formulas. We use the cubic
+surface integrand first. A \emph{boundary zero} means a zero of a lower
+tree factor on the full subsurface split map, as in
+\eqref{eq:boundaryzero}. A \emph{mountain zero} instead imposes the
+triangular $Q_{ij}=0$ conditions of Section 8. These are different
+constructions; no mountain conditions will be imposed below.
+
+\subsection{Which objects split: graphs versus the full integrand}
+Write $Y_i=X_{ip}$ for a radial curve ending at the puncture $p$.
+Work in one specified radial sector; any second tagged/parity sector must
+be included with the normalization of the full surface construction.
+A cubic graph dual to a triangulation $\mathcal T$ has weight
+\begin{equation}
+ D_{\mathcal T}=\prod_{e\in\mathcal T_{\rm int}}\frac1{X_e}.
+ \label{eq:triweight}
+\end{equation}
+Boundary edges are external legs; every triangle becomes a cubic vertex.
+Figure~\ref{fig:triangulations} gives two six-point examples.
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small},
+ arc/.style={line width=.9pt,ink},dual/.style={line width=1pt},
+ dot/.style={circle,fill=black,inner sep=1.6pt}]
+ \begin{scope}[xshift=0cm]
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{150-60*\i}
+   \coordinate (a\i) at (\ang:1.6);
+   \node at (\ang:1.88){$\i$};
+   \draw[arc] (0,0)--(a\i);
+   \node[fill=white,inner sep=1pt] at (\ang:.91){$Y_{\i}$};}
+  \draw (a1)--(a2)--(a3)--(a4)--(a5)--(a6)--cycle;
+  \node[dot,label=below right:$p$] at (0,0){};
+  \node at (0,-2.35){(a) Radial triangulation};
+ \end{scope}
+ \begin{scope}[xshift=7.5cm]
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{120-60*\i}
+   \coordinate (v\i) at (\ang:1.12);
+   \draw[dual] (v\i)--(\ang:1.82) node[pos=1.18]{$k_{\i}$};
+   \node[dot] at (v\i){};}
+  \draw[dual] (v1)--(v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+  \node at (0,0){$\ell$};
+  \node[above] at (0,1.01){$Y_1$};
+  \node[right] at ($(v1)!.5!(v2)$){$Y_2$};
+  \node at (0,-2.35){(b) Dual hexagon graph};
+ \end{scope}
+ \begin{scope}[yshift=-5.15cm]
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{150-60*\i}
+   \coordinate (b\i) at (\ang:1.6);
+   \node at (\ang:1.88){$\i$};}
+  \draw (b1)--(b2)--(b3)--(b4)--(b5)--(b6)--cycle;
+  \draw[arc] (b1)--(b3)--(b5)--cycle;
+  \foreach \i in {1,3,5}{\draw[arc] (0,0)--(b\i);}
+  \node[dot,label=right:$p$] at (0,0){};
+  \node[fill=white,inner sep=1pt] at (.95,.52){$X_{13}$};
+  \node[fill=white,inner sep=1pt] at (0,-.8){$X_{35}$};
+  \node[fill=white,inner sep=1pt] at (-.95,.52){$X_{51}$};
+  \node at (0,-2.8){(c) Three external ears};
+ \end{scope}
+ \begin{scope}[xshift=7.5cm,yshift=-5.15cm]
+  \foreach \i/\ang/\ka/\kb in {1/30/1/2,2/-90/3/4,3/150/5/6}{
+   \coordinate (t\i) at (\ang:.78);
+   \coordinate (f\i) at (\ang:1.5);
+   \draw[dual] (t\i)--(f\i);
+   \draw[dual] (f\i)--++({\ang+30}:.55) node[pos=1.3]{$k_{\ka}$};
+   \draw[dual] (f\i)--++({\ang-30}:.55) node[pos=1.3]{$k_{\kb}$};
+   \node[dot] at (t\i){};\node[dot] at (f\i){};}
+  \draw[dual] (t1)--(t2)--(t3)--cycle;
+  \node at (0,-.1){$\ell$};
+  \node at (0,-2.8){(d) Dual triangle with three forks};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two actual triangulations and their dual ordered cubic graphs.
+The six boundary edges carry $k_1,\ldots,k_6$ in cyclic order.
+The puncture is not an external particle.}
+\label{fig:triangulations}
+\end{figure}
+Their weights are, respectively,
+\begin{equation}
+ D_{\rm hex}=\frac1{Y_1Y_2Y_3Y_4Y_5Y_6},\qquad
+ D_{\rm tri}=\frac1{X_{13}X_{35}X_{51}Y_1Y_3Y_5}.
+ \label{eq:twographs}
+\end{equation}
+Neither monomial has a regular zero. The boundary splitting theorem is an
+identity for the \emph{complete sum}, with its prescribed surface terms,
+not a product identity for each individual triangulation.
+
+\page
+\subsection{The six-point boundary split, drawn explicitly}
+The split used in Section 9 joins $T=(1,2,5,6)$ and the punctured
+$L=(1,2,3,4,5)$ across the common triangle $(1,2,5)$.
+The shading in Figure~\ref{fig:boundarypicture} denotes subsurfaces, not
+propagator cuts. In particular, their common triangle is retained.
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \begin{scope}
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{150-60*\i}
+   \coordinate (h\i) at (\ang:1.65);
+   \node at (\ang:1.91){$\i$};}
+  \fill[blue!12] (h1)--(h2)--(h3)--(h4)--(h5)--cycle;
+  \fill[green!18,opacity=.7] (h1)--(h2)--(h5)--(h6)--cycle;
+  \draw (h1)--(h2)--(h3)--(h4)--(h5)--(h6)--cycle;
+  \draw[dashed] (h1)--(h5)--(h2);
+  \fill (.6,-.6) circle(2pt) node[right]{$p$};
+  \node at (0,-2.15){Joined surface};
+ \end{scope}
+ \draw[->,thick] (2.1,0)--(2.9,0);
+ \begin{scope}[xshift=4.25cm]
+  \coordinate (q1) at (-.8,.9);\coordinate(q2) at(.8,.9);
+  \coordinate (q5) at (.8,-.9);\coordinate(q6) at(-.8,-.9);
+  \filldraw[fill=green!15] (q1)--(q2)--(q5)--(q6)--cycle;
+  \foreach \i/\pos in {1/above left,2/above right,5/below right,6/below left}
+   {\node[\pos] at(q\i){$\i$};}
+  \draw[ink] (q1)--(q5);
+  \draw[orange!80!black,dashed] (q2)--(q6);
+  \node at (-.5,.3){$s$};\node at (.5,.3){$t$};
+  \node at (0,-2.15){Tree $T$};
+ \end{scope}
+ \node at (5.75,0){$\times$};
+ \begin{scope}[xshift=7.7cm]
+  \foreach \i in {1,...,5}{
+   \pgfmathsetmacro{\ang}{162-72*\i}
+   \coordinate (l\i) at (\ang:1.35);
+   \node at (\ang:1.6){$\i$};}
+  \filldraw[fill=blue!12] (l1)--(l2)--(l3)--(l4)--(l5)--cycle;
+  \fill (0,0) circle(2pt) node[right]{$p$};
+  \node at (0,-2.15){Loop $L$};
+ \end{scope}
+\end{tikzpicture}
+\caption{A surface split, not deletion of a shared propagator.
+The two diagonals in $T$ stand for a sum of triangulations, not a crossing
+triangulation. Curve labels in the parent are directed.}
+\label{fig:boundarypicture}
+\end{figure}
+
+The complete kinematic map is \eqref{eq:surfacemap} and
+\eqref{eq:loop6map}; merely imposing one relation on parent channels is
+not sufficient. In particular $s=X_{51}$, $t=X_{46}$, and
+$Y_6=x_{5p}+t$, while $Y_i=x_{ip}$ for $i=1,\ldots,5$.
+The exact result is
+\begin{equation}
+ \boxed{I_{6,1}^{\ph}\big|_{\rm split}
+ =\left(\frac1s+\frac1t\right)I_{5,1}^{\ph}
+ =\underbrace{\frac{s+t}{st}}_{\text{joining factor}}I_{5,1}^{\ph}.}
+ \label{eq:illustratedboundary}
+\end{equation}
+To see the cancellation without any geometric shorthand, expand the
+\emph{lower} loop integrand as $I_{5,1}=\sum_H D_H$. Then
+\begin{equation}
+ I_{6,1}\big|_{\rm split}=\sum_H
+ \left(\frac{D_H}{s}+\frac{D_H}{t}\right).
+ \label{eq:paircancellation}
+\end{equation}
+On $t=-s\ne0$ every displayed pair cancels. These pairs result from
+reorganizing the full parent sum; the formula does not assert a
+one-to-one pairing of original parent graphs. The distinction matters
+because parent denominators can be sums such as $x_{5p}+t$.
+
+\textbf{What is exact here?} Equation~\eqref{eq:illustratedboundary} is a
+full-integrand split on its specified locus, inherited from the surface
+theorem \cite{af}. Its zero is consequently stronger than a vanishing cut.
+The special-locus condition is essential. Physical momentum homology can
+make this example degenerate, as already discussed in Section 9; the
+regular surface zero and a physical threshold are different questions.
+
+\page
+\subsection{One radial cut opens the loop into an eight-point tree}
+Define an algebraic cut as a pole coefficient,
+\begin{equation}
+ \mathscr C_i I:=\left.Y_i I\right|_{Y_i=0}.
+ \label{eq:singlecutdef}
+\end{equation}
+Only graphs containing this edge contribute. Cutting the arc $(1,p)$
+opens the punctured hexagon to the ordinary octagon
+$O=(1_L,p,1_R,2,3,4,5,6)$, in cyclic order. The two copies of vertex 1
+are distinct boundary marks. The puncture becomes a boundary mark, and
+the two copies of the cut arc become two new external edges.
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \begin{scope}
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{150-60*\i}
+   \coordinate (s\i) at (\ang:1.55);
+   \node at (\ang:1.82){$\i$};
+   \draw[ink] (0,0)--(s\i);}
+  \draw (s1)--(s2)--(s3)--(s4)--(s5)--(s6)--cycle;
+  \draw[red!75!black,dashed,line width=2pt] (0,0)--(s1);
+  \fill (0,0) circle(2pt) node[below right]{$p$};
+  \node at (0,-2.15){Cut $Y_1$};
+ \end{scope}
+ \draw[->,thick] (2,0)--(2.7,0);
+ \begin{scope}[xshift=5.0cm]
+  \foreach \i/\lab in {1/1_L,2/p,3/1_R,4/2,5/3,6/4,7/5,8/6}{
+   \pgfmathsetmacro{\ang}{180-45*\i}
+   \coordinate (o\i) at (\ang:1.65);
+   \node at (\ang:1.91){$\lab$};}
+  \draw (o1)--(o2)--(o3)--(o4)--(o5)--(o6)--(o7)--(o8)--cycle;
+  \foreach \i in {4,...,8}{\draw[ink] (o2)--(o\i);}
+  \draw[red!75!black,line width=1.7pt] (o1)--(o2)--(o3);
+  \node at (0,-2.15){Opened octagon: one fan shown};
+ \end{scope}
+ \begin{scope}[yshift=-3.7cm,xshift=-.5cm]
+  \draw[thick] (-.7,0)--(8.2,0);
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\xx}{1.3*(\i-1)}
+   \fill (\xx,0) circle(2pt);
+   \draw[thick] (\xx,0)--(\xx,.65) node[above]{$k_{\i}$};}
+  \node[left] at (-.7,0){$\ell$};
+  \node[right] at (8.2,0){$-\ell$};
+  \foreach \i in {2,...,6}{
+   \pgfmathsetmacro{\xx}{1.3*(\i-1.5)}
+   \node[below] at (\xx,0){$Y_{\i}$};}
+  \node at (3.4,-.9){Dual of the opened fan: a tree with eight external legs};
+ \end{scope}
+\end{tikzpicture}
+\caption{Single-cut geometry and the opened hexagon graph. The labels
+$\pm\ell$ denote the physical sewing interpretation only; the surface
+tree initially retains independent channel variables.}
+\label{fig:singlecut}
+\end{figure}
+
+Triangulations containing the cut arc are in bijection with triangulations
+of $O$. Removing their common factor $1/Y_1$ proves
+\begin{equation}
+ \boxed{\mathscr C_1 I_{6,1}^{\ph}=A_8^{\ph}[O].}
+ \label{eq:surfacecut8}
+\end{equation}
+This is the cubic version of the opened-tree cut underlying the surface
+construction of \cite{bknt}. For the individual graphs in
+\eqref{eq:twographs} the statements are especially transparent:
+\begin{equation}
+ \mathscr C_1D_{\rm hex}=\frac1{Y_2Y_3Y_4Y_5Y_6},\qquad
+ \mathscr C_1D_{\rm tri}=\frac1{X_{13}X_{35}X_{51}Y_3Y_5}.
+\end{equation}
+Each is one tree graph, not the full $A_8$. The literal physical forward
+limit of $A_8(\ell,k_1,\ldots,k_6,-\ell)$ can have tadpole or external-bubble
+singularities. It needs a prescription; the independent surface residue
+does not. A single pole residue alone is also not a two-particle
+Cutkosky discontinuity.
+
+\page
+\subsection{Two radial cuts: an exact product of two five-point trees}
+For distinct compatible radial edges define
+\begin{equation}
+ \mathscr C_{ij}I:=\left.Y_iY_j I\right|_{Y_i=Y_j=0}.
+\end{equation}
+Cutting $Y_1,Y_4$ separates the hexagon into pentagons
+$L_c=(p,1,2,3,4)$ and $R_c=(p,4,5,6,1)$.
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \begin{scope}
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{150-60*\i}
+   \coordinate (d\i) at (\ang:1.4);
+   \node at (\ang:1.65){$\i$};}
+  \fill[blue!10] (d1)--(d2)--(d3)--(d4)--cycle;
+  \fill[green!12] (d4)--(d5)--(d6)--(d1)--cycle;
+  \draw (d1)--(d2)--(d3)--(d4)--(d5)--(d6)--cycle;
+  \draw[red!75!black,dashed,line width=1.8pt] (d1)--(d4);
+  \fill (0,0) circle(2pt) node[right]{$p$};
+  \node at (0,-2.05){Cut $Y_1,Y_4$};
+ \end{scope}
+ \draw[->,thick] (1.9,0)--(2.5,0);
+ \begin{scope}[xshift=4.15cm]
+  \foreach \i/\lab in {1/p,2/1,3/2,4/3,5/4}{
+   \pgfmathsetmacro{\ang}{162-72*\i}
+   \coordinate (lc\i) at (\ang:1.25);
+   \node at (\ang:1.53){$\lab$};}
+  \filldraw[fill=blue!10] (lc1)--(lc2)--(lc3)--(lc4)--(lc5)--cycle;
+  \draw[red!75!black,thick] (lc2)--(lc1)--(lc5);
+  \draw[ink] (lc1)--(lc3) (lc1)--(lc4);
+  \node at (0,-2.05){Left tree $A_5[L_c]$};
+ \end{scope}
+ \node at (5.85,0){$\times$};
+ \begin{scope}[xshift=7.6cm]
+  \foreach \i/\lab in {1/p,2/4,3/5,4/6,5/1}{
+   \pgfmathsetmacro{\ang}{162-72*\i}
+   \coordinate (rc\i) at (\ang:1.25);
+   \node at (\ang:1.53){$\lab$};}
+  \filldraw[fill=green!12] (rc1)--(rc2)--(rc3)--(rc4)--(rc5)--cycle;
+  \draw[red!75!black,thick] (rc2)--(rc1)--(rc5);
+  \draw[ink] (rc1)--(rc3) (rc1)--(rc4);
+  \node at (0,-2.05){Right tree $A_5[R_c]$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two compatible cuts produce two independent tree triangulations.
+One fan is shown in each pentagon; the complete cut has $5\times5=25$ terms.}
+\label{fig:doublecut}
+\end{figure}
+
+The bijection of triangulations now proves
+\begin{equation}
+ \boxed{\mathscr C_{14}I_{6,1}^{\ph}=A_5^{\ph}[L_c]A_5^{\ph}[R_c].}
+ \label{eq:doublecutproduct}
+\end{equation}
+For an entirely explicit expression define
+\begin{equation}
+ T_5(u,v,a,b,c)=\frac1{uv}+\frac1{ab}+\frac1{uc}
+                  +\frac1{va}+\frac1{bc}.
+ \label{eq:explicitT5}
+\end{equation}
+Its arguments are the local pentagon channels
+$(U_{13},U_{14},U_{24},U_{25},U_{35})$, respectively. Hence
+\begin{align}
+ A_5[L_c]&=T_5(Y_2,Y_3,X_{13},X_{14},X_{24}),\label{eq:left5}\\
+ A_5[R_c]&=T_5(Y_5,Y_6,X_{46},X_{41},X_{51}).\label{eq:right5}
+\end{align}
+Directed $X_{41}$ and $X_{14}$ are distinct surface channels here.
+No momentum-homology identification has been imposed.
+
+For the two graph examples,
+\begin{equation}
+ \mathscr C_{14}D_{\rm hex}
+ =\underbrace{\frac1{Y_2Y_3}}_{\text{left comb}}\quad
+  \underbrace{\frac1{Y_5Y_6}}_{\text{right comb}},\qquad
+ \mathscr C_{14}D_{\rm tri}=0.
+ \label{eq:graphcuts}
+\end{equation}
+The triangle graph has no $Y_4$ propagator. Its vanishing cut is not a
+zero of the uncut graph. This elementary example already shows why a
+single cut cannot establish a full-integrand zero.
+
+\page
+\subsection{Joining factors on the double cut: an explicit tree HOSF}
+The five terms in \eqref{eq:explicitT5} can be grouped exactly:
+\begin{align}
+ T_5(u,v,a,b,c)
+ &=\frac{u+a-v}{uav}
+    +\frac{u+b}{ub}\left(\frac1a+\frac1c\right).
+ \label{eq:T5cutHOSF}
+\end{align}
+For example, the first term equals $1/(av)+1/(uv)-1/(ua)$;
+expanding the second supplies $+1/(ua)$ and the other three diagrams.
+Thus no sign or diagram is missing. Define the two joining numerators
+\begin{equation}
+ h=Y_2+X_{13}-Y_3,\qquad \beta=Y_2+X_{14}.
+ \label{eq:cutjoining}
+\end{equation}
+In local pentagon notation, $h=c_{13}^{L_c}$ and
+$\beta=c_{13}^{L_c}+c_{14}^{L_c}$; these are \emph{not} asserted to be
+the same as parent external $c_{ij}$.
+Equations~\eqref{eq:doublecutproduct}--\eqref{eq:T5cutHOSF} give
+\begin{equation}
+ \boxed{\mathscr C_{14}I_{6,1}^{\ph}
+ =\left[
+ \underbrace{\frac{h}{Y_2X_{13}Y_3}}_{\text{first cell}}
+ +\underbrace{\frac{\beta}{Y_2X_{14}}}_{\text{joining factor}}
+       A_4^{\ph}(X_{13},X_{24})\right]A_5^{\ph}[R_c].}
+ \label{eq:cutHOSF6}
+\end{equation}
+This is an exact recursive splitting of the \emph{cut coefficient},
+valid at generic remaining surface channels, not just on its zero locus.
+On $h=0$ it becomes a product of three lower trees:
+\begin{equation}
+ \boxed{\mathscr C_{14}I_{6,1}^{\ph}\big|_{h=0}
+ =A_4^{\ph}(Y_2,X_{14})\,
+  A_4^{\ph}(X_{13},X_{24})\,A_5^{\ph}[R_c].}
+ \label{eq:cuttriple}
+\end{equation}
+Consequently $h=\beta=0$ makes this cut coefficient vanish if all
+uncut denominators are nonzero. This is a lower-factor zero \emph{on the
+cut}; an extension to an uncut boundary split is an additional problem.
+
+\textbf{A regular algebraic example.} Set
+\begin{equation}
+ (Y_2,Y_3,X_{13},X_{14},X_{24})=(2,5,3,-2,7).
+\end{equation}
+Then the five diagrams sum to
+\begin{equation}
+ \frac1{10}-\frac16+\frac1{14}+\frac1{15}-\frac1{14}=0.
+\end{equation}
+All uncut denominators are finite. Choose, for example,
+$(Y_5,Y_6,X_{46},X_{41},X_{51})=(13,17,19,23,29)$ for the partner.
+This supplies a nontrivial zero of the full 25-term double-cut coefficient.
+It does not claim that the parent integrand is regular at the cut poles
+$Y_1=Y_4=0$: it is the \emph{residue} which is regular in the remaining
+channels.
+
+\textbf{General cut-level consequence.} For any two compatible radial cuts,
+\begin{equation}
+ \mathscr C_{ij}I_{n,1}^{\ph}=A_{r+2}^{\ph}[L]A_{n-r+2}^{\ph}[R]
+ =\sum_{a,k}R_{ak}^{L}\,
+    \cJ_L[P_L]\cJ_L[P_R]\cJ_L[P_O],A_{n-r+2}^{\ph}[R],
+ \label{eq:generalcutHOSF}
+\end{equation}
+where $r$ is the number of external edges on the left and the lower
+currents and $R_{ak}^{L}$ are exactly those of the tree HOSF. The proof is
+the cut bijection followed by the already-proved tree identity. It gives
+an all-multiplicity statement on cuts, not an all-multiplicity uncut HOSF.
+
+\page
+\subsection{What the physical Cutkosky operation adds}
+The algebraic cut isolates a rational pole coefficient. A physical
+two-particle cut also imposes energy signs and integrates over on-shell
+phase space. In a convention using denominators $q^2-m^2+i0$, its
+propagator replacement is \cite{cutkosky}
+\begin{equation}
+ \frac1{q^2-m^2+i0}\longmapsto-2\pi i\,\delta^+(q^2-m^2).
+ \label{eq:cutkoskyreplacement}
+\end{equation}
+For $K=k_1+k_2+k_3$, choose physical cut momenta
+$r_1=-\ell$, $r_2=\ell+K$, with $r_1+r_2=K$. A stripped cut functional is
+\begin{align}
+ \operatorname{Cut}_{K}\cA_6^{(1)}
+ &:=\sum_{\rm states}\frac1{S}\int\dd\Phi_2(K;r_1,r_2)\,
+    \cA_L^{(0)}\cA_R^{(0)*},\label{eq:cutfunctional}\\
+ \dd\Phi_2&=(2\pi)^D\delta^{(D)}(K-r_1-r_2)
+    \prod_{a=1}^2\frac{\dd^{D-1}r_a}{(2\pi)^{D-1}2E_a}.
+\end{align}
+The discontinuity differs from this definition by the conventional
+overall $i$ and channel factors. $S$ is any required identical-state
+symmetry factor. At fixed planar ordering the scalar state sum is trivial;
+crossing to the physical channel fixes the conjugation. The all-outgoing
+analytic tree factors before crossing can be written
+\begin{equation}
+ A_L^{(0)}=A_5(\ell,k_1,k_2,k_3,-\ell-K),\quad
+ A_R^{(0)}=A_5(\ell+K,k_4,k_5,k_6,-\ell).
+\end{equation}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \begin{scope}
+  \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{120-60*\i}
+   \coordinate(v\i) at(\ang:1.05);
+   \draw[thick](v\i)--(\ang:1.6) node[pos=1.2]{$k_\i$};
+   \fill(v\i)circle(1.7pt);}
+  \draw[thick](v1)--(v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+  \draw[red!75!black,dashed,thick](0,-1.55)--(0,1.55);
+  \node at(0,-2){$Y_1=Y_4=0$};
+ \end{scope}
+ \draw[->,thick](2.05,0)--(2.7,0);
+ \begin{scope}[xshift=4.1cm]
+  \draw[thick](-1.15,0)--(1.15,0);
+  \foreach \x/\lab in {-.7/1,0/2,.7/3}{
+   \draw[thick](\x,0)--(\x,.6) node[above]{$k_\lab$};
+   \fill(\x,0)circle(1.7pt);}
+  \node[below]at(-1.15,0){$\ell$};
+  \node[below left]at(1.15,0){$-\ell-K$};
+  \node at(0,-2){Left five-point tree};
+ \end{scope}
+ \node at(5.8,0){$\times$};
+ \begin{scope}[xshift=7.5cm]
+  \draw[thick](-1.15,0)--(1.15,0);
+  \foreach \x/\lab in {-.7/4,0/5,.7/6}{
+   \draw[thick](\x,0)--(\x,.6) node[above]{$k_\lab$};
+   \fill(\x,0)circle(1.7pt);}
+  \node[below right]at(-1.15,0){$\ell+K$};
+  \node[below]at(1.15,0){$-\ell$};
+  \node at(0,-2){Right five-point tree};
+ \end{scope}
+\end{tikzpicture}
+\caption{The two-particle cut of the hexagon diagram. Each comb is one
+term; the full Cutkosky cut uses complete trees and integrates the two
+cut legs over phase space.}
+\end{figure}
+
+\textbf{An important obstruction for the proposed zero.} On massless
+physical kinematics, $Y_i=(\ell+k_1+\cdots+k_{i-1})^2$. Using the two cut
+equations gives
+\begin{equation}
+ h=-2\ell\cdot k_2,\qquad
+ \left.\beta\right|_{h=0}=-2\ell\cdot k_3.
+ \label{eq:physicalcutzero}
+\end{equation}
+For nonzero real null vectors in one-time Lorentz signature,
+$\ell\cdot k_2=\ell\cdot k_3=0$ forces both $k_2,k_3$ to be collinear
+with $\ell$. Thus $X_{24}=(k_2+k_3)^2=0$, violating the regularity used
+in \eqref{eq:cuttriple}. The regular algebraic example therefore is not a
+generic regular real Cutkosky configuration. Complex or independent
+surface variables avoid this particular obstruction.
+
+Even when a regular cut zero exists, it implies a zero discontinuity only
+if it holds on the \emph{whole relevant phase-space support}, or an
+independent integration argument proves cancellation. Imposing additional
+conditions on isolated loop momenta is not sufficient.
+
+\page
+\subsection{A compatible cut of the known boundary split}
+There is a stronger statement when one starts from the full split already
+proved in Section 9. Let $\gamma$ be a loop-subsurface arc which is
+unchanged by the split map, $X_\gamma=x_\gamma$, and suppose no unrelated
+pole is forced onto it. Taking its pole coefficient in
+\eqref{eq:boundarysplit} gives
+\begin{equation}
+ \mathscr C_\gamma\big(I_{n,1}|_{\rm split}\big)
+ =A_T\,\mathscr C_\gamma I_L.
+ \label{eq:cutcommutes}
+\end{equation}
+This follows directly from the Laurent expansion in $x_\gamma$ with the
+tree variables held fixed. The same argument applies to compatible
+multiple cuts. It should not be used if the map makes several distinct
+pole divisors coincide without first resolving their Laurent expansion.
+
+In the six-point split, choose $Y_1,Y_3$, which remain $x_{1p},x_{3p}$.
+The parent cut yields a quadrilateral and a hexagon, while the lower loop
+cut yields a quadrilateral and a pentagon. Explicitly,
+\begin{align}
+ \mathscr C_{13}I_{6,1}
+ &=A_4[p,1,2,3]\,A_6[p,3,4,5,6,1],\label{eq:cut13parent}\\
+ \left.\mathscr C_{13}I_{6,1}\right|_{\rm induced\ split}
+ &=\underbrace{\frac{s+t}{st}}_{\text{same joining factor}}
+ A_4[p,1,2,3;x]A_5[p,3,4,5,1;x].\label{eq:cut13boundary}
+\end{align}
+The induced split on the right hexagon is thus
+\begin{equation}
+ \boxed{A_6[p,3,4,5,6,1]\big|_{\rm induced\ split}
+ =A_4(s,t)A_5[p,3,4,5,1;x].}
+ \label{eq:induced6split}
+\end{equation}
+One can cancel the common $A_4$ at generic data and extend the identity
+meromorphically; no division at its zeros is needed. All lower variables
+are those inherited from the full map, not freely reidentified parent
+Mandelstam variables.
+
+There is also a direct 14-diagram check. Label the right hexagon locally
+by $(p,3,4,5,6,1)$, and set
+\begin{align}
+ (U_{13},U_{14},U_{15},U_{24},U_{25},U_{26},U_{35},U_{36},U_{46})
+ &=(u,v,v+t,a,a+t,b,t,c,s),\nonumber\\
+ (u,v,a,b,c)&=(x_{4p},x_{5p},x_{35},x_{31},x_{41}).
+\end{align}
+Summing its 14 triangulations gives
+$A_6=(1/s+1/t)T_5(u,v,a,b,c)$ identically. This independently verifies
+the induced tree split rather than assuming that cutting commutes.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \node (a) at (0,0) {$I_{6,1}$};
+ \node (b) at (7,0) {$A_4(s,t)\,I_{5,1}$};
+ \node (c) at (0,-2.1) {$A_4[p123]\,A_6[p34561]$};
+ \node (d) at (7,-2.1) {$A_4(s,t)\,A_4[p123]\,A_5[p3451]$};
+ \draw[->,thick] (a)--node[above]{full surface split}(b);
+ \draw[->,thick] (c)--node[above]{induced tree split}(d);
+ \draw[->,thick] (a)--node[left]{$\mathscr C_{13}$}(c);
+ \draw[->,thick] (b)--node[right]{$\mathscr C_{13}$}(d);
+\end{tikzpicture}
+\caption{A commuting split--cut square at independent surface kinematics.
+The pole coefficients are taken before imposing $s+t=0$. Lower labels
+such as $[p123]$ specify cyclic polygons, not external momenta.}
+\end{figure}
+
+Equations~\eqref{eq:cut13boundary}--\eqref{eq:induced6split} show exactly
+how the boundary zero survives cutting: $s+t=0$ cancels the two
+four-point-tree contributions, while the other tree factors are regular.
+This is a verified consequence of the established surface split, whereas
+\eqref{eq:cutHOSF6} supplies an independent explicit splitting of a
+different, generic double-cut coefficient.
+
+\page
+\subsection{What has been established, and the remaining uncut problem}
+\textbf{Established in this addendum.}
+The pictures identify actual graph monomials. The triangulation bijections
+give the opened $A_8$ and the $A_5A_5$ double cut. Direct five-term algebra
+gives the joining factors $h,\beta$ in \eqref{eq:cutHOSF6}, and hence
+the all-multiplicity cut statement \eqref{eq:generalcutHOSF}. Finally the
+known boundary split gives the exact commuting formula
+\eqref{eq:cut13boundary}, with joining factor $(s+t)/(st)$.
+
+\textbf{Why cuts do not yet give an uncut HOSF.}
+Near independent simple cut poles a rational integrand can be organized as
+\begin{equation}
+ I_{6,1}=\frac{C_{14}}{Y_1Y_4}
+       +\frac{B_1}{Y_1}+\frac{B_4}{Y_4}+B_0,
+ \label{eq:uncutremainder}
+\end{equation}
+with $C_{14}$ the double residue and the remaining coefficients regular
+in the pole variables they no longer carry. Knowing the splitting of
+$C_{14}$ does not determine $B_1,B_4,B_0$. For example, $D_{\rm tri}$
+contributes to the missing terms even though its $\mathscr C_{14}$ cut is
+zero. More general cut reconstruction must also control contact terms,
+tadpole/bubble prescriptions and, for physical amplitudes, the relevant
+dimensionally regulated cuts \cite{bernhuang}.
+
+\textbf{A concrete next calculation.}
+At six points, work with independent directed surface channels and a
+fixed surface-integrand normalization. Enumerate the complete cubic
+triangulation sum. On every compatible double cut, insert
+\eqref{eq:generalcutHOSF} and match candidate uncut joining terms.
+Then use single radial cuts such as \eqref{eq:surfacecut8} and separating
+tree-channel residues to determine the remainder. Lastly compare with
+the boundary map \eqref{eq:loop6map}, including normal derivatives away
+from it. A surviving pole-free term must be fixed from the chosen theory,
+not set to zero merely because it is invisible on the tested cuts.
+
+\textbf{Transport to the other theories.}
+For physical pure NLSM, the $3|3$ two-particle cut contains odd five-point
+trees and vanishes trivially; it is not the useful nontrivial test.
+The $2|4$ cut instead contains $A_4^{\pi}A_6^{\pi}$ and can test their
+known tree splitting, with mixed states retained wherever the projection
+requires them. For the inverse-KLT surface object, its specified cut
+rule replaces the opened cubic trees by $F$ trees; reconstructing the
+uncut object still requires its loop contacts. For a full string
+amplitude, a physical cut includes a sum over the allowed string states
+and masses. It is not obtained just by replacing every rational tree
+factor by a scalar disk integral.
+
+\status{exact boundary splitting and cut-level HOSF; this cut argument
+alone does not reconstruct the generic uncut function}
+The Cutkosky idea is therefore useful as a reconstruction strategy,
+but the present proof concerns algebraic surface cuts and compatible
+boundary splits. It does not establish a new generic physical one-loop
+zero or eliminate the uncut remainder.
+
+\subsection{Additional reproducible checks}
+The accompanying \texttt{verify\_boundary\_cuts.py} independently enumerates
+the five noncrossing triangulations of a pentagon, checks the resulting
+$T_5$, proves \eqref{eq:T5cutHOSF} symbolically, and verifies its regular
+zero example and the 25-term product. It also verifies
+\eqref{eq:physicalcutzero} from independent dot products and the two
+on-shell cut constraints, and the induced $A_6$ split by its complete
+14-diagram sum. All 17 additional checks pass. These calculations check the new algebra;
+they do not replace the surface theorem or a full six-point loop
+enumeration.
+\page

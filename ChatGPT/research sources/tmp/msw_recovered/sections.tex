@@ -1,0 +1,293 @@
+\clearpage
+\part*{Comparison with the recovered MSW note}
+\addcontentsline{toc}{part}{Comparison with the recovered MSW note}
+
+\section{The specific MSW target and its spectrum}
+\label{mswtarget}
+The recovered nine-page \emph{Notes on the MSW CFT} supplies the missing target: its sections 2.1 and 3.4 propose a chiral construction of the entropic sector for the degree-ten Calabi--Yau threefold, denoted $X_{10}$ in the sources \cite{mswnote}. We write $Y=X_{10}$ for that threefold and continue to write $X=K3^{[2]}$ for the proposed eight-real-dimensional sigma-model target. They are different spaces. The $D_{12}^{+}$ construction above is a useful smaller example; it is not the requested MSW sector, even before testing an index.
+
+Let $P$ be the wrapped divisor, $\kappa=P^3=6D$, and $\gamma=c_2(Y)\cdot P$. For this example $(\kappa,\gamma,h^{1,1}(Y))=(1,34,1)$ \cite{gaiottoyin,agmp}. The MSW formulas give
+\begin{align}
+ c_L^{\rm full}&=\kappa+\gamma=35,&c_R^{\rm full}&=\kappa+\gamma/2=18,\\
+ N=h^{2,0}(P)&=\kappa/6+\gamma/12-1=2,&h^{1,1}(P)&=29,\\
+ b_2^+(P)&=2N+1=5,&b_2^-(P)&=h^{1,1}(P)-1=28.
+ \label{x10data}
+\end{align}
+The fivebrane scalars provide seven nonchiral bosons: three translations and four real divisor-deformation coordinates. Its self-dual tensor supplies 28 left and five right chiral bosons. Twelve real right fermions complete the right multiplets; there are no fundamental left fermions in this fivebrane presentation, assuming $b_1(P)=0$.
+
+Pair four left and four right tensor modes with the four deformation coordinates. This gives eight nonchiral entropic coordinates. The remaining tensor modes are 24 left chiral bosons and one right chiral boson. The resulting split is
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Sector & $n_{B,L}$ & $n_{B,R}$ & $n_{F,R}$ & $c_L$ & $c_R$\\\midrule
+Entropic &32&8&8&32&12\\
+Universal &3&4&4&3&6\\
+Full MSW &35&12&12&35&18\\\bottomrule
+\end{tabular}\end{center}
+Here $n_{B,L/R}$ counts real bosonic degrees contributing to the corresponding central charge; eight of the entropic bosons are nonchiral. The universal compact scalar is \emph{purely right-moving} for $h^{1,1}(Y)=1$, a distinction explicitly made by Minasian--Moore--Tsimpis \cite{mmt}. Adding an ordinary four-coordinate nonchiral center-of-mass hypermultiplet would instead give the wrong left central charge.
+
+The note's $r=24$ counts the extra chiral bosonic central charge. In a complex-Fermi description it means 24 complex, or 48 real, left fermions. Calling $r$ a real vector-bundle rank and simultaneously counting $r$ complex fermions obscures a factor of two. Consistent alternatives are therefore
+\begin{equation}
+ \mathcal T_X+\text{a left spectator of }c=20,
+ \qquad\text{or}\qquad
+ 8\text{ coordinate bosons}+\text{a replacement chiral fiber of }c=24.
+ \label{twocountings}
+\end{equation}
+Both have $(c_L,c_R)=(32,12)$. In the first description 40 extra real fermions join the original eight tangent left fermions. In the second the classified $c=24$ theory replaces the \emph{entire} left fermionic/current sector. Thus the note's suggestion of a $c=24$ theory, or $E_8$ times a $c=16$ theory, is consistent as a replacement fiber, not literally as a spectator of the original $(4,4)$ model.
+
+\subsection{The target formula has a published correction}
+The attachment's equation (2.8) reproduces the historical Gaiotto--Yin result \cite{gaiottoyin}:
+\begin{equation}
+ \mathcal Z_{\rm old}=\mathcal J_{\rm old}\,\mathcal U,
+ \quad\mathcal J_{\rm old}=\frac{3E_4^4-3561E_4\Delta}{\eta^{32}},
+ \quad\mathcal U=\frac{\tht_1(\bar\tau,y)}{\eta(\tau)^3},
+ \quad\Delta=\eta^{24}.
+ \label{oldmsw}
+\end{equation}
+We use the source convention for the antiholomorphic theta block and its overall phase. This is a modified MSW trace with the right zero-mode insertion, not the ordinary compact trace \eqref{trace}.
+
+The later literature corrects the full holomorphic polar coefficient from $-576$ to $-575$. The correction is stated explicitly in arXiv:2204.02207v4, Appendix C, footnote 17; its old formula is marked with a dagger \cite{agmp}. Van Herck--Wyder identified the correction, and Alexandrov--Feyzbakhsh--Klemm--Pioline--Schimannek give the revised modular expression \cite{vanherck,afkps}. Their mathematical derivation for $X_{10}$ assumes the stated BMT inequality; it should not be presented as an unconditional theorem about that inequality. The revised target is
+\begin{equation}
+ \boxed{\mathcal J_{\rm MSW}
+ =\frac{3E_4^4-3560E_4\Delta}{\eta^{32}}
+ =q^{-4/3}\bigl(3-584q+273680q^2+\cdots\bigr).}
+ \label{correctedtarget}
+\end{equation}
+Indeed the full holomorphic coefficient before the theta block is
+\begin{equation}
+ h_{\rm MSW}=\eta^{-3}\mathcal J_{\rm MSW}
+ =\frac{203E_4^4+445E_4E_6^2}{216\eta^{35}}
+ =q^{-35/24}(3-575q+271955q^2+\cdots).
+ \label{fullcorrected}
+\end{equation}
+The extra $-9q$ in passing from $h$ to $\mathcal J=\eta^3h$ explains $-575\mapsto-584$.
+
+The correction has a concrete geometric origin. A generic D0 position imposes one condition on the divisor, leaving a $\mathbb P^1$ of choices. At one special point no condition is imposed, and the fiber becomes $\mathbb P^2$. Using $\chi(Y)=-288$ gives $2(-288-1)+3=-575$, rather than $2(-288)=-576$ \cite{vanherck,afkps}. This is precisely the kind of extra contribution that a uniform bundle model can miss. The leading coefficient three survives, but the corrected series is no longer an overall multiple of three.
+
+\subsection{What the theta/eta factors mean in this formula}
+The factor $\eta^{-32}$ records the entropic left oscillator budget: eight coordinate bosons plus 24 chiral bosons in the bosonized description. Its numerator has weight sixteen, so $\mathcal J$ has weight zero. It contains lattice sums, projections and signed geometric indices, and cannot be read as 32 unconstrained free bosons by itself.
+
+The universal factor contains $\eta^{-3}$ from the three left translation oscillators. Its $\tht_1(\bar\tau,y)$ is the shifted right-moving charge-lattice sum, including its characteristic and sign, after the right supersymmetric cancellation and the modified-trace insertion are implemented. It does not introduce an extra free complex right fermion. The source's $y$ measures the MSW lattice charge, not the original left $SU(2)$ Cartan used in $Z_2(\tau,z)$. The full expression has weight $(-3/2,1/2)$, while the entropic factor alone has weight zero.
+
+One may write
+\begin{equation}
+ \mathcal J_{\rm MSW}=3\chi_{E_8}^4-3560\chi_{E_8},
+ \qquad\chi_{E_8}=E_4/\eta^8.
+ \label{mswe8identity}
+\end{equation}
+This is a modular-form identity, not a direct sum of physical theories or evidence for an $E_8^4$ gauge group. The negative coefficient and different leading powers encode a signed index with a common full-theory vacuum shift. A group interpretation requires refined characters and their coupling, as in \eqref{fiberbranch}.
+
+\section{Testing the note's free-fermion GSO proposal}
+\label{gsosection}
+For $N=2$ and $r=24$, the note's product prescription adds forty real free left fermions. Its parity gauging is compatible with the modulo-eight test: all 48 left real fermions participate. With the spin-structure convention of the note and the $H_i$ of \eqref{halfperiodindices}, the resulting geometric index is
+\begin{equation}
+ \mathcal J_{\rm free}
+ =\frac{\tht_2^{20}H_2+\tht_4^{20}H_4+\tht_3^{20}H_3}{2\eta^{20}}.
+ \label{freegsohalf}
+\end{equation}
+Each of the twenty powers $\tht_i/\eta$ is a complex spectator fermion; the $H_i$ already include the four complex tangent fermions and all coordinate oscillators. The half is the projection. The sum ties the spectator and tangent spin structures together, rather than multiplying a vanishing unrefined spectator RR trace.
+
+The spectral-flow factors $q^{N/4}=q^{1/2}$ in the note are correct and must be kept. With $a,b,c$ as in \eqref{Hexplicit}, the numerator in \eqref{freegsohalf} is $a^5H_2+c^5H_4+b^5H_3$. Using $b=a+c$ and $16\eta^{12}=abc$ gives
+\begin{equation}
+ \boxed{\mathcal J_{\rm free}
+ =\frac{3(E_4^4-1056E_4\Delta)}{\eta^{32}}
+ =q^{-4/3}(3-192q+370896q^2+\cdots).}
+ \label{freegso24}
+\end{equation}
+This is an exact calculation from DMVV, not a fit to the first coefficients. The result differs from both versions of the MSW target:
+\begin{equation}
+ \mathcal J_{\rm free}-\mathcal J_{\rm MSW}
+ =392\frac{E_4}{\eta^8},\qquad
+ \mathcal J_{\rm free}-\mathcal J_{\rm old}
+ =393\frac{E_4}{\eta^8}.
+ \label{gsomismatch}
+\end{equation}
+These differences are protected-index discrepancies. Adding ``392 $E_8$ theories'' would change the central charges and is not an interpretation of the first equality.
+
+\subsection{A representation-theoretic explanation of the first mismatch}
+The total free-fermion even algebra is $D_{24,1}$, meaning $\mathfrak{so}(48)_1$. Its spinor has weight three, so the GSO extension $O_{48}\oplus S_{48}$ is bosonic. It is the lattice theory of the even unimodular lattice $D_{24}^{+}$, not the $c=12$ fermionic $D_{12}^{+}$ theory. Branching the vector as $48=8+40$ fixes the tangent embedding.
+
+The weight-one bundle is then
+\begin{equation}
+ \mathscr V_1=\Lambda^2V\oplus40V\oplus780\,\mathcal O,
+ \qquad V=TX_{\mathbb R}\otimes\C.
+ \label{d24branch}
+\end{equation}
+Its Dirac index is $912+40(-84)+780(3)=-108$. The first coordinate oscillator contributes $\operatorname{Ind}(V)=-84$, so the total first excited coefficient is $-192$. In contrast \eqref{correctedtarget} would require
+\begin{equation}
+ \operatorname{Ind}(\mathscr V_1)=-500
+ \label{neededV1}
+\end{equation}
+for a vacuum-normalized, integer-graded chiral fiber. This turns a vague choice of gauge algebra into a definite spectrum test.
+
+There are two useful qualifications to the note. First, for a weight-zero genus, $\eta^{r+4N}\mathcal J$ has weight $r/2+2N$, not $r/2$ as stated after its equation (3.3). Here the weight is sixteen. Second, identical unrefined indices do not establish identical CFTs. For its K3 control example, the standard embeddings in $E_8\times E_8$ and $\mathrm{Spin}(32)/\mathbb Z_2$ have different commutant algebras, $E_7\oplus E_8$ and $D_{14}\oplus A_1$, although their dimensions and unrefined genus can agree. The gauge-group conclusion requires more than the equality in its equations (3.13)--(3.19).
+
+\section{What the chiral classification can and cannot repair}
+\label{mswclassification}
+There is a stronger obstruction than failure of the free-fermion choice. It applies to the smooth standard-embedding construction itself, and is useful before searching hundreds of classified algebras.
+
+\subsection{A divisibility obstruction for every tangent-associated fiber}
+\label{divisibility}
+Assume that the entropic index is computed on smooth $X=K3^{[2]}$ by the ordinary right-moving Dirac index, and that every graded coefficient bundle is associated to its tangent $Sp(2)$ principal bundle, with any additional internal bundles trivial. Allow arbitrary integral virtual representations, oscillator functors and fiber projections that give honest graded representation spaces. Under these assumptions every Fourier coefficient, after the common vacuum shift, lies in $3\mathbb Z$.
+
+Here is a proof, rather than an inference from a few examples. The complex representation ring of $Sp(2)$ is generated over $\mathbb Z$ by its two fundamental representations. Their associated bundles are
+\begin{equation}
+ W_4=T^{1,0}X,\qquad W_5=\Lambda^2W_4-\mathcal O.
+\end{equation}
+The $q^0$ term of the compact DMVV genus gives the corresponding holomorphic Euler characteristics. Since $c_1(X)=0$, these equal Dirac indices:
+\begin{equation}
+ \operatorname{Ind}(\mathcal O)=3,
+ \quad\operatorname{Ind}(W_4)=-42,
+ \quad\operatorname{Ind}(\Lambda^2W_4)=234,
+ \quad\operatorname{Ind}(W_5)=231.
+ \label{fundamentalindices}
+\end{equation}
+Their second Chern characters are $-c_2(X)$ and $-2c_2(X)$. For any associated representation, $\ch_2$ is an integer multiple of $c_2(X)$; odd Chern characters vanish. On a real eightfold the tensor-product identity is therefore
+\begin{align}
+ \operatorname{Ind}(U\otimes W)
+ ={}&\operatorname{rk}(U)\operatorname{Ind}(W)
+ +\operatorname{rk}(W)\operatorname{Ind}(U)
+ -3\operatorname{rk}(U)\operatorname{rk}(W)\nonumber\\
+ &+\int_X\ch_2(U)\ch_2(W).
+ \label{tensorindex}
+\end{align}
+The last term is an integer multiple of $\int c_2^2=828$, hence is divisible by three. Starting with \eqref{fundamentalindices}, closure under tensor products, sums and virtual differences proves the assertion for all representations. Applying it grade by grade proves the Fourier-coefficient statement. No multiplicativity of the Dirac index was assumed; the extra term in \eqref{tensorindex} is essential.
+
+But the corrected MSW coefficient is $-584\notin3\mathbb Z$. Consequently
+\begin{equation}
+ \boxed{\text{A smooth, purely tangent-associated construction on }K3^{[2]}
+ \text{ cannot equal }\mathcal J_{\rm MSW}.}
+ \label{nogo}
+\end{equation}
+This includes changing the fiber among classified chiral theories while retaining these assumptions. An Arf sign, a gravitational counterterm or a fiber-only projection cannot fix the divisibility failure. It does \emph{not} exclude all theories based on $K3^{[2]}$: independent nontrivial gauge bundles, sectors supported on additional fixed loci, singular fibers, defects, or a different trace can evade the assumptions. Such an ingredient must be specified and shown to supply the missing contribution. The original note's expectation of a universal overall factor $N+1=3$ is incompatible with the corrected MSW series, although its leading coefficient remains three.
+
+\subsection{A sharper check using holomorphic $c=24$ current algebras}
+For a unitary strongly rational holomorphic bosonic VOA with $c=24$, coupled through $Sp(2)_1$, its weight-one space restricts as
+\begin{equation}
+ \mathscr V_1=\mathbf{10}\oplus n_0\mathbf1
+ \oplus n_4\mathbf4\oplus n_5\mathbf5.
+\end{equation}
+The vacuum current descendants supply $\mathbf{10}$; the other level-one integrable modules have ground representations $\mathbf4$ and $\mathbf5$. Their Dirac indices are respectively $210,-42,231$. The coefficient $B$ of $q$ after removing $q^{-4/3}$ is
+\begin{equation}
+ B=126+3n_0-42n_4+231n_5.
+\end{equation}
+Dong--Mason's trace identity is $\operatorname{Tr}_{\mathscr V_1}(uv)=(d-24)\langle u,v\rangle/12$, with $d=\dim\mathscr V_1$ \cite{dongmason}. Restriction to $Sp(2)_1$, using trace indices $6,1,2$ for $\mathbf{10},\mathbf4,\mathbf5$, gives
+\begin{equation}
+ n_0=86+8n_4+19n_5,\qquad
+ B=384-18n_4+288n_5\equiv6\pmod{18}.
+ \label{strongnogo}
+\end{equation}
+This excludes both the corrected coefficient $-584$ and the historical coefficient $-585$, within the stated holomorphic-VOA setting.
+
+For illustration, modularity and the vacuum bound give
+\begin{equation}
+ \mathcal J_{\mathscr V}=\frac{3E_4^4+bE_4\Delta}{\eta^{32}},
+ \qquad B=2976+b.
+ \label{c24form}
+\end{equation}
+The following bosonic lattice examples use the indicated regular tangent embedding. They follow by branching the weight-one representations, evaluating their indices, and using the two-dimensional space $M_{16}=\langle E_4^4,E_4\Delta\rangle$:
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Chiral lattice algebra & Tangent embedding & $b$ & $B$\\\midrule
+Niemeier $D_4^6$ & one $D_4$ & $-1728$&1248\\
+Niemeier $D_8^3$ & $D_4\subset D_8$ & $-2016$&960\\
+Niemeier $D_{12}^2$ & $D_4\subset D_{12}$ & $-2304$&672\\
+$D_{16}^{+}\times E_8$ & $D_4\subset D_{16}$ & $-2592$&384\\
+Niemeier $D_{24}^{+}$ & standard $D_4$ & $-3168$&$-192$\\
+$E_8^3$ & $D_4\subset E_8$ &0&2976\\\midrule
+Corrected MSW target & unspecified &$-3560$&$-584$\\\bottomrule
+\end{tabular}\end{center}
+For example, inside $D_n$ the adjoint restricts to $\Lambda^2V+(2n-8)V+\binom{2n-8}{2}\mathcal O$. This supplies a reproducible calculation of the table, rather than matching only unrefined character dimensions.
+
+Fermionic classifications require an additional Ramond check. HM Table 9 row AI8 is $D_{12}^{+}\otimes D_{12}^{+}$, with $c=24$ and no free fermions. Coupling one factor as in section \ref{fibered} and leaving the other flat gives
+\begin{equation}
+ \mathcal J_{D_{12}^{+}\times D_{12}^{+}}
+ =24\mathcal J_B=-864\frac{E_4}{\eta^8}.
+ \label{d12pair}
+\end{equation}
+Its central charges are $(32,12)$, but its leading power is $q^{-1/3}$, not $q^{-4/3}$. The Ramond ground weight accounts for this difference. HM row AI9, $D_{12}^{+}\times E_8\times F^8$, instead has eight free spectator fermions and a vanishing unrefined RR supertrace in this direct-product realization. These examples show why the current algebra, free-fermion splitting, Ramond modules and parity must all be checked. A subsequent GSO extension changes the problem and must be stated explicitly.
+
+\section{The MSW charge lattice and the actual three-dimensional bulk}
+\label{mswbulk}
+The note's relative-theory picture has a well-defined algebraic basis. Let $\Lambda$ be the image of $H^2(Y,\mathbb Z)$ in $H^2(P,\mathbb Z)$, with integral pairing
+\begin{equation}
+ K_{AB}=\int_Y P\wedge\omega_A\wedge\omega_B=6D_{AB}.
+ \label{mswK}
+\end{equation}
+The last equality uses $D_{ABC}=\frac16\int_Y\omega_A\omega_B\omega_C$. Finite-index gluing of $\Lambda$ and its orthogonal complement organizes the theta decomposition; this is the relevant content of the universal/entropic separation in \cite{mmt}. A candidate lattice bulk, up to orientation, is
+\begin{equation}
+ S_{\rm CS}=\frac1{4\pi}\int_M K_{AB}a^A\wedge da^B,
+ \qquad G_{\rm gauge}=U(1)^{h^{1,1}(Y)}.
+ \label{actualcs}
+\end{equation}
+Its sectors are $\mathcal A=\mathbb Z^b/K\mathbb Z^b$, with $|\mathcal A|=|\det K|$. For an even lattice the bilinear and quadratic data are
+\begin{equation}
+ \beta(\mu,\nu)=\mu^{\mathsf T}K^{-1}\nu\pmod1,
+ \qquad q_{\mathcal A}(\mu)=\tfrac12\mu^{\mathsf T}K^{-1}\mu\pmod1.
+\end{equation}
+An odd lattice needs a characteristic and a spin refinement. In particular the divisor-induced half-shift in the MSW lattice sum must be retained \cite{gaiottoyin}; spin CS quantization and its modular action are discussed in \cite{belovmoore}. Thus an unshifted Gaussian $S,T$ matrix alone is incomplete. The general $S$ normalization is $|\det K|^{-1/2}$, not the one-modulus shorthand $1/\sqrt{6D}$.
+
+With the noncompact modes and modified-trace normalization understood, the finite-sector pairing has the form
+\begin{equation}
+ \mathcal Z=\sum_{\mu\in\mathcal A}h_\mu(\tau)\Theta_\mu(\tau,\bar\tau,y)
+ =\langle\Theta_{\rm universal}\mid h_{\rm entropic}\rangle.
+ \label{mswslabpair}
+\end{equation}
+The holomorphic coefficients and lattice blocks have dual finite modular representations. Their common modular weights and gravitational phases must also be included. This is the precise sense in which two boundaries of a slab can carry relative pieces. It is not yet a derivation of the complete interacting sigma model from pure CS.
+
+\subsection{For the note's example, the lattice bulk is invertible}
+For $X_{10}$ with primitive divisor, $K=(1)$ and $\mathcal A=0$. The lattice CS sector is spin $U(1)_{\pm1}$, with a one-dimensional state space for each fixed spin structure. It has no nontrivial discriminant sectors. This is an \emph{invertible} relative structure, unlike the four-sector $D_{4,1}$ parent or the sixteen-sector $D_8\oplus D_4$ parent used above. A larger noninvertible parent followed by condensation remains possible, but is extra structure rather than something demanded by the scalar MSW theta decomposition.
+
+The anomaly budget also distinguishes the roles of these bulks:
+\begin{equation}
+ (c_L-c_R)_{\rm entropic}=20,
+ \qquad(c_L-c_R)_{\rm universal}=-3,
+ \qquad(c_L-c_R)_{\rm full}=17.
+ \label{mswgrav}
+\end{equation}
+A single common lattice CS slab cannot cancel the full gravitational anomaly merely by pairing finite sectors. The higher-dimensional MSW origin must supply the remaining invertible gravitational inflow. Likewise target-connection anomalies are not fixed by $K=(1)$. The note correctly motivates a relative interpretation, but field-count matching and charge-lattice gluing alone do not specify its entire anomaly theory.
+
+The actual bulk gauge group in \eqref{actualcs}, the target holonomy $Sp(2)$, and a chiral current algebra such as $D_4$ are three different structures. An affine current can be a flavor current or a bundle-coupling current; it becomes a dynamical gauge field only in a specified gauging or bulk completion. Identifying these structures solely because the same theta functions occur would lose the information needed for the proposed dimensional reduction.
+
+\section{The note's orbifold-anomaly argument and the symmetric square}
+\label{recoveredanomaly}
+The note's section 4 describes another possible source of relativity: remove the left tangent fermions and cancel the remaining finite-group anomaly by three-dimensional inflow. This is complementary to the MSW lattice sector, and must be tested for the actual orbifold group.
+
+For a background internal $\mathbb Z_2$ acting by a sign on real chiral fermions, each charged Majorana contributes one unit, with chirality-dependent sign, to the modulo-eight anomaly \cite{kaidietal}. Thus four charged right fermions give a nonzero class, while eight give zero. The latter statement cancels the internal finite-group anomaly; it does not cancel the gravitational anomaly of a purely right-supersymmetric model.
+
+At the Kummer point of the symmetric-square theory the group is
+\begin{equation}
+ G=(\mathbb Z_2)^2\rtimes S_2,
+ \quad a:(x_1,x_2)\mapsto(-x_1,x_2),\quad
+ b:(x_1,x_2)\mapsto(x_1,-x_2),\quad
+ s:(x_1,x_2)\mapsto(x_2,x_1).
+ \label{actualG}
+\end{equation}
+Its action on the stripped model's eight right tangent fermions is
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Involution & Number of minus eigenvalues & Restricted anomaly mod 8\\\midrule
+$a$ or $b$ &4&4\\
+Exchange $s$ &4&4\\
+Diagonal inversion $ab$ &8&0\\\bottomrule
+\end{tabular}\end{center}
+The exchange has four symmetric and four antisymmetric components. A nonzero restriction to any of the first three $\mathbb Z_2$ subgroups proves that the full $G$ anomaly is nonzero. Checking only diagonal inversion therefore does not establish consistency of the stripped $\Sym^2(K3)$ model. The original nonchiral left and right tangent fermions cancel these contributions, as expected.
+
+An invertible fermionic $G$-SPT with a \emph{background} flat $G$ connection can supply opposite finite-group inflow. Gauging $G$ in the three-dimensional theory is a second operation and generally produces a noninvertible spin finite-gauge TQFT. These stages should not both be called an invertible twisted Dijkgraaf--Witten theory. The subgroup calculation does not determine the full spin-bordism class, all discrete phases or the gauged bulk, and it does not identify that bulk with either $\mathrm{Spin}(8)_1$ or $U(1)_1$. The target-dependent inflow in section \ref{deletion} is the smooth-target counterpart that still has to be matched.
+
+\subsection{Why diagonal inversion of a torus is not the same target}
+The note also proposes $T^8/\{\pm1\}$. Its diagonal-inversion internal anomaly can vanish for eight right fermions, so an orbifold spin CFT is a reasonable separate possibility. However its coarse space has local singularities $\mathbb C^4/\{\pm1\}$, which have no symplectic resolution: the group is not generated by symplectic reflections, since $-1$ fixes complex codimension four \cite{verbitsky}. Internal orbifold anomaly cancellation does not produce a smooth string hyperk\"ahler resolution.
+
+The holomorphic invariant forms also differ. On a complex four-torus, inversion retains $h^{0,0}=1$, $h^{2,0}=6$, $h^{4,0}=1$, not the irreducible hyperk\"ahler values $1,1,1$. Independently the standard nonchiral orbifold Euler index is
+\begin{equation}
+ \chi_{\rm orb}(T^8/\mathbb Z_2)
+ =\tfrac12\bigl(0+3\cdot256\bigr)=384,
+ \qquad\chi(K3^{[2]})=324.
+\end{equation}
+These are already different protected spectra before removing fermions. The other standard smooth hyperk\"ahler fourfold family is generalized Kummer $K_2(A)$, not the diagonal-inversion quotient. A proposal using that family would require its own index and anomaly calculation.
+
+\section{What is established after incorporating the note}
+The relative-CFT idea is supported in two concrete ways: exact chiral WZW product boundaries have the calculated index vector \eqref{newvector}, and the MSW charge lattice has the CS pairing \eqref{mswslabpair}. The boundary-extension example of section \ref{eightmechanism} also explains how eight free chiral fermion fields can disappear without a drop in central charge. These are valid mechanisms, with distinct bulk data.
+
+For the specific $X_{10}$ proposal, the tests are sharper. The required entropic counts are $(32,12)$; the corrected target is \eqref{correctedtarget}; free-fermion GSO gives \eqref{freegso24} instead; and the divisibility proof rules out every smooth construction whose entire graded bundle comes only from the $K3^{[2]}$ tangent holonomy. Thus the classification table by itself cannot finish the construction. This is a restriction on a proposed realization, not a denial of the MSW CFT or of relative $(0,4)$ theories.
+
+A successful refinement must specify an ingredient outside that restricted class and compute its contribution to the coefficient $-584$. The source's special-point correction suggests examining singular fibers or localized sectors; an independent gauge bundle is another possibility to test, not an automatic solution. One must then check the right supersymmetric couplings, the modified-trace insertion, the charge-lattice/spin refinement, and the remaining gravitational and target inflow. These are concrete tests by which a proposed restriction of a three-dimensional or higher-dimensional theory can be judged.

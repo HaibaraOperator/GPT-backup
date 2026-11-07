@@ -1,0 +1,71 @@
+\section{A direct mechanism: eight free fermions disappear at fixed central charge}
+\label{eightmechanism}
+There is a particularly close realization of the proposed idea. Kawabata--Nishioka--Okuda--Yahagi give a CS slab construction with two fermionic boundary choices for the same bulk $\mathrm{Spin}(16)_1\times\mathrm{Spin}(8)_1$ \cite{knoy}. In their section 5.3, equations (5.32)--(5.35), one choice gives $E_{8,1}$ times eight free Majorana--Weyl fermions; another gives the $c=12$ supermoonshine theory, equivalently the spinor extension $D_{12}^{+}$. This is a concrete way to remove weight-$1/2$ local fields while retaining their central-charge contribution in a reorganized chiral theory.
+
+Here is the construction in a form adapted to our question. Abelian CS with
+\begin{equation}
+ K=C_{D_8}\oplus C_{D_4},\quad
+ S=\frac1{4\pi}\int K_{IJ}a^I\wedge da^J,
+ \quad \det K=16,\quad \operatorname{signature}K=12
+ \label{bulkK}
+\end{equation}
+is a lattice realization of the level-one bulk. Label its discriminant group by $(s_8,c_8;s_4,c_4)\in(\Z_2)^4$, where $10,01$ label spinors and $11$ labels the vector in each factor. The two odd Lagrangian subgroups in the cited construction are
+\begin{equation}
+ L_A=\langle(1,0;0,0),(0,0;1,0)\rangle,
+ \qquad L_B=\langle(1,0;1,0),(0,1;0,1)\rangle.
+ \label{lagrangians}
+\end{equation}
+Each has four elements, the square root of the number of bulk sectors. They are mutually local with respect to the bilinear pairing, but include half-integer-spin fields, so their extension requires spin boundary data. The remaining invertible gravitational anomaly is understood in this chiral slab formulation; this is not a claim of a fully trivial bosonic gapped edge.
+
+Write $O_{2r},V_{2r},S_{2r},C_{2r}$ for the unrefined even-algebra characters. Boundary pairing gives
+\begin{align}
+ Z_{A,\rm NS}&=(O_{16}+S_{16})(O_8+S_8)
+ =\frac{E_4}{\eta^8}\frac{\tht_3^4}{\eta^4},\label{slabA}\\
+ Z_{B,\rm NS}&=O_{16}O_8+S_{16}S_8+C_{16}C_8+V_{16}V_8
+ =O_{24}+S_{24}.\label{slabB}
+\end{align}
+The free-fermion equality in \eqref{slabA} uses $D_4$ triality. Restriction of $D_{12}$ representations to $D_8\oplus D_4$ verifies \eqref{slabB}: even NS tensors give $O_{24}=O_{16}O_8+V_{16}V_8$, while matching spinor chiralities give $S_{24}=S_{16}S_8+C_{16}C_8$. Independent flavor variables require a consistent triality map; the displayed equalities are unrefined.
+
+Their expansions demonstrate what has changed:
+\begin{align}
+ Z_{A,\rm NS}&=q^{-1/2}+8+276q^{1/2}+2048q+11202q^{3/2}+\cdots,\\
+ Z_{B,\rm NS}&=q^{-1/2}\phantom{{}+8}+276q^{1/2}+2048q+11202q^{3/2}+\cdots.
+ \label{eightcounts}
+\end{align}
+Both have $c=12$. The constant term is the weight-$1/2$ multiplicity, so it counts eight free fermions in $A$ and none in $B$. The 276 weight-one currents have different algebraic organizations: $248+28$ for $E_8\oplus D_4$, versus $\dim D_{12}=276$. At weight $3/2$, the 2048-dimensional spinor sector supplies odd fields in the second theory. Thus the operation changes the extension and admissible local operators; it does not simply reduce $c$ by four.
+
+The same distinction is visible in the Ramond supertraces. In the parity convention of BLTZ equations (5.29)--(5.30), the free eight-fermion factor gives zero, while
+\begin{equation}
+ Z_{D_{12}^{+},\widetilde R}=V_{24}-C_{24}=24.
+ \label{ramond24}
+\end{equation}
+Stacking the Arf theory can reverse the odd-spin-structure sign. A physical calculation must fix that convention. This example shows why even a common central charge and similar NS characters do not determine the elliptic genus.
+
+\subsection{How this can be used with $\Sym^2(K3)$}
+Two levels of construction should be separated. The fully controlled tensor products
+\begin{equation}
+ \mathcal T_X\otimes(E_8\otimes F^8),\qquad
+ \mathcal T_X\otimes D_{12}^{+}
+ \label{bigproducts}
+\end{equation}
+have $(c_L,c_R)=(24,12)$ and full right $(0,4)$ supersymmetry. Their all-spectator Ramond supertraces are respectively $0$ and $24Z_2$ with the convention in \eqref{ramond24}. Before selecting either subgroup in \eqref{lagrangians}, their common rational parent is a sixteen-component relative boundary vector $Z_2\chi_a^{D_8}\chi_b^{D_4}$. Thus this supplies an explicit test of a restriction on a 3d CS boundary and its effect on a protected trace.
+
+The more economical operation that your proposal suggests is different: use the original eight \emph{tangent} left fermions as the $D_4$ factor, add $E_8$, and replace the chiral extension by $D_{12}^{+}$. The local ledger would then be
+\begin{equation}
+ (8\ {m bosons})+(D_4\ {m fermions})+(E_8)
+ \quad\longrightarrow\quad (8\ {m bosons})+(D_{12}^{+}),
+ \qquad (c_L,c_R)=(20,12)
+ \label{economical}
+\end{equation}
+on both sides. This is a promising \emph{conditional} route, not yet a construction on the curved target. The obstacle is no longer a central-charge mismatch. It is whether the tangent-coupled and orbifold-projected system admits the required extension fiberwise and globally.
+
+At the free covering torus of the Kummer presentation, one can first formulate the chiral operation explicitly. To descend to $\Sym^2(T^4/\Z_2)$, the action of $H=(\Z_2)^2\rtimes S_2$ must lift to the chosen chiral extension, preserve its gluing subgroup, and have canceled discrete anomalies. Its action on vector and spinor modules, including any spin-lift phases, is essential. The boundary computation would then have the schematic, but well-defined once those data are supplied, form
+\begin{equation}
+ \mathcal I_{\rm new}=\frac1{|H|}\sum_{\substack{g,h\in H\\gh=hg}}
+ Z^{\rm bos}_{g,h}\,Z^{\rm right\ index}_{g,h}\,
+ Z^{\rm new\ chiral}_{g,h}.
+ \label{neworbifold}
+\end{equation}
+It is the twisted/twined functions in this expression, not just unrefined characters, that must be computed. Whether the resulting orbifold admits the desired smooth hyperk\"ahler deformation and right supersymmetry is another check. On a smooth target the analogous issue is coupling the chiral algebra bundle to the tangent connection with consistent anomaly inflow. The scalar coefficients $A_\alpha$ from \eqref{so8} do not contain this information.
+
+This gives a concrete route for further work: the known CS boundary change establishes the chiral mechanism; the equivariant lift and sigma-model coupling are the remaining ingredients needed to turn it into the specific tangent-sector mechanism.

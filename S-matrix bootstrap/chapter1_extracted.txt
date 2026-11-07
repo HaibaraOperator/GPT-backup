@@ -1,0 +1,731 @@
+1 Introduction and Summary
+Scattering amplitudes are perhaps the most basic and important observables in fundamental
+physics. The data of a scattering process—the on-shell momenta and spins of the particles—
+are specified at asymptotic infinity in Minkowski space. The conventional textbook formalism
+for computing amplitudes “integrates in” auxiliary structures that are not present in the
+final amplitude, including the bulk spacetime in which particle trajectories are imagined to
+live, and the Hilbert space in which the continuous bulk time evolution of the wavefunction
+takes place. These auxiliary structures are reflected in the usual formalism for computing
+amplitudes, using Feynman diagrams, which manifests the rules of spacetime (locality) and
+quantum mechanics (unitarity). As has been increasingly appreciated over the past three
+decades, this comes at a heavy cost—the introduction of huge redundancies in the description
+of physics, from field redefinitions to gauge and diffeomorphism redundancies, leading to
+enormous complexities in the computations, that conceal a stunning hidden simplicity and
+seemingly miraculous mathematical structures revealed only in the final result [1–7].
+This suggests that we should find a radically different formulation for the physics of
+scattering amplitudes. The amplitudes should be the answer to entirely new mathematical
+questions that make no reference to bulk spacetimes and Hilbert space, but derive locality
+and unitarity from something more fundamental. A number of concrete examples of this have
+already been found in special cases. The discovery of deep and simple new structures in com-
+binatorics and geometry has led to new definitions of certain scattering amplitudes, without
+reference to spacetime or quantum mechanics. Notably, the amplituhedron determines the
+scattering amplitudes in planar N =4 SYM, and associahedra and cluster polytopes determine
+colored scalar amplitudes at tree-level and one-loop [8–11].
+Up to now, these results have been limited in how much of the perturbative expansion
+they describe—at all loop orders for maximally supersymmetric theories, but only in the
+planar limit, and only through to one loop for non-supersymmetric theories. Furthermore,
+the connection between combinatorial geometry and scattering amplitudes at loop level has
+only been made through the integrand (pre-loop integration) of the amplitudes, and not the
+amplitudes themselves. Both of these limitations must be transcended to understand all
+aspects of particle scattering in the real world.
+This article is the first in a series reporting on what we believe is major new progress
+towards this goal. These ideas set the foundation for a number of other interrelated threads
+and results that will appear in various groups of papers. So we take this opportunity to give
+a birds-eye view of the nature of these developments and the new concepts that are driving
+this progress.
+– 2 –
+
+[[PDF_PAGE 5]]
+Our departure point is a new formulation of a simple theory,—colored scalar particles with
+cubic interactions,—at all loop orders and to all orders in the topological ’t Hooft expansion,
+in the form of what we call a curve integral. This approach has no hint of a sum over Feynman
+diagrams anywhere in sight and is instead associated with a simple counting problem defined
+at any order in the topological expansion. This counting problem defines a remarkable set
+of variables, uC, associated with every curve, C, on a surface. The u-variables non-trivially
+define binary geometries [12] by dint of satisfying the remarkable non-linear equations [13]
+uC +
+Y
+D
+un(C,D)
+D = 1, (1.1)
+where n(C, D) is the intersection number of the curves C, D. In the positive region, where all
+the uC are non-negative, the u-equations force all the uC to lie between 0 and 1: 0 ≤ uC ≤ 1.
+Of mathematical interest, this positive region is a natural and invariant compactification of
+Teichm¨ uller space. This algebraic presentation of Teichm¨ uller space is a counterpart to the
+famous synthetic compactification of Teichm¨ uller spaces and surface-type cluster varieties
+given by Fock-Goncharov [14, 15]. The new compactifications defined by the uC variables are
+immediately relevant for physics, and lead to the new curve integral formulation of all-loop
+amplitudes presented in this article.
+The curve integral does more than reformulate the perturbative series in a new way. It
+also exposes basic new structures in field theory. For instance, a striking consequence of our
+formulation is that amplitudes for large n particles at L-loops effectively factorise into a tree
+and a loop computation. The full large n amplitudes can be reconstructed from computations
+of n-point tree amplitudes and low-point L-loop amplitudes. Moreover, our curve integral
+formulas make manifest that amplitudes satisfy a natural family of differential equations in
+kinematic space. The solutions of these equations give novel and efficient recursion relations
+for all-loop amplitudes.
+This article focuses on colored scalar amplitudes. However, the results here have exten-
+sions to other theories. New curve integral formulations have been discovered for theories of
+colored scalar particles with arbitrary local interactions, as well as for the amplitudes of pions
+and non-supersymmetric Yang-Mills theories. These formulas reveal striking inter-relations
+between these theories, together with surprising hidden properties of their amplitudes that
+are made manifest by the curve integral formalism.
+Our results also have implications for the understanding of strings and UV completion.
+The counting problem at the heart of this paper not only defines QFT amplitudes, it also
+defines amplitudes for bosonic strings, via the u-variables, uC, mentioned above. This gives a
+combinatorial formulation of string amplitudes that makes no reference to worldsheet CFTs
+and vertex operators. This new approach to string amplitudes differs from the conventional
+theory in a very fundamental way. The u-variables, which are derived from a simple counting
+problem, have a beautiful and direct connection to the geometry of two-dimensional surfaces.
+But this connection is via the hyperbolic geometry of Teichm¨ uller space, and not via the
+conventional picture of Riemann surfaces with a complex structure. The new string formulas
+– 3 –
+
+[[PDF_PAGE 6]]
+are not just an exercise in passing between the complex and the hyperbolic pictures for
+Teichm¨ uller space. We find that we can reproduce bosonic strings at loop level, but other
+choices are just as consistent, at least insofar as the field theory limit is concerned. This
+allows us to deform string amplitudes into a larger, but still highly constrained, space of
+interesting objects. This runs counter to the lore that string theory is an inviolable structure
+that cannot be modified without completely breaking it. Our larger class of string amplitudes
+transcends the usual strictures on spacetime dimension, as well as the famous instabilities of
+non-supersymmetric strings. Moreover, our new combinatorial-geometric point of view also
+makes it easier to recover particle amplitudes from strings in the α′ → 0 limit. By contrast,
+recovering field theory from conventional string theory involves vastly (technically, infinitely!)
+more baggage than is needed [16].
+There are several other related developments, including the discovery of a remarkable
+class of polytopes, surfacehedra, whose facet structure captures, mathematically, the intricate
+boundary structure of Teichm¨ uller space, and, physically, the intricate combinatorics of am-
+plitude singularities at all loop orders, and whose canonical form determines (an appropriate
+notion of the) loop integrand at all orders in the topological expansion.
+The results of all these parallel threads of investigation will be presented in various groups
+of papers. We end this preview of coming attractions by explaining a quite different sort of
+motivation for our works that will be taken up in near-future work. The counting problem
+that lies at the heart of this paper has an entirely elementary definition. But the central
+importance of this counting problem will doubtless seem mysterious at first sight. It finds its
+most fundamental origin in remarkably simple but deep ideas from the “quiver representation
+theory” [17, 18] of (triangulated) surfaces. Arrows between the nodes of a quiver can be
+associated with maps between vector spaces attached to the nodes. Choosing compatible
+linear maps between the nodes defines a quiver representation. In this context, our counting
+problem is equivalent to counting the sub-representations of these quiver representations.
+This perspective illuminates the mathematical structure underlying all of our formulas. But
+these ideas also hint at a fascinating prospect. The amplitudes we study are associated with
+the class of surface-type quivers, which are dual to triangulated surfaces. Nothing in our
+formulas forces this restriction on us: we are free to consider a much wider array of quivers.
+All of these quivers can be associated with amplitude-like functions. This vast new class
+of functions enjoys an intricate (amplitude-like) structure of “factorisations” onto simpler
+functions. This amounts to a dramatic generalisation of the notion of an “amplitude”, and
+in a precise sense also generalises the rules of spacetime and quantum mechanics to a deeper,
+more elementary, but more abstract setting.
+Having outlined this road map, we return to the central business of this first paper. We
+will study the simplest theory of N 2 colored particles with any mass m, grouped into an
+N × N matrix ΦI
+J with I, J = 1, · · · , N. The Lagrangian, with minimal cubic coupling, is
+L = Tr(∂Φ)2 + m2Tr(Φ2) + gTr(Φ3), (1.2)
+in any number D of spacetime dimensions. This theory is a simpler cousin of all theories
+– 4 –
+
+[[PDF_PAGE 7]]
+of colored particles, including Yang-Mills theories, since the singularities of these amplitudes
+are the same for all such theories, only the numerators differ from theory to theory. The
+singularities of amplitudes are associated with some of the most fundamental aspects of
+their conventional interpretation in terms of spacetime processes respecting unitarity. So
+understanding the amplitudes for this simple theory is an important step towards attacking
+much more general theories.
+We will show thatall amplitudes in this theory, for any numbern of external particles, and
+to all orders in the genus (or 1 /N) expansion [19], are naturally associated with a strikingly
+simple counting problem. This counting problem is what allows us to give curve integral
+formulas for the amplitudes at all orders. The curve integral makes it easy to perform the
+loop integrations and presents the amplitude as a single object.
+As an example, consider the single-trace amplitude for n-point scattering at 1-loop. Let
+the particles have momenta pµ
+i , i = 1, ..., n. The curve integral for this amplitude (pre-loop
+integration) is
+A1−loop
+n =
+Z
+dDl
+Z
+P
+i ti≥0
+dnt exp
+
+−
+nX
+i=1
+αi(l + p1 + · · · + pi)2 −
+X
+i,j
+αi,j(pi + · · · + pj−1)2
+
+
+(1.3)
+where
+αi,j = fi,j + fi+1,j+1 − fi,j+1 − fi+1,j, (1.4)
+αi = αi,i+n,
+fi,j = max(0, tj, tj + tj−1, · · · , tj + tj−1 + · · · ti+2). (1.5)
+The propagators that arise in the 1-loop Feynman diagrams are either loop propagators, with
+momenta (l+p1+· · ·+pi), or tree-like propagators, with momenta (pi+pi+1+· · ·+pj−1). The
+exponential in (1.3) looks like a conventional Schwinger parametrisation integral, except that
+all the propagators that arise at 1-loop are included in the exponent. Instead of Schwinger
+parameters, we have headlight functions : αi (for the loop propagators) and αi,j (for the tree
+propagators). The headlight functions are piecewise linear functions of the ti variables. The
+magic is that (1.3) is a single integral over an n-dimensional vector space. Unlike conventional
+Schwinger parametrisation, which is done one Feynman diagram at a time, our formulas
+make no reference to Feynman diagrams. Amazingly, the exponent in (1.3) breaks t-space
+into different cones where the exponent is linear. Each of these cones can be identified
+with a particular Feynman diagram, and the integral in that cone reproduces a Schwinger
+parameterisation for that diagram. This miracle is a consequence of the properties of the
+headlight functions αi(t) and αi,j(t). These special functions arise from a simple counting
+problem associated with the corresponding propagator.
+As in conventional Schwinger parametrisation, the dependence on the loop momentum
+variable, lµ, in the curve integral, (1.3), is Gaussian. We can perform the loop integration to
+– 5 –
+
+[[PDF_PAGE 8]]
+Figure 1: Fat graphs at tree-level, 1-loop single trace, 1-loop double trace, and 2-loop single
+trace, respectively.
+find the a second curve integral for the amplitude (post loop integration),
+A1−loop
+n =
+Z
+P
+i ti≥0
+dnt
+2π
+U
+ D
+2
+e− F
+U . (1.6)
+In this formula, the polynomials U and F are given by
+U =
+X
+i
+αi, F =
+X
+i,j
+αiαj(pi + · · · pj−1)2 −
+
+m2X
+i
+αi + 2
+X
+i,j
+αi,j pi.pj
+
+ U . (1.7)
+These polynomials are analogs of the familiar Symanzik polynomials, but whereas the Symanzik
+polynomials appear in individual Feynman integrals, this one curve integral above computes
+the whole amplitude.
+These 1-loop curve integrals generalise to all orders in perturbation theory, at any loop
+order and genus. In the rest of this introductory section we give a birds-eye view of the key
+formulas and results.
+1.1 Kinematic space
+To begin with, we have to define the kinematic space where all the action will take place.
+In our theory, each Feynman diagram is what is called a ‘double-line notation diagram’,
+‘ribbon graph’ or ‘fatgraph’ in the literature; we will call them fatgraphs in what follows.
+Examples of fatgraphs are shown in Figure 1. Order by order, in the ’t Hooft expansion,
+these Feynman diagrams get organised into partial amplitudes, labeled by their shared color
+structure. Conventionally, when we do a ’t Hooft expansion, we think of these fat graphs as
+‘living on’ or ‘being drawn on’ a surface with some genus and number of boundary components.
+We will think of them in a different way: a single fat graph itself defines a surface. In fact,
+we will use a single fat graph to define all the data we need to compute an amplitude!
+Take some fatgraph, Γ, at any order in the ’t Hooft expansion. Suppose that it has n
+external lines and E internal edges. Then this fat graph has loop order, L, with
+E = n + 3(L − 1). (1.8)
+Let the external lines have momenta p1, . . . , pn, and introduce L loop variables, ℓ1, . . . , ℓL.
+Then, by imposing momentum conservation at each vertex of Γ, we can find a consistent
+– 6 –
+
+[[PDF_PAGE 9]]
+Figure 2: A tree fat graph with momenta assigned to all edges.
+assignment of momenta to all edges of the fat graph in the usual way: if each edge, e, gets a
+momentum pµ
+e , then whenever three edges, e1, e2, e3, meet at a vertex, we have
+pµ
+e1 + pµ
+e2 + pµ
+e3 = 0. (1.9)
+For example, Figure 2 is an assignment of momenta to the edges of a tree graph.
+The amplitude itself depends on momenta only through Lorentz invariant combinations.
+So we want to define a collection of Lorentz invariant kinematic variables. Consider a curve,
+C, drawn on the fatgraph Γ that starts at an external line, passes through the graph and
+exits at another external line. For example, the curve in Figure 3 starts at p2, and exits at p5.
+Every such curve can be assigned a unique momentum. It is given by the momentum of the
+first edge plus the sum of all momenta on the graph entering the curve ‘from the left’. For
+example, in Figure 3, the curve starts with momentum p2, and then takes two right turns. At
+the first right turn, momentum p3 enters from the left. At the second right turn, momentum
+p4 enters from the left. The total momentum of the curve is then given by
+pµ
+C = pµ
+2 + pµ
+3 + pµ
+4 . (1.10)
+Notice that if we had gone in the opposite direction (starting at p5), we would have got
+−pµ
+C = pµ
+5 + pµ
+1 . (1.11)
+But by total momentum conservation ( p1 + . . . + pn = 0), it does not matter which direction
+we take.
+For a general curve, C, on any fatgraph, this rule can be written as:
+P µ
+C = pµ
+start +
+X
+right turns
+pµ
+from left. (1.12)
+This rule assigns to every curve C on our fatgraph Γ some momentum, P µ
+C. Each P µ
+C is a
+linear combination of external momenta, pi, and loop variables, ℓa. Each curve, C, then also
+defines a Lorentz invariant kinematic variable
+XC = P 2
+C + m2. (1.13)
+– 7 –
+
+[[PDF_PAGE 10]]
+Figure 3 : Every curve, C, drawn on the fat graph inherits a momentum, P µ
+C, from the
+momenta assigned to the fat graph itself.
+The collection of variables XC, for all curves C on the fatgraph, defines a complete set of
+kinematic variables in our kinematic space. Modulo a small detail about how to deal with
+internal color loops, this completes the description of our kinematic space.
+It is significant in our story that we can use the momenta of a single fat graph (or
+Feynman diagram) to define a complete set of kinematic variables XC. As we will see in more
+detail in Section 6, this basic idea ends up solving the long-standing problem of defining a
+good notion of loop integrand beyond the planar limit!
+1.2 The First Miracle: Discovering Feynman diagrams
+We now look for a question whose answer produces scattering amplitudes. We just saw how we
+can define all our kinematics using a single fatgraph. So with this starting point, what would
+make us consider all possible Feynman diagrams (i.e. all spacetime processes)? And why
+should these be added together with equal weights (as demanded by quantum mechanics)?
+Amazingly, the answer to both of these fundamental questions is found right under our noses,
+once we think about how to systematically describe all the curves on our fatgraph.
+How can we describe a curve on our fat graph without drawing it? We can do this by
+labeling all the edges, or “roads”, on the fatgraph. Any curve passes through a series of these
+roads. Moreover, at each vertex, we demand that the curve must turn either left or right:
+we do not allow our curves to do a ‘U turn’. It follows that a curve is fully described by the
+order of the roads and turns it takes as it passes through the graph. For example, the curve
+in Figure 4 enters through edge ‘1’, takes a left turn, goes down ‘ x’, takes a left turn, goes
+down ‘y’, takes a right turn, and then exits via ‘4’.
+We can represent this information graphically as a mountainscape, where left turns are
+represented by upward slopes, and right turns are represented by downward slopes. The
+mountainscape for the curve in Figure 4 is shown in the Figure.
+Once again, let our fatgraph have E internal edges. To every curve C, we will associate
+a vector gC in curve space. As a basis for this vector space, take E vectors ei, associated to
+each internal edge. Then gC can be read off from the mountainscape for C using the following
+– 8 –
+
+[[PDF_PAGE 11]]
+Figure 4: Describing a curve on a fatgraph (left) using a mountainscape diagram (right).
+Figure 5: The five (non boundary) curves that we can draw on a 5-point tree fatgraph.
+rule:
+gX =
+X
+peaks p
+ep −
+X
+valleys v
+ev. (1.14)
+For example, the curve in Figure 4 has a peak at ‘ y’ and no valleys. So the g-vector for this
+curve is
+gC = ey. (1.15)
+Now consider every curve that we can draw on the fatgraph in Figure 4. There are 10
+possible curves. 5 of these are ‘boundaries’, and their g-vectors end up vanishing (because
+their mountainscapes have no peaks or valleys). The remaining 5 curves are drawn in Figure
+5. If we label the external lines, each curve can be given a name Cij (i, j = 1, 2, 3, 4, 5), where
+Cij is the curve connecting i and j. Their g-vectors are
+g13 = ex, g14 = ey, g24 = −ex + ey, g25 = −ex, g35 = −ey. (1.16)
+If we draw these five g-vectors, we get Figure 6. This has revealed a wonderful surprise! Our
+g-vectors have divided curve space into five regions or cones. These cones are spanned by the
+g-vectors for the following pairs of curves:
+(C13, C14), (C14, C24), (C24, C25), (C25, C35), and (C35, C13). (1.17)
+These pairs of curves precisely correspond to all the five Feynman diagrams of the 5-point
+tree amplitude!
+This is a general phenomenon. The collection of g-vectors for all the curves C on a
+fatgraph is called the g-vector fan [20–22], or the Feynman fan , associated to that fatgraph.
+Each top-dimensional cone of the fan is spanned by an E−tuple of curves, Ca1, · · · , CaE,
+– 9 –
+
+[[PDF_PAGE 12]]
+Figure 6: The collection of g-vectors for the fat graph in Figure 4 cuts the 2-dimensional
+vector space into five regions.
+and these E−tuples of curves are precisely the propagators of Feynman diagrams. Moreover,
+the cones are non-overlapping, and together they densely cover the entire vector space! The
+g-vector fan is telling us that all the Feynman diagrams for the amplitude are combined in
+curve space.
+Even better, each of the cones in the g-vector fan have the same size. It is natural to
+measure the size of a cone, bounded by some g-vectors g1, · · · , gE, using the determinant of
+these vectors: ⟨g1 · · ·gE⟩. Remarkably, the cones of the g-vector fan all satisfy: ⟨g1 · · ·gE⟩ =
+±1.
+To summarise, starting with a single fatgraph at any order in perturbation theory, simply
+recording the data of the curves on the fatgraph, via their g-vectors, brings all the Feynman
+diagrams to life. Furthermore, we see why they are all naturally combined together into one
+object, since they collectively cover the entire curve space! This represents a very vivid and
+direct sense in which the most basic aspects of spacetime processes and the sum-over-histories
+of quantum mechanics arise as the answer to an incredibly simple combinatorial question.
+1.3 An infinity of diagrams and the spectre of Gravity
+An important novelty appears with the first non-planar amplitudes. Consider the double-
+trace one-loop amplitude at 2-points. A fatgraph for this amplitude is given in Figure 7.
+There are now infinitely many curves that we can draw on this fat graph: they differ from
+one another only in how many times they wind around the graph.
+The g-vector fan for this infinity of curves is shown in Figure 8. These g-vectors break
+curve space up into infinitely many cones. Each of these cones is bounded by a pair of
+g-vectors, gCm and gCm+1, where Cm and Cm+1 are two curves that differ by exactly one
+– 10 –
+
+[[PDF_PAGE 13]]
+Figure 7: A double-trace 1-loop fat graph, which has infinitely many possible curves.
+Figure 8: The g-vector fan for the 2-point double-trace 1-loop fat graph, which has infinitely
+many regions.
+winding. If we use our rule for the momenta of curves, (1.12), the momenta of these curves
+are
+P µ
+Cm = mkµ + ℓµ, and P µ
+Cm+1 = (m + 1)kµ + ℓµ. (1.18)
+So the momenta associated to each cone are related to each other by a translation in the loop
+variable, ℓµ 7→ ℓµ + kµ. It follows that every cone in Figure 8 corresponds to a copy of the
+same Feynman diagram.
+What has gone wrong? The g-vector fan is telling us to include infinitely many copies
+of one Feynman diagram. This is a consequence of the mapping class group of the fat graph
+in Figure 7. The mapping class group of this fatgraph acts by increasing the winding of
+curves drawn on the fatgraph. In fact, this infinity of windings is the heart of the well-known
+difficulty in defining a loop integrand for non-planar amplitudes. Fortunately, as we will see,
+it is easy to mod out by the action of the mapping class group, which we will do using what
+we call the Mirzakhani trick [23]. Getting rid of these infinities using the Mirzakhani trick is
+the final ingredient we need in order to define amplitudes directly from the combinatorics of
+– 11 –
+
+[[PDF_PAGE 14]]
+a single fatgraph.
+As an aside, note that the infinite collection of cones in Figure 8 does not quite cover the
+entire vector space! The g-vectors asymptotically approach the direction ( −1, 1), but never
+reach it. This is the beginning of fascinating story: it turns out that the vector ( −1, 1) is the
+g-vector for the closed curve that loops once around the fat graph. Nothing in our story asks
+us to consider these closed curves, but the g-vector fan forces them on us. Physically, these
+new closed curves are associated with the appearance of a new uncoloured particle, σ. These
+missing parts of the fan are then seen to have a life of their own: they tell us about a theory
+with uncoloured self-interactions, σ3, that is minimally coupled to our colored particle by an
+interaction σ Tr (Φ). The appearance of σ is a scalar avatar of how the graviton is forced on
+us in string theory even if we begin only with open strings. From our perspective, however,
+this has absolutely nothing to do with the worldsheet of string theory; it emerges directly
+from the combinatorics defined by a fatgraph.
+1.4 The Amplitudes
+The g-vector fan gives a beautiful unified picture of all Feynman diagrams living in an E-
+dimensional vector space, curve space. This result suggests a natural formula for the full
+amplitude in the form of an integral over curve space. To find this formula, we need one extra
+ingredient. For every curve, C, we will define a piecewise-linear headlight function , αC(t).
+We will define the headlight function αC so that it “lights up” curve space in the direction
+gC, and vanishes in all other g-vector directions:
+αC(gD) = δC,D (1.19)
+This definition means that αC vanishes everywhere, except in those cones that involve gC.
+Moreover, αC is linear inside any given cone of the Feynman fan.
+Using linear algebra, we can give an explicit expression for αC in any cone where it is
+non-vanishing. Suppose that the g-vectors of such a cone are ( gC, gD1, · · · , gDE−1). The
+unique linear function of t which evaluates to 1 on gC and 0 on all the other g-vectors is
+αC = ⟨t gD1 · · ·gDE−1⟩
+⟨gCgD1 · · ·gDE−1⟩ . (1.20)
+In what follows, imagine that we already know these functions, αC(t).
+We now define an action, S, given by a sum over all curves on a fatgraph:
+S(t) =
+X
+C
+αC(t)XC, with XC = P 2
+C + m2. (1.21)
+Recall that P µ
+C is the momentum we associate to a curveC. If we restrict S(t) to a single cone,
+bounded by some g-vectors, gC1, . . . ,gCE, then the only α’s that are non-zero in this cone
+are precisely αC1, . . . , αCE. Moreover, S(t) is linear in this cone. It is natural to parametrise
+the region inside this cone by t = ρ1gC1 + · · · ρEgCE, with ρi ≥ 0 positive. Then we can
+– 12 –
+
+[[PDF_PAGE 15]]
+integrate exp(−S) in this cone. The result is identical to the result of a standard Schwinger
+parametrisation for a single Feynman diagram:
+Z
+cone
+dEt e−S =
+∞Z
+0
+dEρ |⟨gC1 · · · gCE ⟩|
+EY
+i=1
+e−ρiXCi =
+EY
+i=1
+1
+P 2
+Ci + m2 . (1.22)
+The factor |⟨gX1 · · · gXE ⟩| is the Jacobian of the change of variables from ( t1, · · · , tE) to
+(ρ1, · · · , ρE). As we have remarked, the cones are unimodular and these Jacobian factors are
+all equal to 1!
+In order to get the full amplitude, all we have to do now is integrate exp( S) over the
+whole vector space, instead of restricting it to just a single cone. However, to account for the
+infinity resulting from the mapping class group , we also need to factor out this MCG action
+in our integral, which we denote by writing the measure as
+dEt
+MCG . (1.23)
+Before doing the loop integrations, the full amplitude is then given by a curve integral:
+A =
+Z
+dDℓ1 · · · dDℓL
+Z dEt
+MCG exp
+ 
+−
+X
+X
+αX(t)(p2
+X + m2)
+!
+. (1.24)
+The dependence on loop momenta in this formula is Gaussian. When we integrate the loop
+momenta, we find the final amplitude is given by a curve integral
+A =
+Z dEt
+MCG
+ πL
+U(α)
+ D
+2
+exp
+ F(α)
+U(α)
+
+. (1.25)
+U(α) and F(α) are homogeneous polynomials in the headlight functions. They are analogous
+to Symanzik polynomials, but are not associated with any particular Feynman diagram. We
+give simple formulas for A and F in Section 7.
+The key to using these curve integral formulas lies in how we mod out by the MCG. One
+way of doing this would be to find a fundamental domain in t-space that would single out
+one copy of each Feynman diagram. However, in practice this is no easier than enumerating
+Feynman diagrams. Instead, we will use an elegant way of modding out that we call the
+Mirzakhani trick, which is analogous to the Fadeev-Popov trick familiar from field theory. As
+we will see, any MCG invariant function, f, can be integrated as,
+Z dEt
+MCG f =
+Z
+dEt K(α)f, (1.26)
+where the Mirzakhani kernel K(α) is a simple rational function of the αC’s.1 We will describe
+several formulas for these kernels. In all cases, K has support on a finite region of the fan, so
+1The restriction on the integration region P
+i ti ≥ 0 in equation (1.6) for 1-loop amplitudes can be thought
+of as the smallest example of a Mirzakhani kernel. In this formula, we are modding out by a discrete Z2
+symmetry, described more in Section 4.5.
+– 13 –
+
+[[PDF_PAGE 16]]
+(a)
+ (b)
+ (c)
+Figure 9: Three mountainscapes.
+that only a small number of the αC’s is ever needed to compute the amplitude. We will also
+show how some of our methods for producing K give new systematic recursive methods for
+computing amplitudes.
+1.5 The Second Miracle: The Counting Problem
+We have given a formula, (1.25), for partial amplitudes at any order in the ‘t Hooft expansion
+of our theory. However, the meat of this formula is in the headlight functions, αC. The
+problem is that headlight functions are, naively, hard to compute!
+The issue can already been seen at tree level. For n-points at tree level, the number
+of possible curves, C, is ∼ n2, whereas the number of Feynman diagrams (or cones) grows
+exponentially as ∼ 4n. Each αC restricts to a different linear function on each of the ∼ 4n
+cones. So we would expect that it takes an exponentially-growing amount to work to compute
+all of the αC,—about as much work as it would take us to just enumerate all the Feynman
+diagrams to begin with! So, is there an easier way to compute αC?
+This is where a second miracle occurs. It turns out that headlight functions can be
+computed efficiently by matrix multiplication. In fact, the calculation is completely local to
+the curve , in the sense that we only need to know the path taken by C, and nothing else
+about the fatgraph it lives in. There are always many fewer curves than there are Feynman
+diagrams. This means that the amount of work to compute the αC’s should grow slower than
+the amount of work it takes to enumerate all Feynman diagrams.
+This way of computing αC is based on a simple combinatorial problem. For a curve, C,
+draw its mountainscape. We are going to record all the ways in which we can pick a subset
+of letters of C, subject to a special rule: if we pick a letter y, we also have to pick any letters
+downhill of y. We will then define an F polynomial for the curve, F (C), which records the
+valid subsets.
+For example, for the mountainscape in Figure 9(a), we get
+F = 1 + a + c + ac + abc. (1.27)
+This is because we can choose the following subsets: no-one (“1”); just a; just c; a and c
+together; or finally we can pick b, but if we do, we must also pick a and c, which are both
+downhill of b. In Figure 9(b), we get
+F = 1 + b + ab + bc + abc, (1.28)
+– 14 –
+
+[[PDF_PAGE 17]]
+because in this example we can choose: no-one; just b; we can pick a, but if we do we must
+also pick b; we can pick c, but we must then also pick b; and finally we can can pick both a
+and c, but then we must also pick b. Finally, we leave Figure 9(c) as an exercise. The result
+is
+F = 1 + a + d + ad + ab + abd + abcd. (1.29)
+In general, there is a fast method for computing F (C) by reading the mountainscape for
+C from left to right. Say the leftmost letter is Y , and call the next letter y. Then write
+F (C) = Fno + Fyes, where we group the terms in F (C) according to whether they include Y
+(Fyes) or not ( Fno). Similarly write fno, fyes for what we would get starting instead from y.
+Suppose that in our mountainscape we move “up” from Y to y. Then if we do not pick Y ,
+then we cannot pick y either, since if we choose y we must choose Y . On the other hand if
+we do choose Y , we can either pick or not pick y. Thus, in this case, we have
+Fno = fno, F yes = Y (fno + fyes). (1.30)
+Similarly if, in our mountainscape, we move down from Y to y, we find that
+Fno = fno + fyes, F yes = Y fyes. (1.31)
+In matrix form, we find that
+ 
+Fno
+Fyes
+!
+= ML,R(Y )
+ 
+fno
+fyes
+!
+, (1.32)
+where ML and MR are the matrices
+ML(Y ) =
+ 
+1 0
+Y Y
+!
+, M R(Y ) =
+ 
+1 1
+0 Y
+!
+. (1.33)
+Now suppose that the curve C is given explicitly by the following series of edges and
+turns:
+(y1, turn1, y2, turn2, · · · , ym−1, turnm−1, ym), (1.34)
+where turni is either a left or right turn, immediately following yi. Given (1.32), we find
+ 
+Fno
+Fyes
+!
+= M
+ 
+1
+ym
+!
+, (1.35)
+where
+M(C) = Mturn1(y1)Mturn2(y2) · · · Mturnm−1(ym−1). (1.36)
+So our counting problem is easily solved simply by multiplying a series of 2 × 2 matrices
+(equation 1.33) associated with the left and right turns taken by the curve C.
+– 15 –
+
+[[PDF_PAGE 18]]
+Suppose that the initial edge of C, y1, and the final edge, ym, are external lines of the
+fatgraph. It is natural to write F (C) as a sum over four terms:
+F (C) = Fno, no + Fno, yes + Fyes, no + Fyes, yes, (1.37)
+where we group terms in F (C) according to whether they do or do not include the first and
+last edges: y1 and/or ym. Indeed, these terms are also the entries of the matrix M(C),
+M(C) =
+ 
+Fno,no Fno,yes
+Fyes,no Fyes,yes
+!
+, (1.38)
+if we now set ym = 1. In fact, we will also set y = 1 for every external line of the fatgraph,
+and will reserve y-variables for internal edges of the fatgraph.
+Notice that det ML(y) = det MR(y) = y, so that
+det M(C) =
+m−1Y
+i=2
+yi. (1.39)
+In other words, we have the identity
+Fno,noFyes,yes = Fno,yesFyes,no +
+Y
+i
+yi. (1.40)
+Motivated in part by this identity, we will define u-variables for every curve,
+uC = F (C)no,yes F (C)yes,no
+F (C)no,no F (C)yes,yes
+= M(C)12M(C)21
+M(C)11M(C)22
+. (1.41)
+These uC variables are most interesting to us in the region yi ≥ 0. Equation (1.40) implies
+that 0 ≤ uC ≤ 1 in this region. They vastly generalise the u-variables defined and studied in
+[24, 25].
+We now define the headlight functions. We define them to capture the asymptotic be-
+haviour of the u-variables when thought of as functions of the y variables. We define
+αC = −Trop uC. (1.42)
+where Trop uC is the so-called tropicalization of uC.
+The idea of tropicalization is to look at how functions behave asymptotically in y-space.
+To see how this works, parameterise the yi ≥ 0 region by writing yi = exp ti, where the ti are
+real variables. Then, as the ti become large, Trop uC is defined such that
+uC(t) → exp (Trop uC) . (1.43)
+For example, consider a simple polynomial, P (y1, y2) = 1 + y2 + y1y2 = 1 + et2 + et1+t2. As
+we go to infinity in t = (t1, t2) in different directions, different monomials in P will dominate.
+In fact, we can write, as we go to infinity in t,
+P → exp max(0, t2, t1 + t2), (1.44)
+– 16 –
+
+[[PDF_PAGE 19]]
+and so Trop (P ) = max(0, t2, t1 + t2). If we have a product of polynomials, F =Q
+a P ca
+a , then
+as we go to infinity in t we have F → eTrop(F), where Trop F =P caTrop (Pa).
+Returning to headlight functions, our definition can also be written as
+αC = Trop (M(C)11) + Trop (M(C)22) − Trop (M(C)12) − Trop (M(C)21). (1.45)
+For example, consider again the n = 5 tree amplitude. Take the curve C from Figure 4
+(left). This curve has path (1 , L, x, R, y, R,4). So it has a matrix (with y23, y15 ≡ 1)
+M(C) = ML(1)MR(x)MR(y) =
+ 
+1 1 + y
+1 1 + y + xy
+!
+. (1.46)
+Using this matrix, we find that its u-variable is
+uC = 1 + y
+1 + y + xy , (1.47)
+and so its headlight function is
+αC = max(0, ty, tx + ty) − max(0, ty). (1.48)
+Amazingly, this function satisfies the key property of the headlight functions: αC vanishes on
+every g-vector, except for its own g-vector, gC = (1, 0).
+1.6 Back to the Amplitude!
+We have now formulated how to compute all-order amplitudes in TrΦ 3 theory as a counting
+problem. The final expression for the integrated amplitude at any order of the topological
+expansion associated with a surface S is given as
+A =
+Z
+dEt K(α)
+ πL
+U(α)
+ D
+2
+exp
+ F(α)
+U(α)
+
+, (1.49)
+where F(α), U(α) are homogeneous polynomials in the αC’s, K(α) is the Mirzakhani kernel
+that mods out by the mapping-class-group, and crucially, each αC is determined entirely
+by the path of its curve, using a simple counting problem on the curve. The presence of
+K ensures that only a finite number of αC’s ever appear in our computations, which makes
+the formula easy to apply. There is no trace of the idea of ‘summing over all spacetime
+processes’ in this formula. Instead, small combinatorial problems attached to the curves on
+a fatgraph, treated completely independently of each other, magically combine to produce
+local and unitary physics, pulled out of the platonic thin air of combinatorial geometry.
+Our goal in the rest of this paper is to describe these ideas systematically. Our focus in
+here will exclusively be on simply presenting the formulas for the amplitudes. This presenta-
+tion will be fully self-contained, so that the interested reader will be fully equipped to find the
+curve integrals for the Tr ϕ3 theory at any order in the topological expansion. The methods
+– 17 –
+
+[[PDF_PAGE 20]]
+can be applied at any order in the topological expansion, but there are a number of novelties
+that need to be digested. We illustrate these subtleties one at a time, as we progress from
+tree level examples through to one and two loops, after which no new phenomena occur. We
+begin at tree-level to illustrate the basic ideas. At one-loop single-trace, we show how to deal
+with spiralling curves. Then, as we have seen above, double-trace amplitudes at 1-loop expose
+the first example of the infinities associated with the mapping class group. Finally, we study
+the leading 1/N correction to single-trace at 2-loops—the genus one amplitude—to show how
+to deal with a non-abelian mapping class group. This non-abelian example illustrates the
+generality and usefulness of the Mirzakhani trick.
+In all cases discussed in this paper we will use use the smallest example amplitudes
+possible to illustrate the new conceptual points as they arise. The next paper in this series
+will give a similarly detailed set of formulae for amplitudes for any number of particles, n. In
+this sense this first pair of papers can be thought of as a “user guide” for the formalism. A
+systematic accounting of the conceptual framework underlying these formulae, together with
+an exposition of the panoply of related developments, will be given in the later papers of this
+series.

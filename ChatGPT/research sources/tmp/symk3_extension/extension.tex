@@ -1,0 +1,332 @@
+\clearpage
+\part*{Extension: constructing a chiral boundary theory}
+\addcontentsline{toc}{part}{Extension: constructing a chiral boundary theory}
+\section{What can be established about the proposed mechanism}
+\label{extension}
+The question now is constructive: starting with the compact CFT $\mathcal T_X$, $X=K3^{[2]}$, can one build a theory with right-moving $(0,4)$ supersymmetry and interpret it as a boundary of a three-dimensional theory? The answer is \emph{yes for explicit enlarged boundary theories}, but there are several inequivalent operations. Removing tangent fermions, adding spectator fermions, gauging fermion parity, and changing the sigma-model bundle are not interchangeable.
+
+We will give (i) an exact product construction with a calculable vector of protected traces, (ii) a classification-based account of its chiral sectors and possible extensions, and (iii) a calculation of the obstruction encountered when the eight left tangent fermions are actually deleted. This last calculation yields a useful new formal index. It does not manufacture a conformal fixed point by anomaly cancellation alone.
+
+\textbf{Scope of the new attachment.} The path supplied for \texttt{msw (1).pdf} was not readable during this revision: the file was absent from that location and was not found under Downloads or Documents. Its contents are not assumed below. Thus the comparison to a specific higher-dimensional construction in that note remains pending; the CFT and bulk constructions here are independently specified.
+
+\subsection{Three claims with different evidential status}
+\begin{enumerate}
+\item \textbf{Established existence:} tensor $\mathcal T_X$ with the chiral rational theory $D_{4,1}$. This is a relative boundary theory of $\mathrm{Spin}(8)_1$ CS, with $(c_L,c_R)=(16,12)$, and its protected vector is computed in \eqref{newvector}. Its fermionic parent adds eight real left fermions. This is an enlargement, not an RG flow of $\mathcal T_X$ alone.
+\item \textbf{Established anomaly calculation:} deleting eight real tangent left fermions changes the field-count central charges to $(8,12)$ and leaves a nonzero sigma-model anomaly. The corresponding fermion determinant has a three-dimensional invertible anomaly theory depending on the target connection. A pure gravitational CS term is insufficient.
+\item \textbf{Not established:} a unique interacting $(0,4)$ fixed point obtained by such deletion, a unique dynamical CS completion of that fixed point, or equality to the MSW/Haghighat index. None follows from a scalar genus or the chiral classification alone.
+\end{enumerate}
+This separation is useful: it provides an actual boundary model to test without treating anomaly matching as a proof of all the proposed dynamics.
+
+\section{The spectrum ledger and the $(0,2)$ intermediate description}
+Fix a complex structure on the hyperk\"ahler fourfold $X$. Its $(4,4)$ sigma model can be described in $(0,2)$ language by four complex scalar/right-fermion pairs and four complex left Fermi fields in $T^{1,0}X$. Replacing that rank-four bundle by a rank-$r$ bundle $E$ changes the left sector. At a weakly curved sigma-model point, the counts are
+\begin{equation}
+ n_B=8,\qquad n_{F,R}=8,\qquad n_{F,L}=2r,
+ \qquad (c_L,c_R)=(8+r,12),\qquad c_L-c_R=r-4.
+ \label{ledger}
+\end{equation}
+The central charges in this formula are field-count values; for a generic proposed interacting flow they require a fixed-point and R-symmetry check. They are exact for the decoupled product constructions below. For the right small $\mathcal N=4$ algebra, $c_R=6k_R$ gives $k_R=2$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrl}\toprule
+Operation & $n_{F,L}$ & $n_{F,R}$ & $c_L$ & $c_R$ & $E$ or chiral addition\\\midrule
+Original $\mathcal T_X$ & 8&8&12&12&$T^{1,0}X$\\
+Delete left tangent fermions &0&8&8&12&$0$\\
+Add eight real left fermions &16&8&16&12&$T^{1,0}X\oplus\mathcal O^4$\\
+Add sixteen real left fermions &24&8&20&12&$T^{1,0}X\oplus\mathcal O^8$\\
+Replace eight by sixteen &16&8&16&12&rank eight, connection unspecified\\\bottomrule
+\end{tabular}\end{center}
+All rows retain eight real nonchiral coordinate bosons. The last row has the same numerical counts as the third, but need not have the same target-space anomaly or interactions. Eight \emph{complex} fermions would instead contribute $c_L=8$; the distinction between real and complex is essential.
+
+For $(0,2)$ supersymmetry, $E$ must be holomorphic with suitable supersymmetric connection and Fermi couplings. Enhancement to $(0,4)$ requires compatibility with the hyperk\"ahler structures; a standard geometric condition is a hyperholomorphic connection, whose curvature is of type $(1,1)$ for every induced complex structure. Generic holomorphic bundle deformations preserve only $(0,2)$. Existence of an appropriate nontrivial deformation of $TX$ on this specific $X$ is an additional question, not assumed here. The direct sum of the tangent connection and a flat connection supplies an explicit admissible product example.
+
+Simply \emph{viewing} the original theory through its $(0,2)$ subalgebra changes neither the theory nor its spectrum. Conversely, adding a left chiral spectator changes the full stress tensor. The old left supercurrent still closes on $T_{X,L}$, not on $T_{X,L}+T_{\rm spectator}$; it therefore does not supply left supersymmetry for the full translation generator. The right supercurrents still generate the full right stress tensor because the spectator has no right movers. In this precise sense the enlarged theory has full right $(0,4)$ supersymmetry, while retaining extra conserved operators from its decoupled factor.
+
+\subsection{Why integrating out eight left fermions is not an innocuous mass limit}
+A Lorentz scalar mass for ordinary two-dimensional fermions pairs left and right chirality. Eight left Majorana--Weyl fermions cannot acquire a mass among themselves while preserving Lorentz symmetry: $\lambda_L\lambda_L$ has nonzero Lorentz spin. Pairing them with the eight right tangent fermions would also remove the right partners needed for the intended sigma model. Interactions, a chiral coset, or a bulk/interface construction may change the situation, but must carry away the missing anomaly. Thus ``integrate out'' must specify an operation, not just delete theta factors.
+
+At a generic smooth K3 sigma-model point, the tangent fermions are coupled to the connection and are not an independent global free-fermion tensor factor. Even at the Kummer point, the orbifold ties their boundary conditions to bosonic sectors. The specialized character expansion in \eqref{so8} is not enough to define a commutant or a chiral gauging. A genuine coset requires an actual holomorphic affine subalgebra, its level and embedding, not a character-shaped expression for an index.
+
+\section{What the chiral classifications contribute}
+\label{classificationsection}
+Boyle Smith--Lin--Tachikawa--Zheng (BLTZ) classify \emph{self-dual} chiral spin theories with central charge at most sixteen: their partition functions transform by phases rather than as a nontrivial vector \cite{bltz}. H\"ohn--M\"oller (HM) classify suitable self-dual vertex operator superalgebras, with the stated regularity hypotheses \cite{hohn}. An even current algebra and its superalgebra extension must therefore be distinguished. A bare four-module $D_{r,1}$ theory is not itself a self-dual bosonic theory.
+
+The following entries and identities are the small-rank data relevant here; $D_r$ means $\mathfrak{so}(2r)$, not the finite dihedral group $D_8$ of \eqref{wreath}. At level one the Sugawara formula gives
+\begin{equation}
+ c(D_{r,1})=\frac{r(2r-1)}{1+(2r-2)}=r,\qquad
+ h_O=0,\quad h_V=\tfrac12,\quad h_S=h_C=\tfrac r8.
+ \label{drdata}
+\end{equation}
+For the even ranks used below, fusion is $\Z_2\times\Z_2$. The possible local extensions can be read from these conformal weights.
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Even algebra & $c$ & Spinor weight & Selected extension and interpretation\\\midrule
+$D_{4,1}$ &4&$1/2$&$O\oplus V$: eight free real fermions\\
+$D_{8,1}$ &8&$1$&$O\oplus V$: sixteen free real fermions\\
+$D_{8,1}$ &8&$1$&$O\oplus S$: bosonic $E_{8,1}$\\
+$D_{12,1}$ &12&$3/2$&$O\oplus S$: fermionic $D_{12}^{+}$ theory\\\bottomrule
+\end{tabular}\end{center}
+A vector extension is a superalgebra because $h_V=1/2$. For $D_4$, triality permutes the three nontrivial modules, so spinor extensions give equivalent free-fermion structures. For $D_8$, a spinor extension is bosonic: its 128 weight-one spinor states supplement the 120 adjoint currents to the 248 currents of $E_8$. The $D_{12}^{+}$ spinor extension has no weight-$1/2$ generator: central charge twelve does \emph{not} imply twenty-four free real fermions. These facts give an immediate warning against identifying a $D_r$ current factor with $2r$ uncoupled fermions in every extension.
+
+\subsection{The actual free-fermion criterion}
+A free real fermion is a weight-$1/2$ local field with Clifford OPE. HM's free-fermion splitting result (section 3.2, Proposition 3.3) isolates the factor generated by these fields. Inspect the weight-$1/2$ space and the extension data, not only the weight-one Lie algebra. In HM's large tables the total central charge, the reduced part after free-fermion removal, and the split-off factors are separately recorded. A $D_4$ visible inside a central-charge-24 row is not automatically a standalone central-charge-four factor.
+
+For a precise table comparison, HM Table 9 contains the following central-charge-24 rows (printed pp.\ 59--60). Parentheses mark the current algebra of the \emph{split free-fermion factor}; $\ell=\dim V_{1/2}$ and $c_{\rm st}=24-\ell/2$:
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Row & Weight-one algebra & $\ell$ & $c_{\rm st}$\\\midrule
+AI5 & $D_{16,1}\ (D_{8,1})$ &16&16\\
+AI6 & $E_{8,1}^2\ (D_{8,1})$ &16&16\\
+AI17 & $D_{4,1}D_{8,1}D_{12,1}$ &0&24\\
+AI19 & $D_{8,1}D_{12,1}\ (D_{4,1})$ &8&20\\\bottomrule
+\end{tabular}\end{center}
+The contrast between AI17 and AI19 is especially instructive: the occurrence of $D_4$ does not determine the number of free fermions. The legend preceding Figure 4 and Proposition 2.9 give the splitting convention; Proposition 3.3 applies it to the classification. BLTZ section 5.3.2, equations (5.28)--(5.30), separately exhibits an actual factorization into eight free fermions and $D_{12}^{+}$ with all four spin structures. These are much stronger data than a one-variable theta identity.
+
+For this project the classification supplies \emph{allowed chiral additions and extensions}. It does not supply a missing decoupled factor inside an arbitrary interacting $\mathcal T_X$. The new exact construction below makes this distinction operational by adding the classified chiral sector explicitly. Selecting an even rational parent instead of its self-dual extension is exactly how a nontrivial bulk state space can enter.
+
+\section{An explicit relative $(0,4)$ boundary and its elliptic-genus vector}
+\label{construct}
+Let $\mathcal V_{D_{r,1}}$ be the chiral WZW boundary of simply connected $\mathrm{Spin}(2r)_1$ CS. Define
+\begin{equation}
+ \mathcal B_r=\mathcal T_X\otimes\mathcal V_{D_{r,1}},\qquad
+ (c_L,c_R)=(12+r,12).
+ \label{productboundary}
+\end{equation}
+The second factor is relative: a bulk Wilson line selects a module $a\in\{O,V,S,C\}$. The K3 sigma-model degrees of freedom are added as boundary matter and are not claimed to follow from the CS action. The general WZW/CS relative construction is discussed in \cite{freedteleman}. This tensor product gives a precise existence proof of a boundary with the required right supersymmetry.
+
+Use independent spectator Cartan chemical potentials $\boldsymbol u=(u_1,\ldots,u_r)$. Its four affine characters are
+\begin{align}
+ \chi_O&=\frac{\prod_j\tht_3(\tau,u_j)+\prod_j\tht_4(\tau,u_j)}{2\eta^r},&
+ \chi_V&=\frac{\prod_j\tht_3(\tau,u_j)-\prod_j\tht_4(\tau,u_j)}{2\eta^r},\\
+ \chi_S&=\frac{\prod_j\tht_2(\tau,u_j)+i^{-r}\prod_j\tht_1(\tau,u_j)}{2\eta^r},&
+ \chi_C&=\frac{\prod_j\tht_2(\tau,u_j)-i^{-r}\prod_j\tht_1(\tau,u_j)}{2\eta^r}.
+ \label{multichars}
+\end{align}
+A completely specified protected vector, using the original insertion on $\mathcal T_X$ and the ordinary trace in each spectator module, is
+\begin{equation}
+ \boxed{\mathcal I_a^{(r)}(\tau,z,\boldsymbol u)
+ =\left(\frac94\phi_{0,1}(\tau,z)^2+
+ \frac34 E_4(\tau)\phi_{-2,1}(\tau,z)^2\right)
+ \chi_a^{D_{r,1}}(\tau,\boldsymbol u).}
+ \label{newvector}
+\end{equation}
+This is a relative elliptic-genus vector with a specified spectator-sector convention, not the unqualified all-fermion Ramond supertrace. It inherits the right-moving cancellation from $\mathcal T_X$. One can insert its four DMVV traces or its full same-torus determinant splitting into \eqref{newvector}; the spectator determinant multiplies each term once, outside the permutation sum. This choice means the new sector is added after forming $\Sym^2(K3)$.
+
+For $r=4$, the unrefined spectator characters start as
+\begin{equation}
+ \chi_O=q^{-1/6}(1+28q+\cdots),\qquad
+ \chi_V=\chi_S=\chi_C=q^{1/3}(8+\cdots).
+ \label{ground}
+\end{equation}
+Thus at $z=\boldsymbol u=0$, the vacuum block begins $324q^{-1/6}$ and the other three begin $2592q^{1/3}$. This is a direct state-count check: 28 bilinear currents, eight states in each fundamental nontrivial module, and the K3 index of 324. The power $q^{-1/6}$ in the vacuum spectator block is NS vacuum energy $-4/24$. It is not the vacuum exponent of the full boundary in an all-sector NS partition function; the K3 factor is in its RR index.
+
+At $r=8$, the analogous coefficients are $1+120q+\cdots$ in $O$, a 16-dimensional vector at $h=1/2$, and 128-dimensional spinors at $h=1$. Extending by $O+S$ gives the scalar spectator character $E_4/\eta^8$. Consequently
+\begin{equation}
+ \mathcal I_{E_8}=Z_2\frac{E_4}{\eta^8},\qquad (c_L,c_R)=(20,12),
+ \label{e8product}
+\end{equation}
+is another exact construction. It has an invertible gravitational anomaly rather than the four-component noninvertible bulk sector of the unextended $D_8$ theory.
+
+\subsection{Ramond zero modes: when the scalar answer is zero}
+For the free-fermion \emph{superextension}, the spectator R supertrace is, up to its fixed phase,
+\begin{equation}
+ \mathcal I_{\rm RR,super}^{(r)}
+ =Z_2(\tau,z)\,i^{-r}\prod_{j=1}^r\frac{\tht_1(\tau,u_j)}{\eta(\tau)}.
+ \label{rrzero}
+\end{equation}
+It vanishes at $\boldsymbol u=0$ because the neutral spectator Ramond zero modes are unsaturated. This is not a contradiction with \eqref{newvector}: the latter keeps parity-resolved module traces before taking their difference. A refined trace, a helicity insertion soaking up the zero modes, or a different spin sector must be specified to obtain a nonzero scalar. This choice is particularly important in MSW comparisons.
+
+The index in $z$ remains two if the spectator is neutral under the original left charge. Its independent flavor anomaly has index matrix $\frac12\mathbf1_r$. If instead every spectator couples to the same $z$, the total Jacobi index becomes $2+r/2$. This is a simple anomaly check that rules out many formal character substitutions.
+
+\section{Bulk CS data and what a slab does}
+\label{bulk}
+The candidate bulk for \eqref{productboundary} has a chosen orientation with chiral central charge $c_-=r$ and gauge action
+\begin{equation}
+ S_{\rm CS}[A]=\frac1{4\pi}\int_M
+ \operatorname{tr}\left(A\wedge dA+\frac23A\wedge A\wedge A\right),
+ \qquad G=\mathrm{Spin}(2r),
+ \label{csaction}
+\end{equation}
+where the invariant form is normalized at level one. The induced orientation on the boundary fixes whether the edge chirality is left or right; the anomaly-canceling bulk variation has the opposite sign to the boundary variation. The framing anomaly and gravitational counterterm must be retained. Merely writing $SO(8)$ without a global-form choice can change which Wilson lines exist.
+
+For $r=4,8$, order the modules as $(O,V,S,C)$. The modular matrices are
+\begin{equation}
+ S=\frac12\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},
+ \quad T_r=e^{-2\pi i r/24}\operatorname{diag}
+ (1,-1,e^{2\pi i r/8},e^{2\pi i r/8}).
+ \label{modular}
+\end{equation}
+Hence $\dim\mathcal H_{\rm CS}(T^2)=4$. For $D_4$ all three nontrivial topological spins are $-1$ (the three-fermion theory); for $D_8$ they are $(-1,+1,+1)$. The equal $S$ matrices do not make these the same framed CS theory. Their gravitational responses also differ by four units.
+
+The boundary index is naturally
+\begin{equation}
+ |\mathcal I\rangle=\sum_a\mathcal I_a|a\rangle
+ \in\mathcal H_{\rm CS}(T^2),\qquad
+ Z_{\rm slab}=\langle B_{\rm far}|\mathcal I\rangle.
+ \label{slab}
+\end{equation}
+In a fixed basis convention its components transform by the character matrices; the bulk basis transforms dually. Under $S$, equation \eqref{newvector} has the common Jacobi multiplier
+\[
+ \exp\left[\frac{2\pi i}{\tau}
+ \left(2z^2+\tfrac12\sum_j u_j^2\right)\right]
+\]
+in addition to the matrix in \eqref{modular}. This is an explicit test of both flavor anomaly and bulk sector matching.
+
+Boundary conditions on the CS field make some gauge transformations physical at the boundary; quantization gives the WZW currents and their modules. Wilson lines select sectors. A far boundary or interface pairs the sectors to give a number. A scalar contraction is additional data, not something inferable from $c_L-c_R$ alone. Pure CS has no propagating local bulk bosons or fermions: its anomaly and Hilbert space, rather than a literal bulk particle count, match the chiral boundary degrees of freedom.
+
+\subsection{Extensions, condensation and invertible versus noninvertible bulk}
+If one extends $D_{4,1}$ by $V$, one makes the fermion a local odd field and obtains the spin free-fermion theory. The corresponding minimal spin anomaly theory is invertible, with chiral central charge four; it is not the same object as the unextended bosonic four-line CS theory. This is the distinction behind the self-dual scope of BLTZ/HM.
+
+There is no nontrivial bosonic spin-one line in the $D_4$ three-fermion category, so it has no ordinary bosonic Lagrangian subgroup giving a completely trivial gapped boundary. One cannot place an arbitrary ``empty gapped boundary'' at the other end of the slab. Spin structure or another boundary theory must be accounted for. In $D_8$, a spinor has spin one and its extension produces $E_8$; the nontrivial anyon sectors disappear but the invertible $c_-=8$ gravitational response remains. These are operations on a specified bulk and boundary, not just deletions of characters.
+
+An anomaly with only a one-dimensional anomaly line is already a relative theory in the broad sense. A noninvertible CS theory instead assigns a higher-dimensional state space such as \eqref{slab}. Nonzero $c_L-c_R$ alone establishes the first kind of gravitational anomaly, not the second. Conversely an index vector can arise from sector bookkeeping, so one should check its modular matrices, line labels and gluing before asserting a particular CS completion.
+
+\section{A direct mechanism: eight free fermions disappear at fixed central charge}
+\label{eightmechanism}
+There is a particularly close realization of the proposed idea. Kawabata--Nishioka--Okuda--Yahagi give a CS slab construction with two fermionic boundary choices for the same bulk $\mathrm{Spin}(16)_1\times\mathrm{Spin}(8)_1$ \cite{knoy}. In their section 5.3, equations (5.32)--(5.35), one choice gives $E_{8,1}$ times eight free Majorana--Weyl fermions; another gives the $c=12$ supermoonshine theory, equivalently the spinor extension $D_{12}^{+}$. This is a concrete way to remove weight-$1/2$ local fields while retaining their central-charge contribution in a reorganized chiral theory.
+
+Here is the construction in a form adapted to our question. Abelian CS with
+\begin{equation}
+ K=C_{D_8}\oplus C_{D_4},\quad
+ S=\frac1{4\pi}\int K_{IJ}a^I\wedge da^J,
+ \quad \det K=16,\quad \operatorname{signature}K=12
+ \label{bulkK}
+\end{equation}
+is a lattice realization of the level-one bulk. Label its discriminant group by $(s_8,c_8;s_4,c_4)\in(\Z_2)^4$, where $10,01$ label spinors and $11$ labels the vector in each factor. The two odd Lagrangian subgroups in the cited construction are
+\begin{equation}
+ L_A=\langle(1,0;0,0),(0,0;1,0)\rangle,
+ \qquad L_B=\langle(1,0;1,0),(0,1;0,1)\rangle.
+ \label{lagrangians}
+\end{equation}
+Each has four elements, the square root of the number of bulk sectors. They are mutually local with respect to the bilinear pairing, but include half-integer-spin fields, so their extension requires spin boundary data. The remaining invertible gravitational anomaly is understood in this chiral slab formulation; this is not a claim of a fully trivial bosonic gapped edge.
+
+Write $O_{2r},V_{2r},S_{2r},C_{2r}$ for the unrefined even-algebra characters. Boundary pairing gives
+\begin{align}
+ Z_{A,\rm NS}&=(O_{16}+S_{16})(O_8+S_8)
+ =\frac{E_4}{\eta^8}\frac{\tht_3^4}{\eta^4},\label{slabA}\\
+ Z_{B,\rm NS}&=O_{16}O_8+S_{16}S_8+C_{16}C_8+V_{16}V_8
+ =O_{24}+S_{24}.\label{slabB}
+\end{align}
+The free-fermion equality in \eqref{slabA} uses $D_4$ triality. Restriction of $D_{12}$ representations to $D_8\oplus D_4$ verifies \eqref{slabB}: even NS tensors give $O_{24}=O_{16}O_8+V_{16}V_8$, while matching spinor chiralities give $S_{24}=S_{16}S_8+C_{16}C_8$. Independent flavor variables require a consistent triality map; the displayed equalities are unrefined.
+
+Their expansions demonstrate what has changed:
+\begin{align}
+ Z_{A,\rm NS}&=q^{-1/2}+8+276q^{1/2}+2048q+11202q^{3/2}+\cdots,\\
+ Z_{B,\rm NS}&=q^{-1/2}\phantom{{}+8}+276q^{1/2}+2048q+11202q^{3/2}+\cdots.
+ \label{eightcounts}
+\end{align}
+Both have $c=12$. The constant term is the weight-$1/2$ multiplicity, so it counts eight free fermions in $A$ and none in $B$. The 276 weight-one currents have different algebraic organizations: $248+28$ for $E_8\oplus D_4$, versus $\dim D_{12}=276$. At weight $3/2$, the 2048-dimensional spinor sector supplies odd fields in the second theory. Thus the operation changes the extension and admissible local operators; it does not simply reduce $c$ by four.
+
+The same distinction is visible in the Ramond supertraces. In the parity convention of BLTZ equations (5.29)--(5.30), the free eight-fermion factor gives zero, while
+\begin{equation}
+ Z_{D_{12}^{+},\widetilde R}=V_{24}-C_{24}=24.
+ \label{ramond24}
+\end{equation}
+Stacking the Arf theory can reverse the odd-spin-structure sign. A physical calculation must fix that convention. This example shows why even a common central charge and similar NS characters do not determine the elliptic genus.
+
+\subsection{How this can be used with $\Sym^2(K3)$}
+Two levels of construction should be separated. The fully controlled tensor products
+\begin{equation}
+ \mathcal T_X\otimes(E_8\otimes F^8),\qquad
+ \mathcal T_X\otimes D_{12}^{+}
+ \label{bigproducts}
+\end{equation}
+have $(c_L,c_R)=(24,12)$ and full right $(0,4)$ supersymmetry. Their all-spectator Ramond supertraces are respectively $0$ and $24Z_2$ with the convention in \eqref{ramond24}. Before selecting either subgroup in \eqref{lagrangians}, their common rational parent is a sixteen-component relative boundary vector $Z_2\chi_a^{D_8}\chi_b^{D_4}$. Thus this supplies an explicit test of a restriction on a 3d CS boundary and its effect on a protected trace.
+
+The more economical operation that your proposal suggests is different: use the original eight \emph{tangent} left fermions as the $D_4$ factor, add $E_8$, and replace the chiral extension by $D_{12}^{+}$. The local ledger would then be
+\begin{equation}
+ (8\ {
+m bosons})+(D_4\ {
+m fermions})+(E_8)
+ \quad\longrightarrow\quad (8\ {
+m bosons})+(D_{12}^{+}),
+ \qquad (c_L,c_R)=(20,12)
+ \label{economical}
+\end{equation}
+on both sides. This is a promising \emph{conditional} route, not yet a construction on the curved target. The obstacle is no longer a central-charge mismatch. It is whether the tangent-coupled and orbifold-projected system admits the required extension fiberwise and globally.
+
+At the free covering torus of the Kummer presentation, one can first formulate the chiral operation explicitly. To descend to $\Sym^2(T^4/\Z_2)$, the action of $H=(\Z_2)^2\rtimes S_2$ must lift to the chosen chiral extension, preserve its gluing subgroup, and have canceled discrete anomalies. Its action on vector and spinor modules, including any spin-lift phases, is essential. The boundary computation would then have the schematic, but well-defined once those data are supplied, form
+\begin{equation}
+ \mathcal I_{\rm new}=\frac1{|H|}\sum_{\substack{g,h\in H\\gh=hg}}
+ Z^{\rm bos}_{g,h}\,Z^{\rm right\ index}_{g,h}\,
+ Z^{\rm new\ chiral}_{g,h}.
+ \label{neworbifold}
+\end{equation}
+It is the twisted/twined functions in this expression, not just unrefined characters, that must be computed. Whether the resulting orbifold admits the desired smooth hyperk\"ahler deformation and right supersymmetry is another check. On a smooth target the analogous issue is coupling the chiral algebra bundle to the tangent connection with consistent anomaly inflow. The scalar coefficients $A_\alpha$ from \eqref{so8} do not contain this information.
+
+This gives a concrete route for further work: the known CS boundary change establishes the chiral mechanism; the equivariant lift and sigma-model coupling are the remaining ingredients needed to turn it into the specific tangent-sector mechanism.
+
+\section{Actual deletion: a target anomaly and a calculable formal index}
+\label{deletion}
+Take the rank-$r$ left bundle $E$ of \eqref{ledger} and assume $c_1(E)=c_1(TX)=0$. Fix the convention in which a complex left Weyl fermion contributes $[\widehat A\ch(E)]_4$. The anomaly polynomial from the unpaired fermions is
+\begin{equation}
+ I_4=\ch_2(E)-\ch_2(TX)-\frac{r-4}{24}p_1(T\Sigma).
+ \label{anomaly}
+\end{equation}
+Here the first two terms are pulled back along the sigma-model map; they are distinct from worldsheet gravity. This normalization makes the gravitational coefficient $-(c_L-c_R)/24$. Opposite chirality conventions reverse the whole polynomial.
+
+For $E=TX$ the anomalies cancel. For $E=TX\oplus\mathcal O^4$, the target anomaly still cancels and $I_4=-p_1(T\Sigma)/6$, plus spectator flavor terms if background fields are turned on. For deletion, $E=0$, one instead finds
+\begin{equation}
+ I_4^{\rm del}=c_2(TX)+\frac16p_1(T\Sigma).
+ \label{delanomaly}
+\end{equation}
+This is why a gravitational CS term alone cannot justify dropping the eight tangent left fermions. The sigma-model anomaly and the need for appropriate target data in chiral sigma models are explained in \cite{witten02,tachiyam}.
+
+\subsection{The obstruction is nonzero on $K3^{[2]}$}
+From the genus already computed, $\int_Xc_4=324$. An irreducible hyperk\"ahler fourfold has $\chi(\mathcal O_X)=3$; equivalently this is the coefficient of $y^{-2}$ in \eqref{qzero}. The Todd formula gives
+\begin{equation}
+ 3=\frac1{720}\int_X(3c_2^2-c_4),\qquad
+ \int_Xc_2^2=828.
+ \label{chernnumbers}
+\end{equation}
+Thus $c_2\ne0$. The real tangent bundle has
+\begin{equation}
+ \lambda(TX)=\tfrac12p_1(TX)=-c_2(TX)\ne0.
+ \label{lambda}
+\end{equation}
+There is no ordinary differential string trivialization of this class. A globally defined source-free $B$-field curvature cannot solve the corresponding cohomologically nontrivial Bianchi identity on this compact target. Extra bundles, defects/sources, or a suitably map-dependent inflow system are required.
+
+At the level of fermionic determinants there is a precise relative formulation: the chiral determinant is a section of an anomaly line over maps and connections, and a three-dimensional Dai--Freed theory supplies its inverse line \cite{wittenyon}. Locally the bulk action transgresses \eqref{delanomaly}; globally its eta-invariant formulation carries the additional integral information. The bulk depends on the pullback of the target connection, not only on the metric. Promoting that background connection to a new dynamical $\mathrm{Spin}(8)$ CS field is a further change of theory and requires boundary couplings and anomaly matching. The determinant construction alone does not perform that promotion or prove an IR SCFT.
+
+\subsection{A quantitative deletion diagnostic}
+One can nevertheless calculate the characteristic-class series obtained by removing the left exterior-power factors in \eqref{bundle}. With the bosonic vacuum energy included, define
+\begin{equation}
+ Z_{\rm del}^{\rm formal}(\tau)=q^{-1/3}
+ \int_X\widehat A(TX)\ch\!\left[igotimes_{n\geq1}S_{q^n}(TX\otimes\C)\right].
+ \label{formalindex}
+\end{equation}
+The real bundle is used inside the complexification. This is a formal geometric index; it is not asserted to be a scalar genus of an anomaly-free standalone CFT. Let $x_i$ be formal real Pontryagin roots. Expanding the normalized characteristic series through degree eight gives
+\begin{equation}
+ \eta^8 Z_{\rm del}^{\rm formal}=
+ \int_X\left[\exp\left(-\frac{E_2}{24}p_1+
+ \frac{E_4}{2880}(p_1^2-2p_2)+\cdots\right)\right]_8.
+ \label{wittenseries}
+\end{equation}
+The omitted terms have degree greater than eight. Since
+$\int p_1^2=4\int c_2^2=3312$ and $\int p_2=\int(c_2^2+2c_4)=1476$, this evaluates to
+\begin{equation}
+ \boxed{Z_{\rm del}^{\rm formal}
+ =\frac{23E_2^2+E_4}{8\eta^8}
+ =q^{-1/3}\left(3-84q+780q^2+\cdots\right).}
+ \label{deletedanswer}
+\end{equation}
+The $q^0$ coefficient before vacuum shift is the Dirac index $\widehat A(X)=3$. At the next order the inserted bundle is $TX\otimes\C$, whose index is $-84$, agreeing with the formula. This explicitly computes what deletion does to the oscillator index; it is not obtained by dividing the integrated compact genus by one universal fermion character.
+
+The $E_2^2$ term detects the nontrivial target anomaly. Because
+\[
+ E_2\!\left(\frac{a\tau+b}{c\tau+d}\right)
+ =(c\tau+d)^2E_2(\tau)+\frac{6c(c\tau+d)}{\pi i},
+\]
+\eqref{deletedanswer} has an additive quasimodular transformation, not merely a gravitational phase. Replacing $E_2$ by $\widehat E_2=E_2-3/(\pi\operatorname{Im}\tau)$ gives a mathematical nonholomorphic completion, but does not by itself construct the required bulk or prove boundary supersymmetry. It must not be advertised as the sought physical elliptic genus without specifying that completion's meaning.
+
+\section{What would identify the intended MSW bulk}
+The constructions above establish that a $(0,4)$ relative boundary based on $\Sym^2(K3)$ is possible. They do not determine the unique theory suggested by the missing note. To identify it, one must specify the following concrete data:
+\begin{enumerate}
+\item The boundary spectrum, including center-of-mass modes, chiral lattice bosons and the real versus complex fermion counts. For example adding eight left fermions produces $(16,12)$, not the $(36,18)$ of the degree-one example in section 6.
+\item The anomaly polynomial, including target-bundle, flavor, R-symmetry and gravitational terms. Background inflow and dynamical CS are different uses of that polynomial.
+\item The charge lattice or modular tensor category: for abelian CS a lattice matrix $K$ fixes the discriminant group $K^{-1}\Z^n/\Z^n$, its pairing, spins and $|\det K|$ torus sectors. $D_4$ and $D_8$ root lattices both have determinant four but different quadratic refinements. Field counts alone cannot choose between them or a different lattice.
+\item The gluing/extension and the precise protected trace, including all fermion zero-mode insertions. A parity-resolved vector, a free-fermion R supertrace and an MSW modified trace are different observables.
+\end{enumerate}
+Even matching $(36,18)$ would not be enough. As a bookkeeping example, the exact $(16,12)$ product plus a noncompact $(0,4)$ center-of-mass hypermultiplet adds $(4,6)$, and sixteen extra chiral bosons add $(16,0)$, yielding $(36,18)$. Many inequivalent lattice theories and couplings realize these counts. Their charge-resolved indices need not coincide with \eqref{babak}. Thus an anomaly and spectrum match is a necessary filter, not a reconstruction theorem.
+
+The boundary change in section \ref{eightmechanism} gives the explicit eight-fermion mechanism. Independently, \eqref{newvector} is an explicit relative boundary with eight additional left fermions in its spin parent and a definite CS modular representation. If the intended operation is instead removal of the tangent fermions, \eqref{delanomaly} and \eqref{deletedanswer} are the first tests any proposed 3d completion must pass. They locate precisely the extra inflow data that a restriction of a higher-dimensional theory would have to provide.

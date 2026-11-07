@@ -1,0 +1,1099 @@
+{
+  "meta": {
+    "format": "8bit_wedding_map",
+    "version": "1.2.0-test",
+    "generated_at": "2026-08-29T12:32:42.920561+00:00",
+    "cell_size": {
+      "width": 16,
+      "height": 32
+    },
+    "map_dimension_multiple": 32,
+    "anchor": "bottom_left_cell",
+    "catalog": "materials_catalog.json",
+    "automatic_background": {
+      "enabled": true,
+      "layer": "environment_background",
+      "collision": false,
+      "allows_overlap": true,
+      "parallax": false,
+      "seed": 325123652,
+      "sky_color": "#5C94FC",
+      "elements": [
+        {
+          "kind": "hill",
+          "x": -48,
+          "baseline_y": 288,
+          "width": 224,
+          "height": 112,
+          "variant": 2
+        },
+        {
+          "kind": "hill",
+          "x": 336,
+          "baseline_y": 288,
+          "width": 256,
+          "height": 96,
+          "variant": 2
+        },
+        {
+          "kind": "tree",
+          "x": -16,
+          "baseline_y": 288,
+          "width": 80,
+          "height": 64,
+          "variant": 2
+        },
+        {
+          "kind": "tree",
+          "x": 176,
+          "baseline_y": 288,
+          "width": 96,
+          "height": 72,
+          "variant": 0
+        },
+        {
+          "kind": "tree",
+          "x": 416,
+          "baseline_y": 288,
+          "width": 96,
+          "height": 56,
+          "variant": 0
+        }
+      ]
+    }
+  },
+  "map": {
+    "width": 640,
+    "height": 320,
+    "columns": 40,
+    "rows": 10
+  },
+  "placements": [
+    {
+      "material_id": "004",
+      "column": 22,
+      "row": 2,
+      "layer": "foreground",
+      "key": "cloud",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 352,
+        "y_bottom": 96
+      },
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "footprint": {
+        "columns": 6,
+        "rows": 2
+      },
+      "representative_frame": "cloud",
+      "frames": [
+        {
+          "name": "cloud",
+          "file": "scenes/frames/cloud.png",
+          "width": 96,
+          "height": 48,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "009",
+      "column": 23,
+      "row": 6,
+      "layer": "foreground",
+      "key": "coin",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 368,
+        "y_bottom": 224
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "coin_0",
+      "frames": [
+        {
+          "name": "coin_0",
+          "file": "scenes/frames/coin_0.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_1",
+          "file": "scenes/frames/coin_1.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_2",
+          "file": "scenes/frames/coin_2.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "coin_3",
+          "file": "scenes/frames/coin_3.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 90,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "coin_spin",
+          "frames": [
+            "coin_0",
+            "coin_1",
+            "coin_2",
+            "coin_3"
+          ],
+          "loop": true
+        }
+      ]
+    },
+    {
+      "material_id": "006",
+      "column": 2,
+      "row": 8,
+      "layer": "foreground",
+      "key": "castle_classic",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 32,
+        "y_bottom": 288
+      },
+      "size": {
+        "width": 160,
+        "height": 160
+      },
+      "footprint": {
+        "columns": 10,
+        "rows": 5
+      },
+      "representative_frame": "castle_classic",
+      "frames": [
+        {
+          "name": "castle_classic",
+          "file": "scenes/frames/castle_classic.png",
+          "width": 160,
+          "height": 160,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "005",
+      "column": 14,
+      "row": 8,
+      "layer": "foreground",
+      "key": "flag",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 224,
+        "y_bottom": 288
+      },
+      "size": {
+        "width": 64,
+        "height": 165
+      },
+      "footprint": {
+        "columns": 4,
+        "rows": 6
+      },
+      "representative_frame": "flag",
+      "frames": [
+        {
+          "name": "flag",
+          "file": "scenes/frames/flag.png",
+          "width": 64,
+          "height": 165,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "019",
+      "column": 20,
+      "row": 8,
+      "layer": "foreground",
+      "key": "goomba",
+      "pack": "enemies",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 320,
+        "y_bottom": 288
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "goomba_walk_a",
+      "frames": [
+        {
+          "name": "goomba_walk_a",
+          "file": "enemies/frames/goomba_walk_a.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 140,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        {
+          "name": "goomba_walk_b",
+          "file": "enemies/frames/goomba_walk_b.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 140,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": [
+        {
+          "name": "goomba_walk",
+          "frames": [
+            "goomba_walk_a",
+            "goomba_walk_b"
+          ],
+          "loop": true
+        }
+      ]
+    },
+    {
+      "material_id": "003",
+      "column": 30,
+      "row": 8,
+      "layer": "foreground",
+      "key": "pipe_classic",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 480,
+        "y_bottom": 288
+      },
+      "size": {
+        "width": 64,
+        "height": 128
+      },
+      "footprint": {
+        "columns": 4,
+        "rows": 4
+      },
+      "representative_frame": "pipe_classic",
+      "frames": [
+        {
+          "name": "pipe_classic",
+          "file": "scenes/frames/pipe_classic.png",
+          "width": 64,
+          "height": 128,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 0,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 0,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 2,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 32,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 4,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 64,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 6,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 96,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 8,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 128,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 10,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 160,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 12,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 192,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 14,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 224,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 16,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 256,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 18,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 288,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 20,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 320,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 22,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 352,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 24,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 384,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 26,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 416,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 28,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 448,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 30,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 480,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 32,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 512,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 34,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 544,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 36,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 576,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    },
+    {
+      "material_id": "001",
+      "column": 38,
+      "row": 9,
+      "layer": "foreground",
+      "key": "brick",
+      "pack": "scenes",
+      "anchor": "bottom_left_cell",
+      "allows_overlap": false,
+      "pixel_position": {
+        "x": 608,
+        "y_bottom": 320
+      },
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "footprint": {
+        "columns": 2,
+        "rows": 1
+      },
+      "representative_frame": "brick",
+      "frames": [
+        {
+          "name": "brick",
+          "file": "scenes/frames/brick.png",
+          "width": 32,
+          "height": 32,
+          "duration_ms": 0,
+          "pivot": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      ],
+      "animations": []
+    }
+  ]
+}

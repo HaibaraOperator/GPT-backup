@@ -1,0 +1,155 @@
+V. ONE-LOOP SURFACE INTEGRANDS where both factors are complete trees:
+T =A(L,j,...,i,R),
+At one loop, exact splitting expresses the surface inte- ji
+grand in terms of complete trees. A(i,i+1,...,n,1,...,j) (31)
+B = , B =1.
+ij X n1
+ij
+A. Cubic scalars TheauxiliaryverticesL,Raretheopenendsoftheinner
+tree. Its chords Lh carry Y− (j < h ≤ i), and hR carry
+h
+A one-loop surface integrand assigns propagators to Y h + (j ≤h<i). For i=j, T ii =A(L,i,R)=1, and the
+curves on a punctured disk with boundary vertices outsidepolygonhastwodistinctcopiesofi, withattach-
+1,...,n and puncture z [10, 23]. Boundary curves carry ingchannelX ii . Attwopoints,Eq.(30)hasthreeterms,
+X ij ; X ij andX ji takedifferentroutespastthepuncture. with T 11 = T 22 = B 21 = 1 and T 12 = 1/Y 1 + +1/Y 2 −;
+Acurvefromitoz carriesaradialchannelY . Underthe their mixed-parity products cancel, leaving precisely the
+i
+usualmomentumidentification,Y =(ℓ+k +···+k )2 six diagrams of Fig. 1(a).
+i 1 i−1
+for a choice of loop momentum ℓ. The surface function On the loop mesh, the local combinations c(1) are de-
+ab
+retains the curve variables before this identification. fined by the cumulative relation
+The superscripts in Y± label the two puncture-parity
+sectors. Each triangulat i ion uses one parity throughout, Y i ++Y j −−X ij =− (cid:88) c( a 1 b ). (32)
+andwesumI(1) =I+(Y+)+I−(Y−). WeretainX and j≤b≤a≤i
+n n n ii
+X , which encode tadpoles and external bubbles. At
+i+1,i The triangular set of cells is called a mountain [10]. Set-
+twopoints,summingthethreetriangulationsinFig.1(a)
+tingallitscellstozeromakeseverynumeratorinEq.(30)
+over σ =± gives
+vanish at regular kinematics. Upon the two-point spe-
+I 2 (1) = σ (cid:88) =± (cid:18) Y 1 σ 1 Y 2 σ + X 11 1 Y 1 σ + X 22 1 Y 2 σ (cid:19) . (29) c t i h i = a e li 1 z t , w a 2 t o i , o l l n e o a w X v e i 2 n r 1 - g c = e I ll ( 0 1 c ) o o f = n t d h − i e t c i h ( o 1 i n ) g T s hl g ig i / v h ( e Y te X + d Y i r i e − g = ) io ; n Y th i i + e n p + F e i a g Y k . i − 1 c ( o b fo n ) r - ,
+2 21 12 2 1
+The exact identity is dition then removes this last term. More generally, leav-
+ing only the peak unrestricted retains the full-boundary
+I(1) = (cid:88) Y i ++Y j −−X ij T B , (30) term(i,j)=(n,1), withY n ++Y 1 − =−c( n 1 1 ) andX n1 =0.
+n Y+Y− ji ij This recovers the restricted one-loop split of Ref. [10].
+1≤j≤i≤n i j
+Equation (30) itself imposes no zero condition, and the
+recursion works at generic kinematics.
+X11 X22 Tree splitting from a loop residue. Taking the residue
+z z z at Y+ = 0, with 1 ≤ r < n, opens the loop into an
+1 2 1 2 1 2 r
+Y 1 σ Y 2 σ Y 1 σ Y 2 σ (n+2)-point tree, while the mountain zero descends to
+a tree-level rectangular zero [10]. Varying r covers ev-
+1 1 1 ery tree splitting position, reproducing the three-current
+Y
+1
+σY
+2
+σ X11Y
+1
+σ X22Y
+2
+σ
+identity (5). Thus the loop identity contains the generic
+(a)
+tree identity and uses trees with up to n+2 legs.
+X31=0 three-pointpeak More details are given in Appendix C.
+two-pointpeak
+X21 c(
+3
+1
+1
+) X32
+B. Inverse KLT
+X11 c(1) X22 c(1) X33
+21 32
+c(
+1
+1
+1
+) c(
+2
+1
+2
+) c(
+3
+1
+3
+)
+For inverse KLT, define I(1) = I+ (Y+)+I− (Y−)
+Y− Y+ Y− Y+ Y− Y+ n,λ n,λ n,λ
+1 1 2 2 3 3 using the one-sector surface functions of Ref. [29]. They
+(b)
+use the tree vertices and propagators of Eq. (16), sup-
+plemented by the fixed loop-order contact interactions
+FIG. 1. (a) The three two-point triangulations in either
+of that prescription. For n ≥ 2, we find the integrand
+puncture-parity sector σ = ±; summing both sectors gives
+admits the mountain splitting
+Eq. (29). (b) A three-point mountain on the kinematic
+mesh [10]. The bold teal perimeter encloses the two-point
+s b u y b t m h o e u t n e t a a l in ar c r ( 1 o 1 1 w ), ; c i ( 2 t 1 1 s ), s c t ( 2 a 1 2 n ), d w al i o th ne pe sp ak ec c ia ( 2 1 1 l ) iz s a h t a io d n ed ha a s nd X mar = ke 0 d . I n (1 ,λ ) = (cid:88) λsi s n in [λ ( ( λ Y Y i + + + )si Y n j ( − λ − Y− X ) ij )]
+21 1≤j≤i≤n i j
+Theorangearrowmarksthefullpeakc(1). Settingeverycell
+31 ×F (L,j,...,i,R)J [i,...,n,1,...,j].
+of the full mountain to zero gives the mountain zero; leaving λ λ
+only its peak unrestricted gives the restricted split. (33)
+1
+
+The complete trees inherit the channel assignments of Π =lim δnI(1)(δ). The shifts preserve each moun-
+n δ→∞ n
+Eq. (31), with the same unit outside factor at (i,j) = tain numerator, giving
+(n,1). Theirprefactorsexposethemountainzeroandits
+integer translates, λ(Y i + +Y j − −X ij ) ∈ πZ, at regular Π n (Y+,Y−)= (cid:88) (Y i ++Y j −−X ij )T ji J ij . (35)
+kinematics. The termwise λ → 0 limit gives the cubic
+1≤j≤i≤n
+one-loop identity.
+The complete attached trees are defined by
+C. The nonlinear sigma model T(δ)
+T = lim δi−j+1 ji ,
+For even n, apply the boundary shift (25) and the ra- ji δ→∞ (Y i +)(δ)(Y j −)(δ) (36)
+dial shifts J = lim δn−i+j−1B(δ), J =1.
+ij ij n1
+δ→∞
+δ
+(Y±)(δ) →Y±+ [(−1)i∓1]. (34)
+i i 2 Here the superscript denotes the inherited shifts. Ap-
+pendix D proves that only these leading products con-
+Writing I(1)(δ) for the cubic surface integrand at all tributeandspecifiestheircompletemixedinsertionsand
+n
+these shifted arguments, the pion surface integrand is contact terms.
+CHANGES TO SECTION V
+Editorial record; not part of the proposed manuscript text.
+1. Shortened the opening to state directly that one-loop exact splitting expresses the surface integrand in terms of
+complete trees.
+2. Replaced Fig. 1(a) by the three two-point disk triangulations. In Fig. 1(b), retained the full three-point mesh
+and highlighted its two-point submountain with a bold teal perimeter, a teal peak cell and a matching external
+arrow. The full three-point peak remains orange. Both panels fit within one column without scaling down their
+label fonts.
+3. Made the figure notation consistent with the section: the puncture is z, the disk radials are Yσ with σ = ±,
+i
+and the mountain uses Y±. The variables Y+ and Y− remain distinct. No a ,b notation is introduced.
+i 1 2 i i
+4. Replaced the incomplete two-point expression by the sum of the three displayed triangulations in both parity
+sectors, Eq. (29). Its introduction is one sentence; the full two-point rearrangement remains in the existing
+Appendix B.1.
+5. Added one sentence after Eq. (31) explaining the two-point specialization of Eq. (30): the three source terms
+cancel their mixed-parity products and reproduce the six diagrams.
+6. Connected Eq. (32) directly to Fig. 1(b): after the standalone two-point specialization X = 0, imposing the
+21
+two lower cells leaves the term proportional to −c(1), and imposing the peak condition gives the zero. The
+21
+caption distinguishes this submountain from the full three-point mountain. The general peak-only split and
+generic-kinematics statement are retained.
+7. PreservedthenumberingofEqs.(30)and(32),theexistinggeneralsplittingformulas,andtheinverse-KLTand
+NLSM subsections. Removed the obsolete reference to an undefined two-point mountain equation. No citation
+keys or external sources were added.
+8. Inlined the complete figure and caption in section_v.tex; the manuscript has no dependency on separate
+mountain or caption files.
+Scope. Only Section V is revised. The source draft is unchanged. Cross-section equation references, appendix
+references,andcitationkeysrefertothefullmanuscript. Theexcerpt’snumericalcitationsfollowtheirfirstappearance
+in the supplied text; the bibliography itself is not reproduced here.
+2

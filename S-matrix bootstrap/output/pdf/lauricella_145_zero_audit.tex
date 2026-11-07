@@ -1,0 +1,2001 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,longtable,array,needspace}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Hidden zeros of scalar disk integrals}
+\fancyhead[R]{\small Exact audit and six-point example}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ap}{\alpha'}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PT}{\operatorname{PT}}
+\numberwithin{equation}{section}
+\title{Hidden Zeros of Scalar Disk Integrals\\[3pt]
+\large Six-point Lauricella representations, a 145-locus audit,\\
+five-point substitutions, and tachyon residues}
+\author{Research calculation accompanying the supplied HOSF note}
+\date{Updated 14 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test the supplied 145 cubic-zero representatives at their original
+multiplicities and, separately, retain the requested literal five-point
+substitution. The diagonal disk integral, a polarized gluon amplitude, and a
+tachyon amplitude are kept distinct. At six points, all 28 representatives
+are cubic zeros, but only four are exact zeros of the scalar disk: 23 fail at
+weight three and one already fails at weight two. One of the four exact
+zeros is proved by a regularized total derivative rather than a termwise
+Lauricella numerator zero. At seven points four cases remain unresolved
+beyond weight four. The appendix lists every supplied relation, its native
+test, and its five-point test, with exact rational witnesses for failures.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\section{Scope, conventions, and main results}
+\label{sec:scope}
+The starting documents are Chapters 9--10 of the supplied unified note
+\cite{note} and the recovered 145-entry catalogue \cite{catalogue}.
+The latter contains 28 six-point, 99 seven-point, and 18 eight-point
+representatives. It is not a list of 145 five-point zero loci. All its
+equations are nevertheless retained in a separate literal five-slot test,
+as requested.
+
+Write
+\begin{equation}
+ X_{ij}=\left(k_i+\cdots+k_{j-1}\right)^2,
+ \qquad x_{ij}=\ap X_{ij},\qquad
+ c_{ij}=X_{ij}+X_{i+1,j+1}-X_{i,j+1}-X_{i+1,j},
+ \quad\gamma_{ij}=\ap c_{ij}.
+\end{equation}
+For massless external states set adjacent and closing polygon channels to
+zero. Momentum conservation gives $c_{ij}=-2k_i\cdot k_j$ with the stated
+sign convention. Work in complexified planar kinematic space, without
+imposing dimension-specific Gram constraints. A zero means an identity on
+the generic regular part of a locus; intersections with poles need their
+own limiting prescription.
+
+Choose the overall orientation of the diagonal disk so that its cubic
+limit is positive:
+\begin{align}
+ Z_n(X;\ap)&=(\ap)^{n-3}\I_n(\ap X),\\
+ \I_n&=\int_{z_1<\cdots<z_n}
+ \frac{d^nz}{\operatorname{vol}SL(2,\mathbb R)}
+ \prod_{i<j}|z_i-z_j|^{2\ap k_i\cdot k_j}\,
+ \PT(1,\ldots,n),\\
+ Z_n&=A_n+\zeta(2)\ap^2D_{2,n}
+          +\zeta(3)\ap^3D_{3,n}+O(\ap^4),
+ \qquad
+ A_n=\sum_{T\text{ triangulation}}\prod_{e\in T}\frac1{X_e}.
+ \label{eq:expansion}
+\end{align}
+Here $\PT$ is the cyclic Parke--Taylor denominator with its orientation
+absorbed into the measure. This scalar period is a diagonal $Z(P|Q)$ with
+$P=Q=(1,\ldots,n)$, not the full bosonic gluon amplitude.
+
+\textbf{Fixed-locus implication.} For an $\ap$-independent locus $L$,
+if $Z_n|_L$ vanishes as a meromorphic identity in $\ap$ near zero, then
+\begin{equation}
+ A_n|_L=D_{2,n}|_L=D_{3,n}|_L=\cdots=0.
+ \label{eq:necessary}
+\end{equation}
+Thus the user's proposed subset relation is correct in this sense.
+It does not concern isolated zeros at a particular nonzero $\ap$, or
+loci that move with $\ap$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Cubic loci & Fail $D_2$ & First fail $D_3$ & Exact zeros & Unresolved\\
+\midrule
+6 & 28 & 1 & 23 & 4 & 0\\
+7 & 99 & 0 & 91 & 4 & 4\\
+8 & 18 & 0 & 18 & 0 & 0\\
+\midrule
+Total &145&1&132&8&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, ``144 of 145 survive'' is true of the first correction
+$D_2$, but is not true of the complete disk integral. Vanishing of an
+individual coefficient is not vanishing of the amplitude.
+
+\textbf{Alphabet caveat.} The recovered list uses pair, union, and
+set-difference equations, including $S_A+S_B=S_{A\setminus B}$.
+This is not precisely the four-alphabet list in the question:
+\begin{equation}
+ S_A+S_B=0,\quad S_A+S_B=S_{A\cup B},\quad
+ S_A+S_B=S_{A\cap B},\quad
+ S_A+S_B=S_{A\cup B}+S_{A\cap B}.
+ \label{eq:alphabet}
+\end{equation}
+The appendix audits the actual 145 supplied representatives, rather than
+claiming that they exhaust every locus generated by \eqref{eq:alphabet}.
+The independent five-point enumeration below does use
+\eqref{eq:alphabet} with cyclic consecutive subsets and their complements.
+
+\section{An explicit six-point Lauricella representation}
+\label{sec:lauricella}
+The Lauricella function needed here is
+\begin{align}
+ F_D^{(r)}(a;b_1,\ldots,b_r;c;z_1,\ldots,z_r)
+ &=\sum_{m_1,\ldots,m_r\geq0}
+ \frac{(a)_M\prod_i(b_i)_{m_i}}{(c)_M\prod_i m_i!}
+ \prod_i z_i^{m_i},\qquad M=\sum_i m_i,\\
+ B(a,c-a)F_D^{(r)}
+ &=\int_0^1dt\,t^{a-1}(1-t)^{c-a-1}
+                 \prod_i(1-z_it)^{-b_i}.
+ \label{eq:FD}
+\end{align}
+The Euler formula initially requires convergent endpoint exponents and
+then defines a meromorphic continuation. The Pochhammer symbol is
+$(b)_m=b(b+1)\cdots(b+m-1)$, with $(b)_0=1$.
+
+For the $j=4$ root of the six-point disk, put
+\begin{align}
+ \gamma_{14}&=x_{14}+x_{25}-x_{15}-x_{24},&
+ \gamma_{24}&=x_{24}+x_{35}-x_{25},\\
+ \gamma_{15}&=x_{15}+x_{26}-x_{25},&
+ \gamma_{25}&=x_{25}+x_{36}-x_{26}-x_{35},\\
+ C&=\gamma_{14}+\gamma_{24}+\gamma_{15}+\gamma_{25}
+   =x_{14}+x_{36}.
+\end{align}
+The root integration in the note gives the following explicit
+two-dimensional Euler transform of $F_D^{(3)}$:
+\begin{equation}
+\boxed{\begin{aligned}
+ \I_6={}&B(x_{14},x_{36})\int_0^1dv\int_0^1dw\,
+ v^{x_{13}-1}(1-v)^{x_{24}-1}
+ w^{x_{15}-1}(1-w)^{x_{46}-1}\\[-2pt]
+ &\times F_D^{(3)}\!\left(
+ x_{14};\gamma_{24},\gamma_{15},\gamma_{25};C;
+ v,1-w,1-(1-v)w\right).
+\end{aligned}}
+\label{eq:sixFD}
+\end{equation}
+This is the six-point analogue requested in the question. The whole disk
+is not, in this representation, a single unintegrated $F_D$: the two side
+integrations are essential.
+
+Expand the Lauricella function and use
+$[1-(1-v)w]^\ell=\sum_{q=0}^{\ell}(-1)^q
+\binom\ell q(1-v)^qw^q$. Equation \eqref{eq:sixFD} becomes
+\begin{equation}
+\boxed{\begin{aligned}
+ \I_6={}&\sum_{m,n,\ell\geq0}
+ \frac{(\gamma_{24})_m(\gamma_{15})_n(\gamma_{25})_\ell}
+ {m!n!\ell!}\,B(x_{14}+m+n+\ell,x_{36})\\
+ &\times\sum_{q=0}^{\ell}(-1)^q\binom\ell q
+ B(x_{13}+m,x_{24}+q)B(x_{15}+q,x_{46}+n).
+\end{aligned}}
+\label{eq:sixsum}
+\end{equation}
+This reproduces the note's (9.24), with all channel arguments specified.
+The finite $q$ sum belongs inside each fixed $(m,n,\ell)$ term.
+Do not reorder or specialize a divergent infinite series. Prove the
+identity in a convergence chamber, then continue the full function.
+
+An independent gauge-fixed form useful for the exact proof below follows
+from $z_1=0,z_5=1,z_6=\infty$ and
+$z_2=uvw,z_3=vw,z_4=w$:
+\begin{equation}
+\begin{aligned}
+ \I_6=\int_{[0,1]^3}&du\,dv\,dw\,
+ u^{x_{13}-1}(1-u)^{x_{24}-1}
+ v^{x_{14}-1}(1-v)^{x_{35}-1}
+ w^{x_{15}-1}(1-w)^{x_{46}-1}\\
+ &\times(1-uv)^{-\gamma_{24}}
+ (1-vw)^{-\gamma_{35}}(1-uvw)^{-\gamma_{25}},
+ \qquad\gamma_{35}=x_{35}+x_{46}-x_{36}.
+ \label{eq:cube}
+\end{aligned}
+\end{equation}
+
+\subsection{What the numerator test actually proves}
+The root coefficient exposed by \eqref{eq:sixsum} contains
+\begin{equation}
+ R_{m n\ell}=
+ \frac{(\gamma_{24})_m(\gamma_{15})_n(\gamma_{25})_\ell}
+ {\Gamma(C+m+n+\ell)}.
+ \label{eq:rootcert}
+\end{equation}
+If all four $\gamma$'s equal $-N_{ij}$ with nonnegative integers
+$N_{ij}$, the upper Pochhammers truncate and every remaining coefficient
+has $C+m+n+\ell\leq0$ an integer. Hence $R_{m n\ell}=0$.
+This is an exact sufficient certificate provided other continued factors
+are regular; a zero multiplied by a pole is not a certificate.
+For an $\ap$-independent homogeneous locus valid at every small $\ap$,
+the natural member of this integer family is $\gamma_{ij}=0$.
+
+The converse is false. All 28 supplied six-point loci have a generically
+nonzero coefficient \eqref{eq:rootcert} at this fixed root. The appendix
+gives the restricted four $\gamma$'s and a nonzero multi-index for each.
+Nevertheless four complete integrals vanish. A different root, a lower
+disk zero, or a resummed cancellation can kill the full integral.
+Thus checking only Lauricella numerators misses genuine zeros.
+
+\section{Exact low-energy audit of the native loci}
+\label{sec:audit}
+At four points,
+\begin{align}
+ Z_4(s,t)&=\ap B(\ap s,\ap t)\\
+ &=\frac{s+t}{st}\exp\left[
+ \sum_{k\geq2}\frac{(-1)^k\zeta(k)}{k}\ap^k
+ \bigl(s^k+t^k-(s+t)^k\bigr)\right]\\
+ &=\frac1s+\frac1t-\zeta(2)\ap^2(s+t)
+   +\zeta(3)\ap^3(s+t)^2+O(\ap^4).
+\end{align}
+The coefficient audit can be performed at any $n$ without attempting
+numerical integration near a singular locus. In a polygon dissection,
+mark exactly one nontriangular face $P=(p_1,\ldots,p_m)$ and leave all
+other faces triangular. If $E$ is the set of dissection diagonals, then
+\begin{equation}
+ D_{r,n}=\sum_{(E,P)}\frac{w_m^{(r)}(P)}{\prod_{e\in E}X_e},
+ \quad r=2,3,
+ \label{eq:dissection}
+\end{equation}
+where the nonzero weights are
+\begin{align}
+ w_4^{(2)}&=-(X_{p_1p_3}+X_{p_2p_4}),& w_5^{(2)}&=3,\\
+ w_4^{(3)}&=(X_{p_1p_3}+X_{p_2p_4})^2,&
+ w_5^{(3)}&=-2\sum_{i=1}^5 X_{p_i p_{i+2}},& w_6^{(3)}&=6.
+ \label{eq:weights}
+\end{align}
+Indices on a marked face are cyclic, and $X_{ij}=X_{ji}$ when referring
+to polygon chords. There is only one marked face at these weights: two
+weight-two insertions first contribute at weight four.
+
+These are the weights of the note's Sections 9.9--9.10. Their use is not
+an assumption about the zero census. Four-point beta functions fix the
+quadrilateral weights. Factorization fixes all pole residues, and the
+five-point beta-product slice fixes the constant $3$ and the cyclic
+linear weight $-2\sum X$. The six-point beta-product slice fixes the
+remaining weight-three constant $6$. Since $D_{r,n}$ has homogeneous
+degree $r+3-n$, no higher-point contact polynomial remains when that
+degree is negative. This provides an independent reconstruction of the
+functions whose restrictions are tested.
+
+For each catalogue matrix $M$, compute its rational RREF, write
+$X=Tt$ in independent variables $t$, and verify that no individual
+channel is identically zero. Then compute
+\begin{equation}
+ N_r(t)=\left[\prod_{\text{all planar }e}X_e(Tt)\right]
+            D_{r,n}(Tt),\qquad
+ N_0(t)=\left[\prod_eX_e(Tt)\right]A_n(Tt).
+ \label{eq:polynomialtest}
+\end{equation}
+All these are polynomials over $\mathbb Q$. Testing their coefficients
+is exact. Every $N_0$ is zero. A failed string coefficient is accompanied
+by a rational witness with no zero channel; these witnesses are listed
+in the appendix. Numerical smallness is never used to infer an identity.
+
+\subsection{Complete six-point census}
+\begin{longtable}{llll}
+\toprule Locus & $D_{2,6}$ & $D_{3,6}$ & Full $Z_6$ \\ \midrule\endhead
+Z6.3.2 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.3.3 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.4.1 & $0$ & $0$ & Exact zero \\
+Z6.4.2 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.4.4 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.4.5 & $0$ & $0$ & Exact zero \\
+Z6.4.6 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.4.7 & $0$ & $0$ & Exact zero \\
+Z6.4.8 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.5.1 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.5.2 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.5.3 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.1 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.2 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.3 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.4 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.5 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.6 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.7 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.8 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.9 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.10 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.11 & $\ne0$ & $0$ & Fail $\ap^2$ \\
+Z6.6.12 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.13 & $0$ & $0$ & Exact zero \\
+Z6.6.14 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.15 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+Z6.6.16 & $0$ & $\ne0$ & Fail $\ap^3$ \\
+\bottomrule
+\end{longtable}
+
+\subsection{The unique weight-two obstruction: Z6.6.11}
+The six equations are
+\begin{equation}
+\begin{gathered}
+ X_{36}+X_{46}=0,\quad X_{35}+X_{36}=0,\quad X_{15}+X_{26}=0,\\
+ X_{14}+X_{24}=0,\quad X_{13}+X_{14}=0,\quad
+ X_{24}+X_{26}-X_{46}=0.
+\end{gathered}
+\end{equation}
+Put $u=X_{25},v=X_{26},w=X_{46}$. In lexicographic channel order,
+\begin{equation}
+ (X_{13},X_{14},X_{15},X_{24},X_{25},X_{26},X_{35},X_{36},X_{46})
+ =(w-v,v-w,-v,w-v,u,v,w,-w,w).
+\end{equation}
+Direct restriction of \eqref{eq:dissection} gives
+\begin{equation}
+ \boxed{A_6|_L=0,\qquad
+ D_{2,6}|_L=\frac{12(v-2w)}{w(v-w)},\qquad D_{3,6}|_L=0.}
+ \label{eq:exception}
+\end{equation}
+For example $u=v=3,w=1$ gives $D_{2,6}=6$ with no massless channel
+pole. The cubic cancellation therefore does not extend to $Z_6$.
+On this locus the four root couplings divided by $\ap$ are
+\begin{equation}
+ (u+3v-2w,-u-v+2w,-u,u-v-2w),\qquad C/\ap=v-2w.
+\end{equation}
+There is no generic terminating root certificate. Setting $v=2w$ is an
+additional condition, not a proof for the original locus.
+
+\subsection{Why 144 is not an all-order count}
+At weight two only quadrilaterals and pentagons appear in
+\eqref{eq:dissection}; the supplied cubic cancellations happen to
+annihilate that particular deformation on 144 representatives.
+At weight three the quadrilateral weight is squared, the pentagon weight
+is kinematic, and a new hexagon contact term appears. These are
+independent restrictions and 132 further representatives fail them.
+The exact polynomial tests explain the stated census without promoting
+it to a general zero theorem for every cubic locus.
+
+The seven-point all-order certificates established by recursive beta
+splitting are Z7.6.1, Z7.6.5, Z7.6.36, Z7.6.38. Their zero-adapted
+outer polygon orders are respectively
+$(1,2,3,4,5,6,7)$, $(7,6,5,4,3,2,1)$,
+$(7,6,5,4,3,2,1)$, $(1,2,3,4,5,6,7)$; in each case split at position
+$6$. The six-vertex child has a rectangular zero at position
+$5,5,3,3$, respectively. The four genuinely unresolved cases here are
+\begin{equation}
+ \boxed{\text{Z7.6.2},\quad\text{Z7.6.3},\quad
+        \text{Z7.6.6},\quad\text{Z7.6.8}.}
+\end{equation}
+All have $D_2=D_3=D_4=0$; no full-integral verdict is assigned to them.
+The additional weight-four calculation is given in Appendix~\ref{sec:weightfour}.
+
+\section{All-order proofs of the four six-point zeros}
+\subsection{Three zeros from beta splitting}
+If the rectangular couplings across a root $j$ vanish except possibly
+$\gamma_{1j}$, the zero-adapted split reads
+\begin{equation}
+ \I_n=B(x_{1j},x_{j-1,n})
+     \I_j(1,2,\ldots,j)\,
+     \I_{n-j+2}(1,j,j+1,\ldots,n).
+ \label{eq:split}
+\end{equation}
+Channels internal to each displayed polygon are inherited; its closing
+edge is a boundary, not an extra propagator. The allowed single
+nonvanishing coupling changes the beta denominator rather than making
+a new integration. If all the rectangular couplings vanish, the sum of
+the two beta arguments is zero, proving the ordinary rectangular hidden
+zero at a generic regular point.
+
+At six points $j=5$ requires $\gamma_{25}=\gamma_{35}=0$ and gives
+\begin{equation}
+ \I_6=B(x_{15},x_{46})\I_5(1,2,3,4,5).
+\end{equation}
+Z6.4.1 obeys these two conditions and its remaining equations make the
+five-point child a zero with $x_{14}+x_{35}=0$.
+Z6.4.7 obeys the same split conditions and its child vanishes with
+$x_{13}+x_{25}=0$. Z6.4.5 has the latter structure after reversing the
+polygon order to $(6,5,4,3,2,1)$. These are meromorphic beta identities,
+not truncations of the $\ap$ expansion.
+
+\subsection{Z6.6.13: a regularized total derivative}
+\label{sec:extra}
+This fourth exact zero does not follow from the preceding elementary
+rectangular test. Parameterize its nine \emph{dimensionless} channels by
+\begin{equation}
+ (x_{13},x_{14},x_{15},x_{24},x_{25},x_{26},x_{35},x_{36},x_{46})
+ =(p+r,p,p-r,-r,-q,-p,p,q,r).
+ \label{eq:exceptionexact}
+\end{equation}
+In \eqref{eq:cube},
+$\gamma_{25}=0$, $\gamma_{24}=p+q-r$,
+$\gamma_{35}=p+r-q$. Integrating $u$ and $w$ first gives
+\begin{align}
+ \I_6={}&B(p+r,-r)B(p-r,r)\,J,\\
+ J={}&\Reg\int_0^1dv\,v^{p-1}(1-v)^{p-1}
+ {}_2F_1(p+r,p+q-r;p;v)
+ {}_2F_1(p-r,p+r-q;p;v).
+\end{align}
+Here $\Reg$ is the meromorphic Euler integral, not an ordinary convergent
+integral on this restricted locus. Euler's transformation gives
+\begin{align}
+ f(v)&={}_2F_1(-r,r-q;p;v),&
+ g(v)&={}_2F_1(r,q-r;p;v),\\
+ J&=\Reg\int_0^1dv\,v^{p-1}(1-v)^{-p-1}f(v)g(v).
+\end{align}
+Define $W=f'g-fg'$ and
+\begin{equation}
+ H(v)=v^p(1-v)^{1-p}W(v)+q\left(\frac v{1-v}\right)^pf(v)g(v).
+\end{equation}
+The two Gauss differential equations imply
+\begin{equation}
+ v(1-v)W'+(p-v)W+qv(fg)'=0,
+ \qquad
+ \boxed{H'(v)=pq\,v^{p-1}(1-v)^{-p-1}f(v)g(v).}
+ \label{eq:derivative}
+\end{equation}
+This is a direct analytic certificate, independently checked symbolically.
+
+\textbf{The exact boundary condition.}
+For generic nonresonant $p,q$ the local expansion of $H$ at $v=0$
+contains powers $v^{p+k}$. At $v=1$, the connection formula for the two
+Gauss functions gives powers
+$(1-v)^{p+k},(1-v)^{-p+k},(1-v)^{q+k},(1-v)^{-q+k}$,
+where $k$ is an integer bounded below. There is no constant term at
+either endpoint. Equivalently,
+\begin{equation}
+ \FP_{v=0}H=\FP_{v=1}H=0.
+ \label{eq:boundary}
+\end{equation}
+The finite part is the canonical analytic continuation of the Euler
+integral: subtract the nonintegrable endpoint powers, integrate the
+remainder, and restore the analytically continued elementary integrals.
+For a derivative this is exactly the difference of endpoint constant
+terms. No arbitrary boundary value is being assigned. Thus
+\begin{equation}
+ J=\frac{\FP_{1}H-\FP_{0}H}{pq}=0,
+ \qquad \boxed{\I_6|_{\mathrm{Z6.6.13}}=0.}
+\end{equation}
+Initially exclude integer/resonant exponents, $pq=0$, and coincident
+poles. The resulting identity extends meromorphically to the regular
+part of the locus. Singular intersections still require care.
+
+As a numerical check, at $(p,q,r)=(0.31,0.47,0.19)$ write
+\begin{align}
+ A_f&=\frac{\Gamma(p)\Gamma(p+q)}{\Gamma(p+r)\Gamma(p+q-r)},&
+ A_g&=\frac{\Gamma(p)\Gamma(p-q)}{\Gamma(p-r)\Gamma(p-q+r)},\\
+ B_g&=\frac{\Gamma(p)\Gamma(q-p)}{\Gamma(r)\Gamma(q-r)}.
+\end{align}
+Subtract $qA_fA_g\epsilon^{-p}+pA_fB_g\epsilon^{-q}$ from
+$H(1-\epsilon)$. The remainder is $1.34745\,10^{-2}$,
+$9.15829\,10^{-4}$, $5.38224\,10^{-5}$, $3.10628\,10^{-6}$ for
+$\epsilon=10^{-4},10^{-8},10^{-12},10^{-16}$. It tends to zero as
+predicted by \eqref{eq:boundary}. This is a check of, not a substitute for,
+the differential-equation proof. Independent weight-four restrictions
+also give $D_{4,6}=0$ on all four exact six-point loci.
+
+\section{Five points: intrinsic zeros and the retained substitution}
+\label{sec:five}
+This section is deliberately separate from the native-multiplicity
+census. Set $(a,b,c,d,e)=(X_{13},X_{24},X_{35},X_{14},X_{25})$.
+Then
+\begin{align}
+ A_5&=\frac1{ad}+\frac1{ac}+\frac1{bd}+\frac1{be}+\frac1{ce}
+     =\frac{abd+acd+ace+bce+bde}{abcde},
+ \label{eq:A5}\\
+ \I_5&=B(\ap a,\ap e)B(\ap d,\ap c)
+ {}_3F_2\!\left(\begin{matrix}
+ \ap(d+e-b),\ap a,\ap c\\
+ \ap(a+e),\ap(c+d)
+ \end{matrix};1\right).
+ \label{eq:fivehyper}
+\end{align}
+The equivalent zero-adapted series in Section 9.7 of the note is
+\begin{equation}
+ \I_5=\sum_{m\geq0}\frac{[\ap(d+e-b)]_m}{m!}
+ B(\ap a+m,\ap e)B(\ap d,\ap c+m).
+ \label{eq:fiveseries}
+\end{equation}
+Expressions such as $0\times {}_3F_2(\cdots;0,\cdots;1)$ must be
+interpreted via the combined meromorphic expression, not as an ordinary
+product of separately evaluated factors.
+
+\subsection{The five basic linear phi-cubed zeros}
+The cyclic ordering of the five channel symbols is $(a,b,c,d,e)$.
+The standard five regular codimension-two planes are:
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+Plane & First equation & Second equation\\
+\midrule
+$H_1$ & $a+e=0$ & $b-d-e=0$\\
+$H_2$ & $b+a=0$ & $c-e-a=0$\\
+$H_3$ & $c+b=0$ & $d-a-b=0$\\
+$H_4$ & $d+c=0$ & $e-b-c=0$\\
+$H_5$ & $e+d=0$ & $a-c-d=0$\\
+\bottomrule
+\end{tabular}
+\caption{Five intrinsic cubic-zero planes. Each is also an exact diagonal
+disk zero, away from coincident poles.}\label{tab:fiveplanes}
+\end{table}
+For $H_1$, the second equation sets the upper coupling in
+\eqref{eq:fiveseries} to zero. Only $m=0$ remains, and
+\begin{equation}
+ \I_5|_{b=d+e}=B(\ap a,\ap e)B(\ap d,\ap c),\qquad
+ B(\ap a,-\ap a)=\frac{\Gamma(\ap a)\Gamma(-\ap a)}{\Gamma(0)}=0.
+\end{equation}
+The other four follow by cyclic relabeling. Direct substitution in
+\eqref{eq:A5} also verifies each cubic zero.
+
+For clarity about completeness, an exact finite enumeration was performed
+using \eqref{eq:alphabet}. Allow every cyclic consecutive subset of sizes
+two and three, identify complements by momentum conservation, allow
+union/intersection when their invariant is a planar channel or zero, and
+discard identities and equations forcing a channel pole. This leaves
+15 distinct elementary rows. Enumerating their independent row spaces
+of ranks one through four and testing the cubic numerator yields precisely
+the five planes above as primitive loci. Higher-rank zeros in this search
+are contained in these planes. This is completeness only within the
+specified finite alphabet, not a classification of all algebraic or
+arbitrary linear cubic-zero varieties.
+
+\subsection{A cubic zero which fails for the disk}
+The full zero hypersurface is the numerator equation in \eqref{eq:A5},
+which is larger than the union of the five planes. To describe a generic
+part of it explicitly, define $\Delta=ac+bc+bd$. Then
+\begin{equation}
+ A_5=\frac{ad(b+c)+e\Delta}{abcde},\qquad
+ \boxed{e=-\frac{ad(b+c)}{\Delta}\quad\Longrightarrow\quad A_5=0.}
+ \label{eq:fivecubicsurface}
+\end{equation}
+Assume $abcd(b+c)\Delta\neq0$, so this parametrization has no zero
+channel or vanishing denominator. The first string correction restricted
+to this cubic-zero surface factorizes as
+\begin{equation}
+ \boxed{\left.D_{2,5}\right|_{e=-ad(b+c)/\Delta}
+ =-\frac{(a+b)(c+d)(a+b-d)(a-c-d)}{ad\Delta}.}
+ \label{eq:fiveobstruction}
+\end{equation}
+Consequently, a concrete sufficient condition for a cubic zero which is
+not a fixed string zero is \eqref{eq:fivecubicsurface}, together with
+\begin{equation}
+ (a+b)(c+d)(a+b-d)(a-c-d)\neq0.
+ \label{eq:fivenonzero}
+\end{equation}
+Indeed, on this locus
+\begin{equation}
+ Z_5=\zeta(2)\ap^2D_{2,5}+O(\ap^3),\qquad
+ \I_5=\zeta(2)D_{2,5}+O(\ap),
+\end{equation}
+so $\I_5\neq0$ for sufficiently small nonzero $\ap$. This is not a
+claim that the function cannot have isolated zeros at other finite
+$\ap$. In fact, the completeness proof in Section~5.3 shows that,
+on the regular five-point cubic-zero variety, $D_{2,5}\neq0$ is also
+necessary for failure of a fixed all-order string zero.
+The chart $\Delta\neq0$ is sufficient for the counterexamples here,
+but does not cover the entire cubic-zero variety.
+
+There is therefore no unique counterexample vector. The zero variety is
+not a vector space, and a useful continuous family of distinct directions is
+\begin{equation}
+ \begin{aligned}
+ v(t)&=\left(1,1,1,t,-\frac{2t}{t+2}\right),\\
+ A_5(v(t))&=0,\qquad
+ D_{2,5}(v(t))=-\frac{2(t-2)(t+1)}{t+2}.
+ \end{aligned}
+ \label{eq:fivefamily}
+\end{equation}
+Every fixed $t\notin\{-2,-1,0,2\}$ gives a regular cubic zero with
+a nonzero first string correction. The original example is $t=1$:
+\begin{equation}
+ (a,b,c,d,e)=(1,1,1,1,-2/3)
+ \quad\Longrightarrow\quad A_5=0.
+\end{equation}
+At five points \eqref{eq:dissection} gives, with $v=(a,b,c,d,e)$,
+\begin{equation}
+ D_{2,5}=3-\sum_{i=1}^5\frac{v_{i+2}+v_{i-2}}{v_i},
+ \qquad D_{2,5}(1,1,1,1,-2/3)=\frac43.
+\end{equation}
+Therefore
+\begin{equation}
+ \boxed{Z_5=\frac43\zeta(2)\ap^2+O(\ap^3)\neq0.}
+\end{equation}
+There is even a compact finite-$\ap$ check: at $\ap=1$,
+\begin{align}
+ \I_5&=B(1,-2/3)B(1,1)\,
+ {}_3F_2(-2/3,1,1;1/3,2;1)\\
+ &=-\frac35\bigl[\psi(-2/3)+\gamma_E\bigr]
+ =-\frac9{10}+\frac{3\pi}{10\sqrt3}+\frac9{10}\log3
+ \simeq0.632890869071564.
+\end{align}
+This supports the proposed subset statement and makes its strictness
+explicit for the full cubic zero variety.
+
+\subsection{All 145 literal substitutions, retained as requested}
+For each parent locus $L\subset\mathcal K_n$, keep \emph{all} its
+equations and evaluate the five-point function on the five slots
+\begin{equation}
+ \pi(X)=(X_{13},X_{24},X_{35},X_{14},X_{25}).
+\end{equation}
+The tested statements are $A_5\circ\pi|_L=0$ and
+$Z_5\circ\pi|_L=0$. This is a well-defined algebraic test, but not a
+soft limit, a factorization channel, or a unique map between physical
+$n$- and five-point momenta.
+
+There are exactly 19 cubic-zero substitutions, all lying on an $H_i$ and
+therefore all exact disk zeros:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Five-point plane & Parent catalogue IDs\\
+\midrule
+$H_1$ & Z6.4.7; Z7.6.3; Z7.6.4\\
+$H_2$ & Z7.6.32; Z7.6.35; Z7.6.82; Z7.6.83\\
+$H_3$ & Z7.5.12; Z7.6.13; Z7.6.17; Z7.6.57; Z7.6.81\\
+$H_4$ & Z6.4.1; Z7.5.11; Z7.6.11; Z7.6.43; Z7.6.46;\\
+      & Z7.6.76; Z7.6.77\\
+$H_5$ & None in this particular slot projection\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the other 126, $A_5\circ\pi$ is not identically zero. Consequently
+none of those 126 is a fixed all-order zero of this five-point function.
+The appendix records the five-point result beside every native result.
+Within this particular finite projected list there is no further loss
+between the 19 cubic survivors and the 19 disk survivors. That does not
+contradict the strict counterexample on the larger cubic variety above.
+
+\paragraph{Concluding remarks: native weight-two vanishing.}
+For a parent locus $L\subset\mathcal K_n$, the five-point statements in
+this section mean $A_5|_{\pi(L)}=\I_5|_{\pi(L)}=0$; they do not mean
+that $L$ itself is a five-point locus. Every one of the 19 entries in the
+table also has a vanishing native weight-two coefficient:
+\begin{equation}
+ \boxed{L\text{ in the projected table}\quad\Longrightarrow\quad
+ A_n|_L=D_{2,n}|_L=0,\qquad n=6\text{ or }7.}
+ \label{eq:projectedweighttwo}
+\end{equation}
+Thus the projected five-point zeros are accompanied by native
+$Z_n|_L=O(\ap^3)$ in this finite sample. In particular all 17 seven-point
+entries in the projected table satisfy $D_{2,7}|_L=0$.
+
+The independent native audit is stronger:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Catalogue loci & Five-point zero projections & Native $D_{2,n}=0$\\
+\midrule
+6 & 28 & 2 & 27\\
+7 & 99 & 17 & 99\\
+8 & 18 & 0 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular,
+\begin{equation}
+ \boxed{\begin{gathered}
+ D_{2,7}|_L=0\quad\text{for all 99 catalogued seven-point loci},\\
+ D_{2,8}|_L=0\quad\text{for all 18 catalogued eight-point loci}.
+ \end{gathered}}
+ \label{eq:seveneightweighttwo}
+\end{equation}
+These conclusions were independently rechecked by lower-point root-face
+recursion, with exact denominator-cleared polynomial restrictions. The
+seven-point recursion contains 42 cubic and 112 weight-two dissection
+terms; the eight-point recursion contains 132 and 450, respectively.
+
+\textbf{Scope of the implication.} The 19-entry projected table contains
+two six-point and 17 seven-point loci, but no eight-point locus: none of
+the 18 eight-point representatives has an identically vanishing $A_5$
+under this particular projection. Their $D_{2,8}=0$ is an independent
+native result, not a consequence deduced from a five-point zero.
+Accordingly, \eqref{eq:projectedweighttwo} is a verified catalogue-level
+implication, not a general theorem that $A_5|_{\pi(L)}=\I_5|_{\pi(L)}=0$
+forces $D_{2,n}|_L=0$ for an arbitrary higher-point locus.
+It is also not an all-order inheritance claim: Z7.6.4 projects onto $H_1$
+and has $D_{2,7}=0$, but its native $D_{3,7}$ is not identically zero.
+All 18 eight-point representatives likewise have
+$D_{3,8}|_L\not\equiv0$ despite their weight-two zeros.
+
+\paragraph{All regular fixed five-point common zeros.}
+Here ``string zero'' means an identity in $\ap$ with the channel values
+held fixed, not an accidental zero at one finite string scale. Under this
+definition, and with $abcde\neq0$, the five planes $H_1,\ldots,H_5$
+exhaust the common zeros:
+\begin{equation}
+ \boxed{A_5=0\ \text{and}\ \I_5\equiv0
+ \quad\Longleftrightarrow\quad
+ (a,b,c,d,e)\in\bigcup_{i=1}^5 H_i.}
+ \label{eq:fivecomplete}
+\end{equation}
+To prove necessity, an exact string zero must have $A_5=D_{2,5}=0$.
+When $\Delta\neq0$, equation~\eqref{eq:fiveobstruction} says that one
+of $a+b$, $c+d$, $a+b-d$, $a-c-d$ vanishes. Substitution into
+\eqref{eq:fivecubicsurface} gives $H_2,H_4,H_1,H_5$, respectively.
+When $\Delta=0$, the cubic numerator instead forces $b+c=0$; then
+$\Delta=b(d-a-b)=0$ forces $d=a+b$, giving $H_3$.
+Sufficiency follows from the beta-function proofs of the five planes.
+This strengthens the finite-alphabet enumeration for fixed string zeros;
+it does not classify the much larger cubic-zero variety alone, or
+string-scale-dependent zeros.
+
+The corresponding conditions on the five slots of an eight-point
+configuration are the following. Write $\widetilde H_i=\pi^{-1}(H_i)$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Plane & First condition & Second condition\\
+\midrule
+$\widetilde H_1$ & $X_{13}+X_{25}=0$ & $X_{24}-X_{14}-X_{25}=0$\\
+$\widetilde H_2$ & $X_{24}+X_{13}=0$ & $X_{35}-X_{25}-X_{13}=0$\\
+$\widetilde H_3$ & $X_{35}+X_{24}=0$ & $X_{14}-X_{13}-X_{24}=0$\\
+$\widetilde H_4$ & $X_{14}+X_{35}=0$ & $X_{25}-X_{24}-X_{35}=0$\\
+$\widetilde H_5$ & $X_{25}+X_{14}=0$ & $X_{13}-X_{35}-X_{14}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Test 1: five-point conditions alone do not kill $D_{2,8}$.}
+Set every eight-point channel outside the five displayed slots to $1$.
+The following exact rational evaluations give a counterexample on each
+plane; the five-slot ordering remains $(a,b,c,d,e)$:
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Plane & Five-slot values & $A_8$ & $D_{2,8}$\\
+\midrule
+$\widetilde H_1$ & $(-1,2,1,1,1)$ & 27 & $-48$\\
+$\widetilde H_2$ & $(1,-1,2,1,1)$ & 27 & $-48$\\
+$\widetilde H_3$ & $(1,1,-1,2,1)$ & 34 & $-38$\\
+$\widetilde H_4$ & $(1,1,1,-1,2)$ & 62 & $-82$\\
+$\widetilde H_5$ & $(2,1,1,1,-1)$ & 55 & $-92$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All channels are nonzero. The projected $A_5$ and $\I_5$ vanish, taking
+generic sufficiently small $\ap$ to avoid coincident string poles, but
+the native $D_{2,8}$ does not. Thus the bare implication
+$A_5|_{\pi(L)}=\I_5|_{\pi(L)}=0\Rightarrow D_{2,8}|_L=0$ is false.
+
+\paragraph{Test 2: intersect with the eight-point cubic-zero catalogue.}
+Let $L_r$ be any of the 18 native eight-point catalogue loci, and impose
+the full combined system
+\begin{equation}
+ L_{r,i}=L_r\cap\widetilde H_i,\qquad i=1,\ldots,5.
+ \label{eq:eightintersections}
+\end{equation}
+These are genuine subsets of the native loci, unlike the unconstrained
+lifts in Test 1. Since $A_8|_{L_r}=D_{2,8}|_{L_r}=0$ identically,
+restriction to any regular $L_{r,i}$ proves
+\begin{equation}
+ \boxed{A_5|_{\pi(L_{r,i})}=\I_5|_{\pi(L_{r,i})}=0,
+ \qquad A_8|_{L_{r,i}}=D_{2,8}|_{L_{r,i}}=0.}
+ \label{eq:combinedzeros}
+\end{equation}
+We tested all 90 combined systems by rational RREF. Exactly 79 have no
+identically zero channel; for each, an exact rational point with all 20
+channels nonzero also checks $A_5=A_8=D_{2,8}=0$ directly. The identity
+proof is the restriction of the parent zero, not numerical inference
+from these sample points. The other 11 systems force a channel pole and
+are not counted as regular zero loci.
+
+\Needspace{27\baselineskip}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Parent $L_r$ & $H_1$ & $H_2$ & $H_3$ & $H_4$ & $H_5$\\
+\midrule
+Z8.5.2 & R & R & R & R & R\\
+Z8.5.3 & R & R & R & R & R\\
+Z8.5.4 & R & R & R & R & R\\
+Z8.5.5 & R & R & R & R & R\\
+Z8.6.1 & R & R & R & R & R\\
+Z8.6.2 & R & R & R & R & R\\
+Z8.6.3 & R & $P_{14}$ & R & R & R\\
+Z8.6.4 & R & R & R & R & R\\
+Z8.6.5 & R & R & R & R & R\\
+Z8.6.6 & $P_{15,48}$ & R & R & R & R\\
+Z8.6.7 & R & R & $P_{25}$ & R & R\\
+Z8.6.8 & $P_{15,48}$ & R & R & R & R\\
+Z8.6.9 & R & R & R & R & R\\
+Z8.6.10 & R & R & R & R & R\\
+Z8.6.11 & R & R & $P_{25}$ & R & R\\
+Z8.6.12 & R & $P_{25}$ & R & $P_{25}$ & R\\
+Z8.6.13 & R & $P_{25}$ & R & $P_{25}$ & R\\
+Z8.6.14 & R & $P_{25}$ & R & $P_{25}$ & R\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here R means the regular simultaneous zeros in
+\eqref{eq:combinedzeros}; $P_{14}$ or $P_{25}$ means $X_{14}=0$ or
+$X_{25}=0$ is forced, while $P_{15,48}$ forces both $X_{15}=X_{48}=0$.
+No limiting or residue claim is made for the P entries. The 79 count is
+a count of regular parent/plane intersections, not a claim that all are
+distinct after identifying equivalent constraint systems. No all-order
+eight-point zero follows from this calculation, and the parent
+$D_{3,8}\not\equiv0$ does not settle its restriction to these smaller
+intersections. Full equations are supplied by each parent's appendix
+entry together with the two plane equations above; exact witnesses are
+in the accompanying \texttt{five\_planes\_eight\_point\_checks.json}.
+
+\section{What transfers to disk integrals and open-string amplitudes}
+\label{sec:transfer}
+\subsection{The scalar disk statement is already a Z-integral statement}
+The derivations above are statements about the actual diagonal disk
+$Z(P|P)$, not only a formal hypergeometric numerator. Equations
+\eqref{eq:sixFD}--\eqref{eq:cube} are representations of that same
+function, so an exact zero proved in one representation applies to the
+disk integral. Conversely, a nonzero $D_2$ or $D_3$ excludes an exact
+zero of the full Lauricella representation.
+
+An off-diagonal $Z(P|Q)$ has a different Parke--Taylor factor. A zero of
+one matrix entry does not make an entire disk row zero. At six points a
+minimal disk-integral basis has $(6-3)!=6$ components. To transfer a zero
+to a general color-ordered polarized amplitude, one must control the
+appropriate linear combination of these components.
+
+In a conventional basis the massless superstring and bosonic-string
+amplitudes have the schematic matrix form \cite{bosonic}
+\begin{equation}
+ A^{\rm super}_P=\sum_\rho F_P{}^\rho A^{\rm YM}_\rho,
+ \qquad A^{\rm bos}_P=\sum_\rho F_P{}^\rho B_\rho(\epsilon,k;\ap),
+ \qquad F=Z\,S_0,
+ \label{eq:matrix}
+\end{equation}
+where $S_0$ is a field-theory momentum kernel, with normalization factors
+understood consistently with \eqref{eq:expansion}. The functions $B_\rho$
+carry polarization dependence and rational bosonic corrections, including
+tachyon poles. A scalar diagonal zero alone does not establish either
+amplitude zero in \eqref{eq:matrix}.
+
+\textbf{Role of the $F^3$ correction.} In the bosonic massless gauge sector,
+the first $\ap$ correction is associated with a gauge-invariant $F^3$
+interaction. It is not the difference between the scalar diagonal disk
+and $\phi^3$: \eqref{eq:expansion} has no order-$\ap$ correction at all.
+At scalar weight two the relevant test is \eqref{eq:weights}, not a
+gluon $F^3$ numerator. This distinction is essential before extending
+the scalar results to polarized amplitudes.
+
+\subsection{The useful generalization beyond numerator zeros}
+There are at least three distinct sufficient mechanisms:
+\begin{enumerate}
+\item A terminating Lauricella series with reciprocal-Gamma zeros and
+      no compensating poles, as in \eqref{eq:rootcert}.
+\item A zero-adapted beta split whose lower disk is already a zero,
+      as in \eqref{eq:split}.
+\item A resummed total derivative with vanishing regularized boundary
+      constants, as in \eqref{eq:derivative}--\eqref{eq:boundary}.
+\end{enumerate}
+The third mechanism is why a search confined to visible Pochhammer
+zeros is not complete. An actionable extension is to seek differential
+or contiguous identities that make a restricted multivariable period
+exact, then prove its regularized boundary condition. This is a research
+strategy, not a proved all-multiplicity classification. The four open
+seven-point cases provide a sharply defined next test.
+
+\section{Bosonic tachyons: explicit shifts and a canceled residue}
+\label{sec:tachyon}
+\subsection{A fixed physical intercept convention}
+Use mostly-plus signature, so an external open bosonic tachyon has
+$k_i^2=1/\ap$ and mass squared $-1/\ap$. Retain the physical definition
+$X_{ij}=(k_i+\cdots+k_{j-1})^2$ and set
+\begin{equation}
+ \widehat x_{ij}=\ap X_{ij}-1
+ \quad\hbox{for internal channels},\qquad
+ \widehat x_{i,i+1}=\widehat x_{1n}=0.
+ \label{eq:shift}
+\end{equation}
+With coupling constants and overall normalization stripped, the ordered
+tachyon amplitude is
+\begin{equation}
+ \boxed{T_n(X;\ap)=\I_n(\widehat x).}
+ \label{eq:tachyon}
+\end{equation}
+One way to check the shift is the collision of $r$ tachyon insertions:
+their Koba--Nielsen exponent is
+$\ap K^2-r$, and the relative integration measure contributes $r-2$;
+the scale integral is $dt\,t^{\ap K^2-2}$, hence a beta argument
+$\ap K^2-1$. Also, finite differences of \eqref{eq:shift} give
+$\widehat\gamma_{ij}=-2\ap k_i\cdot k_j$ when the nonzero external
+masses are included in adjacent physical channels.
+At four points this reduces to the familiar check
+\begin{equation}
+ T_4(S,T)=B(\ap S-1,\ap T-1).
+\end{equation}
+The six-point Lauricella formula \eqref{eq:sixFD} therefore applies
+directly with every internal $x$ replaced by $\widehat x$.
+
+For an equation involving only internal channels,
+\begin{equation}
+ \sum_e r_e\widehat x_e=0
+ \quad\Longleftrightarrow\quad
+ \sum_e r_eX_e=\frac{\sum_e r_e}{\ap}.
+ \label{eq:affine}
+\end{equation}
+For example two-channel sums equal $2/\ap$, a two-minus-one relation
+equals $1/\ap$, and a two-minus-two relation remains homogeneous.
+Empty sets and singletons must instead use their actual masses; one
+cannot blindly apply this internal-channel rule to every set expression.
+Thus the scalar exact zeros have an affine tachyon counterpart, not in
+general the same unshifted massless locus.
+
+\subsection{Canceling a six-point tachyon-channel residue}
+The first tachyon pole in the $X_{13}$ channel is at $X_{13}=1/\ap$,
+or $\widehat x_{13}=0$. With a stripped three-tachyon coupling equal
+to one, factorization gives
+\begin{equation}
+ \Res_{X_{13}=1/\ap}T_6
+ =\frac1{\ap}\I_5\!\left(
+ \widehat x_{14},\widehat x_{35},\widehat x_{46},
+ \widehat x_{15},\widehat x_{36}\right).
+ \label{eq:tachyonres}
+\end{equation}
+The five entries on the right are in $(a,b,c,d,e)$ order. The internal
+momentum $k_1+k_2$ is itself on the tachyon mass shell at this pole.
+The intrinsic five-point zero $H_1$ therefore cancels this residue when
+\begin{equation}
+ \boxed{X_{14}+X_{36}=\frac2{\ap},\qquad
+ X_{15}+X_{36}-X_{35}=\frac1{\ap}.}
+ \label{eq:tachyoncancel}
+\end{equation}
+This is an exact positive example of a hidden-zero condition removing a
+tachyon contribution. It asserts that one channel residue vanishes; it
+does not assert that the entire six-point amplitude vanishes.
+
+For a concrete regular lower amplitude take $\ap=1$ and
+\begin{equation}
+ X_{14}=1.4,\quad X_{35}=1.3,\quad X_{46}=1.6,\quad
+ X_{15}=1.7,\quad X_{36}=0.6.
+\end{equation}
+The lower five arguments are $(0.4,0.3,0.6,0.7,-0.4)$. The exact
+factorization is
+\begin{equation}
+ B(0.4,-0.4)B(0.7,0.6)=0.
+\end{equation}
+The remaining six-point
+channels may be generic. At four points, by contrast,
+\begin{equation}
+ \Res_{S=1/\ap}B(\ap S-1,\ap T-1)=\frac1{\ap}
+\end{equation}
+for generic $T$. A purported zero at a simultaneous beta zero/pole
+intersection must not be used to infer that this generic residue is zero.
+
+\subsection{Why the gluon tachyon question needs more data}
+The unshifted massless diagonal $Z$ has channel poles at
+$X=-N/\ap$, $N=0,1,\ldots$, not at the tachyon location $X=1/\ap$.
+Bosonic gluon amplitudes introduce tachyon denominators through the
+rational factors $B_\rho$ in \eqref{eq:matrix}; for example the common
+convention $s_{12}=k_1\cdot k_2$ gives denominators
+$1-2\ap s_{12}=1-\ap X_{13}$ \cite{bosonic}.
+If $F$ is regular at that pole, the necessary cancellation test is
+\begin{equation}
+ \sum_\rho F_P{}^\rho\big|_{X=1/\ap},
+ \Res_{X=1/\ap}B_\rho=0.
+\end{equation}
+For a polarization-independent claim this must hold as a tensor identity
+in the external polarizations. One scalar diagonal zero does not supply
+this identity. No claim that all 145 loci cancel polarized gluon tachyon
+exchange is made here.
+
+\section{Conclusions and limits of the calculation}
+The six-point problem for this finite catalogue is fully decided: four
+exact disk zeros and 24 obstructions. The five-point substitution is
+retained independently, with 19 exact survivors and 126 failures already
+in its cubic limit. The remaining native uncertainty is confined to the
+four specified seven-point loci; eight-point entries all fail at weight
+three. The full 145-locus catalogue has therefore not been completely
+classified at all orders.
+
+All 19 five-point projection survivors also have a vanishing native
+$D_{2,n}$ (two at six points and 17 at seven points). Independently,
+all 99 seven-point and all 18 eight-point catalogue loci have $D_{2,n}=0$.
+No eight-point representative occurs in the five-point survivor table,
+so the eight-point statement must not be attributed to that projection.
+Imposing a five-point zero plane alone does not kill $D_{2,8}$, as five
+explicit counterexamples show. Imposing that plane together with a
+native eight-point catalogue locus gives 79 regular parent/plane
+intersections with simultaneous projected five-point and native
+weight-two zeros; 11 other intersections force channel poles.
+Section~\ref{sec:five} also gives the explicit cubic-zero surface
+\eqref{eq:fivecubicsurface} and the nonzero obstruction
+\eqref{eq:fiveobstruction}, showing why a five-point cubic zero need not
+be a string zero.
+
+The useful refinement of the proposed approach is to treat Lauricella
+numerator zeros as one sufficient mechanism rather than the whole
+answer. Regularized boundary identities can prove zeros invisible in a
+fixed-root termwise expansion. Tachyon amplitudes admit an explicit
+affine translation of the scalar formulas, and their residues can be
+tested with lower-point hidden zeros. Polarized open-string amplitudes
+require the full disk-basis combination, not just a diagonal period.
+
+\begin{thebibliography}{9}
+\bibitem{note} Supplied collaborators' note,
+\emph{HOSF Unified Note, Revised Overview},
+\nolinkurl{HOSF_Unified_Note_Revised_OverviewYYYYYY.pdf},
+Chapters 9--10, especially (9.20)--(9.37).
+\bibitem{catalogue} Supplied/recovered catalogue,
+\emph{n=6,7,8 union/difference zero report},
+\nolinkurl{n678_union_difference_zeros_report.pdf}, 27 pages.
+\bibitem{open} N. Arkani-Hamed, C. Figueiredo, G. N. Remmen,
+\emph{Open String Amplitudes: Singularities, Asymptotics, and New
+Representations}, \href{https://arxiv.org/abs/2412.20639}{arXiv:2412.20639}.
+\bibitem{bosonic} T. Azevedo, M. Chiodaroli, H. Johansson, O. Schlotterer,
+\emph{Heterotic and bosonic string amplitudes via field theory},
+\href{https://arxiv.org/abs/1803.05452}{arXiv:1803.05452},
+especially (2.17)--(2.19).
+\end{thebibliography}
+
+\clearpage\appendix
+\section{All 145 Catalogue Representatives}
+The equations below are transcribed from the recovered catalogue and checked independently by exact rational restriction. Stable IDs are preserved; their gaps are not missing entries. The $X$ equations are also the $S$ list under $X_{ij}=S_{\{i,\ldots,j-1\}}$. Five denotes the literal five-slot test, not a multiplicity reduction. $H_i$ refers to Table~\ref{tab:fiveplanes}.
+For each failed native test, the displayed rational witness lists all channels in lexicographic $(i,j)$ order. Its value is the first nonzero normalized coefficient $D_{r,n}$, with the factor $\zeta(r)\ap^r$ removed. The equations, zero checks, and witness arithmetic are exact. For six points, the root data are $(\gamma_{14},\gamma_{24},\gamma_{15},\gamma_{25})/\ap$; $\bm m$ exhibits a generically nonzero root certificate, not a nonzero complete summand.
+\subsection{6 Points}
+Witness channel order:
+\[(X_{13},X_{14},X_{15},X_{24},X_{25},X_{26},X_{35},X_{36},X_{46}).\]
+\Needspace{10\baselineskip}
+\paragraph{Z6.3.2.} Rank 3; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{46}=0 & X_{13}+X_{26}=0\\X_{25}-X_{26}+X_{46}=0
+\end{array}\]
+{\small Root data: $(X_{14} - X_{24} + X_{26},\allowbreak X_{24} - X_{26} + X_{35} + X_{46},\allowbreak 0,\allowbreak - X_{35} + X_{36} - X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(-5,11,-1,8,4,5,10,7,1)$; $D_{3,6}=\frac{64}{5}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.3.3.} Rank 3; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{15}+X_{46}=0\\X_{13}+X_{26}=0
+\end{array}\]
+{\small Root data: $(X_{14} + X_{25} + X_{35} + X_{46},\allowbreak - X_{25},\allowbreak - X_{25} + X_{26} - X_{46},\allowbreak X_{25} - X_{26} - X_{35} + X_{36})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(-8,6,-11,-2,10,8,2,4,11)$; $D_{3,6}=\frac{665}{88}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.1.} Rank 4; native: Exact zero; five: $H_4$.
+\[\begin{array}{ll}
+X_{14}+X_{35}=0 & X_{35}-X_{36}+X_{46}=0\\X_{25}-X_{26}+X_{46}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Root data: $(- X_{15},\allowbreak 0,\allowbreak X_{15} + X_{46},\allowbreak 0)$; $\bm m=(0, 0, 0)$.\par}
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.2.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{26}=0 & X_{14}+X_{35}=0\\X_{35}-X_{36}+X_{46}=0 & X_{24}-X_{26}+X_{36}=0
+\end{array}\]
+{\small Root data: $(X_{25} + X_{46},\allowbreak - X_{25} + X_{26} - X_{46},\allowbreak - X_{25},\allowbreak X_{25} - X_{26} + X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(2,-2,-4,1,9,4,2,3,1)$; $D_{3,6}=- \frac{15}{2}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.4.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{15}+X_{26}=0\\X_{14}+X_{36}=0 & X_{24}-X_{26}+X_{36}=0
+\end{array}\]
+{\small Root data: $(X_{25},\allowbreak - X_{25},\allowbreak - X_{25},\allowbreak X_{25})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(9,-2,8,-10,10,-8,10,2,6)$; $D_{3,6}=\frac{15}{4}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.5.} Rank 4; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{35}-X_{36}+X_{46}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Root data: $(0,\allowbreak X_{24} + X_{36},\allowbreak X_{15} + X_{26} + X_{46},\allowbreak - X_{26})$; $\bm m=(0, 0, 0)$.\par}
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.6.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{15}+X_{26}=0\\X_{14}+X_{36}=0 & X_{13}+X_{46}=0
+\end{array}\]
+{\small Root data: $(X_{25} + X_{26} + X_{35} - X_{36},\allowbreak - X_{25},\allowbreak - X_{25},\allowbreak X_{25} - X_{26} - X_{35} + X_{36})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(-9,-3,-7,-7,10,7,7,3,9)$; $D_{3,6}=\frac{1430}{147}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.7.} Rank 4; native: Exact zero; five: $H_1$.
+\[\begin{array}{ll}
+X_{13}+X_{25}=0 & X_{35}-X_{36}+X_{46}=0\\X_{25}-X_{26}+X_{46}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Root data: $(- X_{15},\allowbreak X_{24} - X_{26} + X_{36},\allowbreak X_{15} + X_{46},\allowbreak 0)$; $\bm m=(0, 0, 0)$.\par}
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z6.4.8.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{36}=0 & X_{15}+X_{26}=0\\X_{14}-X_{15}+X_{35}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Root data: $(X_{25} - X_{35} + X_{36},\allowbreak - X_{25} + X_{35} - X_{36},\allowbreak - X_{25},\allowbreak X_{25} - X_{26} - X_{35} + X_{36})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(2,-9,-1,-11,4,1,8,11,8)$; $D_{3,6}=- \frac{70}{11}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.5.1.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{14}+X_{36}=0 & X_{25}-X_{26}+X_{36}=0\\X_{24}+X_{36}-X_{46}=0 & X_{14}-X_{15}+X_{35}=0\\X_{14}+X_{26}-X_{46}=0
+\end{array}\]
+{\small Root data: $(- X_{35} + X_{36},\allowbreak X_{35} - X_{36},\allowbreak X_{35},\allowbreak - X_{35})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(1,-6,1,3,9,15,7,6,9)$; $D_{3,6}=\frac{20}{9}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.5.2.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{46}=0 & X_{15}+X_{36}=0\\X_{14}+X_{26}=0 & X_{13}+X_{35}=0\\X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Root data: $(- X_{26} + X_{35} + X_{36},\allowbreak 0,\allowbreak X_{26} - X_{35} - X_{36} + X_{46},\allowbreak - X_{26} + X_{36} - X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(-6,-3,-4,-5,1,3,6,4,5)$; $D_{3,6}=\frac{392}{45}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.5.3.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{14}+X_{36}=0 & X_{25}-X_{26}+X_{36}=0\\X_{24}-X_{25}-X_{46}=0 & X_{14}-X_{15}+X_{25}=0\\X_{13}+X_{25}-X_{35}=0
+\end{array}\]
+{\small Root data: $(- X_{26} + X_{36} - X_{46},\allowbreak X_{35} + X_{46},\allowbreak X_{26} - X_{36},\allowbreak - X_{35})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(6,-9,-14,1,-5,4,1,9,6)$; $D_{3,6}=2$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.1.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{46}=0 & X_{15}+X_{35}=0\\X_{14}+X_{36}=0 & X_{14}+X_{26}=0\\X_{14}+X_{25}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Root data: $(\frac{X_{36}}{2} + X_{46},\allowbreak - \frac{X_{36}}{2} - X_{46},\allowbreak - \frac{X_{36}}{2},\allowbreak \frac{X_{36}}{2})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(1,-1,-1/2,-1,1,1,1/2,1,1)$; $D_{3,6}=- \frac{15}{2}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.2.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{46}=0 & X_{25}+X_{46}=0\\X_{24}+X_{46}=0 & X_{15}+X_{35}=0\\X_{14}+X_{36}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Root data: $(- \frac{X_{36}}{2},\allowbreak \frac{X_{36}}{2},\allowbreak - \frac{X_{36}}{2},\allowbreak \frac{X_{36}}{2})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(4,-3,-3/2,-4,-4,-4,3/2,3,4)$; $D_{3,6}=\frac{37}{32}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.3.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{46}=0 & X_{25}+X_{36}=0\\X_{24}+X_{36}=0 & X_{15}+X_{35}=0\\X_{14}+X_{36}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Root data: $(- \frac{X_{36}}{2},\allowbreak \frac{X_{36}}{2},\allowbreak \frac{X_{36}}{2} - X_{46},\allowbreak - \frac{X_{36}}{2} + X_{46})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(2,-1,-1/2,-1,-1,-7,1/2,1,7)$; $D_{3,6}=\frac{117}{2}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.4.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{46}=0 & X_{24}+X_{35}=0\\X_{14}+X_{46}=0 & X_{24}-X_{26}+X_{36}=0\\X_{14}+X_{36}-X_{46}=0 & X_{13}-X_{15}-X_{36}=0
+\end{array}\]
+{\small Root data: $(- X_{15} + X_{25} + 2 X_{46},\allowbreak - X_{25},\allowbreak X_{15} - X_{25} - X_{46},\allowbreak X_{25})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(17,-6,5,-18,1,-6,18,12,6)$; $D_{3,6}=\frac{1}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.5.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{36}=0 & X_{24}+X_{35}=0\\X_{15}+X_{35}=0 & X_{14}-X_{15}+X_{35}=0\\X_{14}+X_{26}-X_{46}=0 & X_{13}-X_{14}-X_{36}=0
+\end{array}\]
+{\small Root data: $(X_{25},\allowbreak - X_{25},\allowbreak - X_{25} - X_{36} + X_{46},\allowbreak X_{25} + 4 X_{36} - X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(12,8,4,4,10,-6,-4,4,2)$; $D_{3,6}=-5$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.6.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{24}+X_{26}=0\\X_{14}+X_{24}=0 & X_{24}-X_{26}+X_{36}=0\\X_{14}+X_{36}-X_{46}=0 & X_{13}-X_{15}-X_{36}=0
+\end{array}\]
+{\small Root data: $(- X_{15} + X_{25} + \frac{2 X_{46}}{3},\allowbreak - X_{25},\allowbreak X_{15} - X_{25} + \frac{X_{46}}{3},\allowbreak X_{25})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(4,1,2,-1,3,1,1,2,3)$; $D_{3,6}=-6$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.7.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{35}=0 & X_{14}+X_{15}=0\\X_{13}+X_{26}=0 & X_{24}-X_{25}-X_{46}=0\\X_{14}-X_{15}+X_{25}=0 & X_{13}+X_{25}-X_{35}=0
+\end{array}\]
+{\small Root data: $(2 X_{35} - X_{46},\allowbreak X_{35} + X_{46},\allowbreak - 2 X_{35},\allowbreak X_{36})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(9,3,-3,2,-6,-9,3,2,8)$; $D_{3,6}=- \frac{4}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.8.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{36}=0 & X_{24}+X_{35}=0\\X_{24}-X_{26}+X_{36}=0 & X_{24}+X_{26}-X_{46}=0\\X_{14}+X_{36}-X_{46}=0 & X_{13}-X_{15}-X_{36}=0
+\end{array}\]
+{\small Root data: $(- X_{15} + X_{25} + \frac{X_{46}}{3},\allowbreak - X_{25},\allowbreak X_{15} - X_{25} + \frac{2 X_{46}}{3},\allowbreak X_{25})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(14/3,10/3,3,5/3,9,10/3,-5/3,5/3,5)$; $D_{3,6}=- \frac{27}{5}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.9.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{26}=0 & X_{13}+X_{26}=0\\X_{24}-X_{25}-X_{46}=0 & X_{14}-X_{15}+X_{25}=0\\X_{13}-X_{15}+X_{35}=0 & X_{13}+X_{25}-X_{35}=0
+\end{array}\]
+{\small Root data: $(- \frac{X_{35}}{2} - X_{46},\allowbreak X_{35} + X_{46},\allowbreak \frac{X_{35}}{2},\allowbreak X_{36})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(1,2,3,2,1,-1,2,8,1)$; $D_{3,6}=-8$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.10.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{26}+X_{46}=0\\X_{15}+X_{25}=0 & X_{15}+X_{24}=0\\X_{13}+X_{15}=0 & X_{14}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Root data: $(- X_{25},\allowbreak - X_{46},\allowbreak - 2 X_{25} - X_{46},\allowbreak X_{25} + X_{36} + 2 X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(4,-8,-4,4,4,-5,-5,10,5)$; $D_{3,6}=\frac{599}{40}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.11.} Rank 6; native: Fail $\ap^2$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{46}=0 & X_{35}+X_{36}=0\\X_{15}+X_{26}=0 & X_{14}+X_{24}=0\\X_{13}+X_{14}=0 & X_{24}+X_{26}-X_{46}=0
+\end{array}\]
+{\small Root data: $(X_{25} + 3 X_{26} - 2 X_{46},\allowbreak - X_{25} - X_{26} + 2 X_{46},\allowbreak - X_{25},\allowbreak X_{25} - X_{26} - 2 X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(-1,1,-8,-1,10,8,7,-7,7)$; $D_{2,6}=- \frac{72}{7}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.12.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{14}+X_{36}=0 & X_{13}+X_{46}=0\\X_{25}-X_{26}+X_{46}=0 & X_{24}-X_{25}-X_{46}=0\\X_{13}-X_{15}+X_{25}=0 & X_{13}+X_{25}-X_{35}=0
+\end{array}\]
+{\small Root data: $(- X_{35} - X_{36} - X_{46},\allowbreak X_{35} + X_{46},\allowbreak X_{35} + X_{46},\allowbreak - X_{35} + X_{36} - X_{46})$; $\bm m=(1, 0, 0)$.\par}
+{\small Witness: $(-6,-5,7,19,13,19,7,5,6)$; $D_{3,6}=\frac{288}{133}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.13.} Rank 6; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{35}=0 & X_{25}+X_{36}=0\\X_{24}+X_{46}=0 & X_{14}+X_{26}=0\\X_{14}-X_{15}-X_{46}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Root data: $(- X_{36} + 2 X_{46},\allowbreak X_{35} + X_{36} - X_{46},\allowbreak X_{36} - X_{46},\allowbreak 0)$; $\bm m=(0, 0, 0)$.\par}
+Exact certificate: the regularized total derivative in Section~\ref{sec:extra}.
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.14.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{46}=0 & X_{24}+X_{36}=0\\X_{15}+X_{35}=0 & X_{13}+X_{15}=0\\X_{14}-X_{15}+X_{35}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Root data: $(- 3 X_{35} + X_{36},\allowbreak 3 X_{35} - X_{36},\allowbreak X_{35} - X_{46},\allowbreak - 3 X_{35} + X_{36} + X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(2,-4,-2,-9,-4,-8,2,9,8)$; $D_{3,6}=\frac{5}{2}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.15.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{35}=0 & X_{25}+X_{36}=0\\X_{24}+X_{46}=0 & X_{15}+X_{36}=0\\X_{14}+X_{26}=0 & X_{13}+X_{25}=0
+\end{array}\]
+{\small Root data: $(X_{35} + X_{46},\allowbreak X_{35} + X_{36} - X_{46},\allowbreak - X_{35},\allowbreak 0)$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(2,10,-2,-5,-2,-10,10,2,5)$; $D_{3,6}=- \frac{91}{10}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z6.6.16.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{46}=0 & X_{15}+X_{35}=0\\X_{15}+X_{24}=0 & X_{14}+X_{15}=0\\X_{13}+X_{26}=0 & X_{14}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Root data: $(- X_{35},\allowbreak 4 X_{35},\allowbreak X_{35} - X_{46},\allowbreak - 3 X_{35} + X_{36} + X_{46})$; $\bm m=(0, 0, 0)$.\par}
+{\small Witness: $(6,1,-1,1,-2,-6,1,6,6)$; $D_{3,6}=-58$.}
+\subsection{7 Points}
+Witness channel order:
+\[(X_{13},X_{14},X_{15},X_{16},X_{24},X_{25},X_{26},X_{27},X_{35},X_{36},X_{37},X_{46},X_{47},X_{57}).\]
+\Needspace{10\baselineskip}
+\paragraph{Z7.4.2.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{57}=0\\X_{46}-X_{47}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0
+\end{array}\]
+{\small Witness: $(2,5,4,-8,9,5,-1,7,1,8,2,-1,7,8)$; $D_{3,7}=6$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.4.3.} Rank 4; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{57}=0 & X_{13}+X_{27}=0\\X_{46}-X_{47}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0
+\end{array}\]
+{\small Witness: $(-3,2,8,-1,5,2,2,3,5,1,10,8,9,1)$; $D_{3,7}=- \frac{48}{5}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.1.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{16}+X_{57}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0
+\end{array}\]
+{\small Witness: $(9,11,10,-10,6,7,10,11,6,-1,9,-7,3,10)$; $D_{3,7}=\frac{12}{35}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.2.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{16}+X_{57}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0
+\end{array}\]
+{\small Witness: $(6,2,4,-11,-7,2,10,9,7,-1,10,-8,3,11)$; $D_{3,7}=- \frac{9}{77}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.3.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{47}=0 & X_{13}+X_{27}=0\\X_{25}-X_{26}+X_{46}=0 & X_{25}-X_{27}+X_{47}=0\\X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-3,9,-7,-6,7,-4,-3,3,9,9,6,1,7,7)$; $D_{3,7}=\frac{2155}{441}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.4.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{36}=0 & X_{16}+X_{57}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(7,6,8,-3,2,8,10,11,6,-2,1,4,7,3)$; $D_{3,7}=\frac{23}{18}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.5.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{26}-X_{27}+X_{37}=0 & X_{25}-X_{26}+X_{46}=0\\X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(7,8,-2,-8,9,5,-1,7,2,6,8,-6,3,6)$; $D_{3,7}=\frac{25}{21}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.6.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{15}+X_{27}=0\\X_{46}-X_{47}+X_{57}=0 & X_{15}-X_{16}+X_{26}=0\\X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Witness: $(10,-15,-10,-6,2,4,4,10,5,5,10,-5,5,10)$; $D_{3,7}=- \frac{3}{50}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.7.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{15}+X_{47}=0\\X_{35}-X_{36}+X_{46}=0 & X_{35}-X_{37}+X_{47}=0\\X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(3,2,-4,1,-5,9,8,2,5,10,9,5,4,9)$; $D_{3,7}=\frac{148}{45}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.8.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{24}+X_{35}=0\\X_{16}+X_{37}=0 & X_{26}-X_{27}+X_{37}=0\\X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(10,6,1,-10,-10,2,-4,6,10,10,10,-11,5,11)$; $D_{3,7}=\frac{191}{3300}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.9.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{57}=0\\X_{14}+X_{37}=0 & X_{26}-X_{27}+X_{57}=0\\X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(1,-1,10,-1,1,9,1,2,-7,11,1,7,11,1)$; $D_{3,7}=- \frac{537}{7}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.10.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{57}=0\\X_{14}+X_{37}=0 & X_{24}-X_{25}+X_{35}=0\\X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(9,-11,10,-8,-10,-16,6,1,-6,11,11,6,10,8)$; $D_{3,7}=\frac{5243}{23760}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.11.} Rank 5; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{27}=0\\X_{14}+X_{35}=0 & X_{35}-X_{36}+X_{46}=0\\X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(4,-13,5,-10,-5,8,11,10,13,11,4,-2,9,2)$; $D_{3,7}=- \frac{171}{130}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.12.} Rank 5; native: Fail $\ap^3$; five: $H_3$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{24}+X_{35}=0\\X_{16}+X_{37}=0 & X_{26}-X_{27}+X_{37}=0\\X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(17,9,2,-1,-8,7,5,6,8,11,1,-9,4,9)$; $D_{3,7}=- \frac{5843}{3672}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.13.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{24}+X_{37}=0\\X_{16}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(16,11,5,-6,-5,3,-3,3,-5,3,5,5,4,6)$; $D_{3,7}=\frac{8083}{3600}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.5.14.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{57}=0\\X_{13}+X_{24}=0 & X_{26}-X_{27}+X_{57}=0\\X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(-4,7,8,-11,4,3,-5,6,-8,11,2,8,2,11)$; $D_{3,7}=\frac{189}{88}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.1.} Rank 6; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{46}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{35}-X_{36}+X_{46}=0\\X_{26}-X_{27}+X_{57}=0 & X_{25}-X_{26}+X_{46}=0
+\end{array}\]
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.2.} Rank 6; native: Open after $\ap^4$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{36}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{24}-X_{25}+X_{35}=0\\X_{14}-X_{15}+X_{35}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+No all-order verdict is assigned: vanishing through weight four is not an exact-zero proof.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.3.} Rank 6; native: Open after $\ap^4$; five: $H_1$.
+\[\begin{array}{ll}
+X_{13}+X_{25}=0 & X_{35}-X_{36}+X_{46}=0\\X_{35}-X_{37}+X_{47}=0 & X_{25}-X_{26}+X_{46}=0\\X_{25}-X_{27}+X_{47}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+No all-order verdict is assigned: vanishing through weight four is not an exact-zero proof.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.4.} Rank 6; native: Fail $\ap^3$; five: $H_1$.
+\[\begin{array}{ll}
+X_{16}+X_{27}=0 & X_{13}+X_{25}=0\\X_{35}-X_{36}+X_{46}=0 & X_{35}-X_{37}+X_{47}=0\\X_{25}-X_{27}+X_{47}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(1,3,4,-1,2,-1,11,1,6,8,8,2,2,8)$; $D_{3,7}=-40$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.5.} Rank 6; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{24}-X_{25}+X_{35}=0\\X_{24}-X_{26}+X_{36}=0 & X_{14}-X_{15}+X_{35}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.6.} Rank 6; native: Open after $\ap^4$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{35}-X_{36}+X_{46}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+No all-order verdict is assigned: vanishing through weight four is not an exact-zero proof.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.7.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{16}+X_{27}=0\\X_{24}-X_{25}+X_{35}=0 & X_{14}-X_{15}+X_{35}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-14,-16,-11,-9,-2,3,3,9,5,7,2,10,1,11)$; $D_{3,7}=\frac{28}{45}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.8.} Rank 6; native: Open after $\ap^4$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{57}=0 & X_{46}-X_{47}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0 & X_{24}-X_{26}+X_{36}=0\\X_{14}-X_{15}+X_{35}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+No all-order verdict is assigned: vanishing through weight four is not an exact-zero proof.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.9.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{24}+X_{37}=0\\X_{36}-X_{37}+X_{57}=0 & X_{35}-X_{36}+X_{46}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(5,2,1,8,-3,-4,11,2,-2,2,3,4,2,1)$; $D_{3,7}=\frac{24}{5}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.10.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{57}=0 & X_{14}+X_{27}=0\\X_{13}+X_{26}=0 & X_{25}+X_{37}-X_{57}=0\\X_{24}-X_{25}-X_{46}=0 & X_{13}-X_{14}-X_{37}=0
+\end{array}\]
+{\small Witness: $(1,-7,8,-3,3,-5,-1,7,10,6,8,8,9,3)$; $D_{3,7}=- \frac{1523}{630}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.11.} Rank 6; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{14}+X_{35}=0 & X_{13}+X_{27}=0\\X_{25}-X_{26}+X_{46}=0 & X_{25}-X_{27}+X_{47}=0\\X_{24}-X_{25}+X_{35}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-4,-9,8,-2,-12,-3,2,4,9,10,6,5,7,3)$; $D_{3,7}=\frac{107}{45}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.12.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{27}=0 & X_{13}+X_{26}=0\\X_{13}+X_{24}=0 & X_{26}-X_{27}+X_{37}=0\\X_{25}-X_{26}+X_{46}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(10,7,-1,1,-10,-12,-10,1,3,11,11,2,1,1)$; $D_{3,7}=- \frac{51}{10}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.13.} Rank 6; native: Fail $\ap^3$; five: $H_3$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{24}+X_{35}=0\\X_{16}+X_{27}=0 & X_{36}-X_{37}+X_{57}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(5,-5,2,-4,-10,4,3,4,10,1,10,5,10,9)$; $D_{3,7}=- \frac{13}{450}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.14.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{13}+X_{26}=0\\X_{36}-X_{37}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-7,-11,-4,11,-4,3,7,10,2,1,4,9,3,3)$; $D_{3,7}=- \frac{37}{28}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.15.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{16}+X_{27}=0\\X_{36}-X_{37}+X_{57}=0 & X_{14}-X_{16}+X_{36}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-4,-9,1,-5,-5,5,6,5,9,4,5,11,3,1)$; $D_{3,7}=\frac{153}{550}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.16.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{16}+X_{57}=0\\X_{16}+X_{27}=0 & X_{24}-X_{25}+X_{35}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-4,-9,1,-6,-5,-1,7,6,4,3,5,4,7,6)$; $D_{3,7}=\frac{3}{20}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.17.} Rank 6; native: Fail $\ap^3$; five: $H_3$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{24}+X_{37}=0\\X_{24}+X_{35}=0 & X_{36}-X_{37}+X_{57}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(15,12,2,5,-3,11,-10,7,3,-7,3,3,7,10)$; $D_{3,7}=\frac{2332}{525}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.18.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{24}+X_{37}=0\\X_{36}-X_{37}+X_{57}=0 & X_{14}-X_{16}+X_{36}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(7,-3,12,2,-10,5,-5,4,9,5,10,4,10,5)$; $D_{3,7}=- \frac{33}{350}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.19.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{16}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0 & X_{24}-X_{26}+X_{36}=0\\X_{14}-X_{16}+X_{36}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-14,-17,4,-9,-3,4,5,8,7,8,3,2,6,9)$; $D_{3,7}=\frac{26}{27}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.20.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{36}=0 & X_{15}+X_{46}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-9,10,-1,3,-2,8,10,4,10,2,3,1,2,1)$; $D_{3,7}=175$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.21.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{16}+X_{37}=0\\X_{15}+X_{46}=0 & X_{46}-X_{47}+X_{57}=0\\X_{35}-X_{37}+X_{47}=0 & X_{26}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(6,2,-4,-4,4,6,5,9,-4,10,4,4,8,4)$; $D_{3,7}=\frac{5}{12}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.22.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{27}=0 & X_{15}+X_{46}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0 & X_{25}-X_{27}+X_{47}=0
+\end{array}\]
+{\small Witness: $(10,7,9,-1,7,-1,9,1,3,-6,5,-9,2,11)$; $D_{3,7}=- \frac{380}{63}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.24.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{37}=0\\X_{15}+X_{47}=0 & X_{35}-X_{37}+X_{47}=0\\X_{26}-X_{27}+X_{37}=0 & X_{25}-X_{26}+X_{46}=0
+\end{array}\]
+{\small Witness: $(7,2,-6,-3,6,3,6,9,-3,4,3,3,6,8)$; $D_{3,7}=- \frac{1000}{567}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.25.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{16}+X_{27}=0\\X_{15}+X_{47}=0 & X_{35}-X_{36}+X_{46}=0\\X_{35}-X_{37}+X_{47}=0 & X_{25}-X_{27}+X_{47}=0
+\end{array}\]
+{\small Witness: $(4,10,-1,2,3,-3,9,-2,6,9,7,3,1,6)$; $D_{3,7}=18$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.26.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{37}=0\\X_{15}+X_{47}=0 & X_{35}-X_{37}+X_{47}=0\\X_{25}-X_{27}+X_{47}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(1,7,-1,1,4,2,10,3,-2,11,-1,2,1,4)$; $D_{3,7}=\frac{875}{6}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.27.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{24}+X_{35}=0\\X_{16}+X_{37}=0 & X_{15}+X_{47}=0\\X_{35}-X_{37}+X_{47}=0 & X_{26}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(7,1,-8,-6,2,4,-2,4,-2,7,6,2,8,2)$; $D_{3,7}=\frac{9}{2}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.28.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{35}+X_{46}=0\\X_{26}+X_{57}=0 & X_{16}+X_{37}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(1,10,-2,-3,2,4,-1,5,1,11,3,-1,10,1)$; $D_{3,7}=- \frac{4}{15}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.29.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{24}-X_{25}+X_{35}=0 & X_{24}-X_{26}+X_{36}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(5,2,1,-7,-1,3,10,6,4,11,7,-8,7,8)$; $D_{3,7}=- \frac{6}{7}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.30.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{35}+X_{46}=0\\X_{16}+X_{37}=0 & X_{24}-X_{25}+X_{35}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(10,5,-1,-11,-3,7,4,8,10,9,11,-10,5,10)$; $D_{3,7}=- \frac{1021}{3300}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.31.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{26}+X_{35}=0\\X_{25}+X_{36}=0 & X_{16}+X_{37}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(7,6,2,-7,-1,-3,-11,6,11,3,7,-9,8,9)$; $D_{3,7}=- \frac{3665}{43659}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.32.} Rank 6; native: Fail $\ap^3$; five: $H_2$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{16}+X_{37}=0\\X_{13}+X_{24}=0 & X_{26}-X_{27}+X_{37}=0\\X_{25}-X_{26}+X_{46}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(-2,10,5,-6,2,-5,1,7,-7,6,6,6,7,7)$; $D_{3,7}=\frac{283}{588}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.33.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{26}+X_{57}=0\\X_{16}+X_{37}=0 & X_{24}-X_{26}+X_{36}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(9,8,-5,-8,-6,4,-3,2,5,3,8,-3,2,3)$; $D_{3,7}=\frac{13}{54}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.34.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{25}-X_{26}+X_{36}=0 & X_{25}-X_{27}+X_{37}=0\\X_{24}+X_{36}-X_{46}=0 & X_{15}-X_{16}-X_{57}=0
+\end{array}\]
+{\small Witness: $(11,5,4,-6,-21,-5,6,1,9,11,6,-10,8,10)$; $D_{3,7}=- \frac{593}{110}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.35.} Rank 6; native: Fail $\ap^3$; five: $H_2$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{26}+X_{37}=0\\X_{13}+X_{24}=0 & X_{25}-X_{26}+X_{46}=0\\X_{24}-X_{25}+X_{35}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(7,10,2,4,-7,-9,-3,4,-2,4,3,6,2,5)$; $D_{3,7}=- \frac{344}{105}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.36.} Rank 6; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{13}-X_{14}+X_{24}=0\\X_{13}-X_{15}+X_{25}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.37.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{15}+X_{46}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{13}-X_{15}+X_{25}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-4,5,-3,-10,4,1,-6,5,7,-3,3,3,9,6)$; $D_{3,7}=\frac{31}{36}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.38.} Rank 6; native: Exact zero; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{13}+X_{26}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+Exact certificate: recursively apply the zero-adapted beta split to the indicated vanishing lower disk; see the machine-readable proof path.
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.39.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{15}+X_{27}=0\\X_{35}-X_{36}+X_{46}=0 & X_{25}-X_{26}+X_{46}=0\\X_{15}-X_{16}+X_{46}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Witness: $(3,-5,-6,2,3,-4,4,6,-1,7,3,8,1,11)$; $D_{3,7}=- \frac{57}{22}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.40.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{27}=0 & X_{15}+X_{46}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{25}-X_{27}+X_{47}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-6,5,-2,-8,1,4,4,8,11,4,6,2,4,2)$; $D_{3,7}=\frac{65}{8}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.41.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{26}+X_{57}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}-X_{57}=0\\X_{14}+X_{37}-X_{47}=0 & X_{14}+X_{26}-X_{46}=0
+\end{array}\]
+{\small Witness: $(3,14,10,5,16,2,-5,6,-9,7,-10,9,4,5)$; $D_{3,7}=- \frac{1}{15}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.42.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{57}=0 & X_{16}+X_{27}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}-X_{57}=0\\X_{14}+X_{37}-X_{47}=0 & X_{14}+X_{36}-X_{46}=0
+\end{array}\]
+{\small Witness: $(5,6,-6,-7,5,6,8,7,6,-1,2,5,8,1)$; $D_{3,7}=\frac{272}{35}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.43.} Rank 6; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{36}+X_{47}=0 & X_{16}+X_{57}=0\\X_{16}+X_{27}=0 & X_{14}+X_{35}=0\\X_{24}-X_{25}+X_{35}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+{\small Witness: $(6,3,10,-8,10,7,8,8,-3,-11,6,9,11,8)$; $D_{3,7}=- \frac{301}{132}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.44.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{24}+X_{35}=0\\X_{15}+X_{27}=0 & X_{35}-X_{36}+X_{46}=0\\X_{15}-X_{16}+X_{46}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Witness: $(1,4,-4,3,8,4,6,4,-8,-1,1,7,8,3)$; $D_{3,7}=\frac{275}{336}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.45.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{47}=0 & X_{16}+X_{57}=0\\X_{14}+X_{35}=0 & X_{26}-X_{27}+X_{57}=0\\X_{24}-X_{26}+X_{36}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+{\small Witness: $(8,1,1,-3,9,9,5,8,-1,-4,10,6,4,3)$; $D_{3,7}=- \frac{8}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.46.} Rank 6; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{35}+X_{46}=0\\X_{16}+X_{37}=0 & X_{14}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0 & X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(6,-3,4,-3,5,8,4,8,3,3,3,-3,11,3)$; $D_{3,7}=- \frac{784}{135}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.47.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{37}=0\\X_{15}+X_{47}=0 & X_{14}+X_{57}=0\\X_{24}-X_{25}+X_{35}=0 & X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(5,-3,-4,-8,-6,-12,4,2,-6,4,8,6,4,3)$; $D_{3,7}=\frac{535}{864}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.48.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{16}+X_{57}=0\\X_{16}+X_{27}=0 & X_{35}-X_{36}+X_{46}=0\\X_{24}-X_{25}+X_{35}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+{\small Witness: $(2,-6,7,-4,4,1,9,4,-3,2,5,5,3,4)$; $D_{3,7}=\frac{761}{60}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.49.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{16}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0 & X_{26}-X_{27}+X_{57}=0\\X_{24}-X_{26}+X_{36}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+{\small Witness: $(3,-6,11,-4,1,1,3,7,-6,2,2,8,6,4)$; $D_{3,7}=\frac{983}{63}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.50.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{13}+X_{26}=0\\X_{26}-X_{27}+X_{37}=0 & X_{24}-X_{26}-X_{47}=0\\X_{15}-X_{16}+X_{46}=0 & X_{14}-X_{15}-X_{47}=0
+\end{array}\]
+{\small Witness: $(10,10,3,10,-3,6,-10,-2,3,3,8,7,7,3)$; $D_{3,7}=- \frac{503}{150}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.51.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{16}+X_{47}=0\\X_{13}+X_{27}=0 & X_{24}+X_{36}-X_{46}=0\\X_{15}-X_{16}-X_{57}=0 & X_{13}-X_{15}-X_{36}=0
+\end{array}\]
+{\small Witness: $(6,10,1,-3,2,6,-4,-6,9,5,8,7,3,4)$; $D_{3,7}=\frac{629}{252}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.52.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{27}=0\\X_{15}+X_{46}=0 & X_{46}-X_{47}+X_{57}=0\\X_{25}-X_{27}+X_{47}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-4,9,-5,-9,2,-1,5,9,-5,4,9,5,10,5)$; $D_{3,7}=- \frac{143}{225}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.53.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{13}+X_{26}=0\\X_{46}-X_{47}+X_{57}=0 & X_{26}-X_{27}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(5,12,12,2,7,7,-5,5,-1,3,11,1,11,10)$; $D_{3,7}=\frac{4}{25}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.54.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{25}+X_{37}=0\\X_{25}-X_{26}+X_{36}=0 & X_{24}+X_{36}-X_{46}=0\\X_{15}-X_{16}-X_{57}=0 & X_{13}-X_{16}-X_{37}=0
+\end{array}\]
+{\small Witness: $(11,8,16,10,-15,-1,8,1,3,9,1,-6,5,6)$; $D_{3,7}=- \frac{12641}{165}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.55.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{24}+X_{37}=0\\X_{13}+X_{26}=0 & X_{26}-X_{27}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-1,-4,10,9,-3,11,1,5,-6,1,3,6,5,4)$; $D_{3,7}=- \frac{67}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.56.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{24}+X_{35}=0\\X_{15}+X_{46}=0 & X_{46}-X_{47}+X_{57}=0\\X_{36}-X_{37}+X_{57}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(9,3,-1,4,-7,3,-5,4,7,5,10,1,6,5)$; $D_{3,7}=\frac{83}{70}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.57.} Rank 6; native: Fail $\ap^3$; five: $H_3$.
+\[\begin{array}{ll}
+X_{26}+X_{57}=0 & X_{24}+X_{35}=0\\X_{46}-X_{47}+X_{57}=0 & X_{36}-X_{37}+X_{57}=0\\X_{13}-X_{14}+X_{24}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(9,2,6,7,-7,2,-2,7,7,6,8,1,3,2)$; $D_{3,7}=\frac{10}{49}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.58.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{46}=0 & X_{13}+X_{27}=0\\X_{35}-X_{36}+X_{46}=0 & X_{26}-X_{27}+X_{57}=0\\X_{25}-X_{26}+X_{46}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-3,5,-8,7,8,-9,-1,3,-3,5,7,8,8,4)$; $D_{3,7}=- \frac{19}{72}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.59.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{16}+X_{27}=0\\X_{35}-X_{36}+X_{46}=0 & X_{24}-X_{25}+X_{35}=0\\X_{15}-X_{16}+X_{46}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Witness: $(10,1,-5,-4,11,5,8,4,-6,-5,9,1,6,3)$; $D_{3,7}=\frac{19}{22}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.60.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{27}=0 & X_{14}+X_{36}=0\\X_{36}-X_{37}+X_{47}=0 & X_{35}-X_{36}-X_{57}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}-X_{57}=0
+\end{array}\]
+{\small Witness: $(4,8,2,-5,3,7,8,5,-1,-8,2,1,10,7)$; $D_{3,7}=- \frac{122}{35}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.61.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{37}=0 & X_{16}+X_{57}=0\\X_{46}-X_{47}+X_{57}=0 & X_{24}-X_{25}+X_{35}=0\\X_{24}-X_{26}+X_{36}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-7,5,2,-3,-7,-5,4,9,2,11,7,2,5,3)$; $D_{3,7}=\frac{55}{7}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.62.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{25}+X_{46}=0 & X_{16}+X_{57}=0\\X_{14}+X_{37}=0 & X_{36}-X_{37}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0 & X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(9,-11,4,-10,-1,-8,9,10,-7,1,11,8,1,10)$; $D_{3,7}=- \frac{1831}{252}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.63.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{16}+X_{57}=0\\X_{14}+X_{37}=0 & X_{36}-X_{37}+X_{57}=0\\X_{35}-X_{36}+X_{46}=0 & X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(8,-7,7,-1,-1,3,9,6,1,6,7,5,3,1)$; $D_{3,7}=- \frac{567}{20}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.64.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{37}=0 & X_{24}+X_{35}=0\\X_{15}+X_{47}=0 & X_{35}-X_{37}+X_{47}=0\\X_{15}-X_{16}+X_{46}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(12,3,-2,9,-1,6,-3,2,1,5,3,11,2,8)$; $D_{3,7}=- \frac{1621}{198}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.65.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{15}+X_{26}=0\\X_{13}+X_{27}=0 & X_{35}-X_{36}+X_{46}=0\\X_{26}-X_{27}+X_{57}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-8,-1,2,7,7,1,-2,8,20,10,10,-10,11,10)$; $D_{3,7}=\frac{3}{14}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.66.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{26}+X_{57}=0\\X_{14}+X_{37}=0 & X_{24}-X_{27}+X_{37}=0\\X_{15}-X_{16}+X_{26}=0 & X_{14}-X_{15}+X_{35}=0
+\end{array}\]
+{\small Witness: $(4,-5,-6,-11,4,9,-5,9,-1,3,5,1,4,5)$; $D_{3,7}=- \frac{4}{55}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.67.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{24}+X_{37}=0\\X_{15}+X_{47}=0 & X_{24}-X_{25}+X_{35}=0\\X_{15}-X_{16}+X_{46}=0 & X_{13}-X_{15}+X_{25}=0
+\end{array}\]
+{\small Witness: $(-6,8,-11,-9,-3,-5,8,2,-2,1,3,2,11,5)$; $D_{3,7}=\frac{16039}{2970}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.68.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{15}+X_{47}=0\\X_{13}+X_{27}=0 & X_{25}-X_{27}+X_{47}=0\\X_{24}-X_{25}+X_{35}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-1,5,-11,-4,-3,-10,11,1,-7,7,10,7,11,11)$; $D_{3,7}=\frac{73883}{5082}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.69.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{57}=0\\X_{14}+X_{35}=0 & X_{35}-X_{36}+X_{46}=0\\X_{26}-X_{27}+X_{57}=0 & X_{24}-X_{26}+X_{36}=0
+\end{array}\]
+{\small Witness: $(3,-14,5,-4,-11,10,-1,3,14,10,9,-4,3,4)$; $D_{3,7}=- \frac{179}{154}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.70.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{35}=0 & X_{24}+X_{35}=0\\X_{15}+X_{27}=0 & X_{13}+X_{26}=0\\X_{26}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(1,9,-8,-2,-1,5,-1,8,1,2,9,6,11,5)$; $D_{3,7}=- \frac{525}{8}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.71.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{15}+X_{27}=0 & X_{13}+X_{24}=0\\X_{35}-X_{36}+X_{46}=0 & X_{25}-X_{26}+X_{46}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(2,4,-2,1,-2,-2,1,2,-2,1,4,3,2,3)$; $D_{3,7}=\frac{8}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.72.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{15}+X_{27}=0\\X_{14}+X_{35}=0 & X_{35}-X_{36}+X_{46}=0\\X_{24}-X_{26}+X_{36}=0 & X_{15}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(1,-5,-3,-2,-1,1,1,3,5,2,5,-3,3,3)$; $D_{3,7}=\frac{5}{3}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.73.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{26}+X_{35}=0 & X_{25}+X_{36}=0\\X_{15}+X_{27}=0 & X_{13}+X_{24}=0\\X_{24}-X_{27}+X_{37}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-7,1,-10,-7,7,-10,-3,10,3,10,3,3,4,4)$; $D_{3,7}=\frac{397}{105}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.74.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{24}+X_{35}=0\\X_{15}+X_{27}=0 & X_{13}+X_{47}=0\\X_{35}-X_{36}+X_{46}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-3,2,-2,2,3,8,8,2,-3,1,7,4,3,8)$; $D_{3,7}=-8$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.75.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{15}+X_{27}=0\\X_{14}+X_{37}=0 & X_{13}+X_{47}=0\\X_{35}-X_{36}+X_{46}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-11,-9,-5,3,5,1,1,5,-5,3,9,8,11,3)$; $D_{3,7}=\frac{49}{100}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.76.} Rank 6; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{14}+X_{35}=0 & X_{24}-X_{25}+X_{35}=0\\X_{24}-X_{26}+X_{36}=0 & X_{24}-X_{27}+X_{37}=0
+\end{array}\]
+{\small Witness: $(4,-8,8,-7,3,11,12,10,8,9,7,-8,1,8)$; $D_{3,7}=- \frac{373}{192}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.77.} Rank 6; native: Fail $\ap^3$; five: $H_4$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{14}+X_{35}=0 & X_{26}-X_{27}+X_{37}=0\\X_{25}-X_{26}+X_{46}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(6,-1,11,-3,18,19,8,11,1,6,3,-11,3,11)$; $D_{3,7}=- \frac{5774}{1089}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.78.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{57}=0 & X_{15}+X_{27}=0\\X_{13}+X_{24}=0 & X_{46}-X_{47}+X_{57}=0\\X_{24}-X_{26}+X_{36}=0 & X_{15}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-6,6,-6,-2,6,11,4,6,6,-2,10,-1,1,2)$; $D_{3,7}=\frac{235}{18}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.79.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{15}+X_{27}=0\\X_{13}+X_{24}=0 & X_{35}-X_{36}+X_{46}=0\\X_{25}-X_{26}+X_{46}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(-2,2,-7,-1,2,-1,5,7,-8,-2,11,6,8,9)$; $D_{3,7}=- \frac{355}{504}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.80.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{57}=0 & X_{16}+X_{27}=0\\X_{46}-X_{47}+X_{57}=0 & X_{24}-X_{25}+X_{35}=0\\X_{14}-X_{15}+X_{35}=0 & X_{14}-X_{16}+X_{36}=0
+\end{array}\]
+{\small Witness: $(8,5,10,-3,5,10,8,3,5,-8,7,-6,2,8)$; $D_{3,7}=\frac{11}{90}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.81.} Rank 6; native: Fail $\ap^3$; five: $H_3$.
+\[\begin{array}{ll}
+X_{37}+X_{46}=0 & X_{36}+X_{47}=0\\X_{24}+X_{35}=0 & X_{16}+X_{57}=0\\X_{26}-X_{27}+X_{57}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(16,6,3,-9,-10,4,-3,6,10,-3,-8,8,3,9)$; $D_{3,7}=\frac{539}{80}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.82.} Rank 6; native: Fail $\ap^3$; five: $H_2$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{13}+X_{27}=0\\X_{13}+X_{24}=0 & X_{25}-X_{26}+X_{46}=0\\X_{24}-X_{25}+X_{35}=0 & X_{13}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-9,3,3,-7,9,13,2,9,4,11,6,-11,1,11)$; $D_{3,7}=- \frac{62}{231}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.83.} Rank 6; native: Fail $\ap^3$; five: $H_2$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{37}=0\\X_{13}+X_{24}=0 & X_{26}-X_{27}+X_{37}=0\\X_{25}-X_{26}+X_{46}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(-2,8,4,-10,2,3,1,11,1,8,10,-2,5,2)$; $D_{3,7}=- \frac{303}{220}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z7.6.84.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{15}+X_{27}=0\\X_{13}+X_{24}=0 & X_{35}-X_{36}+X_{46}=0\\X_{24}-X_{26}+X_{36}=0 & X_{15}-X_{16}+X_{26}=0
+\end{array}\]
+{\small Witness: $(-7,10,-4,7,7,10,11,4,10,4,8,-6,10,6)$; $D_{3,7}=\frac{703}{280}$.}
+\subsection{8 Points}
+Witness channel order:
+\[(X_{13},X_{14},X_{15},X_{16},X_{17},X_{24},X_{25},X_{26},X_{27},X_{28},X_{35},X_{36},X_{37},X_{38},X_{46},X_{47},X_{48},X_{57},X_{58},X_{68}).\]
+\Needspace{10\baselineskip}
+\paragraph{Z8.5.2.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{37}-X_{38}+X_{68}=0\\X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(8,6,7,3,-9,8,7,8,-5,4,4,3,-4,5,5,11,6,-5,4,9)$; $D_{3,8}=\frac{133}{225}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.5.3.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{35}-X_{36}+X_{46}=0\\X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(5,2,5,3,-9,11,8,1,-4,5,-1,1,11,3,2,1,5,-2,7,9)$; $D_{3,8}=- \frac{742}{165}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.5.4.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{17}+X_{68}=0 & X_{13}+X_{28}=0\\X_{57}-X_{58}+X_{68}=0 & X_{47}-X_{48}+X_{68}=0\\X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(-7,8,6,8,-4,8,4,3,3,7,9,2,11,7,11,2,6,5,9,4)$; $D_{3,8}=\frac{1604}{1155}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.5.5.} Rank 5; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{17}+X_{68}=0\\X_{13}+X_{28}=0 & X_{57}-X_{58}+X_{68}=0\\X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(-9,8,9,8,-10,2,6,1,-1,9,4,3,1,9,9,9,10,-9,1,10)$; $D_{3,8}=\frac{629}{1944}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.1.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{36}+X_{57}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{47}-X_{48}+X_{68}=0\\X_{46}-X_{47}+X_{57}=0 & X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(6,3,1,8,-10,4,9,3,-6,4,6,5,9,6,3,-2,8,-5,5,10)$; $D_{3,8}=\frac{91}{360}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.2.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{47}-X_{48}+X_{68}=0\\X_{46}-X_{47}+X_{57}=0 & X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(4,9,11,7,-5,9,7,6,-4,1,9,6,1,7,-9,-4,1,5,10,5)$; $D_{3,8}=- \frac{17}{150}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.3.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{16}+X_{58}=0 & X_{13}+X_{28}=0\\X_{26}-X_{27}+X_{57}=0 & X_{26}-X_{28}+X_{58}=0\\X_{16}-X_{17}+X_{57}=0 & X_{13}-X_{14}+X_{24}=0
+\end{array}\]
+{\small Witness: $(-10,-1,6,-7,-4,9,3,3,6,10,7,8,8,5,9,11,10,3,7,1)$; $D_{3,8}=\frac{12181}{13230}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.4.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{47}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{47}-X_{48}+X_{68}=0\\X_{35}-X_{36}+X_{46}=0 & X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(6,4,2,6,-3,10,2,7,6,9,-5,-3,5,11,2,5,8,3,6,3)$; $D_{3,8}=- \frac{17}{90}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.5.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{57}+X_{68}=0 & X_{17}+X_{48}=0\\X_{13}+X_{28}=0 & X_{27}-X_{28}+X_{48}=0\\X_{26}-X_{27}+X_{57}=0 & X_{16}-X_{17}+X_{57}=0
+\end{array}\]
+{\small Witness: $(-7,10,2,-1,-11,5,3,6,-4,7,6,2,10,9,9,8,11,-10,2,10)$; $D_{3,8}=- \frac{276}{9625}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.6.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{17}+X_{68}=0 & X_{15}+X_{48}=0\\X_{13}+X_{28}=0 & X_{47}-X_{48}+X_{68}=0\\X_{27}-X_{28}+X_{68}=0 & X_{25}-X_{27}+X_{47}=0
+\end{array}\]
+{\small Witness: $(-11,5,-2,11,-7,7,9,7,4,11,2,6,10,8,2,-5,2,4,9,7)$; $D_{3,8}=\frac{401}{1078}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.7.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{17}+X_{68}=0\\X_{57}-X_{58}+X_{68}=0 & X_{47}-X_{48}+X_{68}=0\\X_{46}-X_{47}+X_{57}=0 & X_{24}-X_{25}+X_{35}=0
+\end{array}\]
+{\small Witness: $(8,7,9,11,-9,12,8,9,6,7,-4,2,4,10,4,-4,5,-8,1,9)$; $D_{3,8}=- \frac{25}{576}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.8.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{17}+X_{68}=0\\X_{15}+X_{48}=0 & X_{13}+X_{28}=0\\X_{27}-X_{28}+X_{68}=0 & X_{25}-X_{28}+X_{48}=0
+\end{array}\]
+{\small Witness: $(-1,3,-5,8,-6,6,-4,1,-5,1,9,6,3,3,-8,8,5,8,8,6)$; $D_{3,8}=- \frac{1423}{432}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.9.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{57}+X_{68}=0 & X_{17}+X_{38}=0\\X_{46}-X_{47}+X_{57}=0 & X_{27}-X_{28}+X_{38}=0\\X_{26}-X_{27}+X_{57}=0 & X_{16}-X_{17}+X_{57}=0
+\end{array}\]
+{\small Witness: $(8,7,8,-4,-5,2,2,5,4,9,6,10,10,5,2,1,3,-1,9,1)$; $D_{3,8}=\frac{71}{1080}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.10.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{16}+X_{28}=0\\X_{57}-X_{58}+X_{68}=0 & X_{35}-X_{36}+X_{46}=0\\X_{16}-X_{17}+X_{27}=0 & X_{15}-X_{16}+X_{46}=0
+\end{array}\]
+{\small Witness: $(3,10,-13,-11,-7,4,4,8,4,11,1,3,6,4,2,2,1,-2,9,11)$; $D_{3,8}=- \frac{122}{847}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.11.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{35}+X_{46}=0 & X_{16}+X_{58}=0\\X_{46}-X_{47}+X_{57}=0 & X_{46}-X_{48}+X_{58}=0\\X_{24}-X_{25}+X_{35}=0 & X_{16}-X_{17}+X_{57}=0
+\end{array}\]
+{\small Witness: $(6,1,10,-7,-5,1,5,4,1,5,4,1,2,11,-4,-2,3,2,7,4)$; $D_{3,8}=- \frac{61}{336}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.12.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{24}+X_{35}=0 & X_{17}+X_{68}=0\\X_{15}+X_{48}=0 & X_{13}+X_{28}=0\\X_{47}-X_{48}+X_{68}=0 & X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(-11,1,-3,2,-1,-3,9,3,10,11,3,6,8,8,11,2,3,4,7,1)$; $D_{3,8}=- \frac{8801}{2772}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.13.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{24}+X_{35}=0\\X_{17}+X_{68}=0 & X_{15}+X_{48}=0\\X_{13}+X_{28}=0 & X_{27}-X_{28}+X_{68}=0
+\end{array}\]
+{\small Witness: $(-3,6,-4,2,-1,-10,10,8,2,3,10,11,2,2,-5,10,4,5,11,1)$; $D_{3,8}=- \frac{36671}{9900}$.}
+\Needspace{10\baselineskip}
+\paragraph{Z8.6.14.} Rank 6; native: Fail $\ap^3$; five: $A_5\not\equiv0$.
+\[\begin{array}{ll}
+X_{46}+X_{57}=0 & X_{26}+X_{37}=0\\X_{24}+X_{35}=0 & X_{17}+X_{68}=0\\X_{15}+X_{48}=0 & X_{13}+X_{28}=0
+\end{array}\]
+{\small Witness: $(-4,6,-9,8,-10,-2,5,-4,3,4,2,1,4,7,-6,7,9,6,3,10)$; $D_{3,8}=- \frac{227}{864}$.}
+\section{Machine-Readable Reproduction}
+The accompanying JSON contains the original rows, exact RREF parametrizations, all rational witnesses, $D_2,D_3$ restrictions at six points, five-slot tests, and recursive beta-split proof paths. Run the extractor with the bundled PDF Python runtime, then the audit and checker scripts with a Python installation containing SymPy and mpmath. The 145-class census is a census of the supplied finite list, not an exhaustive classification of all cubic or string zero varieties.
+\section{Additional Weight-Four Check}
+\label{sec:weightfour}
+The last four unresolved seven-point loci were also tested at weight
+four. Normalize this coefficient by
+\begin{equation}
+ Z_n=A_n+\zeta(2)\ap^2D_{2,n}+\zeta(3)\ap^3D_{3,n}
+          +\zeta(4)\ap^4D_{4,n}+O(\ap^5).
+\end{equation}
+The single marked-face weights at $n\leq7$ are
+\begin{align}
+ w_4^{(4)}(s,t)&=-(s+t)(s^2+st/4+t^2),\\
+ w_5^{(4)}(z_1,\ldots,z_5)&=\frac54\sum_i z_i^2
+                 +\frac54\sum_i z_i z_{i+1}
+                 +\frac52\sum_i z_i z_{i+2},\\
+ w_6^{(4)}(P)&=-\frac{35}{4}\sum_{i=1}^6 X_{p_i p_{i+2}}
+              -\frac52\sum_{i=1}^3 X_{p_i p_{i+3}},\\
+ w_7^{(4)}&=\frac{205}{4}.
+\end{align}
+Here $z_i=X_{p_i p_{i+2}}$ on a pentagon. In addition, include
+dissections with two marked faces $P,Q$ of sizes four or five, assigning
+\begin{equation}
+ \frac52\,w_{|P|}^{(2)}(P)w_{|Q|}^{(2)}(Q)
+ \prod_{e\in E}\frac1{X_e}.
+\end{equation}
+The factor $5/2$ is $\zeta(2)^2/\zeta(4)$. All remaining faces are
+triangular. At seven points the possible marked pairs are $(4,4)$ and
+$(4,5)$. Omitting the latter would give an incorrect heptagon contact.
+
+The quadrilateral weight follows from the beta function. Cyclicity,
+factorization, and the lower-point beta-product slices determine the
+pentagon and hexagon weights. At seven points the remaining ambiguity
+has degree zero. Fix it on the product slice
+\begin{equation}
+ x_{1,j+2}=a_j\ (j=1,\ldots,4),\qquad
+ x_{ij}=\sum_{r=i-1}^{j-3}b_r\ (i\geq2),\qquad
+ \I_7=\prod_{j=1}^4 B(a_j,b_j).
+\end{equation}
+Expanding the product and subtracting all lower-face contributions gives
+$205/4$. Three independent exact rational evaluations of the slice gave
+the same constant. Denominator-cleared rational restriction then gives
+\begin{equation}
+ \begin{gathered}
+ D_{4,7}=0\quad\hbox{on Z7.6.1, Z7.6.2, Z7.6.3, Z7.6.5,}\\
+ \hbox{Z7.6.6, Z7.6.8, Z7.6.36, Z7.6.38}.
+ \end{gathered}
+\end{equation}
+The four previously proved all-order zeros provide checks of the
+reconstruction. The other four remain candidates, not proved exact
+zeros. Allowing the six-point total-derivative certificate as a child in
+the recursive beta-split search did not certify these four cases.
+
+As a separate representation check, at positive dimensionless channels
+\begin{equation}
+ (x_{13},x_{14},x_{15},x_{24},x_{25},x_{26},x_{35},x_{36},x_{46})
+ =(2,5,2,3,12,9,8,3,4),
+\end{equation}
+the root upper parameters are $(-1,-1,-2)$, so \eqref{eq:sixsum}
+terminates and gives $\I_6=4061/698544000$. Independent Jacobi quadrature
+of the cube representation agrees to $2.4\times10^{-11}$ relative error
+at order 320. This tests the six-point representation away from a zero
+or a pole.
+\end{document}

@@ -1,0 +1,22 @@
+[
+  {
+    "section": "II.B: boundary-zero scope sentence",
+    "before": "Boundary zeros also lead to splittings involving subsurfaces and the original surface; we leave their detailed treatment to future work.",
+    "after": "The corresponding boundary-zero splittings involve both subsurfaces and the original surface and lie outside the present analysis."
+  },
+  {
+    "section": "V: convergence, integer-zero paragraph, restored schematic formula and explanation",
+    "before": "For a prescribed integer zero $\\alpha'c_{uv}=-N_{uv}$, $N_{uv}\\geq0$, iterating the same parameter-shift relation extracts factors $\\alpha'c_{uv}+N_{uv}$. Expanding the shifted integrals then organizes the result into a generally infinite sum of products of complete lower disks, of sizes $4,j,n-j+2$. The products carry shifted channels and kinematic weights. A zero follows when all extracted factors vanish and their continued coefficients are regular. Restricted rectangular products and integer zeros~\\cite{hidden,allsplits,integerrectangles}, as well as generic lower-disk recursions~\\cite{openstring}, provide the corresponding special cases. Keeping only $c_{1j}$ unrestricted in the ordinary rectangle recovers the single $Z_4Z_jZ_{n-j+2}$ product.",
+    "after": "The generally infinite lower-disk series below is evaluated in a common convergence region and continued meromorphically. It gives a rectangular zero when all displayed zero factors vanish and their continued coefficients are regular.\n\nFor a prescribed integer zero $\\alpha'c_{uv}=-N_{uv}$, $N_{uv}\\geq0$, parameter shifts extract the factors $\\alpha'c_{uv}+N_{uv}$. Expanding the shifted disks gives the lower-disk representation below. It includes the known restricted rectangular products and integer zeros~\\cite{hidden,allsplits,integerrectangles} and is related to generic lower-disk recursions~\\cite{openstring}. Keeping only $c_{1j}$ unrestricted in the ordinary rectangle recovers the single $Z_4Z_jZ_{n-j+2}$ product.\n\\begin{equation}\n\\begin{aligned}\nZ_n={}&\\sum_{(u,v)\\in\\mathcal R_j}\n\\underbrace{(\\alpha'c_{uv}+N_{uv})}_{\\text{zero factor}}\\\\\n&\\quad\\times\\sum_\\nu w_{uv,\\nu}\\,\n\\underbrace{[Z_4\\,Z_j\\,Z_{n-j+2}]_{uv,\\nu}}_{\\text{complete lower disks}}.\n\\end{aligned}\n\\label{disk-schematic}\n\\end{equation}\nHere $\\nu$ collects integer expansion indices, $w_{uv,\\nu}$ is the kinematic weight, and the bracket denotes a product evaluated at shifted channels. Equation~\\eqref{disk-schematic} reorganizes the matching-order integral~\\eqref{disk-fan} so that its rectangular zero is explicit. For $N_{uv}=0$, Eq.~\\eqref{disk-ordinary} first extracts the factors $c_{uv}$ through shifted parent disks; Eq.~\\eqref{disk-schematic} resolves their coefficients into complete lower-disk products. Iterating the parameter shifts extends this structure to the integer-zero factors shown above."
+  },
+  {
+    "section": "V: annulus closing paragraph",
+    "before": "These disk identities concern tree-level worldsheets. A full annulus amplitude must satisfy further constraints that are not fixed by the scalar surface identities established here. Constructing that amplitude remains a problem for future work.",
+    "after": "Extending these tree-level disk identities to a full annulus amplitude requires further input: many constraints remain undetermined by the scalar surface identities."
+  },
+  {
+    "section": "VIII: closing boundary-zero and annulus sentences",
+    "before": "Finally, the one-loop results concern mountain zeros of scalar surface functions. Boundary zeros also admit splittings involving subsurfaces and the original surface; their detailed treatment remains for future work. The disk construction and radial-residue compatibility give useful starting points for a full annulus amplitude, but many constraints on that amplitude remain unfixed by the present results. We leave this construction to future work.",
+    "after": "A detailed account of boundary-zero splittings would broaden the surface picture developed here for mountain zeros. At the string level, the disk construction and radial-residue compatibility offer starting points for a full annulus amplitude. Determining the remaining constraints needed for that construction is an open problem."
+  }
+]

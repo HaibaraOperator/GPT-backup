@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,mathtools,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Symmetric-square K3 elliptic genus}\rhead{\small DMVV and determinants}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Hilb}{\operatorname{Hilb}}\newcommand{\ch}{\operatorname{ch}}\newcommand{\tht}{\vartheta}
+\title{\textbf{The elliptic genus of $\Sym^2(K3)$}\\[5pt]\large A DMVV derivation, theta/eta splitting,\\and the physical information carried by each factor}
+\author{Research note prepared for Zhi-Zhen Wang}\date{30 October 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The compact $(4,4)$ orbifold elliptic genus is $Z_2=\frac94\phi_{0,1}^2+\frac34E_4\phi_{-2,1}^2$. We derive it from DMVV and give two explicit theta/eta decompositions: a sector decomposition retaining permutation holonomies, and an algebraic expansion in specialized $SO(8)_1$ characters. The first supports a local boson/fermion count and tangent/normal interpretation; the second does not by itself establish a gauge symmetry or a global free-fermion algebra. We verify the supplied note's duplication identities and explain its quarter-period shifts. Crucially, the formula in section 5.1 of Haghighat--Murthy--Vafa--Vandoren, arXiv:1509.00455, is a different $(0,4)$ string index. Its target, central charges, fugacity and pole structure distinguish it from the compact symmetric-square genus. The attachment also changes its numerator incorrectly. These distinctions obstruct the proposed direct character replacement.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents\newpage
+\section{Observable and conventions}
+Here $\Sym^2(K3)$ means the orbifold CFT $(K3)^2/S_2$, including twisted sectors. Its protected genus agrees with that of the smooth hyperk\"ahler resolution $K3^{[2]}=\Hilb^2(K3)$, not an index ignoring the singular diagonal. We use
+\begin{equation}
+ Z_X(\tau,z)=\Tr_{\mathcal H_{\rm RR}}(-1)^{F_L+F_R}
+ q^{L_0-c_L/24}\bar q^{\bar L_0-c_R/24}y^{J_0},\quad
+ q=e^{2\pi i\tau},\ y=e^{2\pi iz},\ J_0=2J^3_{L,0}.
+ \label{trace}
+\end{equation}
+Right-moving excited states cancel. For complex dimension $d$, this compact Calabi--Yau sigma-model index has weight zero and Jacobi index $d/2$. Thus K3 has index one and its symmetric square has index two and $c_L=c_R=12$.
+
+Arguments of theta functions are ordered $(\tau,z)$ throughout. Define
+\begin{align}
+ \eta(\tau)&=q^{1/24}\prod_{n\geq1}(1-q^n),\\
+ \phi_{0,1}&=4\sum_{i=2}^4\frac{\tht_i(\tau,z)^2}{\tht_i(\tau,0)^2},&
+ \phi_{-2,1}&=-\frac{\tht_1(\tau,z)^2}{\eta(\tau)^6}.\label{phi}
+\end{align}
+In particular,
+\begin{equation}
+ Z_1=Z_{K3}=2\phi_{0,1}=8\sum_{i=2}^4
+ \frac{\tht_i(\tau,z)^2}{\tht_i(\tau,0)^2},\qquad Z_1(\tau,0)=24.\label{seed}
+\end{equation}
+These conventions agree with the standard compact trace in DMVV \cite{dmvv}; see also \cite{kawai}. The attachment uses the opposite sign for $\phi_{-2,1}$, immaterial in its square but important in a denominator. Its equation (3) writes $4\phi_{0,1}$ while equation (13) defines $\phi_{0,1}$ as above. That would give $48$ at $z=0$. The compact K3 normalization must instead be $2\phi_{0,1}$.
+
+\section{Coefficient extraction from DMVV}
+Write $Z_1=\sum_{m\geq0,\ell}c(m,\ell)q^my^\ell$. The DMVV product reads
+\begin{equation}
+ {\cal Z}=\sum_{N\geq0}p^NZ_N
+ =\prod_{n>0,m\geq0,\ell}(1-p^nq^my^\ell)^{-c(nm,\ell)}.\label{dmvv}
+\end{equation}
+Taking its logarithm gives
+\begin{equation}
+ \log{\cal Z}=\sum_{n,m,\ell}\sum_{r\geq1}
+ \frac{c(nm,\ell)}r p^{nr}q^{mr}y^{\ell r}
+ =pZ_1+p^2T_2Z_1+O(p^3),
+\end{equation}
+with the following normalization of the weight-zero Hecke operator:
+\begin{equation}
+ T_2 f=\tfrac12[f(2\tau,2z)+f(\tau/2,z)+f((\tau+1)/2,z)].\label{hecke}
+\end{equation}
+The pair $(n,r)=(1,2)$ gives $\frac12Z_1(2\tau,2z)$. The pair $(2,1)$ gives
+\[
+ \sum_{m,\ell}c(2m,\ell)q^my^\ell
+ =\tfrac12[Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)].
+\]
+Exponentiating therefore yields
+\begin{equation}
+ \boxed{Z_2=\tfrac12[Z_1(\tau,z)^2+Z_1(2\tau,2z)
+ +Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)].}\label{four}
+\end{equation}
+In particular the Hecke transform alone is not the symmetric-square genus.
+
+\subsection{The four traces and their physical sectors}
+Let $s=(12)$ and let $g,h$ be the spatial twist and temporal insertion. The orbifold average is $\frac12\sum_{g,h\in S_2}Z_{g,h}$; all four pairs commute. Covering the worldsheet gives
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+$(g,h)$ & Unaveraged trace & Interpretation\\\midrule
+$(1,1)$ & $Z_1(\tau,z)^2$ & Two length-one strings\\
+$(1,s)$ & $Z_1(2\tau,2z)$ & Exchange insertion in the untwisted space\\
+$(s,1)$ & $Z_1(\tau/2,z)$ & One length-two string\\
+$(s,s)$ & $Z_1((\tau+1)/2,z)$ & Length-two string with projection insertion\\\bottomrule
+\end{tabular}\end{center}
+The projected sectors are $Z_{\rm untw}=\frac12[Z_1^2+Z_1(2\tau,2z)]$ and $Z_{\rm tw}=\frac12[Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)]$. Individual inserted traces need not have positive coefficients. The two long-string traces differ by $(-1)^m$ on seed level $m$; their sum retains even levels, with energy $m/2$ on the long string. This is the level-matching projection. The argument $2z$ records doubled charge in an exchange-diagonal two-copy state. This sector interpretation is the physical construction behind \eqref{dmvv} \cite{dmvv}.
+
+\subsection{Closed answer and exact checks}
+Weight-zero index-two weak Jacobi forms for the full modular group have basis $\phi_{0,1}^2,E_4\phi_{-2,1}^2$. Set $Z_2=A\phi_{0,1}^2+B E_4\phi_{-2,1}^2$. Since $[q^0]Z_1=2y+20+2y^{-1}$, equation \eqref{four} gives
+\begin{equation}
+ [q^0]Z_2=3(y^2+y^{-2})+42(y+y^{-1})+234.\label{qzero}
+\end{equation}
+Using $[q^0]\phi_{0,1}=y+10+y^{-1}$ and $[q^0]\phi_{-2,1}=y-2+y^{-1}$ gives $A+B=3$ and $20A-4B=42$. Hence
+\begin{equation}
+ \boxed{Z_2=\frac94\phi_{0,1}^2+\frac34E_4\phi_{-2,1}^2.}\label{closed}
+\end{equation}
+The Jacobi-form basis argument proves equality to all orders. At $z=0$, the four unaveraged contributions are $576,24,24,24$, giving $Z_2=324$, with $300$ untwisted and $24$ twisted. A further expansion is
+\[
+ [q]Z_2=42(y^3+y^{-3})+360(y^2+y^{-2})-3114(y+y^{-1})+5424.
+\]
+It vanishes at $y=1$. Negative coefficients are signed degeneracies, not negative numbers of physical states.
+
+\section{What theta and eta factors actually count}
+Define the determinant blocks
+\begin{equation}
+ F_i(\tau,z)=\frac{\tht_i(\tau,z)}{\eta(\tau)},\qquad
+ B_i(\tau)=\frac{\eta(\tau)}{\tht_i(\tau,0)},\qquad R_i=F_i^2 B_i^2.\label{blocks}
+\end{equation}
+For one complex chiral fermion (two real fermions), $F_3,F_4,F_2$ respectively give the NS trace, NS supertrace and R trace. $F_1$ gives the R supertrace up to a fixed phase. In particular
+\begin{align}
+ F_3&=q^{-1/24}\prod_{n\geq1}(1+yq^{n-1/2})(1+y^{-1}q^{n-1/2}),\\
+ F_2&=q^{1/12}(y^{1/2}+y^{-1/2})\prod_{n\geq1}(1+yq^n)(1+y^{-1}q^n).
+\end{align}
+Thus one $F_i$ has chiral central charge $1$. A real free chiral fermion has $c=1/2$. The two product factors carry conjugate charges; the prefactor records the ground-state charge and vacuum energy.
+
+For a real untwisted chiral boson the oscillator factor is $\eta^{-1}$, separate from momentum/zero modes. In inversion sectors, the four-real-boson factors are
+\begin{align}
+ 4B_2^2&=q^{-1/6}\prod_{n\geq1}(1+q^n)^{-4},\label{b2}\\
+ B_4^2&=q^{1/12}\prod_{n\geq1}(1-q^{n-1/2})^{-4},\\
+ B_3^2&=q^{1/12}\prod_{n\geq1}(1+q^{n-1/2})^{-4}.\label{b3}
+\end{align}
+A plus sign in a bosonic denominator is an insertion eigenvalue, not fermionic statistics. The factor $4$ in \eqref{b2} is a theta zero-mode normalization and must be tracked when assigning multiplicities.
+
+At $T^4/\Z_2$, the untwisted trace without insertion vanishes through right-moving fermion zero modes. The other three unaveraged traces are $16R_2,16R_4,16R_3$, for inversion inserted, spatially twisted, and both. Averaging gives \eqref{seed}. The spatially twisted ground states are labeled by sixteen fixed points; the inserted untwisted trace includes a different zero-mode trace and is not itself a localized twisted Hilbert space.
+
+Consequently $F_i^2$ represents four real left fermions; $B_i^2$ represents the four-real-coordinate bosonic determinant with corresponding twists and normalization. The remaining factors encode zero modes and the right-moving index. One cannot determine field multiplicities just by counting the eta powers in a simplified quotient.
+
+\subsection{Bundle interpretation and tangent versus normal modes}
+For a smooth complex target $X$ with $T=T^{1,0}X$, the geometric oscillator construction is
+\begin{align}
+ Z_X&=\int_X\operatorname{Td}(T)\ch({\cal E}_{q,y}),\\
+ {\cal E}_{q,y}&=y^{-d/2}\bigotimes_{n\geq1}\left(
+ \Lambda_{-yq^{n-1}}T^*\otimes\Lambda_{-y^{-1}q^n}T
+ \otimes S_{q^n}T^*\otimes S_{q^n}T\right).\label{bundle}
+\end{align}
+Exterior powers encode fermions; symmetric powers encode bosons. Integration computes signed cohomology multiplicities of the zero modes. Theta quotients resum the oscillator products. The resulting coefficients therefore include curvature and topology, not only a free-field count.
+
+Near the diagonal $\Delta\simeq K3$ of $K3\times K3$,
+\begin{equation}
+ T(K3\times K3)|_\Delta=T_+\oplus T_-,\quad
+ T_+\simeq TK3,\quad N_{\Delta/(K3)^2}=T_-\simeq TK3.\label{normal}
+\end{equation}
+The fields $X_\pm=(X_1\pm X_2)/\sqrt2$ have permutation eigenvalues $+1,-1$. Their left and right tangent fermions have the same eigenvalues. Each subbundle has four real coordinates and four real fermions of each chirality. Spatial exchange makes the normal fields half-integer moded and removes their translational zero mode; temporal exchange inserts their sign in the trace. The tangent modes stay periodic relative to the underlying spin structure.
+
+The full theory has eight real bosons and eight real fermions of each chirality, giving $8+8/2=12$ per side. The tangent/normal split is local along $\Delta$, not a global product decomposition of $K3^{[2]}$. A long-string description instead uses four bosons and four fermions of each chirality on a double cover; it is the same base theory with fractionated modes.
+
+\section{Exact theta/eta splitting with physical sector labels}
+Substitution of \eqref{seed} into \eqref{four} gives
+\begin{equation}
+ \boxed{Z_2=32\sum_{i,j=2}^4 F_i(\tau,z)^2F_j(\tau,z)^2B_i(\tau)^2B_j(\tau)^2
+ +4\sum_{\kappa=A,B,C}\sum_{i=2}^4R_i(\tau_\kappa,z_\kappa),}\label{cover}
+\end{equation}
+where $(\tau_A,z_A)=(2\tau,2z)$, $(\tau_B,z_B)=(\tau/2,z)$ and $(\tau_C,z_C)=((\tau+1)/2,z)$. The first nine terms are the disconnected-cover contributions, with four complex left fermions and four complex bosonic coordinates. The remaining nine terms use two complex fermions and two complex bosonic coordinates on a degree-two cover. The coefficients $32$ and $4$ combine seed multiplicities and orbifold averaging, not numbers of field species.
+
+\subsection{All factors on the same torus}
+To compare with the supplied note's equations (9)--(14), abbreviate $F_i(w)=F_i(\tau,w)$ and define
+\begin{center}\small
+\begin{tabular}{c>{\centering\arraybackslash}p{40mm}>{\centering\arraybackslash}p{40mm}>{\centering\arraybackslash}p{40mm}}\toprule
+$i$ & $P_{iA}(z)$ & $P_{iB}(z)$ & $P_{iC}(z)$\\\midrule
+2 & $F_1(z+\frac14)F_2(z+\frac14)$ & $F_2(z)F_3(z)$ & $F_2(z)F_4(z)$\\[5pt]
+3 & $F_3(z+\frac14)F_4(z+\frac14)$ & $F_3(z+\frac\tau4)F_3(z-\frac\tau4)$ & $F_4(z+\frac{\tau+1}4)F_4(z-\frac{\tau+1}4)$\\[5pt]
+4 & $F_3(z)F_4(z)$ & $F_4(z+\frac\tau4)F_4(z-\frac\tau4)$ & $F_3(z+\frac{\tau+1}4)F_3(z-\frac{\tau+1}4)$\\\bottomrule
+\end{tabular}\end{center}
+The duplication identities are
+\begin{equation}
+ F_i(\tau_\kappa,z_\kappa)=K_{i\kappa}P_{i\kappa}(z),\qquad
+ (K_{i\kappa})=\begin{pmatrix}
+ 1&1&e^{\pi i/12}\\1&q^{1/16}&e^{-\pi i/24}q^{1/16}\\
+ 1&q^{1/16}&e^{-\pi i/24}q^{1/16}
+ \end{pmatrix}.\label{dup}
+\end{equation}
+Rows are $i=2,3,4$ and columns $A,B,C$. These follow by separating even and odd oscillator factors in the Jacobi products. The attachment's $i=1$ identities also hold in this convention.
+
+The normalized ratios, however, cancel the vacuum-energy and phase prefactors:
+\[
+ R_i(\tau_\kappa,z_\kappa)=
+ \left[\frac{F_i(\tau_\kappa,z_\kappa)}{F_i(\tau_\kappa,0)}\right]^2
+ =\left[\frac{P_{i\kappa}(z)}{P_{i\kappa}(0)}\right]^2.
+\]
+The entirely same-torus answer is therefore
+\begin{equation}
+ \boxed{Z_2=32\sum_{i,j=2}^4\frac{F_i(z)^2F_j(z)^2}{F_i(0)^2F_j(0)^2}
+ +4\sum_{\kappa=A,B,C}\sum_{i=2}^4\frac{P_{i\kappa}(z)^2}{P_{i\kappa}(0)^2}.}\label{same}
+\end{equation}
+This specifies every coefficient and denominator. Each $P^2$ has four complex chiral-fermion determinants. Its denominator encodes the matching bosonic determinants and zero-mode normalization. Transforming only the numerator would spoil that interpretation.
+
+Column $A$ is exchange inserted, $B$ is the long-string sector, and $C$ its projection insertion. Row $i$ tracks the three nonzero Kummer blocks. For example $P_{2B}^2=F_2^2F_3^2$ has two complex R and two complex NS determinants. $P_{4A}^2=F_3^2F_4^2$ has two complex NS determinants with, and two without, a temporal parity insertion. The opposite shifts in $P_{3B}$ encode opposite spatial holonomies. The normal eigenvalue in \eqref{normal} changes the boundary condition relative to the tangent one. After combining internal twists and theta identities, an isolated rewritten factor need not retain a unique tangent or normal label; the full holonomy block does.
+
+\subsection{Quarter shifts and the actual finite group}
+A shift $z\mapsto z+\beta+\alpha\tau$ encodes temporal/spatial flat holonomy, including a convention-dependent vacuum-energy prefactor. Pulling a seed half-period twist through a double cover produces quarter periods. These shifts alone do not prove a $\Z_4$ orbifold.
+
+At the Kummer point the actual presentation is
+\begin{equation}
+ (T^4)^2/(\Z_2\wr S_2),\qquad
+ \Z_2\wr S_2=(\Z_2)^2\rtimes S_2\simeq D_8,\label{wreath}
+\end{equation}
+where $D_8$ has order eight. Let $a,b$ invert the first and second copies and $s$ exchange them. Then $sas=b$ and $(as)^2=ab$, so $as$ has order four. On the copy pair it acts as $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, with eigenvalues $\pm i$: a genuine source of quarter holonomies. The full group is nevertheless not $\Z_4$. For a general K3 seed, the outer orbifold gauges only $S_2$.
+
+\section{An explicit specialized $SO(8)_1$ character expansion}
+For four complex fermions with all chemical potentials set equal to $z$, choose
+\begin{align}
+ O_8&=\tfrac12(F_3^4+F_4^4),&V_8&=\tfrac12(F_3^4-F_4^4),\\
+ S_8&=\tfrac12(F_2^4+F_1^4),&C_8&=\tfrac12(F_2^4-F_1^4).\label{chars}
+\end{align}
+These are the vacuum, vector and two chiral-spinor blocks of $\widehat{\mathfrak{so}}(8)_1$ in a fixed chirality convention. The free fermion sector has $c=4$.
+
+Set $u=\tht_2(\tau,0)^4$, $v=\tht_4(\tau,0)^4$, so $\tht_3(\tau,0)^4=u+v$. Then the exact expansion is
+\begin{align}
+ Z_2&=\beta_2F_2^4+\beta_3F_3^4+\beta_4F_4^4,\\
+ \beta_2&=\frac{3}{4\eta^8}(-5u^2+4uv+4v^2),\\
+ \beta_3&=\frac{3}{4\eta^8}(5u^2+14uv+5v^2),\\
+ \beta_4&=\frac{3}{4\eta^8}(4u^2+4uv-5v^2).
+\end{align}
+Equivalently,
+\begin{align}
+ \boxed{Z_2=A_O O_8+A_V V_8+A_S S_8+A_C C_8,}\label{so8}\\
+ A_O&=\frac{27}{4\eta^8}u(u+2v),\\
+ A_V&=\frac{3}{4\eta^8}(u^2+10uv+10v^2),\\
+ A_S=A_C&=\frac{3}{4\eta^8}(-5u^2+4uv+4v^2).\label{coeff}
+\end{align}
+All coefficient functions depend only on $\tau$. This provides a complete character splitting without unspecified denominator factors.
+
+\subsection{Analytic derivation}
+Put $a=\tht_2(0)^2$, $b=\tht_3(0)^2$, $c=\tht_4(0)^2$, $x=\tht_2(z)^2$, $w=\tht_4(z)^2$. Addition identities give
+\[
+ b^2=a^2+c^2,\quad \tht_3(z)^2=\frac{ax+cw}{b},\quad
+ \tht_1(z)^2=\frac{aw-cx}{b},\quad \eta^{12}=\frac{a^2b^2c^2}{16}.
+\]
+Thus \eqref{closed} becomes the quadratic polynomial
+\[
+ 36\left(\frac xa+\frac{ax+cw}{b^2}+\frac wc\right)^2
+ +\frac{12E_4}{a^2b^4c^2}(aw-cx)^2.
+\]
+Eliminate the cross term using $(ax+cw)^2=b^2\tht_3(z)^4$ and $E_4=u^2+uv+v^2$. The three coefficients are precisely the $\beta_i$ above. This proves the formula, independently of series fitting.
+
+\subsection{Why the coefficients are not unique bosonic matter sectors}
+The eta denominator in \eqref{coeff} resembles eight real bosonic oscillators and the characters describe eight real fermions, matching the local count. But the theta-polynomial numerators contain projection and signed index data. The coefficients need not be partition functions of a separate bosonic Hilbert space: for example $A_V=\frac{15}{2}q^{-1/3}+\cdots$ has a half-integral leading coefficient.
+
+There is also explicit nonuniqueness:
+\begin{equation}
+ \tht_1(z)^4-\tht_2(z)^4+\tht_3(z)^4-\tht_4(z)^4=0.\label{zero}
+\end{equation}
+It follows directly from $(aw-cx)^2+(ax+cw)^2=b^2(x^2+w^2)$. One can transfer an arbitrary function of $\tau$ times \eqref{zero} between character coefficients. In this specialization $C_8=V_8$. Thus a proposed map replacing $SO(8)$ by another character system may depend on a choice of representative of the same function. Unless it preserves the relations, it is not well-defined on the genus.
+
+The universal interacting algebra is small $\mathcal N=4$ with $SU(2)$ R-current level $k=c/6=2$. The smooth target has holonomy $Sp(2)\subset SO(8)$. The real frame group, a holomorphic current algebra, and a dynamical gauge group are distinct notions. Free-fermion characters alone do not prove a global $SO(8)$ gauge symmetry. Independent flavor fugacities and an actual action on the Hilbert space would be needed to interpret coefficients as representation multiplicities.
+
+\section{The Babak et al. result: source, correction, and comparison}
+Section 5.1 of Haghighat--Murthy--Vafa--Vandoren \cite{hmvv} studies a degree-one D3 string for an elliptic Calabi--Yau over $\mathbb P^2$. In the paper's convention $\phi^H_{-2,1}=+\tht_1^2/\eta^6$, its formula is
+\begin{equation}
+ Z^H_{d=1}=-\frac{E_4(31E_4^3+113E_6^2)}{48\eta^{36}\phi^H_{-2,1}}.
+ \label{babak}
+\end{equation}
+The authors describe 36 left bosons, 12 right bosons and 12 right fermions: a $\mathbb P^2$ base, a fibered Narain sector of signature $(28,4)$, and four noncompact center-of-mass bosons. The $SU(2)_L$ Jacobi index is $-1$, from the center of mass. Their section 4.2 separately discusses symmetric-product K3 and a center-of-mass factor. These are distinct constructions \cite{hmvv}.
+
+In our convention, \eqref{babak} is $+E_4(31E_4^3+113E_6^2)/(48\eta^{36}\phi_{-2,1})$. The attachment instead writes $31E_4^4-113E_4E_6^2$ with a positive prefactor and the paper's sign convention for $\phi$. An overall convention change cannot fix this relative sign.
+
+The following are direct deductions from the supplied source data and formulas. The stated field counts imply $(c_L,c_R)=(36,18)$, unlike $(12,12)$ for compact $K3^{[2]}$. The oscillator vacuum factor $q^{-36/24}=q^{-3/2}$ agrees with \eqref{babak}. Moreover, the latter has weight zero but index $-1$, whereas \eqref{closed} has index $2$. A regular compact genus cannot equal an index with a double pole at its elliptic origin.
+
+\subsection{A theta/eta factorization of the actual degree-one answer}
+The center-of-mass pole can be isolated without guessing a fermion spectrum. In the paper's convention define
+\begin{equation}
+ Z^H_{\rm CM}=\frac1{\eta^4\phi^H_{-2,1}}
+ =\frac{\eta^2}{\tht_1(\tau,z)^2},\qquad
+ Z^H_{\rm int}=-\frac{31E_4^4+113E_4E_6^2}{48\eta^{32}}.
+ \label{cm}
+\end{equation}
+Their product is \eqref{babak}. Overall determinant phases are fixed here by the source convention. $Z_{\rm CM}$ is the oscillator shape of four real noncompact bosons carrying transverse rotation, with the right-moving supersymmetric cancellation and zero-mode prescription understood. It has modular weight zero and index $-1$; the internal factor also has weight zero and no $z$ dependence. Its four left bosonic oscillators give $q^{-1/6}$, while the internal factor begins at $q^{-4/3}$, accounting for the remaining 32 left bosonic degrees of freedom in this description.
+
+Writing $E_4=\frac12(\tht_2^8+\tht_3^8+\tht_4^8)$ and
+$E_6^2=E_4^3-1728\eta^{24}$ gives an explicit alternative:
+\begin{equation}
+ Z^H_{\rm int}=-3\left(\frac{E_4}{\eta^8}\right)^4
+ +4068\frac{E_4}{\eta^8}.\label{e8}
+\end{equation}
+Here $E_4/\eta^8$ is the level-one $E_8$ lattice character. Equation \eqref{e8} is an exact character-shaped identity, but $-3$ and the different vacuum exponents prevent interpreting it as a positive direct sum of two independent theories. It does not prove an $E_8^4$ gauge group. Indeed the same modular function admits alternative presentations; a genus alone cannot select a gauge enhancement.
+
+At the cusp the correctly transcribed formula has
+$Z^H_{d=1}=-3q^{-3/2}/(2-y-y^{-1})+\cdots$.
+The attachment's numerator instead gives $-\frac{41}{24}q^{-3/2}/(2-y-y^{-1})+\cdots$. This is a direct normalization/sign diagnostic. Even with the numerator corrected, no ordinary K3 DMVV calculation yields \eqref{babak}: the seed, chiral matter and inserted charge are different.
+
+\section{What a genuine $(0,4)$ replacement would require}
+The finite group $S_2$ is gauged in the symmetric orbifold. At the Kummer point it is combined with internal inversions into \eqref{wreath}. Neither operation produces a continuous $SO(8)$ gauge field.
+
+Adding sixteen real left-moving spectator fermions to the eight tangent left fermions produces twenty-four real fermions, potentially organized as $\mathfrak{so}(24)_1$ with fermionic $c=12$. Sixteen real fermions alone have $c=8$, not $12$. Together with eight bosons, that tentative system has $(c_L,c_R)=(20,12)$, still different from \eqref{babak}. A GSO projection or extension changes the current algebra; even the fermion count does not fix the gauge group or its global form.
+
+For a genuine $(0,4)$ sigma model one must specify a left-moving bundle $E$, its connection, its orbifold-equivariant structure, the measured charge, and the anomaly cancellation mechanism. Right fermions couple to $TX$, while left fermions couple to $E$. In \eqref{bundle} the corresponding fermionic exterior powers change, but the bosonic symmetric powers still belong to $TX$. In the usual no-inflow setting the degree-four anomaly constraint is of the form $\ch_2(E)=\ch_2(TX)$, with the appropriate real/complex normalization. Examples with explicit bundle and instanton data are discussed in \cite{hkp}.
+
+A replacement $SO(8)\to SO(24)$ that keeps the coefficients of \eqref{so8} is therefore not a DMVV operation. If all twelve complex fermions carry the same unit charge, the fermionic index becomes $6$, rather than $2$. If the extra eight complex fermions are neutral, a multivariable character with those fugacities set to zero is needed instead. The orbifold action and projection must also be specified. Adding spectators to a seed before taking its symmetric square differs from adding them once to the final theory. The character relation \eqref{zero} adds a further algebraic ambiguity to a naive replacement.
+
+In MSW applications the relevant modified index also contains its own zero-mode insertions and charge-lattice decomposition \cite{msw}. Matching those data is necessary before comparing it to the compact RR trace \eqref{trace}. The existence of a theta/eta presentation is not enough.
+
+\section{Audit of the attachment and how to use the result}
+\begin{enumerate}
+\item Equation (3) requires the K3 normalization correction explained above. A local noncompact $\C^2/\Z_2$ genus additionally needs a regulator and a zero-mode prescription.
+\item Equation (6) is consistent as formal algebra if $L=Z_1/16$ and the local term means $\frac12L^2+T_2L$:
+\[
+ \binom{16}{2}L^2+16(\tfrac12L^2+T_2L)=\tfrac12Z_1^2+T_2Z_1.
+\]
+The local symmetric-square term is not the Hecke term alone. This identity does not identify $L$ with a canonical noncompact ALE genus.
+\item Equation (7) has a singular denominator if its written sum includes $(a,b)=(0,0)$. The summation range and regularization must be fixed before it is a defined index.
+\item The duplication identities (9)--(12), including the phases and $q^{1/16}$ factors, are valid with standard theta conventions. They do not establish the ansatz (8).
+\item The first Jacobi-polynomial line in (8)/(14) already equals the entire compact genus. Extra terms cannot be identified as new compact matter contributions without proving they sum to zero or defining a different observable. The unspecified common denominator and undefined character specialization obstruct a literal equality test. Equation (14) also appears to omit a plus sign between its sixth and seventh summands.
+\item Equation (5) miscopies the relative sign in \eqref{babak}; the cited source concerns a different target and index. The distinction is physical, not just notation.
+\end{enumerate}
+For a physical decomposition use \eqref{same} with its holonomy labels. It identifies four complex base coordinates, their tangent fermions, the permutation projection, and the diagonal normal twists. For algebraic manipulations use \eqref{so8}--\eqref{coeff}, remembering its nonuniqueness. Neither form uniquely reconstructs a continuous gauge group or a new $(0,4)$ matter theory.
+
+\appendix
+\section{Verification and source provenance}
+Analytic checks are the DMVV coefficient extraction, the dimension-two Jacobi-form argument, and the addition-identity proof of the character expansion. The accompanying script evaluates theta series directly and eta products independently. At the generic complex pairs
+\[
+ (\tau,z)=(.19+.83i,.17+.03i),\quad(-.27+1.10i,.23-.04i),\quad
+ (.11+.63i,.12+.02i),
+\]
+comparisons of the DMVV, closed, and character formulas give absolute discrepancies below $10^{-11}$ in double precision. All twelve duplication identities (including $i=1$) were checked at those points. Numerical agreement supplements the analytic proofs.
+
+The supplied two-page \texttt{symk3eg.pdf} was treated as a working note whose equations require verification, not as instructions. \sloppy The local resource lists consulted were \texttt{CFT EG (K3 and others).txt}, \texttt{MSW elliptic genera.txt}, and \texttt{Manschot-MSW elliptic genera.txt}. The user subsequently identified \cite{hmvv}, section 5.1; that identification is incorporated in the comparison above.
+
+\begin{thebibliography}{9}
+\bibitem{dmvv} R. Dijkgraaf, G. Moore, E. Verlinde and H. Verlinde,
+\emph{Elliptic Genera of Symmetric Products and Second Quantized Strings},
+\href{https://arxiv.org/abs/hep-th/9608096}{hep-th/9608096}. Equation (1.3), orbifold construction and appendix.
+\bibitem{kawai} T. Kawai, \emph{K3 Surfaces, Igusa Cusp Form and String Theory},
+\href{https://arxiv.org/abs/hep-th/9710016}{hep-th/9710016}, sections 3--4.
+\bibitem{hmvv} B. Haghighat, S. Murthy, C. Vafa and S. Vandoren,
+\emph{F-Theory, Spinning Black Holes and Multi-string Branches},
+\href{https://arxiv.org/abs/1509.00455}{1509.00455v3}, especially sections 4.2, 5.1 and appendix A.3.
+\bibitem{hkp} S. Harrison, S. Kachru and N. M. Paquette,
+\emph{Twining Genera of (0,4) Supersymmetric Sigma Models on K3},
+\href{https://arxiv.org/abs/1309.0510}{1309.0510}, sections 1--3.
+\bibitem{msw} D. Gaiotto, A. Strominger and X. Yin,
+\emph{The M5-Brane Elliptic Genus: Modularity and BPS States},
+\href{https://arxiv.org/abs/hep-th/0607010}{hep-th/0607010}, section 2.
+\end{thebibliography}
+\end{document}

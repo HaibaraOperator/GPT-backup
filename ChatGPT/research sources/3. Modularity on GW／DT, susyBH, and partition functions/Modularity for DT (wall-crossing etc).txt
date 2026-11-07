@@ -1,0 +1,7 @@
+moore note: https://www.physics.rutgers.edu/~gmoore/FelixKleinLectureNotes.pdf
+moore pitp: https://static.ias.edu/pitp/archive/2010files/Moore_LectureNotes.rev3.pdf
+moore lec video: https://www.youtube.com/watch?v=6RRJe4qzSiQ
+neitzke lec video: https://www.youtube.com/watch?v=w1oFnntig3Q
+Babak: https://arxiv.org/pdf/2409.19397
+
+Related: Manschot-uplane, Manschot-MSW elliptic genera, Manschot 11/14

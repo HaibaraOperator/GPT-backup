@@ -1,0 +1,1065 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,enumitem,hyperref}
+\usepackage{tikz,mathrsfs}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{17474B}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Transporting exact splitting: tree proofs and two loop routes},
+pdfauthor={Research working note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Exact splitting: maps, equations, and loop zeros}
+\fancyhead[R]{\small 28 October 2026}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ph}{{\phi^3}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\page}{\clearpage}
+\newcommand{\status}[1]{\textbf{Status: #1.}}
+\begin{document}
+{\LARGE\bfseries Transporting exact splitting}\par
+{\large Tree-level proofs, disk periods, and two routes at one loop}\par
+\vspace{4pt}
+This note follows the conventions of the supplied \emph{Exact Splitting: Theory
+Map, Classical Origin and Loops}. It addresses the proposed unification through
+explicit identities, and treats the two loop questions separately: the
+Backus--Rodina mountain zeros and boundary zeros inherited from the
+Arkani-Hamed--Figueiredo surface splits. ``Boundary zero'' below is the latter
+research definition, not necessarily a boundary of moduli space.
+
+\section*{Main conclusions}
+\begin{enumerate}
+\item \textbf{Cubic theory to NLSM: the tree HOSF can be transported.}
+A parity-graded version of the ordinary cubic equation yields
+\[
+ Q^2=1-2\delta^{-1}DQ,\qquad [Q,DQ]=0.
+\]
+Its regular large-$\delta$ branch is the constrained NLSM equation.
+A word-by-word bound establishes the limit of every lower current, not merely
+the full amplitude. This proves termwise transport of the finite tree HOSF.
+\item \textbf{Disk periods do have exact splitting identities, but not the same
+finite channel-support ansatz.} A dilation identity makes their rectangular
+zeros explicit. A general multiple series expresses the disk as shifted lower
+disks joined by beta functions; five- and six-point formulas are given.
+A residue test excludes the proposed two-cell five-point support already at
+order $a^3$.
+\item \textbf{Inverse KLT admits a concrete classical construction.}
+Its exponential equation and its cotangent/Catalan form yield the sine joining
+kernel. The opposite-twist disk pairing relates amplitudes; it is not a local
+field redefinition or a termwise map of splitting cells.
+\item \textbf{The loop routes have different input data.} Mountain zeros give
+an algebraic zero ideal and an opened-tree boundary factor. Surface boundary
+zeros follow by setting a lower tree factor to zero on a split locus.
+Neither alone proves a generic finite HOSF. At two points, however, an exact
+mountain decomposition is verified for cubic theory, NLSM, and inverse KLT.
+For inverse KLT, deleting the loop contact terms leaves a nonzero remainder.
+\end{enumerate}
+
+All amplitude identities concern stripped ordered scalar functions. Planar
+variables are treated algebraically; no dimension-specific Gram relations are
+imposed. Zeros are asserted only at regular points of the indicated
+meromorphic functions. A scalar disk period, a curve integral on a punctured
+surface, and a physical annulus amplitude are not interchangeable objects.
+
+\page
+\section{Notation and the precise theory map}
+Set $a=\alpha'$, $\lambda=\pi a$, and
+\begin{align}
+ X_{ij}&=(k_i+\cdots+k_{j-1})^2, &
+ c_{ij}&=X_{ij}+X_{i+1,j+1}-X_{i,j+1}-X_{i+1,j},\label{eq:kin}\\
+ S_\lambda(X)&=\frac{\sin(\lambda X)}{\lambda}, &
+ q_\lambda(X)&=\lambda\cot(\lambda X).
+\end{align}
+At tree level $X_{i,i+1}=X_{1n}=0$ and $c_{ij}=-2k_i\cdot k_j$.
+The diagonal scalar disk is normalized by
+\begin{equation}
+ Z_{a,n}=a^{n-3}\int_{z_1<\cdots<z_n}
+ \frac{\dd^nz}{\operatorname{vol}SL(2,\mathbb R)}
+ \frac{\prod_{i<j}|z_i-z_j|^{2a k_i\cdot k_j}}
+ {(z_1-z_2)\cdots(z_n-z_1)},\label{eq:diskdef}
+\end{equation}
+with the overall orientation chosen so $Z_{a,3}=1$ and
+$Z_{a,4}(s,t)=aB(as,at)$. More generally $Z_a(P|Q)$ has a domain ordering $P$
+and a Parke--Taylor ordering $Q$.
+
+In compatible nondegenerate ordering bases, the opposite-twist period relation
+is, with the normalization of the supplied note,
+\begin{equation}
+ \boxed{M_a=Z_a m_0^{-1}Z_{-a}^{T},\qquad
+ F_{\pi a,n}(P)=M_a(P|P),\qquad Z_a\longrightarrow m_0.}\label{eq:pair}
+\end{equation}
+This is the twisted-period/intersection relation \cite{mizera}; the inverse is
+a matrix inverse. It implies $M_a\to m_0$, not $F=Z$ at finite $a$.
+At four points it can be checked directly:
+\begin{equation}
+ \frac{aB(as,at)(-a)B(-as,-at)}{1/s+1/t}
+ =\pi a\{\cot(\pi as)+\cot(\pi at)\}.\label{eq:betaKLT}
+\end{equation}
+
+For even $n$, define $\sigma_i=(-1)^i$ and
+\begin{equation}
+ \Delta_{ij}=\frac\delta2(\sigma_i+\sigma_j),\qquad
+ A_n^\pi(X)=\lim_{\delta\to\infty}\delta^{n-2}
+ A_n^{\ph}(X+\Delta).\label{eq:shift}
+\end{equation}
+Our sign is $A_4^\pi=-(X_{13}+X_{24})$. The alternative disk route is
+\begin{equation}
+ A_n^\pi=\mathcal N_n\,[a^{n-2}]
+ \sum_{\rho\in S_{n-1}}Z_a(1\rho|1\cdots n),\label{eq:abelian}
+\end{equation}
+where $\mathcal N_n$ fixes the coupling, orientation, and momentum conventions
+to \eqref{eq:shift}. The leading-coefficient statement is abelian
+$Z$-theory \cite{cms}; using this symbol avoids silently identifying different
+normalizations of Mandelstam variables. The full finite-$a$ abelian sum is not
+the same function as the finite-parameter pion shift of inverse KLT.
+
+For the latter, use $\mu=\pi a/2$, shift same-parity arguments by
+$\widehat X_{ij}-X_{ij}=(\sigma_i+\sigma_j)/(2a)$, and set
+\begin{equation}
+ A_{n}^{\pi,\mu}=\mu^{2-n}F_{\mu,n}(\widehat X),\qquad
+ q_\mu(\widehat X_{ij})=
+ \begin{cases}-\mu\tan(\mu X_{ij}),&\sigma_i=\sigma_j,\\
+ \mu\cot(\mu X_{ij}),&\sigma_i=-\sigma_j.
+ \end{cases}\label{eq:finiteshift}
+\end{equation}
+The sign of the half-period shift can be reversed without changing the
+cotangent; signed sine factors must still be transformed consistently.
+
+\page
+\section{What transport of a zero or a splitting actually requires}
+Suppose a finite identity has the form
+\begin{equation}
+ A_n(X)=\sum_\gamma R_\gamma(X)\prod_{v=1}^{r_\gamma}J_{\gamma v}(X).
+ \label{eq:abstractH}
+\end{equation}
+Let $T_t$ be a kinematic substitution preserving the zero factors, and suppose
+each lower factor has a regular scaled limit
+$t^{d_{\gamma v}}J_{\gamma v}(T_tX)\to\widehat J_{\gamma v}$, with
+$\sum_v d_{\gamma v}=d_n$ in every cell. Then
+\begin{equation}
+ \boxed{\lim t^{d_n}A_n(T_tX)
+ =\sum_\gamma R_\gamma(X)\prod_v\widehat J_{\gamma v}(X).}\label{eq:transport}
+\end{equation}
+This is a finite-sum statement. Knowing only that the \emph{sum} has a limit is
+insufficient: individual cells could have larger terms which cancel between
+cells. Section~\ref{sec:bridge} supplies the needed lower-current bound.
+
+An exact substitution preserves an identity without a limiting theorem.
+A linear projection preserves a common zero only if the relevant summed
+functions have that zero, or if their cancellations are proved. In particular,
+the zero of one diagonal disk entry is not a proof about an abelian sum of
+different entries.
+
+The bilinear pairing in \eqref{eq:pair} has a further difficulty. Inserting
+any disk decomposition $Z_a=\sum_\gamma Z_{a,\gamma}$ gives
+\begin{equation}
+ M_a=\sum_{\gamma,\eta}Z_{a,\gamma}m_0^{-1}Z_{-a,\eta}^{T}.
+ \label{eq:doublecells}
+\end{equation}
+It produces cross-cells, not the single-cell HOSF. Moreover $m_0^{-1}$ may be
+singular on a zero locus. For example, at $t=-s+\varepsilon$,
+\begin{align}
+ Z_{a,4}&=-\frac{\pi a}{s\sin(\pi as)}\varepsilon+O(\varepsilon^2),
+ &m_{0,4}&=-\frac{\varepsilon}{s^2}+O(\varepsilon^2),\\
+ F_{\pi a,4}&=-\frac{\pi^2a^2}{\sin^2(\pi as)}\varepsilon
+ +O(\varepsilon^2).\label{eq:zeroorder}
+\end{align}
+The zero survives, but its order follows from $1+1-1=1$.
+It is not justified by treating the pairing kernel as regular.
+
+Thus ``the same family inherits zeros'' is correct for the specified maps
+\emph{with these qualifications}. It does not mean that every accidental or
+higher-codimension cubic cancellation is a string zero. This note proves the
+rectangular zeros relevant to HOSF, not an arbitrary catalogue of cubic loci.
+
+\page
+\section{The ordinary cubic equation gives the finite tree HOSF}
+Choose $3\le j\le n-1$ and, for each $1\le b\le j-2$, $j+1\le k\le n$, put
+\begin{align}
+ x&=X_{bj},& y&=X_{j-1,k},& z&=X_{bk},\\
+ R_{bk}&=x+y-z=\sum_{u=b}^{j-2}\sum_{v=j}^{k-1}c_{uv},\label{eq:R}\\
+ P_L&=(b,\ldots,j),&P_R&=(j-1,\ldots,k),&
+ P_O&=(k,\ldots,n,1,\ldots,b).
+\end{align}
+The dummy index $b$ replaces the source note's $a$ to avoid confusing it with
+$\alpha'$. Let $\cJ^\ph[P]=A^\ph[P]/X_{p_1p_m}$ and set
+$\cJ^\ph[n,1]=1$. Then
+\begin{equation}
+ \boxed{A_n^{\ph}=\sum_{b=1}^{j-2}\sum_{k=j+1}^n
+ R_{bk}\cJ^\ph[P_L]\cJ^\ph[P_R]\cJ^\ph[P_O].}\label{eq:cubicH}
+\end{equation}
+All internal channels in each bracket inherit the parent values. The
+two-label exterior bracket is an amputation convention, not a two-point
+amplitude divided by $X_{1n}=0$.
+
+Here is the classical mechanism in ordinary variables. With $D=-\Box$,
+\begin{equation}
+ D\Phi=\Phi^2,\qquad
+ C_\phi(P)=\frac1{s_P}\sum_{P=AB}C_\phi(A)C_\phi(B),\qquad C_\phi(i)=1.
+ \label{eq:cubicBG}
+\end{equation}
+Linearizing in one marked wave gives $D\chi=\Phi\chi+\chi\Phi$.
+Strip its shared plane wave from left and right solutions before multiplying
+them. The product rule
+\begin{equation}
+ D(fg)=(Df)g+fDg-2\partial_\nu f\,\partial^\nu g
+\end{equation}
+leaves a residual $(z-x-y)\cJ_L\cJ_R=-R_{bk}\cJ_L\cJ_R$.
+Consequently the compensating source is $+R_{bk}\cJ_L\cJ_R$.
+Its complete outgoing Green-function response supplies $\cJ_O$.
+The trial product itself has no total outgoing pole and drops out under
+amputation. Summing the possible source positions gives \eqref{eq:cubicH}.
+One can check the sign before any induction:
+\begin{equation}
+ \frac1z\left(\frac1x+\frac1y\right)
+ =\frac1{xy}+\frac1z\frac{x+y-z}{xy}.
+\end{equation}
+No exotic propagator is needed for this step.
+
+Let $\mathcal L_j$ be the rectangle
+$c_{uv}=0$ for $1\le u\le j-2$, $j\le v\le n-1$. Every $R_{bk}$ vanishes
+on it. At regular points,
+\begin{equation}
+ A_n^{\ph}|_{\mathcal L_j}=0.\label{eq:cubiczero}
+\end{equation}
+Since $\sigma_{j-1}=-\sigma_j$,
+$\Delta_{bj}+\Delta_{j-1,k}-\Delta_{bk}=0$. Thus the parity shift preserves
+every source factor, not just the full rectangle.
+
+\page
+\section{A classical bridge to NLSM and a termwise proof}\label{sec:bridge}
+\subsection{Put parity into a two-component path algebra}
+Use $\Sigma=\operatorname{diag}(1,-1)$ and put the same free matrix wave
+$\pi_0$ in both off-diagonal slots:
+$\Pi_0=\left(\begin{smallmatrix}0&\pi_0\\\pi_0&0\end{smallmatrix}\right)$.
+For a consecutive color word $P=(i,\ldots,j-1)$ read the
+$E_{\sigma_i\sigma_j}$ component. Matrix multiplication forces intermediate
+parities to alternate. The other starting component keeps the parity-reversed
+copy of the same word; it is useful to retain both copies until this final
+selection. Therefore
+\begin{equation}
+ \boxed{D\Phi+\frac\delta2\{\Sigma,\Phi\}=\Phi^2}\label{eq:graded}
+\end{equation}
+has precisely the shifted propagator
+$[s_P+\delta(\sigma_i+\sigma_j)/2]^{-1}$.
+The extra two components are bookkeeping for the ordered sector; they are
+not a claim of two new physical particles. External consecutive endpoints
+have opposite parity, so the free external waves remain massless.
+
+Scale the incoming wave to $\Phi_0=\delta\Pi_0$, write $\Phi=\delta\Psi$,
+and define $Q=\Sigma-2\Psi$. Elementary multiplication gives
+\begin{align}
+ D\Psi+\frac\delta2\{\Sigma,\Psi\}&=\delta\Psi^2,\\
+ Q^2&=1-2\{\Sigma,\Psi\}+4\Psi^2
+     =1+4\delta^{-1}D\Psi,
+\end{align}
+and hence the exact equations
+\begin{equation}
+ \boxed{Q^2=1-2\varepsilon DQ,\qquad [Q,DQ]=0,
+ \qquad\varepsilon=\delta^{-1}.}\label{eq:Qexact}
+\end{equation}
+The commutator follows by commuting $Q$ with its squared equation.
+It is an exact consequence, not an extra guessed equation.
+
+\subsection{Why the large-shift solution is regular}
+Work at generic off-shell $s_P\ne0$ for nontrivial currents, and order by the
+number of incoming waves. The linear coefficient of a diagonal component of
+$Q$ in its squared equation is $2\sigma+2\varepsilon s_P$, which is invertible
+as a formal series at $\varepsilon=0$. The linear coefficient of an off-diagonal
+component in $[Q,DQ]=0$ is $2\sigma s_P$, also invertible. All other terms
+contain strictly shorter words. Induction therefore constructs coefficients
+with no negative powers of $\varepsilon$.
+
+For completeness, using the diagonal squared equation and the off-diagonal
+commutator does not discard an equation. Define
+$E=Q^2-1+2\varepsilon DQ$. Its diagonal entries are zero by construction and
+$[Q,E]_{\rm off}=0$. If lower-word coefficients of $E$ vanish, its next
+off-diagonal coefficient obeys $[\Sigma,E]_{P}=0$, forcing it to vanish.
+This proves equivalence to the original recursion order by order.
+Linear waves are prescribed separately, as usual.
+
+\subsection{The limiting equation is the ordinary constrained NLSM}
+On the analytic vacuum branch, write
+\begin{equation}
+ Q_0=\begin{pmatrix}1-2C&-2\pi\\-2\pi&-1+2C\end{pmatrix},\qquad
+ C=\pi^2+C^2=\frac{1-\sqrt{1-4\pi^2}}2.\label{eq:Qlim}
+\end{equation}
+The block pattern follows equivalently by induction on alternating words:
+odd words have equal off-diagonal coefficients, even words have opposite
+diagonal coefficients. $C$ is a power series in $\pi$, so they commute.
+$Q_0^2=1$ supplies the algebraic equation; the off-diagonal part of
+$[Q_0,DQ_0]=0$ supplies
+\begin{equation}
+ \boxed{D\pi=\{C,D\pi\}-\{\pi,DC\}.}\label{eq:pioneom}
+\end{equation}
+Equivalently, with $U=1-2C+2i\pi$, this is the group-valued NLSM equation
+$U^\dagger DU-(DU^\dagger)U=0$, following from
+$\frac18\int\tr(\partial U^\dagger\partial U)$ and $U^\dagger U=1$.
+For example, expanding that difference gives
+$4i(D\pi-\{C,D\pi\}+\{\pi,DC\})$.
+
+Let $f(P)$ denote the coefficient of $\pi$ for odd word length and $C$ for
+even word length. Directly from \eqref{eq:Qlim}--\eqref{eq:pioneom},
+\begin{equation}
+\boxed{\begin{aligned}
+ f(i)&=1,\\
+ f(P)&=\sum_{P=AB}f(A)f(B),&&|P|\text{ even},\\
+ s_P f(P)&=\sum_{P=AB}(-1)^{|A|}(s_B-s_A)f(A)f(B),
+ &&|P|>1\text{ odd}.
+\end{aligned}}\label{eq:pionBG}
+\end{equation}
+The algebraic component is indispensable:
+\begin{equation}
+ f(12)=1,\quad f(123)=-\frac{s_{12}+s_{23}}{s_{123}},\quad
+ f(1234)=1-\frac{s_{12}+s_{23}}{s_{123}}
+             -\frac{s_{23}+s_{34}}{s_{234}}.\label{eq:mixed5}
+\end{equation}
+Its constant term is a contact contribution, not a propagating extra scalar.
+
+\subsection{The lower-current bound closes the HOSF argument}
+The scaling of the incoming waves used above means that the word-$P$
+coefficient of $\Psi$ is $\delta^{|P|-1}C_{\phi,\delta}(P)$. Regularity proves
+\begin{equation}
+ C_{\phi,\delta}(P)=\delta^{1-|P|}
+ \begin{cases}
+ f(P)+O(\delta^{-1}),&|P|\text{ odd},\\
+ \sigma_{p_1}f(P)+O(\delta^{-1}),&|P|\text{ even}.
+ \end{cases}\label{eq:currentbound}
+\end{equation}
+For a lower polygon with $m$ labels, its word has $m-1$ letters. Thus
+\begin{equation}
+ \delta^{m-2}\cJ^\ph[P](X+\Delta)\longrightarrow\cJ^\pi[P],\qquad
+ \cJ^\pi[P]=
+ \begin{cases}A_m^\pi[P]/X_{p_1p_m},&m\text{ even},\\
+ \sigma_{p_1} f(p_1\cdots p_{m-1}),&m\text{ odd}.
+ \end{cases}\label{eq:Jpi}
+\end{equation}
+For odd $m$, the composite is the adjacent-three-scalar mixed block used in
+the supplied note; \eqref{eq:pionBG} can instead be its operational definition.
+It is not a pure odd-pion amplitude. The exterior full-cell factor stays one.
+
+In every cell $m_L+m_R+m_O=n+4$, including $m_O=2$ for the full cell.
+The product in \eqref{eq:cubicH} therefore scales as $\delta^{2-n}$.
+For even $n$ the final root channel has opposite-parity endpoints and is
+unshifted. Its simple-pole amputation therefore commutes with the coefficient
+limit, away from other channel poles. Applying \eqref{eq:transport} proves
+\begin{equation}
+ \boxed{A_n^\pi=\sum_{b,k}R_{bk}\cJ^\pi[P_L]\cJ^\pi[P_R]\cJ^\pi[P_O],
+ \qquad A_n^\pi|_{\mathcal L_j}=0.}\label{eq:pionH}
+\end{equation}
+\status{tree-level proof in formal planar kinematics}
+This establishes the statement without assuming the unfinished
+constraint-preserving product argument in the collaborator's summary.
+It also explains exactly how the ordinary NLSM EOM and the shift route agree.
+
+At six points, $j=3$, write $M_5[23456]$
+for \eqref{eq:mixed5} relabelled by one unit. Formula \eqref{eq:pionH} becomes
+\begin{align}
+ A_6^\pi={}&-\frac{c_{13}}{X_{14}}A_4^\pi[4561]
+ +\frac{c_{13}+c_{14}}{X_{25}}A_4^\pi[2345]
+ -(X_{13}+X_{26})M_5[23456],\label{eq:pion6}\\
+ M_5[23456]={}&1-\frac{X_{24}+X_{35}}{X_{25}}
+                 -\frac{X_{35}+X_{46}}{X_{36}}.
+\end{align}
+Since $c_{13}+c_{14}+c_{15}=X_{13}+X_{26}$, setting
+$c_{13}=c_{14}=0$ leaves $A_6^\pi=-c_{15}M_5[23456]$.
+In general $c_{15}=X_{15}+X_{26}-X_{25}$; the shortened expression holds
+only after the other two constraints.
+
+\page
+\section{Inverse KLT: the EOM, sine kernel, and finite pion shift}
+An exact tree-generating equation is
+\begin{equation}
+ D_\tau(-\Box)\Phi=H(\Phi),\qquad
+ D_\tau(X)=\frac{e^{\tau X}-1}{\tau},\qquad
+ H=\frac{\Phi^2}{1-\tau\Phi},\qquad\tau=2i\lambda.
+ \label{eq:expeom}
+\end{equation}
+This is a formal nonlocal scalar construction of the diagonal inverse-KLT
+trees, not the ordinary cubic action. Let $g=1/D_\tau$ and solve
+$\Phi=\Phi_0+gH$. Euler's identity gives
+\begin{equation}
+ g(X)=\lambda\cot(\lambda X)-i\lambda.
+\end{equation}
+Defining $\Psi=\Phi+\tau H/2$ gives $\Psi=\Phi_0+q_\lambda H$ and
+$\Psi^2=H+\tau^2H^2/4=H-\lambda^2H^2$. Thus
+\begin{equation}
+ \boxed{q_\lambda(-\Box)^{-1}\Psi
+ =\frac{1-\sqrt{1-4\lambda^2\Psi^2}}{2\lambda^2}
+ =\Psi^2+\lambda^2\Psi^4+2\lambda^4\Psi^6+\cdots.}\label{eq:catEOM}
+\end{equation}
+This exposes the cotangent propagator and the odd-valence Catalan vertices.
+The root source also obeys
+\begin{equation}
+ H=\Phi_0^2+\Phi_0(qH)+(qH)\Phi_0+(qH)(qH)+\lambda^2HH.
+ \label{eq:root}
+\end{equation}
+Its coefficient extraction is the normalized BKNT root recursion,
+\begin{align}
+ F_{\lambda,n}={}&q_{2n}F_\lambda[2\cdots n]
+ +q_{1,n-1}F_\lambda[1\cdots n-1]\notag\\
+ &+\sum_{r=3}^{n-2}(q_{1r}q_{rn}+\lambda^2)
+ F_\lambda[1\cdots r]F_\lambda[r\cdots n].\label{eq:bknt}
+\end{align}
+It is Eq.~(48) of \cite{bknt} after normalization. The effective root factor
+is not a universal cubic Feynman vertex; the source equation retains the
+contact interactions.
+
+For the distinguished-line organization, write
+$V=(1-\tau\Phi)^{-1}$, $U=\Phi V$. Its linearized source is
+$\delta H[\chi]=U\chi+\chi U+\tau U\chi U$.
+The compensating product source is consequently
+\begin{equation}
+ K_\tau(x,y;z)=D_\tau(x)+D_\tau(y)-D_\tau(z)+\tau D_\tau(x)D_\tau(y).
+\end{equation}
+Because $1+\tau D_\tau(X)=e^{\tau X}$, this equals
+$[e^{\tau(x+y)}-e^{\tau z}]/\tau$. Therefore
+\begin{equation}
+ \frac{K_\tau(x,y;z)}{D_\tau(x)D_\tau(y)D_\tau(z)}
+ =\frac{S_\lambda(x+y-z)}{S_\lambda(x)S_\lambda(y)S_\lambda(z)}.
+ \label{eq:sinejoin}
+\end{equation}
+The phases cancel exactly. The same complete-response argument as in cubic
+theory gives
+\begin{equation}
+ \boxed{F_{\lambda,n}=\sum_{b,k}S_\lambda(R_{bk})
+ \frac{F_\lambda[P_L]}{S_\lambda(X_{bj})}
+ \frac{F_\lambda[P_R]}{S_\lambda(X_{j-1,k})}
+ \frac{F_\lambda[P_O]}{S_\lambda(X_{bk})}.}\label{eq:kltH}
+\end{equation}
+The last ratio is one for the full cell. This proves its rectangular zero.
+Taking $\lambda\to0$ gives \eqref{eq:cubicH} directly; taking the exact
+substitution \eqref{eq:finiteshift} transports \eqref{eq:kltH} exactly.
+
+For example, with $Y_{ij}=\tan(\mu X_{ij})/\mu$, the six-point pion version is
+\begin{equation}
+ A_6^{\pi,\mu}=r_{14}A_4^{\pi,\mu}[4561]
+              +r_{15}A_4^{\pi,\mu}[2345]+r_{16}M_{5,\mu}[23456],
+\end{equation}
+where
+\begin{align}
+ r_{14}&=-\frac{\sin(\mu c_{13})}
+ {\cos(\mu X_{13})\cos(\mu X_{24})\sin(\mu X_{14})},\\
+ r_{15}&=\frac{\sin(\mu(c_{13}+c_{14}))}
+ {\cos(\mu X_{13})\sin(\mu X_{25})\cos(\mu X_{15})},\\
+ r_{16}&=-\frac{\sin(\mu(X_{13}+X_{26}))}
+ {\mu\cos(\mu X_{13})\cos(\mu X_{26})},\\
+ M_{5,\mu}[23456]&=1-\frac{Y_{24}+Y_{35}}{Y_{25}}
+ -\frac{Y_{35}+Y_{46}}{Y_{36}}+\mu^2Y_{24}Y_{46}.
+\end{align}
+Sines become signed cosines under the shift; only the cotangent propagator
+becomes minus tangent. The sine numerators retain the same rectangle sums.
+The direct finite-$\mu$ tree algorithm is \eqref{eq:catEOM} with the shifted
+channel propagators and inherited parity. This is not a derivation of a unique
+local finite-string NLSM action.
+
+\section{Disk periods: an exact source identity and shifted splitting}
+\subsection{Coordinates adapted to a rectangular zero}
+Let $r=j-1$, $I=\{1,\ldots,r-1\}$ and $J=\{r+1,\ldots,n-1\}$.
+Fix $z_r=0$, $z_{n-1}=1$, $z_n=\infty$, and put
+\begin{equation}
+ z_u=-t\xi_u\ (u\in I),\quad z_v=\eta_v\ (v\in J),\quad
+ \xi_1=\eta_{n-1}=1,
+\end{equation}
+with $1>\xi_2>\cdots>\xi_{r-1}>0$,
+$0<\eta_{r+1}<\cdots<\eta_{n-2}<1$, and $t>0$.
+The Parke--Taylor measure becomes $(\dd t/t)\omega_L\omega_R$.
+Separating the Koba--Nielsen factors gives
+\begin{equation}
+ Z_{a,n}=a^{n-3}\int\omega_L\omega_R W_LW_R
+ \int_0^\infty\frac{\dd t}{t}\,
+ t^{ax}\prod_{u\in I,v\in J}(t\xi_u+\eta_v)^{-ac_{uv}},
+ \label{eq:splitgauge}
+\end{equation}
+where
+\begin{equation}
+ x=X_{1,r+1},\qquad y=X_{r,n},\qquad
+ C=\sum_{I\times J}c_{uv}=x+y.
+\end{equation}
+$W_L,W_R$ are precisely the within-side Koba--Nielsen products. With their
+Parke--Taylor measures they define lower scalar disks on $(I,r,\infty)$ and
+$(r,J,\infty)$, of sizes $r+1$ and $n-r+1$. This equation follows by scaling
+the left coordinates; the power of $t$ is the squared momentum of $I\cup\{r\}$.
+
+An integration by parts in $t$, first where boundary terms vanish and then by
+meromorphic continuation, gives the \emph{exact source identity}
+\begin{equation}
+ \boxed{x Z_{a,n}=\sum_{u\in I,v\in J}c_{uv}\,Z_{a,n}
+ \left[\frac{t\xi_u}{t\xi_u+\eta_v}\right].}\label{eq:diskIBP}
+\end{equation}
+Square brackets mean insertion into the original integral, not multiplication
+of its final answer. Indeed the logarithmic derivative of its $t$-dependent
+factor is $a[x-\sum c_{uv}t\xi_u/(t\xi_u+\eta_v)]$.
+This is a worldsheet Ward/IBP identity, not a spacetime cubic EOM.
+
+At a regular point of $\mathcal L_j$, the insertion integrals are finite and
+\eqref{eq:diskIBP} proves $Z_{a,n}=0$ for $x\ne0$. No convergence of the
+literal scaleless integral $\int_0^\infty t^{ax-1}\dd t$ is being asserted.
+The zero is a statement about the analytically continued period.
+
+\subsection{The explicit lower-disk series}
+Set $w=t/(1+t)$. For each cross pair,
+\begin{equation}
+ t\xi_u+\eta_v=(1+t)\{1-w(1-\xi_u)-(1-w)(1-\eta_v)\}.
+\end{equation}
+Expand each brace by the two-variable binomial series
+\begin{equation}
+ (1-A-B)^{-h}=\sum_{m,n\ge0}\frac{(h)_{m+n}}{m!n!}A^mB^n.
+\end{equation}
+Introduce arrays $m_{uv},n_{uv}\ge0$, with $m_{1v}=0$ and $n_{u,n-1}=0$;
+let $M=\sum m_{uv}$ and $N=\sum n_{uv}$. Define $Z_L^{\mathbf m}$ by inserting
+$\prod_u(1-\xi_u)^{\sum_v m_{uv}}$ in the left lower disk, and
+$Z_R^{\mathbf n}$ by inserting
+$\prod_v(1-\eta_v)^{\sum_u n_{uv}}$ in the right one. These are integer
+exponent shifts of the lower periods, with all other exponents inherited.
+Then
+\begin{equation}
+\boxed{\begin{aligned}
+ Z_{a,n}={}&a\sum_{\mathbf m,\mathbf n}
+ \left[\prod_{u,v}\frac{(ac_{uv})_{m_{uv}+n_{uv}}}{m_{uv}!n_{uv}!}\right]
+ B(ax+M,ay+N)\, Z_L^{\mathbf m}Z_R^{\mathbf n}.
+\end{aligned}}\label{eq:infiniteH}
+\end{equation}
+The overall $a$ follows because the lower normalization powers add to $n-4$.
+The beta function is the remaining $w$ integral. This is a derivation, not
+an assumed Lauricella contiguous relation. Establish it in a common
+absolute-convergence domain (or with convergence regulators), then continue
+the resulting period identity meromorphically. At other kinematics, the sum
+means that continued function rather than an unregulated termwise series.
+
+On $\mathcal L_j$, every positive-order Pochhammer coefficient vanishes. The
+remaining term is
+\begin{equation}
+ a B(ax,-ax)Z_L Z_R=0,\label{eq:diskzero}
+\end{equation}
+provided $ax\notin\mathbb Z$ and the lower periods are regular. The factor
+$1/\Gamma(0)$ supplies the zero. This evaluation can be made first in a local
+domain where the series has regular coefficient limits and continued, or
+directly with \eqref{eq:diskIBP}; it is not a rule for multiplying zero by
+singular terms.
+
+If all cross $c$'s except the corner $c_{1,n-1}$ vanish, that corner has
+$\xi_1=\eta_{n-1}=1$ and hence no positive expansion indices. Therefore
+\begin{equation}
+ \boxed{Z_{a,n}\big|_{c_{uv}=0\;((u,v)\ne(1,n-1))}
+ =aB(ax,ay)Z_L Z_R.}\label{eq:nearzeroDisk}
+\end{equation}
+The generic infinite split thus truncates to an exact near-zero product.
+General shifted-beta representations are also discussed in \cite{afr};
+\eqref{eq:infiniteH} is the particular two-side organization derived here.
+
+\subsection{Five and six points, with every summation index specified}
+For $n=5$, $r=2$, only the right modulus remains. One obtains
+\begin{equation}
+ \boxed{Z_{a,5}=a^2\sum_{k=0}^{\infty}\frac{(ac_{13})_k}{k!}
+ B(aX_{13},aX_{25}+k)B(aX_{24},aX_{35}+k).}\label{eq:disk5}
+\end{equation}
+Here $c_{13}=X_{13}+X_{24}-X_{14}$ and
+$c_{14}=X_{14}+X_{25}-X_{24}$. Thus $c_{13}=0$ gives a product of two
+four-point disks; adding $c_{14}=0$ makes its first beta factor vanish.
+This is an actual five-point identity, not substitution of a six-point locus
+into five slots.
+
+For $n=6$, $r=3$, put
+$\xi_2=u$, $\eta_4=v$, and $\xi_1=\eta_5=1$. There are four independent
+nonnegative summation indices: $m_{24},m_{25},n_{14},n_{24}$. With
+$M=m_{24}+m_{25}$, $N=n_{14}+n_{24}$,
+\begin{equation}
+\boxed{\begin{aligned}
+ Z_{a,6}=a^3\sum_{m_{24},m_{25},n_{14},n_{24}\ge0}
+ &\frac{(ac_{14})_{n_{14}}(ac_{24})_{m_{24}+n_{24}}
+             (ac_{25})_{m_{25}}}
+ {n_{14}!m_{24}!n_{24}!m_{25}!}\\[-2pt]
+ &\times B(aX_{14}+M,aX_{36}+N)\\
+ &\times B(aX_{24},aX_{13}+M)
+ B(aX_{35},aX_{46}+N).
+\end{aligned}}\label{eq:disk6}
+\end{equation}
+The omitted corner $c_{15}$ is not lost: it enters through
+$X_{14}+X_{36}=c_{14}+c_{15}+c_{24}+c_{25}$.
+Setting $c_{14}=c_{24}=c_{25}=0$ leaves a product of three betas; setting
+$c_{15}=0$ as well makes the middle-channel beta denominator $\Gamma(0)$.
+This supplies the six-point rectangular string zero with explicit lower
+factors. The Pochhammer denominators remain factorials of the summation
+indices; the beta denominators are a separate source of gamma functions.
+
+\subsection{Why the generic disk cannot have the proposed finite support}
+At five points the inverse-KLT/cubic two-cell support would require
+\begin{equation}
+ Z_{a,5}=K_a(X_{13},X_{24};X_{14})
+       +J_a(X_{13},X_{25})Z_{a,4}(X_{24},X_{35}).\label{eq:badansatz}
+\end{equation}
+The first term has no $X_{35}$; the second has no $X_{14}$. Consequently its
+mixed derivative in these two variables vanishes. But massless factorization
+of the actual disk gives
+\begin{equation}
+ \Res_{X_{13}=0} Z_{a,5}=Z_{a,4}(X_{14},X_{35}).
+\end{equation}
+Since
+\begin{align}
+ Z_{a,4}(s,t)&=\frac1s+\frac1t-\zeta(2)a^2(s+t)
+                    +\zeta(3)a^3(s+t)^2+O(a^4),\\
+ \partial_s\partial_t Z_{a,4}(s,t)&=2\zeta(3)a^3+O(a^4)\ne0,
+\end{align}
+the residue of the mixed derivative is nonzero, a contradiction.
+\status{the finite support \eqref{eq:badansatz} is excluded}
+The result does not exclude a finite representation with more general
+kinematic dependence. It does exclude obtaining this particular HOSF just
+by replacing $F$ with $Z$. The infinite identity \eqref{eq:infiniteH} and
+the source identity \eqref{eq:diskIBP} are the precise replacements here.
+Their $a\to0$ limit must be taken after resummation: integer exponent shifts
+correspond to kinematic shifts of size $1/a$.
+
+\section{How far a spacetime EOM for the disk can be completed}
+A finite-derivative local action with only finitely many massless fields
+cannot generate the infinite massive-pole tower of a generic disk period.
+Nor is the bilinear map \eqref{eq:pair} an ordinary transformation of a
+single classical field. There is nevertheless a precise formal construction,
+which clarifies the distinction between existence and a simple predictive EOM.
+
+Fix an off-shell completion convention for cyclic vertices and use massless
+propagators $1/X$. Recursively define the on-shell part of a vertex by
+\begin{equation}
+ V_{a,n}=Z_{a,n}-
+ \sum_{\substack{T\text{ planar tree}\ |V(T)|\ge2}}
+ \prod_{e\in E(T)}\frac1{X_e}\prod_{v\in V(T)}V_{a,\deg(v)},
+ \qquad V_{a,3}=1.\label{eq:diskvertices}
+\end{equation}
+Only lower-valence vertices occur on the right. Choose a cyclic off-shell
+extension at each stage. In momentum space the corresponding equation is
+\begin{equation}
+ k^2\Phi(k)=\sum_{r\ge2}\int_{k_1+\cdots+k_r=k}
+ V_{a,r+1}(-k,k_1,\ldots,k_r)
+ \Phi(k_1)\cdots\Phi(k_r).\label{eq:diskEOM}
+\end{equation}
+By tree induction its amplitudes are $Z_{a,n}$. For example,
+\begin{equation}
+ V_{a,4}=aB(as,at)-\frac1s-\frac1t
+ =-\zeta(2)a^2(s+t)+\zeta(3)a^3(s+t)^2+\cdots.
+\end{equation}
+At each fixed order in $a$, the massive poles are expanded and the
+massless exchange poles cancel in \eqref{eq:diskvertices}; this is an
+effective derivative expansion. At finite $a$, the resulting vertices are
+generally nonlocal and can themselves have massive poles. They should not be
+called local contact interactions. An explicit tower of massive fields is
+an alternative completion.
+
+This construction is tautological but exact: it shows what ``an EOM for all
+disk amplitudes'' can mean without claiming a false simple cubic equation.
+It is off-shell nonunique. Its low-energy limit has $V_{0,3}=1$ and
+$V_{0,n>3}=0$, hence $D\Phi=\Phi^2$. Projecting complete amplitudes first and
+then performing the analogous subtraction yields an NLSM action equivalent
+on shell to \eqref{eq:pioneom}. Projecting individual vertices without
+exchange subtraction is not generally valid.
+
+\textbf{Answer to the first three questions.} We now have explicit zero and
+splitting formulas for each scalar family: \eqref{eq:cubicH},
+\eqref{eq:pionH}, \eqref{eq:kltH}, and \eqref{eq:diskIBP}--\eqref{eq:infiniteH}.
+The cubic-to-pion operation commutes with both the EOM construction and
+finite tree splitting, with the bound \eqref{eq:currentbound} as the missing
+justification. The finite inverse-KLT pion shift commutes by exact
+substitution. The disk pairing and abelian sum act on complete functions;
+they do not supply termwise finite HOSF maps. A common simple spacetime EOM
+for all four theories does not follow, and the finite disk support is
+explicitly obstructed rather than merely unverified.
+
+\section{Loop route I: mountain zeros}
+\subsection{Which zero is being used?}
+We use the doubled radial variables $a_i=Y_i^+$, $b_i=Y_i^-$ and directed
+boundary channels $X_{ij}$ before momentum-homology identifications.
+For the cut ordering $1,\ldots,n$, define
+\begin{equation}
+ Q_{ij}=a_i+b_j-X_{ij},\qquad 1\le j\le i\le n,
+ \qquad X_{n1}=0\text{ in the full cell}.\label{eq:mountainQ}
+\end{equation}
+The simultaneous conditions $Q_{ij}=0$ give one mountain zero, equivalently
+the triangular mesh conditions, with cyclic rotations and parity exchange
+giving the other mountains. Indeed the loop mesh has
+\begin{equation}
+ c_{ii}=X_{ii}-a_i-b_i,
+ \qquad c_{i+1,i}=X_{i+1,i}-X_{ii}-X_{i+1,i+1}+b_{i+1}+a_i.
+\end{equation}
+Substitution of $X_{ij}=a_i+b_j$ kills these and all interior second
+differences. The full-cell relation supplies the remaining peak condition.
+The one-loop mountain-zero and near-zero results are due to
+Backus--Rodina \cite{br}, using surface technology; they should not be
+conflated with the all-topology split theorem of \cite{af}.
+
+Turning on only one mesh contraction $c_*$ in a mountain gives the cubic
+near-zero formula, with the appropriate opened-tree kinematic map,
+\begin{equation}
+ I_n^{\ph}\big|_{\cM\setminus c_*}
+ =\left(\frac1{Y_i^{\mp}}+\frac1{Y_{i-1}^{\pm}}\right)
+ A_{n+2}^{\ph}(X_{\rm opened}),\quad
+ c_*=-Y_i^{\mp}-Y_{i-1}^{\pm}.\label{eq:mountainnear}
+\end{equation}
+The NLSM version requires the compatible puncture parity. This is a
+special-locus identity, not yet a generic sum over all source positions.
+
+\subsection{An exact two-point calculation, including the contact term}
+Although not a physical nontrivial massless two-particle scattering process,
+the two-point surface function is a clean algebraic test retaining tadpoles.
+Put $h_1=X_{11}$, $h_2=X_{22}$ and define the two-sector cubic function
+\begin{equation}
+ I_{2,1}^{\ph}=\frac1{a_1a_2}+\frac1{b_1b_2}
+ +\frac1{h_1}\left(\frac1{a_1}+\frac1{b_1}\right)
+ +\frac1{h_2}\left(\frac1{a_2}+\frac1{b_2}\right).
+\end{equation}
+Writing $Q_{11}=a_1+b_1-h_1$, $Q_{22}=a_2+b_2-h_2$, $Q_{21}=a_2+b_1$,
+straight algebra gives the exact splitting
+\begin{equation}
+ \boxed{I_{2,1}^{\ph}=\frac{Q_{11}}{h_1a_1b_1}
+ +\frac{Q_{22}}{h_2a_2b_2}
+ +\frac{Q_{21}}{a_2b_1}A_4^{\ph}(a_1,b_2).}\label{eq:loop2cubic}
+\end{equation}
+All three coefficients are lower-tree factors and propagators. This is
+stronger than simply checking the zero.
+
+For inverse KLT, normalize a one-loop two-point sector by $\lambda^2$.
+The BKNT two-point recursion \cite{bknt}, Eq.~(74), gives one additional
+$\lambda^2$ contact term per radial sector. Thus the doubled function is
+\begin{equation}
+ I_{2,1}^{F}=q(a_1)q(a_2)+q(b_1)q(b_2)
+ +q(h_1)[q(a_1)+q(b_1)]+q(h_2)[q(a_2)+q(b_2)]+2\lambda^2.
+ \label{eq:loop2F}
+\end{equation}
+Here $q=q_\lambda$, and the doubling is an explicit convention matching the
+mountain variables. Using the exact identity
+\begin{equation}
+ K_\lambda(x,y;z)\equiv\frac{S_\lambda(x+y-z)}{S_\lambda(x)S_\lambda(y)S_\lambda(z)}
+ =q(z)[q(x)+q(y)]-q(x)q(y)+\lambda^2,
+\end{equation}
+one obtains
+\begin{equation}
+\boxed{\begin{aligned}
+ I_{2,1}^{F}={}&K_\lambda(a_1,b_1;h_1)+K_\lambda(a_2,b_2;h_2)\\
+ &+\frac{S_\lambda(Q_{21})}{S_\lambda(a_2)S_\lambda(b_1)}
+ F_{\lambda,4}(a_1,b_2).
+\end{aligned}}\label{eq:loop2FH}
+\end{equation}
+On the mountain all three sine numerators vanish, away from their poles.
+Deleting the contacts from \eqref{eq:loop2F} instead gives
+\begin{equation}
+ \left.I_{2,1}^{F,\,\mathrm{without\ contacts}}\right|_\cM=-2\lambda^2.
+ \label{eq:contactfailure}
+\end{equation}
+This is a concrete reason that sewing only the tree action is insufficient
+for the chosen inverse-KLT surface integrand. A term scaleless after loop
+integration can be essential for an exact integrand zero.
+
+Apply the source note's large shift
+$a_1\mapsto a_1-\delta$, $b_2\mapsto b_2+\delta$,
+$h_1\mapsto h_1-\delta$, $h_2\mapsto h_2+\delta$.
+The $Q$'s are unchanged. Multiplying \eqref{eq:loop2cubic} by $\delta^2$ and
+taking its limit gives
+\begin{equation}
+\boxed{\begin{aligned}
+ I_{2,1}^{\pi}
+ &=2-\frac{a_1+h_2}{a_2}-\frac{b_2+h_1}{b_1}\\
+ &=\frac{Q_{11}}{b_1}+\frac{Q_{22}}{a_2}
+ -\frac{Q_{21}(a_1+b_2)}{a_2b_1}.
+\end{aligned}}\label{eq:loop2pi}
+\end{equation}
+All three loop functions therefore possess an exact mountain decomposition
+in this example. This does not establish arbitrary multiplicity.
+
+\subsection{What remains at general multiplicity}
+The desired cubic source-cell formula has the structural form
+\begin{equation}
+ I_{n,1}^{\ph}\stackrel{?}{=}\sum_{j\le i}Q_{ij}
+ \frac{T_{ji}^{\ph}J_{ij}^{\ph}}{a_i b_j},\label{eq:loopcandidate}
+\end{equation}
+with a complete opened tree $T$, complementary arc current $J$, and a
+separate full-cell convention. Any proof must specify their inherited
+directed channels and show equality, not just vanishing on the mountain.
+If the cubic representation is established, its exact pion projection is
+always the coefficient identity
+\begin{equation}
+ I_{n,1}^{\pi}=[\delta^{-n}]\sum_{j\le i}Q_{ij}
+ \frac{T_{ji}^{\ph}(\delta)J_{ij}^{\ph}(\delta)}
+ {a_i^{(\delta)}b_j^{(\delta)}}.\label{eq:loopcoeff}
+\end{equation}
+This retains every contributing Laurent coefficient. Replacing it by only
+one leading coefficient of each factor requires individual bounds.
+In particular the two-end-defect tree requires
+$T_m^{\ph}(\delta)=O(\delta^{4-m})$. The alternating-word proof in
+Section~\ref{sec:bridge} does not cover that sector: the auxiliary endpoints
+create same-parity adjacencies. Its bound and surviving recursion remain
+missing here. The limit of the full integrand alone cannot prove them.
+
+For inverse KLT, the sine-cell candidate must match all separating and
+nonseparating cuts, and then its contact remainder. The example
+\eqref{eq:contactfailure} shows why the last step is indispensable.
+The known per-sector even contact weights are
+$\frac12\binom{2k}{k}\lambda^{2k}$. Neither low-multiplicity agreement nor
+tree EOM equivalence proves the full loop identity.
+
+\page
+\section{Loop route II: boundary zeros from surface splits}
+\subsection{The exact special-locus theorem}
+Let $\mathcal S$ be formed by joining compatible subsurfaces $T$ and $L$
+without introducing additional integration edges; for the present route,
+$T$ is a tree and $L$ has one loop. If $N_{Cc}$ counts occurrences of the
+subcurve $c$ in the full curve $C$, the surface map is
+\begin{equation}
+ u_c^{(T)}=\prod_C u_C^{N_{Cc}},\quad
+ u_d^{(L)}=\prod_C u_C^{N_{Cd}},\qquad
+ X_C^{\rm split}=\sum_{c\in T}N_{Cc}y_c+\sum_{d\in L}N_{Cd}x_d.
+ \label{eq:surfacemap}
+\end{equation}
+Substitution into the curve-integral weight yields
+\begin{equation}
+ \prod_Cu_C^{aX_C^{\rm split}}
+ =\prod_{c\in T}(u_c^{(T)})^{ay_c}
+  \prod_{d\in L}(u_d^{(L)})^{ax_d}.
+\end{equation}
+The integration variables and measures separate. Thus the surface theorem
+of \cite{af} is an exact product identity; its field-theory limit is
+\begin{equation}
+ \boxed{I_{n,1}^{\ph}(X^{\rm split}(x,y))
+ =A_T^{\ph}(y)I_L^{\ph}(x).}\label{eq:boundarysplit}
+\end{equation}
+This supplies the user's second route immediately:
+\begin{equation}
+ \cB_{T,L}=\{X=X^{\rm split}(x,y),\ A_T^{\ph}(y)=0\}
+ \quad\Longrightarrow\quad I_{n,1}^{\ph}|_{\cB_{T,L}}=0,
+ \label{eq:boundaryzero}
+\end{equation}
+provided the loop factor is regular. For a four-point tree, one can choose
+the linear condition $s+t=0$, with $s,t\ne0$. These are boundary zeros in
+the sense specified in the research question.
+
+\subsection{An explicit six-point example in directed $X$ variables}
+Use the split in \cite{af}, Section 4.1:
+$T=(1,2,5,6)$ and $L=(1,2,3,4,5)$ with puncture $p$.
+Set $s=y_{15}$ and $t=y_{26}$. In the source's curve convention the
+unmodified curves on the loop subsurface inherit $x_{ij}$, except that
+$X_{51}=s$. The remaining map is
+\begin{align}
+ X_{6p}&=x_{5p}+t,&X_{16}&=x_{15}+t,&X_{26}&=x_{25}+t,\\
+ X_{36}&=x_{35}+t,&X_{46}&=t,&X_{65}&=x_{55}+t,\\
+ X_{66}&=x_{55}+2t,&X_{62}&=x_{52}+t,&X_{63}&=x_{53}+t,\\
+ X_{64}&=x_{54}+t.&&&&\label{eq:loop6map}
+\end{align}
+All unspecified curves are assigned by \eqref{eq:surfacemap}, including any
+windings needed for a finite-$a$ curve integral. The factorization reads
+\begin{equation}
+ \boxed{I_{6,1}^{\ph}(X^{\rm split})
+ =\frac{s+t}{st}I_{5,1}^{\ph}(x),\qquad
+ s=X_{51},\quad t=X_{46}.}\label{eq:loop6boundary}
+\end{equation}
+Thus the extra zero is $X_{51}+X_{46}=0$, \emph{in addition to the entire
+split map}; this one equation alone is not a generic six-point loop zero.
+Taking $s=\nu$, $t=-\nu$, with $\nu\ne0$ and generic regular lower data,
+is a regular surface-kinematic realization.
+
+At finite $a$, in the corresponding curve-integral family the lower factor
+is $aB(as,at)$. It vanishes at $s+t=0$ provided $as$ is nonintegral and the
+remaining period is regular. This is not a statement that a conventional
+annulus correlator with arbitrary string states has the same measure.
+
+There is an important physical caveat in this example. Momentum-homology
+identifications and the massless tadpole/bubble specialization restrict the
+lower data further, forcing $s,t\to0$. Thus the regular surface point
+$(\nu,-\nu)$ does not directly become a regular physical loop-momentum
+configuration. A soft-limit or regulated prescription is then necessary.
+
+\subsection{Pion projection and what it does not automatically give}
+The finite parity shift preserves a split if
+$\Delta_C=\sum_cN_{Cc}\Delta_c+\sum_dN_{Cd}\Delta_d$.
+Under this condition the exact shifted product is
+\begin{equation}
+ I_{n,1}^{\ph}(X^{\rm split}+\Delta)
+ =A_T^{\ph}(y+\Delta_T)I_L^{\ph}(x+\Delta_L).
+\end{equation}
+Its normalized leading coefficient gives the pion or mixed-sector split
+when the lower-factor bounds are known. The lower state assignment must be
+inherited: in the six-point example the five-point loop block is not to be
+replaced by a pure odd-pion integrand. More generally, the precise zero
+statement is that the \emph{projected lower factor} vanishes while its
+partner stays regular. One must test this sector-by-sector.
+
+For the inverse-KLT surface extension, a boundary-split theorem would have
+to be checked with its loop contacts. The tree disk pairing alone does not
+establish it. The two-point mountain example illustrates that the routes
+can overlap: on $Q_{11}=Q_{22}=0$, \eqref{eq:loop2FH} becomes
+\begin{equation}
+ I_{2,1}^{F}=F_{\lambda,4}(a_1,b_2)F_{\lambda,4}(a_2,b_1).
+\end{equation}
+Making either lower factor vanish produces a zero. The choice $a_2+b_1=0$
+also imposes the remaining mountain condition. This proves an overlap at
+low multiplicity, not equivalence of the two loci at general $n$.
+
+\subsection{From a boundary zero to generic HOSF: the precise gap}
+Choose local coordinates $(x,y,h_1,\ldots,h_N)$ with $h=0$ the split locus.
+At regular kinematics the fundamental theorem of calculus gives
+\begin{equation}
+ I(X)=A_T(y)I_L(x)+\sum_{\alpha=1}^N h_\alpha
+ \int_0^1\dd u\,\partial_{h_\alpha}I(x,y,uh).
+ \label{eq:Hadamard}
+\end{equation}
+For $T=4$, this is an exact zero-factor expansion in
+$\{s+t,h_1,\ldots,h_N\}$. Its coefficients are generally \emph{not products
+of complete lower amplitudes}. This is the distinction between ideal
+membership and a physically useful HOSF.
+
+To test a proposed generic cell sum, first compare its restriction to $h=0$
+with \eqref{eq:boundarysplit}, then compare normal derivatives
+$\partial_{h_\alpha}I|_{h=0}$, and finally all residues and allowed contacts.
+The same test for the mountain route uses independent $Q$ coordinates and
+$\partial_{Q_{ij}}I|_{Q=0}$. A zero fixes the constant term, not these
+transverse coefficients. This gives two concrete, separate bootstrap
+programs rather than assuming that a zero alone entails exact splitting.
+
+\input{boundary_residue_subsection}
+
+\page
+\section{Scope of the loop program and next proof targets}
+Zhou's alternative loop zero \cite{zhou}, in its prescribed routing, imposes
+\begin{equation}
+ k_a\cdot k_b=0\quad(a\in A,b\in B),\qquad
+ \ell\cdot k_b=0\quad(b\in B).
+\end{equation}
+It concerns momentum-space integrands modulo scaleless contributions.
+Mountain zeros instead retain independent surface/tadpole variables;
+boundary zeros require a subsurface split map. The three formulations have
+different domains and regularity conditions, so none should be identified
+with another without an explicit map. The two surface routes are the natural
+ones for the present $X$-variable HOSF problem.
+
+At any loop order the established pion construction is schematically
+\begin{equation}
+ I_{n,L}^{\pi}=\lim_{\delta\to\infty}\delta^{n+2L-2}
+ \sum_{\eta\in\{+,-\}^L}I_{n,L}^{\ph}(X^{(\delta,\eta)}),\label{eq:loopshift}
+\end{equation}
+with the puncture-parity conventions and surface terms retained
+\cite{subset}. As at tree level, this is not a theorem about the leading
+behavior of every factor in a conjectured cell decomposition.
+
+A classical solution generates trees. A loop calculation needs sewing or
+quantum fluctuations. For a specified bosonic action, the schematic
+one-loop effective action is
+\begin{equation}
+ \Gamma^{(1)}[\Phi]=\frac{i}{2}\operatorname{Tr}\log S''[\Phi],\qquad
+ \delta\Gamma^{(1)}=\frac{i}{2}\operatorname{Tr}
+ \big((S'')^{-1}\delta S''\big),
+\end{equation}
+with statistics, gauge fixing and regularization added when relevant.
+The resulting trace is not the tree product-rule source. In particular an
+EOM change of variables which preserves tree amplitudes need not preserve
+the chosen surface integrand or its loop contacts.
+
+\textbf{Mountain program.} First reproduce \eqref{eq:loop2FH}, including the
+contact term, from any candidate general formula. Next fix a directed-channel
+dictionary for every opened tree and verify all single-loop and separating
+cuts. For the pion projection, prove the two-defect current bound before
+discarding subleading terms. Finally fix the contact remainder within a
+specified surface-dissection ansatz. Cut equality alone is insufficient.
+
+\textbf{Boundary program.} Start from the explicit split map
+\eqref{eq:loop6map} and the regular zero \eqref{eq:loop6boundary}. Compute its
+normal derivatives without imposing physical homology. Test whether they
+factor into a finite collection of lower tree/loop currents. A successful
+answer gives candidate joining factors; a failure identifies missing contact
+or nonfactorizing terms. Repeat for a split with a larger tree factor to
+test recursive consistency. Physical specialization is a separate final step.
+
+\textbf{Full-string program.} A physical one-loop string claim must specify
+the theory and external states, annulus modulus, state sum, integration
+cycle, degeneration prescription, and whether the identity holds before or
+after moduli integration. Tree disk identities and scalar surface splits do
+not supply these ingredients. Likewise a generic loop split restricts loop
+momenta and cannot simply be integrated over unconstrained loop momenta.
+
+\status{earlier proof status; the new cubic input is audited in Section 12}
+There is now an exact low-point mountain test, an explicit six-point
+boundary-zero map, and two distinct proof checklists. These are positive
+results without upgrading special-locus identities to an unproved generic
+all-multiplicity statement.
+
+\page
+\input{boundary_cut_addendum}
+\input{mountain_residue_addendum}
+\appendix
+\section{Reproducible checks and limitations}
+The accompanying \texttt{verify.py} uses exact rational arithmetic, apart
+from one high-precision comparison of special functions. It checks:
+\begin{enumerate}
+\item Fourteen shifted cubic currents: both starting parities, word lengths
+$2$ through $8$, including cancellation of all more divergent powers and
+agreement of the leading coefficient with \eqref{eq:pionBG}.
+\item Sixteen NLSM HOSF equalities at $n=4,6,8,10$, covering every allowed
+$j$, at fixed generic rational planar data. The comparison amplitude is
+computed independently from the NLSM current recursion.
+\item The five-point disk expression against the standard two-beta
+${}_3F_2(1)$ representation. At $a=1$ and
+$(X_{13},X_{14},X_{24},X_{25},X_{35})=(2,6,3,6,2)$ both equal $1/720$.
+Both series terminate, avoiding any convergence extrapolation.
+\item The six-point series against a direct polynomial Euler integral at
+$a=1$, with
+\[
+ \begin{aligned}
+ (X_{14},X_{36},X_{24},X_{13},X_{35},X_{46})&=(2,2,2,3,2,3),\\
+ (c_{14},c_{24},c_{25},c_{15})&=(-1,-1,-1,7).
+ \end{aligned}
+\]
+Both equal $13/54000$.
+\item Six loop checks: cubic and inverse-KLT two-point splittings, the
+inverse-KLT mountain zero, its $-2\lambda^2$ missing-contact remainder,
+and the pion two-point splitting and projection.
+\end{enumerate}
+These 38 checks are safeguards for signs, normalization and indexing; they
+are not all-kinematics proofs. The tree current bound and the disk identities
+are derived analytically in the text. No claim is made to have enumerated
+general one-loop cells, proved the two-defect theorem, or computed an annulus
+amplitude. The finite-
+$a$ disk formulas use analytic continuation where their displayed series
+does not converge absolutely.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{mizera} S. Mizera, \emph{Combinatorics and Topology of
+Kawai--Lewellen--Tye Relations},
+\href{https://arxiv.org/abs/1706.08527}{arXiv:1706.08527}.
+\bibitem{subset} N. Arkani-Hamed et al., \emph{NLSM $\subset$ Tr$(\Phi^3)$},
+\href{https://arxiv.org/abs/2401.05483}{arXiv:2401.05483}.
+\bibitem{cms} J. J. M. Carrasco, C. R. Mafra and O. Schlotterer,
+\emph{Abelian Z-theory: NLSM amplitudes and $\alpha'$-corrections from the
+open string}, \href{https://arxiv.org/abs/1608.02569}{arXiv:1608.02569}.
+\bibitem{bknt} C. Bartsch, K. Kampf, J. Novotn\'y and J. Trnka,
+\emph{A Surface Integrand for the Inverse KLT Kernel},
+\href{https://arxiv.org/abs/2602.15102}{arXiv:2602.15102}.
+\bibitem{afr} N. Arkani-Hamed, C. Figueiredo and G. N. Remmen,
+\emph{Open String Amplitudes: Singularities, Asymptotics, and New
+Representations}, \href{https://arxiv.org/abs/2412.20639}{arXiv:2412.20639}.
+\bibitem{af} N. Arkani-Hamed and C. Figueiredo, \emph{All-order Splits and
+Multi-soft Limits for Particle and String Amplitudes},
+\href{https://arxiv.org/abs/2405.09608}{arXiv:2405.09608}.
+\bibitem{br} J. V. Backus and L. Rodina, \emph{Emergence of Unitarity and
+Locality from Hidden Zeros at One-Loop Order}, Phys. Rev. Lett. 135, 131601
+(2025), \href{https://doi.org/10.1103/7lwk-m5yb}{doi:10.1103/7lwk-m5yb}.
+\bibitem{zhou} K. Zhou, \emph{Towards New Hidden Zero and 2-Split of
+Loop-Level Feynman Integrands in Tr$(\phi^3)$ Model},
+\href{https://arxiv.org/abs/2604.13810}{arXiv:2604.13810}.
+\bibitem{cutkosky} R. E. Cutkosky, \emph{Singularities and Discontinuities
+of Feynman Amplitudes}, J. Math. Phys. 1, 429--433 (1960),
+\href{https://doi.org/10.1063/1.1703676}{doi:10.1063/1.1703676}.
+\bibitem{bernhuang} Z. Bern and Y.-t. Huang, \emph{Basics of Generalized
+Unitarity}, \href{https://arxiv.org/abs/1103.1869}{arXiv:1103.1869}.
+\bibitem{newloopnote} Supplied collaborator note, \emph{One-loop exact
+splitting in cubic scalars and the NLSM: Summary of the boundary and
+mountain identities}, four pages, received 27 October 2026.
+\end{thebibliography}
+\end{document}

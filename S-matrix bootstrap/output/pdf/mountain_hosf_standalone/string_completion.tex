@@ -1,0 +1,194 @@
+\paragraph{From cubic HOSF to inverse KLT: state the missing function.}
+Define $S_\lambda(x)=\sin(\lambda x)/\lambda$ and
+$q_\lambda(x)=\lambda\cot(\lambda x)$. Use normalized diagonal inverse-KLT
+trees $F_{\lambda,3}=1$,
+$F_{\lambda,4}(x,y)=q_\lambda(x)+q_\lambda(y)$.
+Let $\mathcal I^F_{\lambda,n}$ be the doubled one-loop \emph{surface}
+function, with each sector normalized by $\lambda^n$ relative to the
+dimensionless cotangent convention of \cite{bknt}.
+An explicit candidate to test, not an established all-$n$ identity, is
+\begin{align}
+ H^F_{\lambda,n}
+ ={}&\sum_{\rm proper}
+ \frac{S_\lambda(Q_{ij})}
+ {S_\lambda(a_i)S_\lambda(b_j)S_\lambda(X_{ij})}
+ F_{\lambda}(L,j,\ldots,i,R)F_{\lambda}(i,\ldots,n,1,\ldots,j)
+ \nonumber\\
+ &+[q_\lambda(a_n)+q_\lambda(b_1)]
+       F_{\lambda}(L,1,\ldots,n,R),\\
+ R^F_{\lambda,n}:={}&\mathcal I^F_{\lambda,n}-H^F_{\lambda,n}.
+ \label{eq:Fresidual}
+\end{align}
+The task is to prove $R^F=0$, or identify additional cells if it is not.
+The cubic appendix only proves $R^F_{0,n}=0$.
+One must compare residues at all trigonometric pole divisors and remove
+spurious mixed-sector poles, not just check the massless radial cuts.
+
+\paragraph{Known contact input, not a freely adjustable completion.}
+BKNT supply intrinsically one-loop vertices in addition to the tree
+vertices. In the above normalization their per-sector even-valency
+weights are
+\begin{equation}
+ \kappa^{(1)}_{2k}
+ =(2k-1)C_{k-1}\lambda^{2k}
+ =\frac12\binom{2k}{k}\lambda^{2k},\qquad
+ \kappa^{(1)}_{2k+1}=0,
+ \quad C_k=\frac1{k+1}\binom{2k}{k}.
+ \label{eq:KLTcontacts}
+\end{equation}
+The first weights are $\lambda^2,3\lambda^4,10\lambda^6$.
+They enter both as pure contacts and as vertices inserted in tree
+topologies; the latter carry external-channel poles but no radial poles.
+These are fixed data of the BKNT representative \cite[(93)--(97)]{bknt},
+not adjustable parameters to force a desired HOSF.
+
+\page
+At two points this issue can be checked without any loop integration.
+Put $h_i=X_{ii}$ and abbreviate $q=q_\lambda$. The doubled answer is
+\begin{align}
+ \mathcal I^F_{\lambda,2}={}&q(a_1)q(a_2)+q(b_1)q(b_2)
+ +q(h_1)[q(a_1)+q(b_1)]\nonumber\\
+ &+q(h_2)[q(a_2)+q(b_2)]+2\lambda^2.
+ \label{eq:F2}
+\end{align}
+The identity
+\[
+ \frac{S_\lambda(x+y-z)}
+ {S_\lambda(x)S_\lambda(y)S_\lambda(z)}
+ =q(z)[q(x)+q(y)]-q(x)q(y)+\lambda^2
+\]
+proves $R^F_{\lambda,2}=0$ directly. Without the two loop contacts the
+answer on the regular mountain would instead be $-2\lambda^2$.
+This is the simplest explicit rational-in-the-propagators remainder
+invisible to all radial cuts.
+
+\paragraph{A concrete order-by-order completion problem.}
+Expand $R^F=\sum_{k\geq1}\lambda^{2k}R_{n,k}$.
+The first input expansions are
+\begin{align}
+ q_\lambda(x)&=\frac1x-\frac{\lambda^2x}{3}
+                    -\frac{\lambda^4x^3}{45}+O(\lambda^6),\\
+ \frac{S_\lambda(Q)}{S_\lambda(a)S_\lambda(b)S_\lambda(X)}
+ &=\frac{Q}{abX}\left[
+ 1+\frac{\lambda^2}{6}(a^2+b^2+X^2-Q^2)+O(\lambda^4)\right].
+ \label{eq:sineexpand}
+\end{align}
+At order $\lambda^2$, include the propagator corrections, the tree
+five-point contact $\lambda^2$, and all insertions of the loop
+two-point vertex $\lambda^2$. At order $\lambda^4$, also include the
+tree seven-point contact $2\lambda^4$, the loop four-point contact
+$3\lambda^4$, and the allowed products of lower-order corrections.
+Only \emph{one} intrinsically one-loop vertex may occur in a tree
+topology contributing at one loop.
+
+After radial residues match, the rational remainder can still have
+external-channel denominators. A finite local ansatz at fixed $n,k$ is
+\begin{equation}
+ R_{n,k}(X,a,b)=\sum_{\Gamma}
+ \frac{p_{\Gamma,k}(X,a,b)}{\prod_{e\in E(\Gamma)}X_e},
+ \qquad
+ \deg p_{\Gamma,k}-|E(\Gamma)|=2k-n,
+ \label{eq:rationalcompletion}
+\end{equation}
+where each $X$ scales with weight one and $\Gamma$ ranges over the
+specified compatible contact-dressed tree topologies. Tadpole and
+homologically distinct channels must not be identified prematurely.
+The ansatz is conditional on the chosen local power counting.
+Absence of radial poles still allows polynomial dependence on $a,b$.
+To remove it one needs the stronger finite-$\lambda$ function-class
+restriction (for example polynomial degree bounds in cotangent
+propagators), not merely massless cuts of the Taylor coefficients.
+The known contact-insertion sector is the radial-independent subset.
+Separating-channel residues then constrain its pole terms; remaining
+polynomials require the contact data. Schematically,
+\begin{equation}
+ \begin{gathered}
+ \text{all radial cuts}+\text{all separating cuts}
+ +\text{fixed contact data}\\
+ +\text{specified function class with zero ambiguity kernel}
+ \quad\Longrightarrow\quad R_{n,k}=0 .
+ \end{gathered}
+ \label{eq:completioncriterion}
+\end{equation}
+At finite $\lambda$, matching residues alone permits entire additions;
+one must additionally fix degree/growth in the trigonometric variables.
+This is a proof program, not a claim that its rank test has been passed
+for arbitrary $n$.
+
+\page
+\paragraph{From inverse KLT to a genuine open-string loop integral.}
+There is no justified replacement of the preceding surface function by
+an annulus period. A planar open-string amplitude has the schematic,
+but explicitly separated, structure
+\begin{equation}
+ \mathcal A_n^{\rm ann}
+ =\int_0^\infty dt\,\mu(t;\alpha')
+   \int_{\mathcal D(t)}d^{\,n-1}z\,
+   e^{\alpha' H(z,t;k)}
+   \mathcal K(z,t;k,\epsilon;\alpha'),\qquad
+ H=\sum_{i<j}s_{ij}G_{\rm ann}(z_i,z_j;t).
+ \label{eq:annulus}
+\end{equation}
+The normalization of $s_{ij}$ and $G_{\rm ann}$ is chosen so their product
+is the Koba--Nielsen exponent; $\mathcal K$ contains vertex-operator,
+state-sum and ghost data, and $\mu$ includes the vacuum measure.
+One must specify the theory and external states, as well as whether a
+proposed identity holds before the $z$ and $t$ integrations.
+A physical one-loop string amplitude also has the other relevant
+topologies and orderings; a planar annulus alone is not the complete
+Type I answer.
+
+If $\mathcal K=\sum_r(\alpha')^r\mathcal K_r$, the formal fixed-modulus
+coefficient after the required endpoint subtractions is
+\begin{equation}
+ Z^{(k)}_n(t)=
+ \sum_{r=0}^k\frac1{(k-r)!}
+ \int_{\mathcal D(t)}d^{\,n-1}z\,
+ H^{\,k-r}\mathcal K_r.
+ \label{eq:annuluscoeff}
+\end{equation}
+Expanding under the integral without those subtractions is generally
+invalid at collision regions. The resulting coefficients have nontrivial
+modulus dependence; they are not exhausted by rational functions of $X$.
+After modulus integration there are also threshold terms and potential
+infrared divergences. Thus \emph{fixing the rational remainder} is meaningful
+only after a choice of expansion, regulator and subtraction scheme.
+
+The nonseparating degeneration further shows what is missing from a
+scalar cut. In a bosonic sewing convention, a state at oscillator level
+$N$ contributes locally
+\begin{equation}
+ \int_0^{q_0}\frac{dq}{q}\,
+ q^{\alpha'\ell^2+N-1}\,\mathcal S_{n,N}
+ =\frac{q_0^{\alpha'\ell^2+N-1}}
+        {\alpha'\ell^2+N-1}\,\mathcal S_{n,N},
+ \label{eq:sewingtower}
+\end{equation}
+by analytic continuation from a convergent domain. $\mathcal S_{n,N}$
+is the disk object with two sewn legs, summed with the state-pairing
+metric and the appropriate ghost prescription. This is a local sewing
+term, not a claimed formula for the full annulus.
+The $N=0$ tachyon, $N=1$ massless states and all higher levels have
+different residues. The cubic mountain proof controls none of these
+state sums merely by identifying one scalar massless tree.
+
+A string-loop HOSF must therefore fix the following independent data:
+\begin{enumerate}
+ \item every physical sewing residue, including the bosonic tachyon
+ and massive tower, not just $\ell^2=0$;
+ \item separating degenerations and closed-channel limits of
+ the annulus, with their state-dependent factorization coefficients;
+ \item contributions regular in the selected degeneration, their
+ low-energy contact coefficients, and admissible modulus-dependent
+ terms that vanish in that degeneration but not elsewhere;
+ \item possible integration-by-parts and monodromy boundary terms,
+ with a regulator that states when they vanish.
+\end{enumerate}
+At genus one monodromy can involve extra contour contributions and
+loop-momentum shifts \cite{cmt}; KLT-type one-loop relations likewise
+retain modulus and loop-momentum structure \cite{stieberger}.
+They are not supplied by $q_\lambda(X)$ alone.
+The nearest tractable target is therefore the BKNT surface function:
+first prove the sine-cell identity with its fixed contacts, then ask
+for a period-level lift with explicitly specified worldsheet data.
+No general annulus HOSF is asserted here.

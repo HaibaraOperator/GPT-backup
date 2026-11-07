@@ -1,0 +1,38 @@
+{
+  "pages": 16,
+  "margin_violations": [],
+  "subsections": [
+    [
+      1,
+      "12.1 Notation and the supplied identity"
+    ],
+    [
+      2,
+      "12.2 Taking the residue of the generic formula"
+    ],
+    [
+      3,
+      "12.3 The near-mountain loop\u2013tree split and its cuts"
+    ],
+    [
+      4,
+      "12.4 A six-point example with three nontrivial factors after cutting"
+    ],
+    [
+      6,
+      "12.5 How the mountain zero becomes a rectangular tree zero"
+    ],
+    [
+      7,
+      "12.6 NLSM: which residues survive the projection?"
+    ],
+    [
+      9,
+      "12.7 Comparison with boundary products and final conclusions"
+    ],
+    [
+      12,
+      "12.8 What the residue argument proves and present status"
+    ]
+  ]
+}

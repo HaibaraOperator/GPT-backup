@@ -1,0 +1,889 @@
+{
+  "meta": {
+    "name": "8bit_wedding_characters",
+    "image": "atlas.png",
+    "format": "RGBA8888",
+    "pixel_art": true,
+    "filtering": "nearest",
+    "origin": "bottom_center",
+    "default_direction": "right",
+    "allow_horizontal_flip": true,
+    "version": "1.8.0",
+    "source_sheets": [
+      "../source_sheets/v1_7/mentor_actions_source.png",
+      "../source_sheets/v1_7/baby_bus_actions_source.png",
+      "../source_sheets/v1_7/proposal_embrace_source.png",
+      "Deterministic composite: unchanged bride frames + groom_fire frames"
+    ],
+    "pivot_convention": "left-bottom"
+  },
+  "frames": {
+    "groom_small_idle": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180
+    },
+    "groom_small_walk_a": {
+      "frame": {
+        "x": 36,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_small_walk_b": {
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_small_jump": {
+      "frame": {
+        "x": 104,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "groom_big_idle": {
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180
+    },
+    "groom_big_walk_a": {
+      "frame": {
+        "x": 172,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_big_walk_b": {
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_big_jump": {
+      "frame": {
+        "x": 240,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "groom_fire_idle": {
+      "frame": {
+        "x": 274,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180
+    },
+    "groom_fire_walk_a": {
+      "frame": {
+        "x": 308,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_fire_walk_b": {
+      "frame": {
+        "x": 342,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_fire_jump": {
+      "frame": {
+        "x": 376,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "bride_idle": {
+      "frame": {
+        "x": 410,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "bride_walk_a": {
+      "frame": {
+        "x": 444,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "bride_walk_b": {
+      "frame": {
+        "x": 478,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "bride_jump": {
+      "frame": {
+        "x": 512,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_pair_idle": {
+      "frame": {
+        "x": 546,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_pair_walk_a": {
+      "frame": {
+        "x": 612,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_walk_b": {
+      "frame": {
+        "x": 678,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_jump": {
+      "frame": {
+        "x": 744,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_kiss": {
+      "frame": {
+        "x": 810,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 0
+    },
+    "groom_alpaca_idle": {
+      "frame": {
+        "x": 876,
+        "y": 2,
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_pair_cat_idle": {
+      "frame": {
+        "x": 2,
+        "y": 68,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "groom_alpaca_walk_a": {
+      "frame": {
+        "x": 100,
+        "y": 68,
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_cat_walk_a": {
+      "frame": {
+        "x": 166,
+        "y": 68,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_alpaca_walk_b": {
+      "frame": {
+        "x": 264,
+        "y": 68,
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_cat_walk_b": {
+      "frame": {
+        "x": 330,
+        "y": 68,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_alpaca_jump": {
+      "frame": {
+        "x": 428,
+        "y": 68,
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_pair_cat_jump": {
+      "frame": {
+        "x": 494,
+        "y": 68,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "mentor_idle": {
+      "frame": {
+        "x": 592,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 0
+    },
+    "mentor_run_right_a": {
+      "frame": {
+        "x": 626,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "mentor_run_right_b": {
+      "frame": {
+        "x": 660,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "mentor_wave_a": {
+      "frame": {
+        "x": 694,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 190
+    },
+    "mentor_wave_b": {
+      "frame": {
+        "x": 728,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 190
+    },
+    "mentor_run_left_a": {
+      "frame": {
+        "x": 762,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "mentor_run_left_b": {
+      "frame": {
+        "x": 796,
+        "y": 68,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_baby_bus_idle": {
+      "frame": {
+        "x": 830,
+        "y": 68,
+        "w": 160,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 0
+    },
+    "wedding_baby_bus_drive_a": {
+      "frame": {
+        "x": 2,
+        "y": 134,
+        "w": 160,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_baby_bus_drive_b": {
+      "frame": {
+        "x": 164,
+        "y": 134,
+        "w": 160,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "proposal_offer_flower": {
+      "frame": {
+        "x": 326,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 650
+    },
+    "proposal_kneel_hold_hand": {
+      "frame": {
+        "x": 424,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 650
+    },
+    "proposal_present_ring": {
+      "frame": {
+        "x": 522,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 850
+    },
+    "proposal_celebrate_petals": {
+      "frame": {
+        "x": 620,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 750
+    },
+    "couple_heart_pose": {
+      "frame": {
+        "x": 718,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 750
+    },
+    "couple_embrace_heart": {
+      "frame": {
+        "x": 816,
+        "y": 134,
+        "w": 96,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 850
+    },
+    "wedding_pair_fire_idle": {
+      "frame": {
+        "x": 914,
+        "y": 134,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    },
+    "wedding_pair_fire_walk_a": {
+      "frame": {
+        "x": 2,
+        "y": 200,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_fire_walk_b": {
+      "frame": {
+        "x": 68,
+        "y": 200,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "wedding_pair_fire_jump": {
+      "frame": {
+        "x": 134,
+        "y": 200,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 160
+    }
+  },
+  "animations": {
+    "groom_small_idle": {
+      "frames": [
+        "groom_small_idle"
+      ],
+      "loop": true
+    },
+    "groom_small_walk": {
+      "frames": [
+        "groom_small_walk_a",
+        "groom_small_walk_b"
+      ],
+      "loop": true
+    },
+    "groom_small_jump": {
+      "frames": [
+        "groom_small_jump"
+      ],
+      "loop": false
+    },
+    "groom_big_idle": {
+      "frames": [
+        "groom_big_idle"
+      ],
+      "loop": true
+    },
+    "groom_big_walk": {
+      "frames": [
+        "groom_big_walk_a",
+        "groom_big_walk_b"
+      ],
+      "loop": true
+    },
+    "groom_big_jump": {
+      "frames": [
+        "groom_big_jump"
+      ],
+      "loop": false
+    },
+    "groom_fire_idle": {
+      "frames": [
+        "groom_fire_idle"
+      ],
+      "loop": true
+    },
+    "groom_fire_walk": {
+      "frames": [
+        "groom_fire_walk_a",
+        "groom_fire_walk_b"
+      ],
+      "loop": true
+    },
+    "groom_fire_jump": {
+      "frames": [
+        "groom_fire_jump"
+      ],
+      "loop": false
+    },
+    "bride_idle": {
+      "frames": [
+        "bride_idle"
+      ],
+      "loop": true
+    },
+    "bride_walk": {
+      "frames": [
+        "bride_walk_a",
+        "bride_walk_b"
+      ],
+      "loop": true
+    },
+    "bride_jump": {
+      "frames": [
+        "bride_jump"
+      ],
+      "loop": false
+    },
+    "wedding_pair_idle": {
+      "frames": [
+        "wedding_pair_idle"
+      ],
+      "loop": true
+    },
+    "wedding_pair_walk": {
+      "frames": [
+        "wedding_pair_walk_a",
+        "wedding_pair_walk_b"
+      ],
+      "loop": true
+    },
+    "wedding_pair_jump": {
+      "frames": [
+        "wedding_pair_jump"
+      ],
+      "loop": false
+    },
+    "wedding_kiss": {
+      "frames": [
+        "wedding_kiss"
+      ],
+      "loop": false
+    },
+    "groom_alpaca_idle": {
+      "frames": [
+        "groom_alpaca_idle"
+      ],
+      "loop": true
+    },
+    "groom_alpaca_walk": {
+      "frames": [
+        "groom_alpaca_walk_a",
+        "groom_alpaca_walk_b"
+      ],
+      "loop": true
+    },
+    "groom_alpaca_jump": {
+      "frames": [
+        "groom_alpaca_jump"
+      ],
+      "loop": false
+    },
+    "wedding_pair_cat_idle": {
+      "frames": [
+        "wedding_pair_cat_idle"
+      ],
+      "loop": true
+    },
+    "wedding_pair_cat_walk": {
+      "frames": [
+        "wedding_pair_cat_walk_a",
+        "wedding_pair_cat_walk_b"
+      ],
+      "loop": true
+    },
+    "wedding_pair_cat_jump": {
+      "frames": [
+        "wedding_pair_cat_jump"
+      ],
+      "loop": false
+    },
+    "mentor_idle": {
+      "frames": [
+        "mentor_idle"
+      ],
+      "loop": true
+    },
+    "mentor_run_right": {
+      "frames": [
+        "mentor_run_right_a",
+        "mentor_run_right_b"
+      ],
+      "loop": true
+    },
+    "mentor_run_left": {
+      "frames": [
+        "mentor_run_left_a",
+        "mentor_run_left_b"
+      ],
+      "loop": true
+    },
+    "mentor_wave": {
+      "frames": [
+        "mentor_wave_a",
+        "mentor_wave_b"
+      ],
+      "loop": true
+    },
+    "wedding_baby_bus_idle": {
+      "frames": [
+        "wedding_baby_bus_idle"
+      ],
+      "loop": true
+    },
+    "wedding_baby_bus_drive": {
+      "frames": [
+        "wedding_baby_bus_drive_a",
+        "wedding_baby_bus_drive_b"
+      ],
+      "loop": true
+    },
+    "wedding_proposal": {
+      "frames": [
+        "proposal_offer_flower",
+        "proposal_kneel_hold_hand",
+        "proposal_present_ring",
+        "proposal_celebrate_petals"
+      ],
+      "loop": false
+    },
+    "couple_embrace": {
+      "frames": [
+        "couple_heart_pose",
+        "couple_embrace_heart"
+      ],
+      "loop": false
+    },
+    "wedding_pair_fire_idle": {
+      "frames": [
+        "wedding_pair_fire_idle"
+      ],
+      "loop": true
+    },
+    "wedding_pair_fire_walk": {
+      "frames": [
+        "wedding_pair_fire_walk_a",
+        "wedding_pair_fire_walk_b"
+      ],
+      "loop": true
+    },
+    "wedding_pair_fire_jump": {
+      "frames": [
+        "wedding_pair_fire_jump"
+      ],
+      "loop": false
+    }
+  },
+  "forms": {
+    "small": "groom_small",
+    "mushroom_big": "groom_big",
+    "fire_red_white": "groom_fire",
+    "bride_big": "bride",
+    "wedding_pair": "wedding_pair",
+    "groom_with_pink_alpaca": "groom_alpaca",
+    "wedding_pair_with_cat": "wedding_pair_cat",
+    "mentor": "mentor",
+    "wedding_baby_bus": "wedding_baby_bus",
+    "wedding_proposal": "proposal",
+    "couple_embrace": "couple",
+    "wedding_pair_fire": "wedding_pair_fire"
+  }
+}

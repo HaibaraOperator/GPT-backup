@@ -1,0 +1,19 @@
+https://arxiv.org/pdf/hep-th/9608096
+https://arxiv.org/pdf/2303.16917
+https://arxiv.org/pdf/2303.17190
+GL: https://arxiv.org/pdf/2311.00868
+K3: https://www.math.uni-bonn.de/people/huybrech/K3Global.pdf
+K3: https://arxiv.org/pdf/1004.0956
+K3: https://arxiv.org/pdf/hep-th/9710016
+K3: https://member.ipmu.jp/yuji.tachikawa/tmp/k3-mathieu.pdf
+Katrin: https://arxiv.org/pdf/hep-th/9912067
+Katrin: https://www.imsc.res.in/~mockmodular/pdf/Katrin_Chennai2014.pdf
+moonshine: https://arxiv.org/pdf/1807.00723
+Ooguri: https://cds.cern.ch/record/191136/files/CM-P00052032.pdf
+https://arxiv.org/pdf/hep-th/9306096
+Gaiotto: https://arxiv.org/pdf/hep-th/0607010
+Farey tail: https://arxiv.org/pdf/hep-th/0608059
+Gaiotto: https://arxiv.org/pdf/hep-th/0702012
+Katrin: https://www.maths.tcd.ie/~wendland/files/313445_1_En_4_Chapter_OnlinePDF.pdf
+Katrin: https://inspirehep.net/files/bf0fd200fc438445df20c0d7234bf7c9
+https://homes.psd.uchicago.edu/~ejmartin/course/JournalClub/SCFT-EllipticGenus_2015-05-21.pdf

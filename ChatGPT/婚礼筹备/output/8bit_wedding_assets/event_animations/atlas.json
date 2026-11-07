@@ -1,0 +1,462 @@
+{
+  "meta": {
+    "name": "8bit_wedding_event_animations",
+    "image": "atlas.png",
+    "format": "RGBA8888",
+    "pixel_art": true,
+    "filtering": "nearest",
+    "origin": "bottom_center",
+    "version": "2.0.0",
+    "generation": "Deterministic hard-edged pixel drawing",
+    "pivot_convention": "left-bottom"
+  },
+  "frames": {
+    "flagpole_static": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 165
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 0
+    },
+    "flag_cloth": {
+      "frame": {
+        "x": 68,
+        "y": 2,
+        "w": 48,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "groom_hold_pole": {
+      "frame": {
+        "x": 118,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180,
+      "character_side": "left"
+    },
+    "groom_slide_pole": {
+      "frame": {
+        "x": 152,
+        "y": 2,
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "character_side": "left"
+    },
+    "heart_red": {
+      "frame": {
+        "x": 186,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 0
+    },
+    "firework_orange_small": {
+      "frame": {
+        "x": 220,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120
+    },
+    "firework_orange_medium": {
+      "frame": {
+        "x": 254,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 140
+    },
+    "firework_orange_large": {
+      "frame": {
+        "x": 320,
+        "y": 2,
+        "w": 96,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 220
+    },
+    "coin_heart_shower_00": {
+      "frame": {
+        "x": 418,
+        "y": 2,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_01": {
+      "frame": {
+        "x": 2,
+        "y": 196,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_02": {
+      "frame": {
+        "x": 324,
+        "y": 196,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_03": {
+      "frame": {
+        "x": 646,
+        "y": 196,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_04": {
+      "frame": {
+        "x": 2,
+        "y": 390,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_05": {
+      "frame": {
+        "x": 324,
+        "y": 390,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_06": {
+      "frame": {
+        "x": 646,
+        "y": 390,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_07": {
+      "frame": {
+        "x": 2,
+        "y": 584,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_08": {
+      "frame": {
+        "x": 324,
+        "y": 584,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_09": {
+      "frame": {
+        "x": 646,
+        "y": 584,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_10": {
+      "frame": {
+        "x": 2,
+        "y": 778,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "coin_heart_shower_11": {
+      "frame": {
+        "x": 324,
+        "y": 778,
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 120,
+      "particle_counts": {
+        "coin": 12,
+        "heart": 12
+      },
+      "trajectory": "short_parabolic_rise_then_gravity_fall"
+    },
+    "heart_red_96_reveal_30": {
+      "frame": {
+        "x": 646,
+        "y": 778,
+        "w": 96,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180,
+      "reveal_percent": 30,
+      "reveal_direction": "left_to_right",
+      "source_frame": "scenes/heart_red_96"
+    },
+    "heart_red_96_reveal_50": {
+      "frame": {
+        "x": 744,
+        "y": 778,
+        "w": 96,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180,
+      "reveal_percent": 50,
+      "reveal_direction": "left_to_right",
+      "source_frame": "scenes/heart_red_96"
+    },
+    "heart_red_96_reveal_80": {
+      "frame": {
+        "x": 842,
+        "y": 778,
+        "w": 96,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180,
+      "reveal_percent": 80,
+      "reveal_direction": "left_to_right",
+      "source_frame": "scenes/heart_red_96"
+    },
+    "heart_red_96_reveal_100": {
+      "frame": {
+        "x": 2,
+        "y": 972,
+        "w": 96,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration_ms": 180,
+      "reveal_percent": 100,
+      "reveal_direction": "left_to_right",
+      "source_frame": "scenes/heart_red_96"
+    }
+  },
+  "animations": {
+    "flag_descent": {
+      "frames": [
+        "flag_cloth"
+      ],
+      "loop": true
+    },
+    "groom_flag_slide": {
+      "frames": [
+        "groom_hold_pole",
+        "groom_slide_pole"
+      ],
+      "loop": false
+    },
+    "heart_red": {
+      "frames": [
+        "heart_red"
+      ],
+      "loop": true
+    },
+    "firework_orange_burst": {
+      "frames": [
+        "firework_orange_small",
+        "firework_orange_medium",
+        "firework_orange_large"
+      ],
+      "loop": false
+    },
+    "coin_heart_shower": {
+      "frames": [
+        "coin_heart_shower_00",
+        "coin_heart_shower_01",
+        "coin_heart_shower_02",
+        "coin_heart_shower_03",
+        "coin_heart_shower_04",
+        "coin_heart_shower_05",
+        "coin_heart_shower_06",
+        "coin_heart_shower_07",
+        "coin_heart_shower_08",
+        "coin_heart_shower_09",
+        "coin_heart_shower_10",
+        "coin_heart_shower_11"
+      ],
+      "loop": false
+    },
+    "heart_red_96_reveal": {
+      "frames": [
+        "heart_red_96_reveal_30",
+        "heart_red_96_reveal_50",
+        "heart_red_96_reveal_80",
+        "heart_red_96_reveal_100"
+      ],
+      "loop": false
+    }
+  },
+  "usage": {
+    "flag_descent": "Render flagpole_static at a fixed position and animate flag_cloth world_y independently.",
+    "castle_entry": "Reuse groom running frames; hide the actor after its center enters the castle black doorway.",
+    "coin_heart_shower": "Play once at the event world anchor. The 320x192 frame contains 12 animated coins and 12 fixed 32x32 red hearts that rise briefly along parabolas and then fall under gravity.",
+    "heart_red_96_reveal": "Play once from 30% to 50%, 80%, and 100% visible width. Every frame keeps the original 96x96 heart coordinates and reveals pixels strictly from left to right."
+  }
+}

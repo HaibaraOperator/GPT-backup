@@ -1,0 +1,243 @@
+\section{One-loop surface integrands}\label{sec:one-loop}
+At one loop, exact splitting expresses the surface integrand
+in terms of complete trees.
+
+\subsection{Cubic scalars}
+
+A one-loop surface integrand assigns propagators to curves on
+a punctured disk with boundary vertices $1,\ldots,n$ and
+puncture $z$~\cite{allsplits,BR}.
+Boundary curves carry $X_{ij}$; $X_{ij}$ and $X_{ji}$ take
+different routes past the puncture. A curve from $i$ to $z$
+carries a radial channel $Y_i$. Under the usual momentum
+identification, $Y_i=(\ell+k_1+\cdots+k_{i-1})^2$ for a
+choice of loop momentum $\ell$. The surface function retains
+the curve variables before this identification.
+
+The superscripts in $Y_i^\pm$ label the two puncture-parity
+sectors. Each triangulation uses one parity throughout,
+and we sum $\I_n^{(1)}=\I_n^+(Y^+)+\I_n^-(Y^-)$.
+We retain $X_{ii}$ and $X_{i+1,i}$, which encode tadpoles
+and external bubbles. At two points, summing the three
+triangulations in Fig.~\ref{fig:loop-geometry}(a) over
+$\sigma=\pm$ gives
+\begin{equation}
+\I_2^{(1)}=\sum_{\sigma=\pm}\left(
+\frac1{Y_1^\sigma Y_2^\sigma}
++\frac1{X_{11}Y_1^\sigma}
++\frac1{X_{22}Y_2^\sigma}\right).
+\label{loop-two-main}
+\end{equation}
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.62cm,
+  every node/.style={font=\scriptsize},line width=.45pt]
+\foreach \xx in {0,4,8}{
+ \draw (\xx,0) circle(1.25);
+ \fill (\xx-1.25,0) circle(.04);
+ \node[left,inner sep=1.5pt] at (\xx-1.25,0){$1$};
+ \fill (\xx+1.25,0) circle(.04);
+ \node[right,inner sep=1.5pt] at (\xx+1.25,0){$2$};
+ \fill (\xx,0) circle(.045);
+ \node[above,inner sep=1.5pt] at (\xx,.04){$z$};
+}
+\draw[blue!70!black,thick] (-1.25,0)--(0,0)--(1.25,0);
+\node[blue!70!black,below,inner sep=2pt] at (-.64,0){$Y_1^\sigma$};
+\node[blue!70!black,below,inner sep=2pt] at (.64,0){$Y_2^\sigma$};
+\node at (0,-1.97){$\displaystyle\frac1{Y_1^\sigma Y_2^\sigma}$};
+\draw[blue!70!black,thick] (2.75,0)--(4,0);
+\node[blue!70!black,below,inner sep=2pt] at (3.38,0){$Y_1^\sigma$};
+\draw (2.75,0) .. controls (3.2,1.13) and (4.85,1.02) .. (4.85,0)
+ .. controls (4.85,-1.02) and (3.2,-1.13) .. (2.75,0);
+\node[fill=white,inner sep=.6pt] at (4.12,.84){$X_{11}$};
+\node at (4,-1.97){$\displaystyle\frac1{X_{11}Y_1^\sigma}$};
+\draw[blue!70!black,thick] (8,0)--(9.25,0);
+\node[blue!70!black,below,inner sep=2pt] at (8.62,0){$Y_2^\sigma$};
+\draw (9.25,0) .. controls (8.8,1.13) and (7.15,1.02) .. (7.15,0)
+ .. controls (7.15,-1.02) and (8.8,-1.13) .. (9.25,0);
+\node[fill=white,inner sep=.6pt] at (7.88,.84){$X_{22}$};
+\node at (8,-1.97){$\displaystyle\frac1{X_{22}Y_2^\sigma}$};
+\node at (4,-2.75){(a)};
+\end{tikzpicture}
+
+\smallskip
+%<*mountain-panel>
+\begin{tikzpicture}[x=.78cm,y=.68cm,line width=.4pt,
+  every node/.style={font=\scriptsize}]
+\foreach \p/\x/\y in {
+  x11/0/1,x22/2/1,x33/4/1,x21/1/2,x32/3/2,x31/2/3,
+  y1m/-.48/0,y1p/.48/0,y2m/1.52/0,y2p/2.48/0,
+  y3m/3.52/0,y3p/4.48/0}
+  \coordinate (\p) at (\x,\y);
+\fill[blue!7]
+  (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
+\fill[orange!25] (x31)--(x32)--(x22)--(x21)--cycle;
+\fill[teal!20] (y1p)--(x11)--(x21)--(x22)--(y2m)--cycle;
+\draw (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
+\draw (x11)--(y1p) (y2m)--(x22)--(y2p) (y3m)--(x33);
+\draw (x21)--(x22)--(x32);
+\draw[teal!75!black,line width=1pt,line join=round]
+  (y1m)--(x11)--(x21)--(x22)--(y2p)--(y2m)--(y1p)--cycle;
+\foreach \p in {x11,x22,x33,x21,x32,x31,y1m,y1p,y2m,y2p,y3m,y3p}
+  \fill (\p) circle (.7pt);
+\foreach \x/\y/\lab in {0/.37/11,2/.37/22,4/.37/33,3/1.12/32}
+  \node at (\x,\y) {$c^{(1)}_{\lab}$};
+\node[teal!75!black] (c21) at (1,1.12) {$c^{(1)}_{21}$};
+\node[orange!60!black] (c31) at (2,2.13) {$c^{(1)}_{31}$};
+\node[above left,fill=white,inner sep=.5pt] at (x11) {$X_{11}$};
+\node[above,fill=white,inner sep=.5pt] at (x22) {$X_{22}$};
+\node[above right,fill=white,inner sep=.5pt] at (x33) {$X_{33}$};
+\node[above left,fill=white,inner sep=.5pt] at (x21) {$X_{21}$};
+\node[above right,fill=white,inner sep=.5pt] at (x32) {$X_{32}$};
+\node[above,inner sep=2pt] at (x31) {$X_{31}=0$};
+\foreach \p/\lab in {y1m/{Y_1^-},y1p/{Y_1^+},y2m/{Y_2^-},
+                     y2p/{Y_2^+},y3m/{Y_3^-},y3p/{Y_3^+}}
+  \node[below,inner sep=3pt] at (\p) {$\lab$};
+\draw[-{Latex[length=1.2mm]},teal!75!black,thick]
+  (-.85,2.10)--(c21.west);
+\node[above,teal!75!black,inner sep=2pt] at (-.85,2.10)
+  {two-point peak};
+\draw[-{Latex[length=1.2mm]},orange!60!black,thick]
+  (4.10,2.90)--(c31.east);
+\node[above,orange!60!black,inner sep=2pt] at (4.10,2.90)
+  {three-point peak};
+\node at (2,-1.0){(b)};
+\end{tikzpicture}
+%</mountain-panel>
+\caption{(a) The three two-point triangulations in either
+puncture-parity sector $\sigma=\pm$; summing both sectors gives
+Eq.~\eqref{loop-two-main}. (b) A three-point mountain on the
+kinematic mesh~\cite{BR}. The bold teal perimeter encloses
+the two-point submountain $c^{(1)}_{11},c^{(1)}_{21},c^{(1)}_{22}$,
+with peak $c^{(1)}_{21}$ shaded and marked by the teal arrow;
+its standalone specialization has $X_{21}=0$.
+The orange arrow marks the full peak $c^{(1)}_{31}$.
+Setting every cell of the full mountain to zero gives the
+mountain zero; leaving only its peak unrestricted gives the
+restricted split.}
+\label{fig:loop-geometry}
+\end{figure}
+
+The exact identity is
+\begin{equation}
+\I_n^{(1)}=\sum_{1\leq j\leq i\leq n}
+\frac{Y_i^++Y_j^--X_{ij}}{Y_i^+Y_j^-}\,
+T_{ji}B_{ij},
+\label{loop}
+\end{equation}
+where both factors are complete trees:
+\begin{equation}
+\begin{aligned}
+T_{ji}&=A(L,j,\ldots,i,R),\\
+B_{ij}&=\frac{A(i,i+1,\ldots,n,1,\ldots,j)}{X_{ij}},
+\qquad B_{n1}=1.
+\end{aligned}
+\label{looptrees}
+\end{equation}
+The auxiliary vertices $L,R$ are the open ends of the inner
+tree. Its chords $Lh$ carry $Y_h^-$ ($j<h\leq i$), and
+$hR$ carry $Y_h^+$ ($j\leq h<i$). For $i=j$, $T_{ii}=A(L,i,R)=1$, and the
+outside polygon has two distinct copies of $i$, with
+attaching channel $X_{ii}$.
+At two points, Eq.~\eqref{loop} has three terms, with
+$T_{11}=T_{22}=B_{21}=1$ and
+$T_{12}=1/Y_1^++1/Y_2^-$; their mixed-parity products
+cancel, leaving precisely the six diagrams of
+Fig.~\ref{fig:loop-geometry}(a).
+
+On the loop mesh, the local combinations $c^{(1)}_{ab}$ are defined
+by the cumulative relation
+\begin{equation}
+Y_i^++Y_j^--X_{ij}
+=-\sum_{j\leq b\leq a\leq i}c^{(1)}_{ab}.
+\label{loop-zero-conditions}
+\end{equation}
+The triangular set of cells is called a mountain~\cite{BR}.
+Setting all its cells to zero makes every numerator in
+Eq.~\eqref{loop} vanish at regular kinematics.
+Upon the two-point specialization $X_{21}=0$ of the highlighted
+region in Fig.~\ref{fig:loop-geometry}(b), the two lower-cell
+conditions give $X_{ii}=Y_i^++Y_i^-$
+for $i=1,2$, leaving
+$\I_2^{(1)}=-c_{21}^{(1)}T_{12}/(Y_2^+Y_1^-)$;
+the peak condition then removes this last term.
+More generally, leaving only the peak unrestricted retains
+the full-boundary term $(i,j)=(n,1)$, with
+$Y_n^++Y_1^-=-c^{(1)}_{n1}$ and $X_{n1}=0$.
+This recovers the restricted one-loop split of Ref.~\cite{BR}.
+Equation~\eqref{loop} itself imposes no zero condition,
+and the recursion works at generic kinematics.
+
+\emph{Tree splitting from a loop residue.}
+Taking the residue at $Y_r^+=0$, with $1\leq r<n$, opens
+the loop into an $(n+2)$-point tree, while the mountain zero descends to a tree-level rectangular zero~\cite{BR}.   Varying $r$ covers
+every tree splitting position, reproducing
+the three-current identity~\eqref{tree}. Thus the loop identity contains
+the generic tree identity and uses trees with up to $n+2$ legs.
+
+More details are given in Appendix~C.
+
+\subsection{Inverse KLT}
+
+For inverse KLT, define
+$\I_{n,\lambda}^{(1)}=\I_{n,\lambda}^+(Y^+)+\I_{n,\lambda}^-(Y^-)$
+using the one-sector surface functions of Ref.~\cite{surfaceKLT}.
+They use the tree vertices and propagators of
+Eq.~\eqref{klt-lagrangian}, supplemented by the fixed
+loop-order contact interactions of that prescription.
+For $n\geq2$, we find the integrand admits the mountain splitting
+\begin{equation}
+\begin{aligned}
+\I_{n,\lambda}^{(1)}
+=&\sum_{1\leq j\leq i\leq n}
+\frac{\lambda\sin[\lambda(Y_i^++Y_j^--X_{ij})]}
+{\sin(\lambda Y_i^+)\sin(\lambda Y_j^-)}\\
+&\qquad\times
+\F_\lambda(L,j,\ldots,i,R)\,
+\J_\lambda[i,\ldots,n,1,\ldots,j].
+\end{aligned}
+\label{loop-sine}
+\end{equation}
+The complete trees inherit the channel assignments
+of Eq.~\eqref{looptrees}, with the same unit outside
+factor at $(i,j)=(n,1)$.
+Their prefactors expose the mountain zero and its
+integer translates,
+$\lambda(Y_i^++Y_j^--X_{ij})\in\pi\mathbb Z$,
+at regular kinematics.
+The termwise $\lambda\to0$ limit gives the cubic
+one-loop identity.
+
+\subsection{The nonlinear sigma model}
+
+For even $n$, apply the boundary shift~\eqref{pionlimit}
+and the radial shifts
+\begin{equation}
+(Y_i^\pm)^{(\delta)}\rightarrow Y_i^\pm+\frac\delta2[(-1)^i\mp1].
+\label{pion-radial-shifts}
+\end{equation}
+Writing $\I_n^{(1)}(\delta)$ for the cubic surface integrand
+at all these shifted arguments, the pion surface integrand
+is $\Pi_n=\lim_{\delta\to\infty}\delta^n\I_n^{(1)}(\delta)$.
+The shifts preserve each mountain numerator, giving
+\begin{equation}
+\Pi_n(Y^+,Y^-)=\sum_{1\leq j\leq i\leq n}
+(Y_i^++Y_j^--X_{ij})\,\mathscr T_{ji}\mathscr J_{ij}.
+\label{pion-loop}
+\end{equation}
+The complete attached trees are defined by
+\begin{equation}
+\begin{aligned}
+\mathscr T_{ji}&=\lim_{\delta\to\infty}
+\delta^{i-j+1}
+\frac{T_{ji}^{(\delta)}}{(Y_i^+)^{(\delta)}(Y_j^-)^{(\delta)}},\\
+\mathscr J_{ij}&=\lim_{\delta\to\infty}
+\delta^{n-i+j-1}B_{ij}^{(\delta)},
+\qquad\mathscr J_{n1}=1.
+\end{aligned}
+\label{pion-projected-factors}
+\end{equation}
+Here the superscript denotes the inherited shifts.
+Appendix~D proves that only these leading products contribute
+and specifies their complete mixed insertions and contact terms.

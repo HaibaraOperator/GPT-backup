@@ -1,0 +1,145 @@
+\page
+\subsection{Single-radial residues of the boundary zero}
+\label{sec:boundaryresidue}
+The boundary route also passes a loop-to-tree residue test, but one must
+distinguish an \emph{inherited pole} from a \emph{canceled pole}.
+Here we work with the cubic surface integrand, independent directed
+channels and retained tadpole/bubble terms, as in \cite{af}.
+The statements below concern algebraic residues, not a physical
+phase-space discontinuity or an integrated amplitude.
+
+\paragraph{When restriction commutes with the residue.}
+Write $z=Y_q$ for a parent radial channel. Suppose the split map is
+parametrized locally by $(z,\xi)$, with $z$ unchanged, and every other
+parent propagator is nonzero at a generic point of $z=0$ on this map.
+The parent integrand then has a local expansion
+\begin{equation}
+ I_{n,1}(z,\eta)=\frac{R_q(\eta)}{z}+H_q(z,\eta).
+\end{equation}
+Here $H_q$ is regular in $z$, and the map is $\eta=\eta(z,\xi)$.
+Consequently
+\begin{equation}
+ \Res_{z=0}\big[I_{n,1}(z,\eta(z,\xi))\big]
+ =R_q(\eta(0,\xi))
+ =\left.\Res_{Y_q=0}I_{n,1}\right|_{\Sigma_q}.
+ \label{eq:boundarycommute}
+\end{equation}
+$\Sigma_q$ denotes the induced split map on the cut. This elementary
+argument fails if another parent denominator is forced to zero with $z$:
+then $H_q$ need not remain regular after restriction.
+
+If $Y_q$ is inherited as a lower-loop radial $y_q=x_{qp}$ and the tree
+factor does not depend on it, applying \eqref{eq:boundarycommute} to
+\eqref{eq:boundarysplit} gives the exact tree splitting
+\begin{equation}
+ \boxed{\left.A_{n+2}^{(q)}\right|_{\Sigma_q}
+ = A_T\,A_{m+2}^{(q)},\qquad
+ A_{n+2}^{(q)}:=\Res_{Y_q=0}I_{n,1},\quad
+ A_{m+2}^{(q)}:=\Res_{y_q=0}I_{m,1}.}
+ \label{eq:boundarysinglesplit}
+\end{equation}
+The superscript labels the opened polygon, not a power. Cutting a radial
+arc opens a punctured $n$-gon into an $(n+2)$-gon; triangulations containing
+that arc are in bijection with all triangulations of the opened polygon.
+This proves the residue-to-tree identification directly.
+If $A_T=0$ and the remaining denominators of the lower tree stay nonzero,
+the parent cut tree vanishes. Thus \emph{boundary zeros can descend to
+tree zeros too}; this property is not exclusive to mountain zeros.
+
+\paragraph{Six points: five inherited cuts.}
+For the complete map \eqref{eq:loop6map}, let
+\begin{equation}
+ y_i=x_{ip},\qquad Y_i=y_i\ (1\leq i\leq5),\qquad
+ Y_6=y_5+t,\qquad P(s,t)=\frac{s+t}{st}.
+ \label{eq:boundaryradialmap}
+\end{equation}
+The remaining channels are precisely those of Section 9.2, including
+$X_{51}=s$ and $X_{46}=t$. Equation \eqref{eq:loop6boundary} is
+$I_{6,1}|_\Sigma=P(s,t)I_{5,1}$.
+For every $q=1,\ldots,5$, take $y_q\to0$ while fixing $s,t$ and generic
+other lower data. No second radial pole collides: in particular for
+$q=5$, $Y_6=t\ne0$. Hence
+\begin{equation}
+ \boxed{\left.A_8^{(q)}\right|_{\Sigma_q}
+ =\frac{X_{51}+X_{46}}{X_{51}X_{46}}\,
+ A_7^{(q)}(x),\qquad q=1,\ldots,5.}
+ \label{eq:boundaryfivecuts}
+\end{equation}
+The joining factor is the same four-point tree $P$ as before the cut.
+The cut replaces the lower \emph{loop} factor by a lower \emph{tree}
+factor; it does not cut the spectator $A_4$ into extra factors.
+
+\page
+\paragraph{The sixth cut: a pole absent from the product.}
+For $q=6$ use $z=Y_6$, so that $y_5=z-t$. The exact restricted integrand is
+\begin{equation}
+ \left.I_{6,1}\right|_\Sigma
+ =P(s,t)\,I_{5,1}(y_1,y_2,y_3,y_4,z-t;x_{ij}).
+ \label{eq:boundaryshiftedcut}
+\end{equation}
+For $s,t\ne0$ and generic other lower channels this expression is regular
+at $z=0$: its possible radial pole is at $z=t$, not at $z=0$.
+In the parent, $Y_5=-t\ne0$ at this cut, while the directed $X$ channels
+are independent of $z$ and can all be kept nonzero. Therefore
+\eqref{eq:boundarycommute} applies again and proves
+\begin{equation}
+ \boxed{\left.A_8^{(6)}\right|_{\Sigma_6}
+ =\left.\Res_{Y_6=0}I_{6,1}\right|_{\Sigma_6}=0.}
+ \label{eq:boundarysixthcut}
+\end{equation}
+This is a cancellation among the tree graphs in the residue. It holds
+\emph{on the split locus itself}, even when $s+t\ne0$. One must not
+identify it with $P\,\Res_{y_5=0}I_{5,1}$: the two cuts are on different
+divisors, $y_5=-t$ and $y_5=0$.
+
+For clarity, the opened polygon has ordered vertices
+$(q,q+1,\ldots,6,1,\ldots,q',p)$, where $q'$ is a second copy of $q$.
+Its directed boundary-to-boundary channels inherit $X_{ij}$, including
+$X_{qq}$ between the two copies, and its internal channels from $i$ to
+$p$ inherit $Y_i$. Thus the left sides of
+\eqref{eq:boundaryfivecuts} and \eqref{eq:boundarysixthcut} are explicitly
+defined ordinary cubic tree sums, not unspecified currents.
+The lower opened polygon uses the same prescription with labels $1$ to
+$5$ and variables $(x_{ij},y_i)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c}
+Parent cut & Lower condition & Tree on the split & At $s+t=0$\\ \hline
+$Y_q=0,\ q=1,\ldots,5$ & $y_q=0$ & $P(s,t)A_7^{(q)}$ & $0$\\
+$Y_6=0$ & $y_5=-t$ & $0$ already & $0$
+\end{tabular}
+\end{center}
+
+\paragraph{What has been checked independently.}
+We evaluated complete cubic graph sums using exact rational arithmetic
+in the accompanying script \texttt{verify\_boundary\_residues.py}. At two
+distinct choices of lower data it checks the uncut six-point split and
+zero, all five inherited residue splittings and zeros, and the canceled
+sixth residue. Each cut tree is also compared against the loop graph
+sum restricted to diagrams containing that radial propagator.
+All \textbf{40 checks pass}. Each eight-point tree includes all $132$
+triangulations; each seven-point tree includes all $42$ triangulations.
+These finite tests audit the implementation and signs; the proof for
+generic kinematics is the Laurent-coefficient argument above combined
+with the exact surface split.
+
+\paragraph{Comparison with mountain zeros and scope.}
+The regular boundary-zero condition is $s+t=0$ with $s,t\ne0$, in addition
+to the full split map. It does not force two radial poles to coincide in
+this example, so \emph{all six} single-cut trees vanish, with the two
+different mechanisms in the table. This contrasts with the exceptional
+endpoint cuts in the mountain audit of Section 12, where imposing the
+zero can merge poles and only their combined residue is constrained.
+If $t=0$, then $Y_6=Y_5$ and precisely such a collision appears here too;
+none of the preceding regular single-cut conclusions applies without
+reanalysis. Physical homology, which forces $s,t\to0$ in this example,
+must therefore be treated separately.
+
+More generally, a boundary split $I_{n,1}|_\Sigma=A_T I_{m,1}$ gives
+\eqref{eq:boundarysinglesplit} for every compatible inherited radial.
+A shifted parent radial whose zero is not a lower pole has zero residue
+provided all other parent poles remain separate. This is an exact
+special-locus splitting/zero statement, not a reconstruction of a generic
+uncut HOSF. The compatible double-cut result in Section 11 is a further
+cut of this picture; it is not needed for the single-cut proof.

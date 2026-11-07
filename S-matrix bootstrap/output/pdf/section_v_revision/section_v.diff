@@ -1,0 +1,341 @@
+--- Original Section V
++++ Revised Section V
+@@ -1,12 +1,12 @@
+ \section{One-loop surface integrands}\label{sec:one-loop}
+-In this section we extend the splitting formulas to one-loop surface integrands. 
+-In this case, we find that exact splitting reduces the loop order to complete
+-trees. 
++At one loop, exact splitting expresses the surface integrand
++in terms of complete trees.
+ 
+ \subsection{Cubic scalars}
+ 
+ A one-loop surface integrand assigns propagators to curves on
+-a polygon with one puncture $z$~\cite{allsplits,BR}.
++a punctured disk with boundary vertices $1,\ldots,n$ and
++puncture $z$~\cite{allsplits,BR}.
+ Boundary curves carry $X_{ij}$; $X_{ij}$ and $X_{ji}$ take
+ different routes past the puncture. A curve from $i$ to $z$
+ carries a radial channel $Y_i$. Under the usual momentum
+@@ -15,171 +15,109 @@
+ the curve variables before this identification.
+ 
+ The superscripts in $Y_i^\pm$ label the two puncture-parity
+-sectors. Each triangulation uses one parity throughout
+-[Fig.~\ref{fig:loop-geometry}(a)], and we sum
+-$\I_n^{(1)}=\I_n^+(Y^+)+\I_n^-(Y^-)$.
++sectors. Each triangulation uses one parity throughout,
++and we sum $\I_n^{(1)}=\I_n^+(Y^+)+\I_n^-(Y^-)$.
+ We retain $X_{ii}$ and $X_{i+1,i}$, which encode tadpoles
+-and external bubbles.
+-
+-\begin{figure}[t]
++and external bubbles. At two points, summing the three
++triangulations in Fig.~\ref{fig:loop-geometry}(a) over
++$\sigma=\pm$ gives
++\begin{equation}
++\I_2^{(1)}=\sum_{\sigma=\pm}\left(
++\frac1{Y_1^\sigma Y_2^\sigma}
+++\frac1{X_{11}Y_1^\sigma}
+++\frac1{X_{22}Y_2^\sigma}\right).
++\label{loop-two-main}
++\end{equation}
++
++\begin{figure}[b]
+ \centering
+-\begin{minipage}[b]{0.43\columnwidth}
+-\centering
+-\begin{tikzpicture}[x=1.05cm,y=1.05cm,
+-  every node/.style={font=\scriptsize},line width=0.45pt]
+-  \coordinate (v1) at (-1,1);
+-  \coordinate (v2) at (1,1);
+-  \coordinate (v3) at (1,-1);
+-  \coordinate (v4) at (-1,-1);
+-  \coordinate (z) at (-.35,-.35);
+-  \draw (v1)--(v2)--(v3)--(v4)--cycle;
+-  \draw[blue!70!black] (v1)--(v3);
+-  \draw (v1)--(z)--(v3) (v4)--(z);
+-  \foreach \p in {v1,v2,v3,v4,z}\fill (\p) circle (1.1pt);
+-  \node[above left,inner sep=1.5pt] at (v1) {$1$};
+-  \node[above right,inner sep=1.5pt] at (v2) {$2$};
+-  \node[below right,inner sep=1.5pt] at (v3) {$3$};
+-  \node[below left,inner sep=1.5pt] at (v4) {$4$};
+-  \node[blue!70!black,fill=white,inner sep=1pt]
+-    at (.18,.06) {$X_{13}$};
+-  \node[fill=white,inner sep=.6pt] at (-.77,.38) {$Y_1^+$};
+-  \node[fill=white,inner sep=.6pt] at (.38,-.73) {$Y_3^+$};
+-  \node[fill=white,inner sep=.6pt] at (-.67,-.58) {$Y_4^+$};
+-  \node[above right,inner sep=1.5pt] at (z) {$z$};
+-  \node at (0,-1.45) {(a) Punctured disk};
++\begin{tikzpicture}[x=.62cm,y=.62cm,
++  every node/.style={font=\scriptsize},line width=.45pt]
++\foreach \xx in {0,4,8}{
++ \draw (\xx,0) circle(1.25);
++ \fill (\xx-1.25,0) circle(.04);
++ \node[left,inner sep=1.5pt] at (\xx-1.25,0){$1$};
++ \fill (\xx+1.25,0) circle(.04);
++ \node[right,inner sep=1.5pt] at (\xx+1.25,0){$2$};
++ \fill (\xx,0) circle(.045);
++ \node[above,inner sep=1.5pt] at (\xx,.04){$z$};
++}
++\draw[blue!70!black,thick] (-1.25,0)--(0,0)--(1.25,0);
++\node[blue!70!black,below,inner sep=2pt] at (-.64,0){$Y_1^\sigma$};
++\node[blue!70!black,below,inner sep=2pt] at (.64,0){$Y_2^\sigma$};
++\node at (0,-1.97){$\displaystyle\frac1{Y_1^\sigma Y_2^\sigma}$};
++\draw[blue!70!black,thick] (2.75,0)--(4,0);
++\node[blue!70!black,below,inner sep=2pt] at (3.38,0){$Y_1^\sigma$};
++\draw (2.75,0) .. controls (3.2,1.13) and (4.85,1.02) .. (4.85,0)
++ .. controls (4.85,-1.02) and (3.2,-1.13) .. (2.75,0);
++\node[fill=white,inner sep=.6pt] at (4.12,.84){$X_{11}$};
++\node at (4,-1.97){$\displaystyle\frac1{X_{11}Y_1^\sigma}$};
++\draw[blue!70!black,thick] (8,0)--(9.25,0);
++\node[blue!70!black,below,inner sep=2pt] at (8.62,0){$Y_2^\sigma$};
++\draw (9.25,0) .. controls (8.8,1.13) and (7.15,1.02) .. (7.15,0)
++ .. controls (7.15,-1.02) and (8.8,-1.13) .. (9.25,0);
++\node[fill=white,inner sep=.6pt] at (7.88,.84){$X_{22}$};
++\node at (8,-1.97){$\displaystyle\frac1{X_{22}Y_2^\sigma}$};
++\node at (4,-2.75){(a)};
+ \end{tikzpicture}
+-\end{minipage}\hfill
+-\begin{minipage}[b]{0.55\columnwidth}
+-\centering
+-\begin{tikzpicture}[x=.67cm,y=.64cm,
+-  every node/.style={font=\scriptsize},line width=0.4pt]
+-  % X vertices.
+-  \coordinate (x11) at (0,1);
+-  \coordinate (x22) at (2,1);
+-  \coordinate (x33) at (4,1);
+-  \coordinate (x21) at (1,2);
+-  \coordinate (x32) at (3,2);
+-  \coordinate (x31) at (2,3);
+-
+-  % The two puncture parities remain distinct at the bottom.
+-  \coordinate (y1m) at (-.48,0);
+-  \coordinate (y1p) at (.48,0);
+-  \coordinate (y2m) at (1.52,0);
+-  \coordinate (y2p) at (2.48,0);
+-  \coordinate (y3m) at (3.52,0);
+-  \coordinate (y3p) at (4.48,0);
+-
+-  \fill[blue!7]
+-    (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
+-  \fill[orange!25] (x31)--(x32)--(x22)--(x21)--cycle;
+-  \draw
+-    (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
+-  \draw (x11)--(y1p) (y2m)--(x22)--(y2p) (y3m)--(x33);
+-  \draw (x21)--(x22)--(x32);
+-  \foreach \p in
+-    {x11,x22,x33,x21,x32,x31,y1m,y1p,y2m,y2p,y3m,y3p}
+-    \fill (\p) circle (.8pt);
+-
+-  % Local one-loop mesh conditions.
+-  \node at (0,.37) {$c^{(1)}_{11}$};
+-  \node at (2,.37) {$c^{(1)}_{22}$};
+-  \node at (4,.37) {$c^{(1)}_{33}$};
+-  \node at (1,1.12) {$c^{(1)}_{21}$};
+-  \node at (3,1.12) {$c^{(1)}_{32}$};
+-  \node at (2,2.13) {$c^{(1)}_{31}$};
+-
+-  \node[above left,fill=white,inner sep=.5pt]
+-    at (x11) {$X_{11}$};
+-  \node[above,fill=white,inner sep=.5pt]
+-    at (x22) {$X_{22}$};
+-  \node[above right,fill=white,inner sep=.5pt]
+-    at (x33) {$X_{33}$};
+-  \node[above left,fill=white,inner sep=.5pt]
+-    at (x21) {$X_{21}$};
+-  \node[above right,fill=white,inner sep=.5pt]
+-    at (x32) {$X_{32}$};
+-  \node[above,inner sep=1pt] at (x31) {$X_{31}=0$};
+-
+-  \node[below,inner sep=2pt] at (y1m) {$Y_1^-$};
+-  \node[below,inner sep=2pt] at (y1p) {$Y_1^+$};
+-  \node[below,inner sep=2pt] at (y2m) {$Y_2^-$};
+-  \node[below,inner sep=2pt] at (y2p) {$Y_2^+$};
+-  \node[below,inner sep=2pt] at (y3m) {$Y_3^-$};
+-  \node[below,inner sep=2pt] at (y3p) {$Y_3^+$};
+-
+-  \draw[-{Latex[length=1.2mm]},orange!60!black]
+-    (3.64,2.85)--(2.42,2.4);
+-  \node[above,orange!60!black,inner sep=1pt]
+-    at (3.64,2.85) {peak};
+-  \node at (2,-.84) {(b) Mountain mesh};
++
++\smallskip
++%<*mountain-panel>
++\begin{tikzpicture}[x=.78cm,y=.68cm,line width=.4pt,
++  every node/.style={font=\scriptsize}]
++\foreach \p/\x/\y in {
++  x11/0/1,x22/2/1,x33/4/1,x21/1/2,x32/3/2,x31/2/3,
++  y1m/-.48/0,y1p/.48/0,y2m/1.52/0,y2p/2.48/0,
++  y3m/3.52/0,y3p/4.48/0}
++  \coordinate (\p) at (\x,\y);
++\fill[blue!7]
++  (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
++\fill[orange!25] (x31)--(x32)--(x22)--(x21)--cycle;
++\fill[teal!20] (y1p)--(x11)--(x21)--(x22)--(y2m)--cycle;
++\draw (y1m)--(x11)--(x21)--(x31)--(x32)--(x33)--(y3p)--cycle;
++\draw (x11)--(y1p) (y2m)--(x22)--(y2p) (y3m)--(x33);
++\draw (x21)--(x22)--(x32);
++\draw[teal!75!black,line width=1pt,line join=round]
++  (y1m)--(x11)--(x21)--(x22)--(y2p)--(y2m)--(y1p)--cycle;
++\foreach \p in {x11,x22,x33,x21,x32,x31,y1m,y1p,y2m,y2p,y3m,y3p}
++  \fill (\p) circle (.7pt);
++\foreach \x/\y/\lab in {0/.37/11,2/.37/22,4/.37/33,3/1.12/32}
++  \node at (\x,\y) {$c^{(1)}_{\lab}$};
++\node[teal!75!black] (c21) at (1,1.12) {$c^{(1)}_{21}$};
++\node[orange!60!black] (c31) at (2,2.13) {$c^{(1)}_{31}$};
++\node[above left,fill=white,inner sep=.5pt] at (x11) {$X_{11}$};
++\node[above,fill=white,inner sep=.5pt] at (x22) {$X_{22}$};
++\node[above right,fill=white,inner sep=.5pt] at (x33) {$X_{33}$};
++\node[above left,fill=white,inner sep=.5pt] at (x21) {$X_{21}$};
++\node[above right,fill=white,inner sep=.5pt] at (x32) {$X_{32}$};
++\node[above,inner sep=2pt] at (x31) {$X_{31}=0$};
++\foreach \p/\lab in {y1m/{Y_1^-},y1p/{Y_1^+},y2m/{Y_2^-},
++                     y2p/{Y_2^+},y3m/{Y_3^-},y3p/{Y_3^+}}
++  \node[below,inner sep=3pt] at (\p) {$\lab$};
++\draw[-{Latex[length=1.2mm]},teal!75!black,thick]
++  (-.85,2.10)--(c21.west);
++\node[above,teal!75!black,inner sep=2pt] at (-.85,2.10)
++  {two-point peak};
++\draw[-{Latex[length=1.2mm]},orange!60!black,thick]
++  (4.10,2.90)--(c31.east);
++\node[above,orange!60!black,inner sep=2pt] at (4.10,2.90)
++  {three-point peak};
++\node at (2,-1.0){(b)};
+ \end{tikzpicture}
+-\end{minipage}
+-\caption{(a) A four-point triangulation with one puncture $z$,
+-contributing $1/(X_{13}Y_1^+Y_3^+Y_4^+)$; changing every
+-$+$ to $-$ gives the other sector. (b) A three-point mountain
+-on the kinematic mesh~\cite{BR}. The cells are the local loop
+-conditions $c^{(1)}_{ab}$, with the peak $c^{(1)}_{31}$ highlighted.
+-The cumulative relation~\eqref{loop-zero-conditions} defines
+-these combinations. Setting every cell to zero gives the mountain
+-zero; leaving only its peak unrestricted gives the restricted split.}
++%</mountain-panel>
++\caption{(a) The three two-point triangulations in either
++puncture-parity sector $\sigma=\pm$; summing both sectors gives
++Eq.~\eqref{loop-two-main}. (b) A three-point mountain on the
++kinematic mesh~\cite{BR}. The bold teal perimeter encloses
++the two-point submountain $c^{(1)}_{11},c^{(1)}_{21},c^{(1)}_{22}$,
++with peak $c^{(1)}_{21}$ shaded and marked by the teal arrow;
++its standalone specialization has $X_{21}=0$.
++The orange arrow marks the full peak $c^{(1)}_{31}$.
++Setting every cell of the full mountain to zero gives the
++mountain zero; leaving only its peak unrestricted gives the
++restricted split.}
+ \label{fig:loop-geometry}
+ \end{figure}
+-\begin{figure}[h]
+-\centering
+-\begin{tikzpicture}[scale=0.54,every node/.style={font=\small}]
+-\foreach \xx in {0,4.5,9}{
+- \draw[thick] (\xx,0) circle(1.35);
+- \fill (\xx-1.35,0) circle(.045);\node[left] at (\xx-1.35,0){$1$};
+- \fill (\xx+1.35,0) circle(.045);\node[right] at (\xx+1.35,0){$2$};
+- \fill[red] (\xx,0) circle(.055);\node[red,above] at (\xx,.05){$z_\sigma$};
+-}
+-\draw[cyan,thick] (-1.35,0)--(0,0)--(1.35,0);
+-\node[cyan,below] at (-.7,0){$Y_1^\sigma$};\node[cyan,below] at (.7,0){$Y_2^\sigma$};
+-\node at (0,-2.5){$\displaystyle\frac1{Y_1^\sigma Y_2^\sigma}$};
+-\draw[cyan,thick] (3.15,0)--(4.5,0);\node[cyan,below] at (4.25,0){$Y_1^\sigma$};
+-\draw[gray,thick] (3.15,0) .. controls (3.7,1.25) and (5.45,1.15) .. (5.45,0)
+- .. controls (5.45,-1.15) and (3.7,-1.25) .. (3.15,0);
+-\node[gray,above] at (4.65,.84){$X_{11}$};
+-\node at (4.5,-2.5){$\displaystyle\frac1{X_{11}Y_1^\sigma}$};
+-\draw[cyan,thick] (9,0)--(10.35,0);\node[cyan,below] at (9.25,0){$Y_2^\sigma$};
+-\draw[gray,thick] (10.35,0) .. controls (9.8,1.25) and (8.05,1.15) .. (8.05,0)
+- .. controls (8.05,-1.15) and (9.8,-1.25) .. (10.35,0);
+-\node[gray,above] at (8.85,.84){$X_{22}$};
+-\node at (9,-2.5){$\displaystyle\frac1{X_{22}Y_2^\sigma}$};
+-\end{tikzpicture}
+-\caption{The complete two-point example on a punctured disk.
+-Left: two radial arcs.
+-Middle and right: a self-folded triangulation with a
+-tadpole loop and its radius.
+-The puncture tag $\sigma=+$ or $-$ is common to all
+-radials in a given disk.
+-The two boundary arcs are not propagators.
+-Each drawing appears in both parity sectors,
+-giving six terms in total.}
+-\label{fig:disks}
+-\end{figure}
+-Fig.~\ref{fig:disks} illustrates the one-loop two-point integrand
+-\begin{align}
+-    \I_{2}^{(1)}=\frac{1}{a_{1}a_{2}}
+-\end{align}
+-\begin{figure}[h]
+-\centering
+-\begin{tikzpicture}[scale=0.5,every node/.style={font=\small}]
+-\fill[pale] (0,0)--(1.4,1.15)--(2.8,0)--cycle;
+-\fill[pale] (2.8,0)--(4.2,1.15)--(5.6,0)--cycle;
+-\fill[red!12] (1.4,1.15)--(2.8,2.3)--(4.2,1.15)--cycle;
+-\draw[thick] (0,0)--(2.8,2.3)--(5.6,0);
+-\draw[gray] (0,0)--(5.6,0) (1.4,1.15)--(4.2,1.15) (2.8,0)--(1.4,1.15) (2.8,0)--(4.2,1.15);
+-\node at (1.4,.42){$c_{11}^{(1)}$};\node at (4.2,.42){$c_{22}^{(1)}$};
+-\node[red] at (2.8,1.5){$c_{21}^{(1)}$};\node[above] at (2.8,2.3){$X_{21}=0$};
+-\node[left] at (1.25,1.15){$X_{11}$};\node[right] at (4.35,1.15){$X_{22}$};
+-\node[below] at (0,0){$b_1$};\node[below] at (2.3,0){$a_1$};
+-\node[below] at (3.3,0){$b_2$};\node[below] at (5.6,0){$a_2$};
+-\end{tikzpicture}
+-\caption{The three local conditions for the two-point mountain, with its peak highlighted. The baseline labels record the two radial sectors; they are distinct variables even where the schematic base points meet. Equations~\eqref{eq:mountain2} fix the combinations unambiguously.}
+-\end{figure}
+-
+-
+ 
+ The exact identity is
+ \begin{equation}
+@@ -202,6 +140,11 @@
+ $hR$ carry $Y_h^+$ ($j\leq h<i$). For $i=j$, $T_{ii}=A(L,i,R)=1$, and the
+ outside polygon has two distinct copies of $i$, with
+ attaching channel $X_{ii}$.
++At two points, Eq.~\eqref{loop} has three terms, with
++$T_{11}=T_{22}=B_{21}=1$ and
++$T_{12}=1/Y_1^++1/Y_2^-$; their mixed-parity products
++cancel, leaving precisely the six diagrams of
++Fig.~\ref{fig:loop-geometry}(a).
+ 
+ On the loop mesh, the local combinations $c^{(1)}_{ab}$ are defined
+ by the cumulative relation
+@@ -210,13 +153,21 @@
+ =-\sum_{j\leq b\leq a\leq i}c^{(1)}_{ab}.
+ \label{loop-zero-conditions}
+ \end{equation}
+-The triangular set of cells in Fig.~\ref{fig:loop-geometry}(b)
+-is called a mountain~\cite{BR}. Setting all its cells to zero
+-makes every numerator vanish. If only the top cell, or peak,
+-is left unrestricted, only the full-boundary term $(i,j)=(n,1)$
+-survives, with $Y_n^++Y_1^-=-c^{(1)}_{n1}$ and $X_{n1}=0$.
++The triangular set of cells is called a mountain~\cite{BR}.
++Setting all its cells to zero makes every numerator in
++Eq.~\eqref{loop} vanish at regular kinematics.
++Upon the two-point specialization $X_{21}=0$ of the highlighted
++region in Fig.~\ref{fig:loop-geometry}(b), the two lower-cell
++conditions give $X_{ii}=Y_i^++Y_i^-$
++for $i=1,2$, leaving
++$\I_2^{(1)}=-c_{21}^{(1)}T_{12}/(Y_2^+Y_1^-)$;
++the peak condition then removes this last term.
++More generally, leaving only the peak unrestricted retains
++the full-boundary term $(i,j)=(n,1)$, with
++$Y_n^++Y_1^-=-c^{(1)}_{n1}$ and $X_{n1}=0$.
+ This recovers the restricted one-loop split of Ref.~\cite{BR}.
+-Equation~\eqref{loop} itself imposes no zero condition, and the recursion works at generic kinematics. 
++Equation~\eqref{loop} itself imposes no zero condition,
++and the recursion works at generic kinematics.
+ 
+ \emph{Tree splitting from a loop residue.}
+ Taking the residue at $Y_r^+=0$, with $1\leq r<n$, opens
+@@ -290,12 +241,3 @@
+ Here the superscript denotes the inherited shifts.
+ Appendix~D proves that only these leading products contribute
+ and specifies their complete mixed insertions and contact terms.
+-
+-
+-
+-
+-
+-
+-
+-
+-

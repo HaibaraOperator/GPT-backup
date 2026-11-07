@@ -1,0 +1,114 @@
+V21: changes relative to v20, organized by section
+
+Sources and preservation
+- Used only the supplied v18 source, the delivered v20 manuscript (which incorporates v19 main text), and the user's instructions.
+- No older manuscript, PDF, change log, or source snapshot was modified or deleted.
+- v20_to_v21.diff records every changed line.
+- restored_G_from_v18_before_adaptation.tex preserves the recovered G text before adaptation.
+
+Appendix mapping (old letters -> v21 letters)
+A -> A: Classical splitting and selection of the scalar theory.
+D -> B: Worked examples.
+E -> C: One-loop splitting and its tree residues.
+G -> D: Complete lower functions for one-loop pion splitting (restored from v18).
+H -> E: Sketch of the one-loop sine-splitting proof.
+Old C (detailed disk splitting) remains removed. Old F (boundary splitting) is removed in full. Thus new Appendix C is the former residue appendix, not a restoration of the removed disk appendix.
+
+Global/source structure
+- Renumbered retained appendix headings, subsection headings, equation display prefixes, and references consecutively A–E.
+- Kept stable semantic equation labels for retained formulas; updated visible appendix references and bare subsection pointers.
+- Updated the revision comment to record the v21 structure and permanent omissions.
+- Maintained “inverse KLT” spelling, including the restored v18 material.
+- Kept a single end-of-document command at the end of all appendices.
+- No font, margin, spacing, or document-class changes.
+
+Abstract
+- Unchanged.
+
+I. Introduction
+- Changed “Proofs and explicit examples are in the Supplemental Material” to “Classical and surface proofs appear in the Supplemental Material,” so it no longer implies that the omitted detailed disk proof is included. The concise wording also avoids an isolated continuation line beside the figure.
+
+II. Cubic scalars
+- II.A: updated the six-point-example pointer from D.4 to B.4.
+- II.B: updated the surface-proof pointer E -> C, the two-point-example pointer D.3 -> B.3, and the residue pointer E.2 -> C.2.
+- Replaced the statement that the boundary-zero identity is proved in Appendix F with two sentences limiting the present one-loop treatment to mountain zeros and placing detailed boundary-zero splittings involving subsurfaces and the original surface in future work.
+- Kept the existing generic radial-residue paragraph and all displayed cubic identities unchanged.
+
+III. Inverse string KLT kernel
+- Updated the five-point-example pointer D.1 -> B.1.
+- Updated both one-loop proof/example references H -> E.
+- Replaced the statement that a sine deformation of the wider boundary identity is not asserted with the clearer future direction: extending the sine construction to boundary zeros remains open.
+- Kept the selection statement and its A.3 pointer unchanged.
+
+IV. Nonlinear sigma model
+- Updated D.2 -> B.2 for the six-point example; G -> D, G.1 -> D.1, and G.5 -> D.5 for the restored pion material.
+- Changed the opening of IV.B from applying the parity shift to “the cubic surface identities” to “the cubic mountain identity.”
+- Removed the claim that the appendix gives the boundary projection; retained the statement that it gives a two-particle-cut check.
+- Kept all displayed identities, composite-insertion definitions, and surface-integrand qualifications.
+
+V. Scalar string disk splitting
+- Replaced the three-step outline dependent on old C.3 with a brief integral-based account using only old C.1 and the existing main-text discussion.
+- Retained the three- and four-point normalizations and label disk-seeds.
+- Added the supplied fan-coordinate disk integral and F_uv definition (new main-text label disk-fan), including the existing source citations already present in v18.
+- Added the convergence-region/meromorphic-continuation statement next to the integral.
+- Defined the rectangle and insertion integral P_ell, and displayed the supplied V_uv insertion (disk-insertion).
+- Displayed the supplied ordinary-zero identity Z_n = sum c_uv P_euv / X_1j (disk-ordinary), explaining that it comes from a total derivative and keeps the rectangle contractions unrestricted.
+- Removed the schematic weighted lower-disk equation (disk-schematic), the separately displayed shifted four-point factor (disk-four-factor), the t/m/q bookkeeping definitions, and the three numbered assembly paragraphs, since their full coefficient definitions were in the deleted appendix.
+- Replaced those details with a short description of parameter shifts for integer zeros and the generally infinite lower-disk products, including their sizes, shifted channels, weights, and regularity condition.
+- Condensed the restricted-case discussion and stated explicitly that keeping only c_1j unrestricted gives the single lower-disk product.
+- Removed every pointer to old C.3 and C.4.
+- Retained the all-multiplicity low-energy conclusion, the necessity of resumming before taking the limit, the nonzero five-point tail, and the movement of nonzero-integer loci to channels of order 1/alpha'. Removed the claim that Appendix C supplies this derivation.
+- Added a closing paragraph distinguishing disk worldsheets from a full annulus amplitude, emphasizing that further constraints remain unfixed and leaving that construction to future work.
+- The changed display count shifts later main-text equation numbers automatically; their labels and formulas are unchanged.
+
+VI. Classical origin
+- Text and formulas unchanged. Equation numbers adjust automatically after the disk-section change.
+
+VII. Compatibility under cuts and limits
+- Updated the residue-proof pointer E.2 -> C.2.
+- Removed the parenthetical reference to old C.6 from the disk regrouping statement.
+- Preserved the stated source-response regrouping mechanism, order of resummation/limit, and subsequent pion shift.
+
+VIII. Outlook
+- Preserved the result summary, classical extensions to pions/polarized theories/cosmological wavefunctions, and the unresolved ordering-matrix pairing.
+- Replaced the last two sentences with an explicit limitation to mountain zeros, the boundary-zero splitting direction, and the full-annulus problem.
+- Connected the annulus question to the disk construction and radial-residue compatibility while stressing that many constraints remain unfixed and the construction is left to future work.
+
+Bibliography
+- Entries unchanged verbatim. No external reference was added or consulted.
+
+Appendix A
+- Text, formulas, numbering, and labels unchanged from v20.
+
+Appendix B (old D)
+- Only appendix/subsection letters and equation-number prefixes changed. Scientific content unchanged.
+
+Appendix C (old E)
+- Only appendix/subsection letters and equation-number prefixes changed. Scientific content, the proof sketch, residue map, and six-point example unchanged.
+
+Old Appendix F
+- Removed the complete boundary-zero identity, its proof, examples, and restrictions from the manuscript.
+- The generic cubic two-particle residue formerly used there is retained locally in the restored pion appendix solely to make its cut check self-contained; no boundary-zero splitting formula is retained through that check.
+
+Appendix D (restored old G)
+- Restored G.1–G.3 with their tree shift/bound, composite insertions and probe realization, examples, loop bound, and surface representative. Changed the inverse-KLT spelling to inverse KLT and renumbered them D.1–D.3.
+- D.4: replaced boundary-prefactor invariance examples with the explicit invariance of Y_i^+ + Y_j^- - X_ij under the supplied mountain shifts.
+- D.4: retained the attachment rule and mountain defect/power counting. Removed the separating-boundary, connecting-term, and tree-times-loop full-boundary power-counting paragraphs and their intermediate display.
+- D.5: renamed “Explicit projected identities” to “The projected mountain identity and a cut check.”
+- D.5: removed the boundary-projection prescription referring to old app:boundary-full, the six-point boundary connecting-term example, and the restricted-boundary formula referring to old app:boundary-restricted.
+- D.5: retained the general bounds, independent radial shifts, complete attached mountain factors, unit peak convention, and four-point two-insertion example.
+- D.5: replaced the pointer to old app:boundary-doublecut with the explicit cubic residue already supplied in v18 and a short explanation of the independent four-point trees. Explained that the even-puncture sector and delta^4 rescaling give the retained pion cut. No result was sourced externally.
+- Removed the obsolete source-only transition comment preceding old H.
+- All old F equation references are absent from the restored/adapted material.
+
+Appendix E (old H)
+- Renumbered the appendix, subsections, and displayed equations.
+- Updated its internal pointers to the cubic proof E.1 -> C.1 and residue map E.2 -> C.2.
+- Scientific proof content unchanged from v20.
+
+Validation
+- v21 compiles successfully to 14 pages: 6 main-text/reference pages and 8 appendix pages (7–14).
+- No undefined references or overfull boxes.
+- No remaining references to the deleted disk/boundary proof labels or old Appendix F.
+- Semantic references resolve after appendix renumbering; the remaining Appendix C references point to the residue appendix.
+- Older files remain intact.

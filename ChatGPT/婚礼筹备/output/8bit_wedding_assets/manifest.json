@@ -1,0 +1,31 @@
+{
+  "name": "8bit_wedding_assets",
+  "version": "2.0.0",
+  "pixel_art": true,
+  "filtering": "nearest",
+  "default_origin": "bottom_center",
+  "catalog": "catalog/materials_catalog.json",
+  "packs": {
+    "enemies": {
+      "directory": "enemies",
+      "atlas": "enemies/atlas.json"
+    },
+    "scenes": {
+      "directory": "scenes",
+      "atlas": "scenes/atlas.json"
+    },
+    "items": {
+      "directory": "items",
+      "atlas": "items/atlas.json"
+    },
+    "characters": {
+      "directory": "characters",
+      "atlas": "characters/atlas.json"
+    },
+    "event_animations": {
+      "directory": "event_animations",
+      "atlas": "event_animations/atlas.json"
+    }
+  },
+  "notes": "Adds a four-frame 96x96 red-heart reveal at 30%, 50%, 80%, and 100% visible width; all frames retain transparency and original pixel positions."
+}

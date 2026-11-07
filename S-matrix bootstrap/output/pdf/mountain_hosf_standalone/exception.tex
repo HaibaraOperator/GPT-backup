@@ -1,0 +1,103 @@
+\page
+\paragraph{Exceptional endpoint cuts: a collision check, not a tree zero.}
+The peak-defect locus leaves $w=a_n+b_1$ free. At its endpoint,
+\begin{equation}
+ A_{n+2}^{(n,+)}\big|_{\mathfrak M_*,a_n=0}
+ =T\big|_{a_n=0}.
+ \label{eq:endpointNearMountain}
+\end{equation}
+The residue consumes $1/a_n$ in $P$. The channel $a_n$ is not an
+internal diagonal of $T$, so there is no further tree factorization.
+For the exact mountain $\mathfrak M_0$ one also sets $w=0$.
+Writing $a_n=z,\ b_1=w-z$ exposes the two pole locations:
+\begin{equation}
+ \frac{T_+}{z}+\frac{T_-}{w-z}
+ \ \xrightarrow{\,w\to0\,}\
+ \frac{T_+-T_-}{z}.
+ \label{eq:coincidentPole}
+\end{equation}
+The displayed $T_\pm$ are understood as their regular residue functions
+evaluated on the collision support; other terms are regular in $z$.
+The second residue has a minus sign because $b_1=w-z$.
+The mountain identifies $T_+=T_-$ on that support, not $T_\pm=0$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+ \draw[->,gray!70](-.3,0)--(5.3,0)node[right,black]{$z$};
+ \filldraw[fill=blue!10,draw=blue!70!black,thick]
+   (0,0)..controls(.5,.05)and(.8,.55)..(1.1,1.4)
+   ..controls(1.4,.55)and(1.7,.05)..(2.2,0)--cycle;
+ \filldraw[fill=red!8,draw=red!75!black,thick,dashed]
+   (2.8,0)..controls(3.3,.05)and(3.6,.55)..(3.9,1.4)
+   ..controls(4.2,.55)and(4.5,.05)..(5,0)--cycle;
+ \draw[dotted,blue!70!black](1.1,0)--(1.1,1.4);
+ \draw[dotted,red!75!black](3.9,0)--(3.9,1.4);
+ \node[above,blue!70!black,align=center]at(1.1,1.45)
+   {$a_n=0$\\residue $T_+$};
+ \node[above,red!75!black,align=center]at(3.9,1.45)
+   {$b_1=0$\\residue $-T_-$};
+ \node[below]at(1.1,0){$0$};
+ \node[below]at(3.9,0){$w$};
+ \draw[->,thick](6,.7)--node[above]{$w\to0$}(7.3,.7);
+ \draw[->,gray!70](8,0)--(12,0)node[right,black]{$z$};
+ \fill[blue!8](8.5,0)..controls(9.1,.05)and(9.5,.55)..(9.8,1.4)
+   ..controls(10.1,.55)and(10.5,.05)..(11.1,0)--cycle;
+ \draw[blue!70!black,line width=1.6pt]
+   (8.5,0)..controls(9.1,.05)and(9.5,.55)..(9.8,1.4)
+   ..controls(10.1,.55)and(10.5,.05)..(11.1,0);
+ \draw[red!75!black,line width=1pt,dashed]
+   (8.5,0)..controls(9.1,.05)and(9.5,.55)..(9.8,1.4)
+   ..controls(10.1,.55)and(10.5,.05)..(11.1,0);
+ \draw[dotted,gray](9.8,0)--(9.8,1.4);
+ \node[above,align=center]at(9.8,1.45)
+   {same pole\\opposite residues};
+ \node[below]at(9.8,0){$0$};
+ \node[below,align=center]at(9.8,-.45){$T_+=T_-\ne0$ generically\\
+   \textbf{sum: no pole}};
+\end{tikzpicture}
+\caption{Pole collision shown as merging mountain peaks. Blue and dashed
+red peaks mark the two pole locations, not the graphs of $1/z$.
+At $w=0$ they overlap, but their signed residues cancel:
+$T_+-T_-=0$. The peaks represent the separate terms; their sum has
+no pole. This is not the statement that either cut tree vanishes.}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+ \foreach \offset/\rad/\sgn in {0/a_n/+,6/b_1/-}{
+  \begin{scope}[xshift=\offset cm]
+   \draw (0,0)circle(.85);
+   \fill (0,0)circle(2pt)node[below left]{$p_{\sgn}$};
+   \draw[thick,red!70!black](0,0)--(.85,0)node[midway,above]{$\rad$};
+   \node[below]at(0,-1){punctured sector $\sgn$};
+   \draw[->](1.2,0)--(2.1,0);
+   \draw[fill=blue!5](2.4,-.65)--(3.6,-.65)--(3.9,.15)--(3,.85)--(2.1,.15)--cycle;
+   \node at(3,0){$T_{\sgn}$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The two endpoint cuts open two different parity sectors into
+tree polygons (schematic). On the collision support their channel
+assignments agree. Equality of the complete trees cancels the two
+residues; neither polygon has to carry a rectangular zero.}
+\end{figure}
+
+This is the exceptional $(i,-)$ mountain versus $Y_{i-1}^{+}$ cut in
+Backus--Rodina, with the opposite-parity counterpart \cite[App.~B,D]{br}.
+It is one exceptional \emph{type}, not a single isolated multiplicity.
+Restriction and a residue at a single original divisor need not commute.
+
+\paragraph{Minimal sign and nonvanishing checks.}
+At $n=2$, put $H_i=X_{ii}$. The ordinary $a_1$ cut gives
+\begin{equation}
+ \frac{b_1-H_1}{b_1H_1}
+ +\left(\frac1{a_2}+\frac1{b_1}\right)
+ =\frac1{H_1}+\frac1{a_2},
+ \label{eq:twoPointResidueCheck}
+\end{equation}
+which vanishes on $H_1=b_1=-a_2$. In contrast, on the mountain and
+endpoint support $a_2=b_1=0$, the two original endpoint residues are
+both $1/a_1+1/b_2$. For example $a_1=2,\ b_2=3$ gives $5/6$ for
+each, while their combined $z$ residue is $5/6-5/6=0$.
+No sign is missing and no individual tree zero is needed.

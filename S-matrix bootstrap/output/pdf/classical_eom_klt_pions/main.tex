@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage{xcolor,fancyhdr,enumitem,hyperref}
+\definecolor{ink}{HTML}{173E43}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={Classical EOM, inverse KLT, and stringy pion splitting},
+ pdfauthor={Research discussion note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Classical EOM and stringy pion splitting}
+\fancyhead[R]{\small 23 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\numberwithin{equation}{section}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\field}{\mathrm{NLSM}}
+\newcommand{\page}{\clearpage}
+\begin{document}
+{\LARGE\bfseries Classical equations, inverse KLT,\\[3pt] and stringy pion splitting}\par
+{\large A derivation note with explicit five- and six-point checks}\par
+\vspace{4pt}
+\textbf{Scope.} This note organizes the classical scalar construction, its relation
+to the Berends--Giele recursion of Bartsch--Kampf--Novotn\'y--Trnka (BKNT),
+and the shifted splitting formula for pion and mixed amplitudes. It keeps the
+finite-string identities separate from their field-theory limits.
+
+\section{Conventions and logical structure}
+For massless, momentum-conserving external momenta, set
+\begin{align}
+ X_{ij}&=(p_i+\cdots+p_{j-1})^2,\qquad X_{i,i+1}=X_{1n}=0,\label{eq:X}\\
+ c_{ij}&=X_{ij}+X_{i+1,j+1}-X_{i,j+1}-X_{i+1,j}
+       =-2p_i\cdot p_j.\label{eq:c}
+\end{align}
+We treat the planar variables algebraically, without imposing dimension-specific
+Gram relations. Define
+\begin{equation}
+ q_\lambda(X)=\lambda\cot(\lambda X),\qquad
+ S_\lambda(X)=\frac{\sin(\lambda X)}{\lambda},\qquad
+ F_{\lambda,n}=\lambda^{n-3}m_n^{\alpha'}[1\cdots n\mid1\cdots n],
+ \quad\lambda=\pi\alpha'.\label{eq:Fdef}
+\end{equation}
+Here $m^{\alpha'}$ is the inverse string KLT object. The notation denotes its
+diagonal ordered function, not the reciprocal of an individual KLT matrix entry.
+Our seeds are $F_{\lambda,3}=1$ and
+$F_{\lambda,4}=q_\lambda(X_{13})+q_\lambda(X_{24})$.
+
+\textbf{Three distinct statements.}
+\begin{enumerate}
+\item A formal nonlocal matrix-scalar EOM generates the diagonal inverse-KLT
+tree functions. A change of current variables exposes cotangent propagators
+and Catalan-weighted odd-valence interactions.
+\item The quadratic identity for the interaction source gives BKNT's root
+recursion directly. A distinguished-line organization gives the sine joining
+factor used in HOSF.
+\item Pion and mixed functions are obtained by abelianization or appropriate
+kinematic shifts. This does not by itself construct a standalone, local,
+finite-$\alpha'$ pion action.
+\end{enumerate}
+
+For the pion prescription the original string parameter is first halved. We use
+\begin{equation}
+ \mu=\frac{\pi\alpha'}2,\qquad
+ Y_{ij}=\frac{\tan(\mu X_{ij})}{\mu},\qquad
+ \cA_{2k}^{\pi}=\mu^{2-2k}F_{\mu,2k}(\widehat X).
+ \label{eq:pionnorm}
+\end{equation}
+Thus $\cA_{2k}^{\pi}$ has a finite NLSM limit. BKNT's unnormalized stringy pion
+function is $\cP_{2k}=\mu\cA_{2k}^{\pi}$.
+
+\textbf{Regularity.} All identities are meromorphic identities. A numerator
+zero implies a vanishing amplitude only when the remaining factors are regular
+on the locus, or when a specified limiting prescription establishes the result.
+We do not make positivity or unitarity claims for the nonlocal scalar model as
+a complete quantum theory. The discussion concerns tree functions.
+
+\page
+\section{Classical scalar EOM and the tree expansion}
+Start with the formal matrix action, with overall Feynman-rule factors of $i$
+suppressed and cubic coupling set to one,
+\begin{equation}
+ \mathcal L_\tau=\tr\left[
+ \frac12\Phi D_\tau(-\Box)\Phi-
+ \sum_{m\ge3}\frac{\tau^{m-3}}m\Phi^m\right].\label{eq:action}
+\end{equation}
+Cyclicity gives $\delta\tr\Phi^m=m\tr(\delta\Phi\,\Phi^{m-1})$.
+With the usual formal integration-by-parts convention for the kinetic operator,
+\begin{equation}
+ \boxed{D_\tau(-\Box)\Phi=H(\Phi),\qquad
+ H(\Phi)=\frac{\Phi^2}{1-\tau\Phi}
+ =\Phi^2+\tau\Phi^3+\tau^2\Phi^4+\cdots.}\label{eq:eom}
+\end{equation}
+The ordered $m$-point vertex is $\tau^{m-3}$. This interaction is an ansatz,
+not a consequence of undeformed $\phi^3$ theory alone.
+
+Let $\Phi_0$ be the sum of free external waves and let $g_\tau=1/D_\tau$ be
+the formal propagator. The solution with prescribed incoming linear waves is
+\begin{equation}
+ \Phi=\Phi_0+g_\tau(-\Box)H(\Phi),\qquad D_\tau(-\Box)\Phi_0=0.
+ \label{eq:treesolution}
+\end{equation}
+This is the homogeneous solution plus the propagated nonlinear source, not a
+new ansatz for the amplitudes. Iterating it produces connected rooted trees.
+Writing $\Phi^{(r)}$ for degree $r$ in the external waves,
+\begin{align}
+ \Phi^{(2)}&=g_\tau\Phi_0^2,\\
+ \Phi^{(3)}&=g_\tau\bigl[\Phi_0(g_\tau\Phi_0^2)
+ +(g_\tau\Phi_0^2)\Phi_0+\tau\Phi_0^3\bigr].
+\end{align}
+The first two cubic-order terms contain two cubic vertices; the last contains
+one quartic vertex. Operators $g_\tau$ act on the momentum of the entire
+expression to their right inside the indicated parentheses.
+
+For an ordered word $P$ of length at least two, coefficient extraction gives
+\begin{equation}
+ \Phi_P=g_\tau(K_P^2)
+ \sum_{r=2}^{|P|}\tau^{r-2}
+ \sum_{P=P_1\cdots P_r}\Phi_{P_1}\cdots\Phi_{P_r},
+ \qquad \Phi_i=1.\label{eq:orderedcurrent}
+\end{equation}
+The partitions consist of nonempty consecutive blocks; matrix order is
+preserved. The source $H_P$ is the sum after stripping the root propagator.
+With $P=1\cdots(n-1)$, root amputation gives
+\begin{equation}
+ A_n^{(\tau)}=\left.D_\tau(K_P^2)\Phi_P\right|_{K_P^2=0}
+ =\left.H_P\right|_{K_P^2=0}.\label{eq:amputation}
+\end{equation}
+For example, $H_{12}=1$ and $H_{123}=g_\tau(X_{13})+g_\tau(X_{24})+\tau$.
+
+We choose
+\begin{equation}
+ D_\tau(X)=\frac{e^{\tau X}-1}{\tau},\qquad D_\tau(0)=0,
+ \quad D_\tau'(0)=1.\label{eq:D}
+\end{equation}
+Section~\ref{sec:joining} derives this choice from the desired joining zero.
+The normalization fixes the massless propagator residue to one.
+
+\page
+\section{From the exponential model to cotangents}
+\subsection*{An exact identity, not a Taylor expansion}
+Set $\tau=2i\lambda$ and $u=\lambda X$. Euler's formula gives
+\begin{equation}
+ e^{2iu}-1=2ie^{iu}\sin u,\qquad
+ \frac{2i\lambda}{e^{2iu}-1}
+ =\lambda\frac{e^{-iu}}{\sin u}=\lambda\cot u-i\lambda.
+\end{equation}
+Consequently
+\begin{equation}
+ \boxed{g_\tau(X)=q_\lambda(X)-\frac\tau2.}\label{eq:gshift}
+\end{equation}
+For general $\tau$, the identity reads
+$g_\tau=(\tau/2)\coth(\tau X/2)-\tau/2$.
+
+\subsection*{Changing the current variable}
+Substitute \eqref{eq:gshift} into \eqref{eq:treesolution} and define
+\begin{equation}
+ \Psi=\Phi+\frac\tau2H,\qquad
+ \Psi=\Phi_0+q_\lambda(-\Box)H.\label{eq:Psi}
+\end{equation}
+The definition of $H$ implies $H=\Phi^2+\tau\Phi H$. Since $H$ is a power
+series in $\Phi$, the two matrices commute at the same spacetime point. Thus
+\begin{align}
+ \Psi^2&=\Phi^2+\frac\tau2(\Phi H+H\Phi)+\frac{\tau^2}4H^2\\
+ &=H+\frac{\tau^2}4H^2=H-\lambda^2H^2.\label{eq:quadratic}
+\end{align}
+The solution analytic at the vacuum is
+\begin{equation}
+ \boxed{H=\frac{1-\sqrt{1-4\lambda^2\Psi^2}}{2\lambda^2}
+ =\sum_{h\ge0}C_h\lambda^{2h}\Psi^{2h+2},
+ \qquad C_h=\frac{1}{h+1}\binom{2h}{h}.}\label{eq:Hcatalan}
+\end{equation}
+Applying $q_\lambda^{-1}$ to \eqref{eq:Psi} yields
+\begin{equation}
+ \boxed{\frac{\tan(\lambda(-\Box))}{\lambda}\Psi
+ =\Psi^2+\lambda^2\Psi^4+2\lambda^4\Psi^6+5\lambda^6\Psi^8+\cdots.}
+ \label{eq:cotEOM}
+\end{equation}
+This is the tree-generating EOM with propagator $q_\lambda$ and vertices
+\begin{equation}
+ v_{2h+3}=C_h\lambda^{2h},\qquad v_{2h+4}=0.
+\end{equation}
+These are the diagonal inverse-KLT rules. An action that generates
+\eqref{eq:cotEOM} is
+\begin{equation}
+ \mathcal L_\Psi=\tr\left[\frac12\Psi q_\lambda(-\Box)^{-1}\Psi
+ -\sum_{h\ge0}\frac{C_h\lambda^{2h}}{2h+3}\Psi^{2h+3}\right].
+\end{equation}
+The current reorganization preserves the source $H$ and the linear external
+waves, so root amputation extracts the same tree amplitudes. This is an EOM/tree
+equivalence; no equality of quantum path-integral measures is asserted. In
+particular $A_n^{(2i\lambda)}=F_{\lambda,n}$, while the off-shell fields differ.
+
+\page
+\section{BKNT recursion and low-point checks}
+Put $Q=q_\lambda(-\Box)$. Equations \eqref{eq:Psi}--\eqref{eq:quadratic} give
+\begin{equation}
+ H=\Psi^2+\lambda^2H^2
+ =\Phi_0^2+\Phi_0(QH)+(QH)\Phi_0+(QH)(QH)+\lambda^2HH.
+ \label{eq:rootfunctional}
+\end{equation}
+The seed term supplies $F_3=1$. The two terms linear in $QH$ attach a single
+external wave. If both blocks have at least two waves, the last two terms
+supply $q_Lq_R+\lambda^2$. Ordered coefficient extraction therefore yields
+\begin{equation}
+\boxed{\begin{aligned}
+ F_{\lambda,n}[1\cdots n]={}&q_{2n}F_\lambda[2\cdots n]
+ +q_{1,n-1}F_\lambda[1\cdots n-1]\\
+ &+\sum_{j=3}^{n-2}(q_{1j}q_{jn}+\lambda^2)
+ F_\lambda[1\cdots j]F_\lambda[j\cdots n],
+\end{aligned}}\label{eq:BKNT}
+\end{equation}
+where $q_{ij}=q_\lambda(X_{ij})$. In the summand the two consecutive source
+words are $(1,\ldots,j-1)$ and $(j,\ldots,n-1)$; their momenta square to
+$X_{1j}$ and $X_{jn}$. Bracketed functions use the inherited planar variables.
+
+This is BKNT~\cite{bknt26}, Eq.~(48), after multiplying by $\lambda^{n-3}$.
+Their Appendix~A gives the generating-functional counterpart of
+\eqref{eq:rootfunctional}. Their root factor
+$1+\tan(\lambda X_L)\tan(\lambda X_R)$ becomes $q_Lq_R+\lambda^2$
+after including the two propagators. It is not an ordinary cubic vertex that
+may be inserted indiscriminately in all Feynman diagrams. Our derivation retains
+the nonlinear source and hence the higher interactions.
+
+At four points, the exponential formulation gives
+\begin{equation}
+ A_4^{(\tau)}=g_{13}+g_{24}+\tau
+ =(q_{13}-\tau/2)+(q_{24}-\tau/2)+\tau=q_{13}+q_{24}.
+\end{equation}
+At five points there are five cubic diagrams, five cubic--quartic diagrams,
+and one quintic contact:
+\begin{equation}
+ A_5^{(\tau)}=\sum_{\text{triangulations }\{e,f\}}g_eg_f
+ +\tau\sum_{\text{diagonals }e}g_e+\tau^2.
+\end{equation}
+Each diagonal occurs twice in the triangulation sum. With $g=q-\tau/2$,
+\begin{equation}
+ A_5^{(\tau)}=\sum q_eq_f+
+ (5/4-5/2+1)\tau^2
+ =\sum q_eq_f-\tau^2/4.
+\end{equation}
+Thus
+\begin{equation}
+ F_{\lambda,5}=q_{25}(q_{24}+q_{35})
+ +q_{14}(q_{13}+q_{24})+q_{13}q_{35}+\lambda^2.\label{eq:F5}
+\end{equation}
+The even dependence on $\lambda$ follows at all multiplicities from the
+cotangent propagators and Catalan vertices, not just these cancellations.
+
+\page
+\section{The distinguished-line joining factor}\label{sec:joining}
+The root recursion and HOSF are different organizations of the same trees.
+The local source for the latter can be seen by linearizing \eqref{eq:eom}.
+Let $U=\Phi/(1-\tau\Phi)$. Differentiating the matrix geometric series gives
+\begin{equation}
+ \delta H[\chi]=U\chi+\chi U+\tau U\chi U.\label{eq:variation}
+\end{equation}
+For instance the coefficient of $\Phi^a\chi\Phi^b$ is
+$\tau^{a+b-1}$ for $a+b\ge1$, exactly as in the derivative of $H$.
+
+Dress a distinguished line by ordered left and right backgrounds. The one-sided
+currents satisfy $D(x)J_L=U_LJ_L$ and $D(y)J_R=J_RU_R$.
+The trial product $P=J_LJ_R$ has a mixed residual under the linearized operator:
+\begin{equation}
+ \bigl(D(z)-U_L\,\cdot-\,\cdot U_R-\tau U_L\,\cdot U_R\bigr)P
+ =\bigl[D(z)-D(x)-D(y)-\tau D(x)D(y)\bigr]P.
+\end{equation}
+Here $x,y,z$ are the channel invariants of the fixed ordered cell. The compensating
+source has coefficient
+\begin{equation}
+ K_{\tau,D}(x,y,z)=D(x)+D(y)-D(z)+\tau D(x)D(y).\label{eq:K}
+\end{equation}
+The complete Green function dresses the outgoing side; the three attached
+currents contribute their full subtree functions divided by $D(x),D(y),D(z)$.
+
+Requiring the local zero $K(x,y,x+y)=0$ imposes
+\begin{equation}
+ D(x+y)=D(x)+D(y)+\tau D(x)D(y).
+\end{equation}
+With $D(0)=0$ and $D'(0)=1$, differentiation at $y=0$ gives
+$D'=1+\tau D$, whose analytic solution is \eqref{eq:D}.
+At $\tau=2i\lambda$,
+\begin{align}
+ D_\tau(X)&=e^{i\lambda X}S_\lambda(X),\\
+ K_{\tau,D_\tau}(x,y,z)&=e^{i\lambda(x+y+z)}S_\lambda(x+y-z),\\
+ \frac{K(x,y,z)}{D(x)D(y)D(z)}
+ &=\frac{S_\lambda(x+y-z)}{S_\lambda(x)S_\lambda(y)S_\lambda(z)}.
+ \label{eq:phasecancel}
+\end{align}
+This phase cancellation is exact. For fixed $j$, cells are
+$1\le a\le j-2$, $j+1\le k\le n$, with
+\begin{equation}
+ P_L=(a,\ldots,j),\quad P_R=(j-1,\ldots,k),\quad
+ P_O=(k,\ldots,n,1,\ldots,a),\quad
+ (x,y,z)=(X_{aj},X_{j-1,k},X_{ak}).
+\end{equation}
+The resulting HOSF is $\sum_{a,k}S_\lambda(x+y-z)
+(F_L/S_\lambda(x))(F_R/S_\lambda(y))(F_O/S_\lambda(z))$.
+For $(a,k)=(1,n)$ the exterior factor is \emph{one}, not $1/S_\lambda(0)$;
+its coefficient is $S_\lambda(x+y)/(S_\lambda(x)S_\lambda(y))$.
+Useful algebraic checks are
+\begin{equation}
+ \frac{S(x+y-z)}{S(x)S(y)S(z)}=q_xq_z+q_yq_z-q_xq_y+\lambda^2,
+ \qquad \frac{S(x+y)}{S(x)S(y)}=q_x+q_y.
+\end{equation}
+
+\page
+\section{Pion projection and its classical interpretation}
+For an even number of external labels, choose
+\begin{equation}
+ \widehat X_{ij}=X_{ij}+\frac{\eta_{ij}}{\alpha'},\qquad
+ \eta_{ij}=\frac{\epsilon_i+\epsilon_j}{2},\qquad
+ \epsilon_i=(-1)^{i+1}.
+\end{equation}
+At $\mu=\pi\alpha'/2$, same-parity diagonal arguments shift by $\pm\pi/2$.
+Consequently
+\begin{align}
+ q_\mu(\widehat X_{ij})&=
+ \begin{cases}-\mu^2Y_{ij},&\eta_{ij}=\pm1,\\1/Y_{ij},&\eta_{ij}=0,
+ \end{cases}\label{eq:qshift}\\
+ S_\mu(\widehat X_{ij})&=
+ \begin{cases}\eta_{ij}\cos(\mu X_{ij})/\mu,&\eta_{ij}=\pm1,\\
+ \sin(\mu X_{ij})/\mu,&\eta_{ij}=0.
+ \end{cases}\label{eq:Sshift}
+\end{align}
+Sines become signed cosines; only their cotangent ratios become negative
+tangents. The signed prescription matters when keeping the HOSF sine factors.
+Its joining numerator is invariant because
+\begin{equation}
+ \eta_{aj}+\eta_{j-1,k}-\eta_{ak}
+ =\tfrac12(\epsilon_j+\epsilon_{j-1})=0.
+\end{equation}
+
+The relation to the full ordered inverse-KLT array is the abelianization
+identity~\cite{bknt25}:
+\begin{equation}
+ \cP_{2k}^{\alpha'}=\frac12\sum_{\rho\in S_{2k-1}}
+ m_{2k}^{\alpha'}[1\cdots 2k\mid1\rho]
+ =\mu^{3-2k}F_{\mu,2k}(\widehat X).
+\end{equation}
+The half-angle identities
+$\cot\theta-\csc\theta=-\tan(\theta/2)$ and
+$\cot\theta+\csc\theta=\cot(\theta/2)$ explain how sine denominators combine.
+This is a finite-parameter relation, not equality to the undeformed NLSM.
+
+\subsection*{What the pion EOM claim does and does not mean}
+The scalar EOM plus projection supplies a classical tree-generating construction
+of these pion functions. A subtree inherits its parent labels and parity:
+it may describe mixed scalars and pions. One cannot replace every odd-point
+factor by a pure NLSM amplitude (which would vanish).
+
+For comparison, the ordinary two-derivative NLSM has a group-valued field $U(x)$,
+current $J_\nu=U^{-1}\partial_\nu U$, and action proportional to
+$\int\tr(J_\nu J^\nu)$. Under $\delta U=U\varepsilon$,
+\begin{equation}
+ \delta J_\nu=\partial_\nu\varepsilon+[J_\nu,\varepsilon],\qquad
+ \delta S\ \propto\ -\int\tr[(\partial_\nu J^\nu)\varepsilon].
+\end{equation}
+Thus $\partial_\nu(U^{-1}\partial^\nu U)=0$ is its classical EOM.
+Expanding a parametrization of $U$ in pion fields gives derivative interactions
+and the ordinary NLSM tree currents; see~\cite{nlsm13}. Overall coupling and
+amplitude signs are fixed here by $A_4^{\field}=-(X_{13}+X_{24})$.
+We do \emph{not} derive a standalone finite-string deformation of this
+group-valued EOM. Kinematic shifts are not automatically field redefinitions
+of that action.
+
+\page
+\section{Exact five- and six-point pion-sector functions}
+At four points, \eqref{eq:qshift} gives
+\begin{equation}
+ \cA_4^\pi=\mu^{-2}F_{\mu,4}(\widehat X)=-(Y_{13}+Y_{24}).
+\end{equation}
+Applying the same rule to the five-point diagonal \eqref{eq:F5} produces the
+mixed function (not a pure five-pion function)
+\begin{equation}
+ \boxed{M_{5,\mu}[12345]=\mu^{-2}F_{\mu,5}(\widehat X)
+ =1-\frac{Y_{13}+Y_{24}}{Y_{14}}
+ -\frac{Y_{24}+Y_{35}}{Y_{25}}+\mu^2Y_{13}Y_{35}.}\label{eq:M5}
+\end{equation}
+Its state assignment is $(\phi_1,\pi_2,\pi_3,\phi_4,\phi_5)$, as in the
+mixed prescription of~\cite{bknt25}. For odd multiplicity this is a prescription
+on the internal planar arguments, not a cyclic pure-pion parity assignment
+on every boundary edge. Relabelling all indices by $i\mapsto i+1$ gives
+\begin{equation}
+ M_{5,\mu}[23456]=1-\frac{Y_{24}+Y_{35}}{Y_{25}}
+ -\frac{Y_{35}+Y_{46}}{Y_{36}}+\mu^2Y_{24}Y_{46}.\label{eq:M5shift}
+\end{equation}
+The field-theory mixed function $M_5$ follows by replacing $Y\to X$ and
+dropping the last term.
+
+For six points the scalar polynomial has the useful grouping
+\begin{align}
+ F_{\mu,6}={}&q_{14}(q_{13}+q_{24})(q_{46}+q_{15})
+ +q_{25}(q_{24}+q_{35})(q_{15}+q_{26})\notag\\
+ &+q_{36}(q_{35}+q_{46})(q_{26}+q_{13})
+ +q_{13}q_{35}q_{15}+q_{24}q_{46}q_{26}\notag\\
+ &+\mu^2(q_{13}+q_{24}+q_{35}+q_{46}+q_{15}+q_{26}).\label{eq:F6}
+\end{align}
+There are 14 cubic diagrams and six cubic--quintic diagrams. Inserting
+\eqref{eq:qshift} into each term and dividing by $\mu^4$ gives
+\begin{equation}
+\boxed{\begin{aligned}
+ \cA_6^\pi={}&\frac{(Y_{13}+Y_{24})(Y_{46}+Y_{15})}{Y_{14}}
+ +\frac{(Y_{24}+Y_{35})(Y_{15}+Y_{26})}{Y_{25}}\\
+ &+\frac{(Y_{35}+Y_{46})(Y_{26}+Y_{13})}{Y_{36}}
+ -(Y_{13}+Y_{24}+Y_{35}+Y_{46}+Y_{15}+Y_{26})\\
+ &-\mu^2(Y_{13}Y_{35}Y_{15}+Y_{24}Y_{46}Y_{26}).
+\end{aligned}}\label{eq:A6}
+\end{equation}
+This calculation identifies the exact finite-string correction:
+\begin{equation}
+ \cA_6^\pi=A_6^{\field}(Y)
+ -\mu^2(Y_{13}Y_{35}Y_{15}+Y_{24}Y_{46}Y_{26}).
+\end{equation}
+Here $A_6^{\field}(Y)$ means evaluation of the rational planar formula at
+$Y$, not a claim that the $Y_{ij}$ are Mandelstam invariants of another physical
+momentum configuration. The last line originates from the two cubic diagrams
+whose three channels all have same-parity endpoints.
+
+\page
+\section{Six-point recursive splitting and its joining factors}
+For $j=3$ the cells are $(a,k)=(1,4),(1,5),(1,6)$. The scalar HOSF is
+\begin{align}
+ F_{\mu,6}={}&\frac{S_\mu(c_{13})}{S_{13}S_{24}S_{14}}F_\mu[4561]
+ +\frac{S_\mu(c_{13}+c_{14})}{S_{13}S_{25}S_{15}}F_\mu[2345]\notag\\
+ &+\frac{S_\mu(X_{13}+X_{26})}{S_{13}S_{26}}F_\mu[23456],
+ \qquad S_{ij}=S_\mu(X_{ij}).\label{eq:scalar6split}
+\end{align}
+Each omitted triangular factor equals one. The third term is the full cell,
+with no exterior propagator. Apply \eqref{eq:Sshift}; the lower-point scalings
+are $F_4(\widehat X)=\mu^2\cA_4^\pi$ and
+$F_5(\widehat X)=\mu^2M_{5,\mu}$. Dividing by $\mu^4$ yields
+\begin{equation}
+ \boxed{\cA_6^\pi=\cR_{14}^\pi\cA_4^\pi[4561]
+ +\cR_{15}^\pi\cA_4^\pi[2345]
+ +\cR_{16}^\pi M_{5,\mu}[23456].}\label{eq:pionsplit}
+\end{equation}
+The explicit joining factors are
+\begin{align}
+ \cR_{14}^\pi&=1-\mu^2Y_{13}Y_{24}-\frac{Y_{13}+Y_{24}}{Y_{14}},\label{eq:R14}\\
+ \cR_{15}^\pi&=1+\mu^2Y_{13}Y_{15}+\frac{Y_{13}-Y_{15}}{Y_{25}},\label{eq:R15}\\
+ \cR_{16}^\pi&=-(Y_{13}+Y_{26}).\label{eq:R16}
+\end{align}
+Equivalently, keeping their zero-carrying numerators visible,
+\begin{align}
+ \cR_{14}^\pi&=-\frac{\sin(\mu c_{13})}
+ {\cos(\mu X_{13})\cos(\mu X_{24})\sin(\mu X_{14})},\\
+ \cR_{15}^\pi&=\frac{\sin(\mu(c_{13}+c_{14}))}
+ {\cos(\mu X_{13})\sin(\mu X_{25})\cos(\mu X_{15})},\\
+ \cR_{16}^\pi&=-\frac{\sin(\mu(X_{13}+X_{26}))}
+ {\mu\cos(\mu X_{13})\cos(\mu X_{26})}.\label{eq:Rtrig}
+\end{align}
+For example, the negative sign in $\cR_{14}^\pi$ comes from the shifted even--even
+channel $S_\mu(\widehat X_{24})=-\cos(\mu X_{24})/\mu$.
+The elementary identities behind the first two rational expressions are
+\begin{align}
+ \frac{\sin(a+b-c)}{\cos a\cos b\sin c}
+ &=(\tan a+\tan b)\cot c-1+\tan a\tan b,\\
+ \frac{\sin(a+b-c)}{\cos a\sin b\cos c}
+ &=(\tan a-\tan c)\cot b+1+\tan a\tan c.
+\end{align}
+Multiplying \eqref{eq:R14}--\eqref{eq:R16} by the lower-point functions and
+expanding reproduces \eqref{eq:A6} identically, with the nine $Y$ variables
+treated as independent. This is the explicit six-point analogue of the schematic
+sum of joining factors times lower-point currents. The inherited mixed sector
+is essential to that statement.
+
+\page
+\section{Hidden-zero splitting, physical poles, and the Adler zero}
+On the regular locus $L=\{c_{13}=c_{14}=0\}$ the first two joining factors vanish:
+\begin{equation}
+ \boxed{\left.\cA_6^\pi\right|_L
+ =-(Y_{13}+Y_{26})\left.M_{5,\mu}[23456]\right|_L.}\label{eq:Lsplit}
+\end{equation}
+In tangent variables the conditions are nonlinear:
+\begin{equation}
+ Y_{14}=\frac{Y_{13}+Y_{24}}{1-\mu^2Y_{13}Y_{24}},\qquad
+ Y_{15}=\frac{Y_{13}+Y_{25}}{1-\mu^2Y_{13}Y_{25}}.
+\end{equation}
+The \emph{general} definition is
+$c_{15}=X_{15}+X_{26}-X_{16}-X_{25}$, not an independent shortened definition.
+Here $X_{16}=p_6^2=0$ and $X_{23}=p_2^2=0$, so telescoping gives
+\begin{equation}
+ c_{13}+c_{14}+c_{15}=X_{13}+X_{26}.
+\end{equation}
+Consequently the exact coefficient on $L$ is
+\begin{equation}
+ \boxed{\left.\cA_6^\pi\right|_L
+ =-\frac{\sin(\mu c_{15})}{\mu\cos(\mu X_{13})\cos(\mu X_{26})}
+ \left.M_{5,\mu}[23456]\right|_L.}\label{eq:c15split}
+\end{equation}
+It reduces to $-c_{15}M_5[23456]$ only as $\mu\to0$. The additional locus
+$c_{15}=0$ is a hidden zero; more generally the joining numerator vanishes for
+$\mu c_{15}\in\pi\mathbb Z$, subject to regularity. Alternatively the mixed
+factor can vanish. The double-zero locus alone is a splitting locus, not a
+generic zero of the full amplitude.
+
+\textbf{Physical factorization is different.} At a generic massless pole,
+\begin{equation}
+ \Res_{X_{14}=0}\cA_6^\pi
+ =\cA_4^\pi[1234]\,\cA_4^\pi[4561].
+\end{equation}
+This is a residue into two four-point functions, not the regular-locus reduction
+to a mixed five-point function in \eqref{eq:Lsplit}.
+
+\textbf{Adler limit.} Momentum conservation and $p_6\to0$ imply
+\begin{equation}
+ Y_{15}=Y_{26}=0,\qquad Y_{14}=Y_{46},\qquad Y_{36}=Y_{13}.
+\end{equation}
+These conditions are not equivalent to $c_{13}=c_{14}=0$. Set
+$(a,b,c,d,h)=(Y_{13},Y_{24},Y_{35},Y_{46},Y_{25})$.
+The three terms of \eqref{eq:pionsplit} become
+\begin{align}
+ T_{14}&=a+b-d+\mu^2abd,\\
+ T_{15}&=-(b+c)-a(b+c)/h,\\
+ T_{16}&=-a+c+d+a(b+c)/h-\mu^2abd.
+\end{align}
+Their sum vanishes exactly. On the intersection with $L$, one has
+$h=-a$, $d=(a+b)/(1-\mu^2ab)$, and $M_{5,\mu}[23456]=0$.
+Thus the reduced formula also obeys the soft zero. Generic Adler vanishing is
+a cancellation of terms, while the double-zero locus removes two terms.
+
+\page
+\section{Limits, checks, and conclusions}
+At fixed unshifted kinematics,
+\begin{equation}
+ q_\lambda(X)=\frac1X-\frac{\lambda^2X}{3}+O(\lambda^4),\qquad
+ F_{\lambda,n}\longrightarrow A_n^{\phi^3}.
+\end{equation}
+The higher-valence scalar vertices vanish, and \eqref{eq:cotEOM} becomes
+$-\Box\Psi=\Psi^2$. In contrast, at the shifted kinematics and normalization
+of \eqref{eq:pionnorm},
+\begin{equation}
+ Y_{ij}=X_{ij}+\frac{\mu^2X_{ij}^3}{3}+O(\mu^4),\qquad
+ \cA_{2k}^\pi\longrightarrow A_{2k}^{\field},\qquad
+ M_{5,\mu}\longrightarrow M_5.
+\end{equation}
+The shifts scale as $1/\alpha'$; taking the fixed-$X$ scalar limit first loses
+the information needed for the pion limit. At six points the entire recursion
+has the finite field-theory limit
+\begin{align}
+ A_6^{\field}={}&-\frac{c_{13}}{X_{14}}A_4^{\field}[4561]
+ +\frac{c_{13}+c_{14}}{X_{25}}A_4^{\field}[2345]\notag\\
+ &-(X_{13}+X_{26})M_5[23456].\label{eq:fieldsplit}
+\end{align}
+In particular, on $L$ it is $-c_{15}M_5[23456]$, as expected.
+
+\subsection*{Reproducible algebraic checks}
+The companion script \texttt{verify.py} performs exact symbolic checks of:
+\begin{itemize}
+\item the local change-of-current identity \eqref{eq:quadratic};
+\item geometric-vertex trees with $g=q-\tau/2$ against Catalan odd-dissection
+trees, and the BKNT recursion, at $n=3,\ldots,8$;
+\item the explicit shifted five- and six-point formulas;
+\item the six-point joining-factor recursion, the double-zero substitutions,
+the soft cancellation, and the mixed-factor zero on their intersection.
+\end{itemize}
+It writes a machine-readable report to \texttt{verification.json}. Finite
+checks supplement, rather than replace, the generating-equation derivations.
+
+\textbf{Takeaway.} The exponential representation explains the sine joining
+source. The cotangent/Catalan representation explains BKNT's root recursion.
+The parity shift transfers these identities to pion and mixed functions, with
+signed cosine denominators. A pure-pion-only recursion would omit necessary
+mixed amplitudes. These results do not identify inverse KLT with disk
+$Z$-integrals, nor establish a loop theorem or a complete finite-string pion action.
+
+\begin{thebibliography}{9}\small
+\bibitem{bknt26} C.~Bartsch, K.~Kampf, J.~Novotn\'y and J.~Trnka,
+\emph{A Surface Integrand for the Inverse KLT Kernel},
+\href{https://arxiv.org/abs/2602.15102}{arXiv:2602.15102}.
+Especially Eq.~(48), the discussion of the root vertex, and Appendix~A.
+\bibitem{bknt25} C.~Bartsch, K.~Kampf, J.~Novotn\'y and J.~Trnka,
+\emph{Universality of Colored Scalars from the Stringy KLT Kernel},
+\href{https://arxiv.org/abs/2505.01501}{arXiv:2505.01501}.
+Especially abelianization, the $\alpha'$ shift, and the mixed five-point function.
+\bibitem{nlsm13} K.~Kampf, J.~Novotn\'y and J.~Trnka,
+\emph{Tree-level Amplitudes in the Nonlinear Sigma Model},
+\href{https://arxiv.org/abs/1304.3048}{arXiv:1304.3048}.
+\end{thebibliography}
+\end{document}

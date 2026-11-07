@@ -1,0 +1,810 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks
+\newcommand{\ap}{\alpha'}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FD}{F_D}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Scalar Hidden Zeroes and the String Tower\\
+\large Explicit obstructions, moving zeroes, and a Lauricella moment criterion}
+\author{Revised research note}
+\date{23 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We return to the scalar disk integral and ask what actually preserves a cubic zero.
+The first correction is reconstructed from four-point data, a five-point zero, and
+factorization. Its effect is a calculable change in the weights of triangulations.
+An independent six-point calculation exhibits both a linear family on which the
+correction alone vanishes and a regular cubic-zero point where the correction is nonzero.
+The latter zero moves at finite tension; its displacement is calculated explicitly.
+We then solve a string-tower example: on a beta-function zero the partial pole sum
+telescopes, and its exact remainder vanishes for a specified range of the complex
+kinematics. Polynomial Lauricella insertions give a finite moment condition which
+determines whether that zero survives. A six-point coupled integral evaluates to
+$-\pi^3/2$ where an isolated beta factor would have suggested zero, and a neighboring
+shifted zero is proved exactly. These calculations establish mechanisms and limitations,
+without assuming that a finite catalogue is complete.
+\end{abstract}
+
+\paragraph{What is improved.}
+The central proposals are now precise:
+(i) study the \emph{obstruction to a fixed scalar zero} using the correction's diagram
+weights; (ii) also allow \emph{moving zeroes} when that obstruction is nonzero;
+(iii) study \emph{regularized Euler moments} rather than an isolated beta prefactor
+in a Lauricella representation; and (iv) prove the vanishing of the \emph{tower remainder}
+before using a pole expansion to infer a zero.
+
+Two corrections to the previous note are necessary. The $144/145$ statement in the
+supplied article concerns the first $\ap^2$ coefficient, not the full finite-tension
+amplitude, and not necessarily only six-point entries. The previous equation (38)
+was a conditional suggestion, not an established all-multiplicity recursion.
+It did not justify an infinite-state sum, regularity of its proposed basis, or its
+boundary term. We replace that argument below with an exactly solvable example.
+
+\section{The scalar problem and its perturbative data}
+
+For massless external momenta with $\sum_i p_i=0$, work in independent planar invariants
+\[
+ X_{ij}=(p_i+\cdots+p_{j-1})^2,\qquad s_{ij}=2p_i\cdot p_j,\qquad
+ c_{ij}=-s_{ij}=X_{ij}+X_{i+1,j+1}-X_{i,j+1}-X_{i+1,j},
+\]
+with boundary edges $X_{i,i+1}=X_{1n}=0$. The statements concern meromorphic
+functions of these invariants. Real examples below are algebraic kinematic examples;
+we impose no four-dimensional Gram constraints or real scattering-region conditions.
+
+Choose the orientation of the diagonal disk integral such that
+\begin{equation}
+ Z_n=(\ap)^{n-3}\int_{\mathcal M^+_{0,n}}
+ \frac{\prod_i dz_i}{\operatorname{vol}PSL(2,\mathbb R)}
+ \frac{\prod_{i<j}|z_{ij}|^{\ap s_{ij}}}{z_{12}z_{23}\cdots z_{n1}}
+ =A_n+\zeta(2)(\ap)^2 C_{2,n}+\ord((\ap)^3).
+ \label{eq:expansion}
+\end{equation}
+Here $A_n=\sum_T\prod_{e\in T}X_e^{-1}$ is the complete ordered cubic amplitude,
+and $T$ runs over triangulations. There is no $\ap^1$ coefficient in this
+normalization \cite{Mafra}. For scalar research the first target is therefore
+$C_{2,n}$. The $F^3$ interaction belongs to the polarization-dependent bosonic
+gluon sector \cite{Bosonic}; it motivates the question but is not needed in the
+calculations below.
+
+For fixed $x,y$,
+\begin{align}
+ K_{\ap}(x,y)&=\ap B(\ap x,\ap y)\\
+ &=\frac{x+y}{xy}\exp\left\{
+ \sum_{r\ge2}\frac{(-1)^r\zeta(r)}{r}(\ap)^r
+ [x^r+y^r-(x+y)^r]\right\}\notag\\
+ &=\frac1x+\frac1y-\zeta(2)(\ap)^2(x+y)
+   +\zeta(3)(\ap)^3(x+y)^2+\ord((\ap)^4).
+ \label{eq:betaexp}
+\end{align}
+This follows directly from the Taylor series of $\log\Gamma(1+z)$.
+In particular $C_{2,4}=-(x+y)$, and every coefficient vanishes at $x+y=0$
+away from other poles. The normalized three-point integral is $Z_3=1$.
+
+\subsection{A five-point zero fixes the first scalar contact interaction}
+
+Let
+\[
+ a=X_{13},\quad b=X_{24},\quad c=X_{14},\quad d=X_{35},\quad e=X_{25}
+ \qquad (n=5).
+\]
+Massless residues at order $\ap^2$ are fixed by $C_{2,4}$.
+One representation of their exchange contribution is
+\begin{equation}
+ Q_5=-\left(\frac{a+b}{c}+\frac{b+d}{e}
+       +\frac{c+d}{a}+\frac{c+e}{b}+\frac{a+e}{d}\right).
+ \label{eq:Q5}
+\end{equation}
+The remaining ambiguity is a constant $\lambda$: channel homogeneity gives
+$\deg_X C_{2,5}=0$. Thus $C_{2,5}=Q_5+\lambda$.
+
+Independently, fix $z_1=0,z_4=1,z_5=\infty$, $z_2=uv$, $z_3=v$.
+The five-point integral is
+\begin{equation}
+ (\ap)^2\int_0^1du\,dv\,
+ u^{\ap a-1}(1-u)^{\ap b-1}v^{\ap c-1}(1-v)^{\ap d-1}
+ (1-uv)^{-\ap(b+d-e)}.
+ \label{eq:Z5}
+\end{equation}
+On $e=b+d$ it separates into $K_{\ap}(a,b)K_{\ap}(c,d)$.
+On the additional regular locus $a=-b$ this is exactly zero.
+But \eqref{eq:Q5} restricts there to
+\[
+ Q_5=-\left[0+1-\frac{c+d}{b}
+                  +\frac{c+b+d}{b}+1\right]=-3.
+\]
+It follows that
+\begin{equation}
+ \boxed{\lambda=3,\qquad C_{2,5}=Q_5+3.}
+ \label{eq:contact}
+\end{equation}
+The number 3 has therefore been \emph{derived from a scalar hidden zero}, rather
+than imported as a numerical fit. Once the four-point correction is normalized,
+one five-point zero fixes the only contact ambiguity at this order.
+
+\subsection{Reconstruction at arbitrary multiplicity}
+
+Let $\mathcal D_4$ be dissections with one quadrilateral and otherwise triangles,
+and $\mathcal D_5$ those with one pentagon and otherwise triangles.
+For $\Delta_D=\prod_{e\in D}X_e$, define
+\begin{equation}
+ Q_n=-\sum_{D\in\mathcal D_4}
+       \frac{X_{v_1v_3}+X_{v_2v_4}}{\Delta_D},
+ \qquad
+ P_n=\sum_{D\in\mathcal D_5}\frac1{\Delta_D}.
+ \label{eq:QP}
+\end{equation}
+The exceptional quadrilateral has cyclic vertices $v_1,v_2,v_3,v_4$.
+The result is
+\begin{equation}
+ \boxed{C_{2,n}=Q_n+3P_n.}
+ \label{eq:dissection}
+\end{equation}
+Here is why this reconstruction is sufficient. At a massless factorization pole,
+\begin{equation}
+ \Res_{X_I=0}C_{2,n}
+   =C_{2,L}A_R+A_LC_{2,R}.
+ \label{eq:residueC}
+\end{equation}
+The exceptional face in \eqref{eq:dissection} lies on one side of the cut,
+so that formula has exactly these residues. Induction fixes all poles.
+At $n\ge6$ any remaining local polynomial would have degree
+$5-n<0$, and must be zero. This argument assumes the standard simple massless
+poles and locality of the low-energy coefficient; it does not require any
+six-point zero catalogue.
+
+More generally, a coefficient of $(\ap)^r$ has channel degree $r+3-n$.
+At that order genuinely new local seeds can occur only for $n\le r+3$.
+At $r=2$ the highest seed is five-point; at $r=3$ a six-point contact ambiguity
+can first occur. This identifies why checking one correction cannot settle
+all higher corrections. It does not by itself identify the first order that
+lifts a particular zero.
+
+\section{What protects a cubic cancellation?}
+
+A useful reformulation keeps the original cubic diagrams. For a triangulation $T$,
+write $D_T=\prod_{e\in T}X_e$ and let $e^\ast$ be the diagonal obtained by flipping
+$e$ in the quadrilateral formed by its two adjacent triangles.
+Let $\mathcal P(T)$ consist of unordered pairs $\{e,f\}\subset T$ whose deletion
+merges three triangles into one pentagon. Define
+\begin{equation}
+ W_T=-\frac12\sum_{e\in T}X_e(X_e+X_{e^\ast})
+       +\frac35\sum_{\{e,f\}\in\mathcal P(T)}X_eX_f.
+ \label{eq:weights}
+\end{equation}
+Then
+\begin{equation}
+ \boxed{A_n=\sum_T\frac1{D_T},\qquad
+ C_{2,n}=\sum_T\frac{W_T}{D_T}.}
+ \label{eq:weighted}
+\end{equation}
+Each quadrilateral has two refinements, giving the factor $1/2$;
+each pentagon has five triangulations, giving $3/5$.
+Thus summing \eqref{eq:weights} reproduces \eqref{eq:dissection} exactly.
+The accompanying code verifies the identity for $n=4,5,6,7$.
+
+For a regular cubic-zero locus $L$,
+\begin{equation}
+ \sum_T D_T^{-1}\big|_L=0
+ \quad\hbox{does not imply}\quad
+ \sum_T W_T D_T^{-1}\big|_L=0.
+ \label{eq:obstruction}
+\end{equation}
+The obstruction is the second weighted sum. This makes the proposed research
+question concrete: \emph{which relations preserve the cancellation after the
+weights change?}
+
+One sufficient mechanism is a decomposition into groups of diagrams $G_\nu$
+with $\sum_{T\in G_\nu}D_T^{-1}|_L=0$, such that $W_T|_L=w_\nu$
+is common within each group. More generally one can prove, on a larger background
+$B\supset L$, the proportionality $C_{2,n}|_B=\mathcal P A_n|_B$.
+This allows cancellations between complete blocks as well as within a block.
+
+For example an independent symbolic calculation with the 14 hexagon
+triangulations, 21 quadrilateral dissections and six pentagon dissections gives
+\begin{equation}
+ C_{2,6}\big|_B
+ =\left[X_{25}(X_{26}-X_{46})+X_{26}X_{46}-X_{24}X_{35}\right]A_6\big|_B,
+ \label{eq:background}
+\end{equation}
+where $B$ imposes $X_{13}+X_{26}=X_{15}+X_{46}=0$.
+Every cubic zero contained in this background survives the first correction.
+This verifies one structural explanation in the draft, with an independent
+enumeration rather than its stated count.
+
+For an exact finite test of a homogeneous linear locus $L=V(I)$, let
+$D=\prod_e X_e$ over all physical planar channels and
+$N_0=DA_n$, $N_2=DC_{2,n}$. Provided $D|_L$ is not identically zero,
+\begin{equation}
+ A_n|_L=0\ \Longleftrightarrow\ N_0\in I,\qquad
+ C_{2,n}|_L=0\ \Longleftrightarrow\ N_2\in I.
+ \label{eq:ideal}
+\end{equation}
+Since $I$ is a linear prime ideal, substitution by a linear parametrization
+is enough; denominators are kept nonzero on a dense open subset.
+This is a necessary-and-sufficient test, not yet a geometric classification.
+
+The supplied archive mentions a separate certificate for $Z_{6.6.11}$ but does
+not contain its defining equations or the 145-entry list. We therefore do not
+claim to have explained why precisely that named entry is exceptional, or to
+have independently reproduced the count. Equations \eqref{eq:weights} and
+\eqref{eq:ideal} specify what must be computed on that entry. A catalogue count
+alone supplies no theorem that there is only one obstruction in general.
+
+\section{New explicit six-point scalar tests}
+
+We can perform a small exact calculation without that catalogue.
+Set seven channels equal to a nonzero scale $t$ and retain two ratios:
+\begin{equation}
+ X_{24}=X_{35}=X_{46}=X_{15}=X_{26}=X_{25}=X_{36}=t,\qquad
+ X_{13}=ut,\quad X_{14}=vt.
+ \label{eq:slice}
+\end{equation}
+For $uv\ne0$, direct sums give
+\begin{align}
+ A_6&=t^{-3}a_6(u,v),&
+ a_6(u,v)&=\frac{7uv+2u+3v+2}{uv}, \label{eq:Aslice}\\
+ C_{2,6}&=t^{-1}c_6(u,v),&
+ c_6(u,v)&=-\frac{(u+1)(3uv+2u+2v^2+3v+2)}{uv}.
+ \label{eq:Cslice}
+\end{align}
+These formulae are independently checked in the accompanying script.
+
+\subsection{A zero of the correction alone}
+
+Setting $u=-1$ gives the homogeneous linear family
+\begin{equation}
+ X_{13}=-t,\quad X_{14}\ \hbox{free and nonzero},\quad
+ \hbox{the other seven channels}=t,
+ \qquad
+ \boxed{C_{2,6}=0,\quad A_6=4/t^3.}
+ \label{eq:correctionzero}
+\end{equation}
+This is a two-dimensional linear family in nine channel variables.
+It answers a scalar version of the user's proposal: the leading correction
+has regular zero relations of its own, even when the cubic amplitude is nonzero.
+It is not a zero of the full string integral. We make no claim that this family
+is a new primitive member of the literature's catalogues.
+
+\subsection{A regular cubic zero with a nonzero obstruction}
+
+The cubic-zero curve in the same slice is
+\begin{equation}
+ v_0(u)=-\frac{2(u+1)}{7u+3}.
+ \label{eq:cubiccurve}
+\end{equation}
+Restricting the correction gives
+\begin{equation}
+ \boxed{c_6(u,v_0(u))
+ =\frac{4(u+1)(7u^2+4u+1)}{u(7u+3)}.}
+ \label{eq:curveobstruction}
+\end{equation}
+For real $u$, $7u^2+4u+1$ has negative discriminant.
+The remaining apparent zero $u=-1$ would give $v_0=0$, a pole.
+Consequently no regular real point of this particular cubic-zero curve
+survives the first correction. This curve consists of general algebraic zeroes;
+it should not be confused with a catalogue of distinguished linear hidden-zero
+subspaces.
+
+A simple exact witness uses $t=1,u=2,v=-6/17$:
+\begin{equation}
+ A_6=0,\qquad Q_6=-\frac{117}{34},\qquad
+ P_6=\frac{11}{2},\qquad
+ \boxed{C_{2,6}=\frac{222}{17}\ne0.}
+ \label{eq:witness}
+\end{equation}
+All nine planar channels are nonzero. The two types of correction contribution
+fail to cancel. This is an independent obstruction, not an identification of
+the missing $Z_{6.6.11}$ certificate.
+
+\subsection{The zero moves rather than disappearing locally}
+
+Let $\epsilon=\ap t$. On \eqref{eq:slice},
+\begin{equation}
+ t^3Z_6=a_6(u,v)+\zeta(2)\epsilon^2c_6(u,v)+\ord(\epsilon^3).
+\end{equation}
+At $u=2,v_0=-6/17$,
+$\partial_v a_6=-289/12\ne0$.
+The implicit-function theorem therefore gives a nearby string zero with
+\begin{equation}
+ \boxed{v(\epsilon)=-\frac6{17}
+       +\zeta(2)\frac{2664}{4913}\epsilon^2+\ord(\epsilon^3).}
+ \label{eq:movingzero}
+\end{equation}
+Substituting this displacement into the amplitude truncated at $\epsilon^2$
+leaves an $\ord(\epsilon^4)$ remainder, as the numerical check confirms.
+The full amplitude has the uncomputed $\epsilon^3$ term as well.
+
+In general, at a regular simple zero $X_0$ with
+$\partial_{X_j}A_n(X_0)\ne0$, a fixed-coordinate normal displacement is
+\begin{equation}
+ \delta X_j=-\zeta(2)(\ap)^2
+ \frac{C_{2,n}(X_0)}{\partial_{X_j}A_n(X_0)}+\ord((\ap)^3).
+ \label{eq:normal}
+\end{equation}
+This gives a precise generalization of a zero relation, but usually a nonlinear,
+$\ap$-dependent one. Fixed linear zeroes require the stronger obstruction
+condition $C_{2,n}|_L=0$, followed by the analogous tests at all higher orders.
+At singular cubic zeroes the nonzero-derivative assumption fails and this
+argument makes no claim.
+
+\section{The six-point worldsheet exposes the coupling}
+
+To understand exact string zeroes, use the dimensionful variables
+\[
+ x=X_{13},\ y=X_{24},\ z=X_{14},\ w=X_{35},\
+ r=X_{15},\ s=X_{46},\qquad
+ g=c_{24},\ h=c_{35},\ i=c_{25}.
+\]
+The remaining channels are
+\begin{equation}
+ X_{25}=y+w-g,\quad X_{36}=w+s-h,\quad
+ X_{26}=y+w+s-g-h-i.
+ \label{eq:channelmap}
+\end{equation}
+For compactness define dimensionless exponents
+\[
+ (A,B,C,D,E,F)=\ap(x,y,z,w,r,s),\qquad (G,H,I)=\ap(g,h,i).
+\]
+Fix $(z_1,z_5,z_6)=(0,1,\infty)$ and set
+$z_2=uvw,z_3=vw,z_4=w$; here $u,v,w$ are local dummy integration
+variables, distinct from the channel $w=X_{35}$ and the ratios in \eqref{eq:slice}.
+The exact integral is
+\begin{align}
+ Z_6=(\ap)^3\int_{[0,1]^3}&du\,dv\,dw\
+ u^{A-1}(1-u)^{B-1}v^{C-1}(1-v)^{D-1}
+ w^{E-1}(1-w)^{F-1}\notag\\[-1mm]
+ &\times(1-uv)^{-G}(1-vw)^{-H}(1-uvw)^{-I}.
+ \label{eq:cube}
+\end{align}
+Indeed the Parke--Taylor measure becomes
+$du\,dv\,dw/[uvw(1-u)(1-v)(1-w)]$.
+The three extra factors come from the nonadjacent interior pairs.
+
+Expanding these factors first in a domain of absolute convergence yields
+\begin{align}
+ Z_6=(\ap)^3\sum_{m,n,\ell\ge0}
+ &\frac{(G)_m(H)_n(I)_\ell}{m!\,n!\,\ell!}
+ B(A+m+\ell,B)\notag\\
+ &\times B(C+m+n+\ell,D)B(E+n+\ell,F).
+ \label{eq:triple}
+\end{align}
+For example positive real $A,\ldots,F>1$ and $0<G,H,I<1/6$ provide
+a sufficient starting domain. Other values are defined by meromorphic
+continuation of the whole expression, not by assuming the series still
+converges there.
+
+On $G=H=I=0$ this reduces to the draft's beta product.
+Its expansion is
+\begin{align}
+ Z_6\big|_{g=h=i=0}
+ &=P\left[1-\zeta(2)(\ap)^2(xy+zw+rs)\right.\notag\\*
+ &\hspace{17mm}\left.
+ +\zeta(3)(\ap)^3\{xy(x+y)+zw(z+w)+rs(r+s)\}
+ +\ord((\ap)^4)\right],\label{eq:sixexp}\\*
+ P&=\left(\frac1x+\frac1y\right)
+     \left(\frac1z+\frac1w\right)
+     \left(\frac1r+\frac1s\right).
+\end{align}
+Thus $z+w=0$ is an exact zero at fixed invariants, and annihilates every
+coefficient. Once the coupled factors are present,
+$B(C,D)=0$ does not generally imply
+$B(C+m+n+\ell,D)=0$. This supplies an explicit worldsheet mechanism
+for losing the zero.
+
+Integrating only $u$ instead gives
+\begin{align}
+ Z_6=(\ap)^3 B(A,B)\int_0^1dv\,dw\,
+ &v^{C-1}(1-v)^{D-1}w^{E-1}(1-w)^{F-1}
+ (1-vw)^{-H}\notag\\
+ &\times\FD^{(2)}(A;G,I;A+B;v,vw).
+ \label{eq:sixFD}
+\end{align}
+The integral now contains a Lauricella function, whose parameters and arguments
+depend on the other integrations. In particular its pole at $A+B=0$ can cancel
+the apparent zero of the beta prefactor. One must analyze the product.
+
+\section{A string tower with an exact boundary condition}
+
+Consider the dimensionless four-point building block $\mathcal B(a,b)=B(a,b)$.
+For $\operatorname{Re}a>0,\operatorname{Re}b>0$, expand the Euler integrand:
+\begin{align}
+ (1-t)^{b-1}&=\sum_{N=0}^{\infty}\frac{(1-b)_N}{N!}t^N,\\
+ \mathcal B(a,b)&=\sum_{N=0}^{\infty}
+ \frac{r_N(b)}{a+N},\qquad r_N(b)=\frac{(1-b)_N}{N!}.
+ \label{eq:tower}
+\end{align}
+The sum extends meromorphically in $a$ and converges absolutely for
+$\operatorname{Re}b>0$ away from $a=0,-1,\ldots$, since its summand is
+$\ord(N^{-1-\operatorname{Re}b})$.
+Restoring $a=\ap x,b=\ap y$ gives actual poles
+\begin{equation}
+ K_{\ap}(x,y)=\sum_{N=0}^{\infty}
+ \frac{(1-\ap y)_N/N!}{x+N/\ap}.
+ \label{eq:dimensiontower}
+\end{equation}
+This is the massless-intercept scalar $Z$ tower; the physical bosonic tachyon
+amplitude uses shifted beta arguments.
+
+The residues obey
+\begin{equation}
+ r_0=1,\qquad (N+1)r_{N+1}=(N+1-b)r_N.
+ \label{eq:resrec}
+\end{equation}
+These local data alone are insufficient: adding an entire function of $a$
+leaves every residue unchanged. The Euler amplitude is selected by its
+asymptotic behavior
+\begin{equation}
+ B(a+z,b)=\ord(|z|^{-\operatorname{Re}b})
+ \label{eq:Regge}
+\end{equation}
+on admissible large contours avoiding the gamma poles, for
+$\operatorname{Re}b>0$. This gives a vanishing Cauchy boundary integral
+$\oint B(a+z,b)\,dz/z$.
+One can use contours away from the negative pole lattice; reflection of the
+gamma ratio controls the left half-plane. This is a specified one-variable
+meromorphic reconstruction, not an assumed general string BCFW proof.
+
+\begin{proposition}[The exact tower remainder on the hidden zero]
+For $b=-a$, $a\notin\mathbb Z$ and $\operatorname{Re}a<0$,
+\begin{equation}
+ S_M(a):=\sum_{N=0}^{M}\frac{(1+a)_N}{N!(a+N)}
+        =\frac{(a+1)_M}{a\,M!}
+        \xrightarrow[M\to\infty]{}0.
+ \label{eq:telescoping}
+\end{equation}
+Consequently $B(a,-a)=0$ is a cancellation of the complete tower.
+\end{proposition}
+\begin{proof}
+Use $(a+1)_N/(a+N)=(a)_N/a$ and
+$\sum_{N=0}^{M}(a)_N/N!=(a+1)_M/M!$.
+Equivalently the summand is $T_N-T_{N-1}$ with
+$T_N=(a+1)_N/(aN!)$ and $T_{-1}=0$.
+The uncancelled endpoint is exactly
+\[
+ T_M=\frac{\Gamma(M+a+1)}
+ {a\,\Gamma(a+1)\Gamma(M+1)}
+ \sim\frac{M^a}{a\Gamma(a+1)}.
+\]
+It vanishes precisely in the stated open convergence half-plane.
+\end{proof}
+
+The original Euler integral does not converge when $a+b=0$.
+The justified sequence is: derive the tower for $\operatorname{Re}a,b>0$,
+continue in $a$ at fixed $\operatorname{Re}b>0$, and then impose $a=-b$.
+For other generic values of $a$ the beta zero follows by meromorphic
+continuation of the established identity. It does not follow from summing
+a divergent pole series without a prescription.
+
+At $a=-1/2,b=1/2$, the massless term is $-2$ and the massive tower adds $+2$.
+The convergence is slow:
+\[
+\begin{array}{c|rrrrrr}
+M&0&1&10&100&1000&10000\\ \hline
+S_M&-2&-1&-0.352394&-0.112697&-0.0356780&-0.0112837
+\end{array}
+\]
+A small tower truncation therefore gives an apparent nonzero answer.
+
+This example also explains a pitfall in the $\ap$ expansion.
+For small positive $b=\ap y$, the large-level contribution scales as
+$\ap\sum_N N^{-1-b}\sim\ap/b=1/y$.
+An infinite massive tower contributes even to the leading crossed-channel
+pole. Expanding each summand in $\ap$ before summing produces a divergent
+harmonic series and loses the cancellation. Summation and low-energy
+expansion cannot be exchanged without uniform control.
+
+\section{Lauricella insertions: an exact zero criterion}
+
+For nonnegative integers $L_j$ define
+\begin{align}
+ P(t)&=\prod_{j=1}^{K}(1-x_jt)^{L_j}
+       =\sum_{r=0}^{L}p_rt^r,\qquad L=\sum_jL_j,\\
+ \mathcal J_P(a,b)
+ &=B(a,b)\FD^{(K)}(a;-L_1,\ldots,-L_K;a+b;x_1,\ldots,x_K)\notag\\
+ &=\int_0^1dt\,t^{a-1}(1-t)^{b-1}P(t)
+   =\sum_{r=0}^{L}p_rB(a+r,b).
+ \label{eq:J}
+\end{align}
+The integral equality initially requires $\operatorname{Re}a,b>0$;
+the finite beta sum supplies meromorphic continuation.
+This is a terminating Lauricella Euler block of the kind used for oscillator
+insertions \cite{Lauricella}. Mapping it to a particular physical string
+state additionally requires that state's intercepts and polarization prefactors.
+
+For fixed $P$, the exact tower residues are
+\begin{equation}
+ R_N(P;b)=\sum_{r=0}^{\min(L,N)}
+ p_r\frac{(1-b)_{N-r}}{(N-r)!},\qquad
+ \mathcal J_P(a,b)=\sum_{N\ge0}\frac{R_N(P;b)}{a+N}.
+ \label{eq:Jtower}
+\end{equation}
+For generic $P(1)\ne0$ the sufficient boundary domain is
+$\operatorname{Re}b>0$, with
+$\mathcal J_P(a+z,b)=\ord(|z|^{-\operatorname{Re}b})$ on the same
+admissible contours. If $P(t)=(1-t)^h Q(t)$, $Q(1)\ne0$, this improves to
+$\operatorname{Re}(b+h)>0$ with decay $|z|^{-\operatorname{Re}(b+h)}$.
+Both the recurrence for residues and the boundary condition are now explicit.
+
+\begin{samepage}
+\begin{proposition}[Terminating Lauricella moment rule]
+At $a+b=-q$ with $q\in\mathbb Z_{\ge0}$, assume $a$, $b$, and $a+r$
+are away from gamma poles and the $p_r$ are finite. Then
+\begin{equation}
+ \boxed{\mathcal J_P(a,-a-q)=
+ \Gamma(-a-q)\sum_{r=q+1}^{L}
+ p_r\frac{\Gamma(a+r)}{\Gamma(r-q)}.}
+ \label{eq:moment}
+\end{equation}
+In particular $L\le q$ is sufficient for an exact zero.
+For $L>q$ vanishing holds if and only if the displayed finite sum vanishes.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+In \eqref{eq:J} each term is
+$p_r\Gamma(a+r)\Gamma(-a-q)/\Gamma(r-q)$.
+The reciprocal gamma function vanishes for $r=0,\ldots,q$.
+The remaining terms are exactly \eqref{eq:moment}.
+\end{proof}
+
+Thus a polynomial insertion can fill a low-lying beta zero.
+At the unshifted locus $q=0$, even one power of $t$ is enough.
+For $P(t)=1-\xi t$,
+\begin{align}
+ \FD^{(1)}(a;-1;a+b;\xi)&=1-\frac{a\xi}{a+b},\\
+ \mathcal J_{1-\xi t}(a,-a)
+ &=-\xi\Gamma(a+1)\Gamma(-a)
+ =\boxed{\frac{\xi\pi}{\sin\pi a}}.
+ \label{eq:oneinsertion}
+\end{align}
+At $a=-1/2$, $b=1/2$ and $\xi=1/3$, the tower converges with no
+boundary contribution at infinity, yet its sum is $-\pi/3$, not zero.
+The beta-prefactor zero is cancelled by the Lauricella pole.
+
+This distinguishes two logically different requirements:
+the vanishing boundary condition makes reconstruction from the tower valid;
+the moment rule determines whether the reconstructed answer is zero.
+A boundary condition by itself cannot force every insertion to vanish.
+
+The usual Lauricella relation
+\[
+ x_j\FD(b_i-1)-x_i\FD(b_j-1)+(x_i-x_j)\FD=0
+\]
+is consistent with this rule: in Euler form the three inserted polynomials
+satisfy $x_j(1-x_it)-x_i(1-x_jt)+(x_i-x_j)=0$.
+It is a relation between moments. The special zero condition is the additional
+annihilation of those moments in \eqref{eq:moment}.
+
+\section{A six-point string-tower experiment}
+
+We now apply the preceding statements directly to \eqref{eq:cube}.
+All exponents here are dimensionless and we set $\ap=1$ for the numerical
+kinematic examples.
+
+\paragraph{An infinite tower which sums exactly to zero.}
+Set $G=H=I=0$ and
+\begin{equation}
+ A=B=D=E=F=\tfrac12,\qquad C=-\tfrac12.
+ \label{eq:sixzeroexample}
+\end{equation}
+Then
+\begin{equation}
+ Z_6=\pi^2 B(-\tfrac12,\tfrac12)
+ =\pi^2\sum_{N=0}^{\infty}\frac{(1/2)_N}{N!(N-1/2)}=0.
+ \label{eq:sixtowerzero}
+\end{equation}
+The boundary domain is $\operatorname{Re}D>0$, equivalently
+$\operatorname{Re}C<0$ on $C+D=0$; the exact finite-level remainder is
+$\pi^2 S_M(-1/2)$. All planar channels are regular:
+$(X_{13},X_{24},X_{14},X_{35},X_{15},X_{46})$
+are as in \eqref{eq:sixzeroexample}, and
+$(X_{25},X_{36},X_{26})=(1,1,3/2)$.
+
+\paragraph{One coupling fills the zero.}
+Keep the six exponents in \eqref{eq:sixzeroexample} but set
+\begin{equation}
+ G=-1,\qquad H=I=0.
+\end{equation}
+The coupled factor is the finite polynomial $(1-uv)$, and the exact result is
+\begin{align}
+ Z_6={}&B(A,B)B(C,D)B(E,F)\notag\\
+       &-B(A+1,B)B(C+1,D)B(E,F)
+       =\boxed{-\pi^3/2}.
+ \label{eq:sixnonzero}
+\end{align}
+The remaining channels now are $(X_{25},X_{36},X_{26})=(2,1,5/2)$.
+The point is still regular. After integrating $u$, the insertion in $v$
+is proportional to $1-v/2$, so \eqref{eq:oneinsertion} applies with
+$\xi=1/2$. The boundary domain is unchanged; the nonzero answer is due
+to the surviving first moment.
+
+This example tests failure of the isolated-beta-zero argument.
+It is not being asserted to be a cubic zero or to be the exceptional catalogue entry.
+
+\paragraph{A shifted zero which survives that same coupling.}
+Instead set $C=-3/2$, keeping $D=1/2$, $A=B=E=F=1/2$, $G=-1$, $H=I=0$.
+Now $C+D=-1$, and both $B(C,D)$ and $B(C+1,D)$ vanish.
+Consequently $Z_6=0$ exactly.
+The polynomial has degree one in $v$, and the $q=1$ moment rule protects the zero.
+
+More generally, if $G=-M$, $H=-N$, $I=-L$ for nonnegative integers,
+the coupled polynomial in \eqref{eq:cube} has degree at most $M+N+L$ in $v$.
+Therefore
+\begin{equation}
+ \boxed{C+D=-q,\qquad q\ge M+N+L}
+ \quad\Longrightarrow\quad Z_6=0
+ \label{eq:sixdegree}
+\end{equation}
+at generic points away from other poles.
+This follows term by term in the \emph{finite} polynomial expansion.
+It supplies a sufficient family; lower $q$ may also work by nontrivial moment
+cancellations. For $q=0$ the sufficient bound requires $M=N=L=0$,
+recovering the uncoupled product zero.
+
+For nonzero $M,N,L$ these restrictions fix $\ap c_{ij}$ to integers,
+and $C+D=-q$ fixes $\ap(X_{14}+X_{35})$.
+They move to string-scale kinematics as $\ap\to0$.
+They are exact finite-tension zeroes, not a proof that every low-energy coefficient
+vanishes at fixed dimensionful invariants.
+
+\section{A scalar statement at general multiplicity}
+
+The cube variables generalize to
+$z_i=\prod_{k=i}^{n-2}t_k$ with
+$(z_1,z_{n-1},z_n)=(0,1,\infty)$.
+A direct change of variables gives
+\begin{align}
+ Z_n=(\ap)^{n-3}\int_{[0,1]^{n-3}}
+ &\prod_{k=2}^{n-2}
+ \left[dt_k\,t_k^{a_k-1}(1-t_k)^{b_k-1}\right]\notag\\
+ &\times
+ \prod_{\substack{2\le i<j\le n-1\\j-i\ge2}}
+ \left(1-\prod_{k=i}^{j-1}t_k\right)^{-\ap c_{ij}},
+ \label{eq:ncube}\\
+ a_k&=\ap X_{1,k+1},\qquad b_k=\ap X_{k,k+2}.
+\end{align}
+This is a scalar starting point for multiplicity induction, without gluon
+polarizations or an unproved massive-state factorization rule.
+
+Choose one integration variable $t_r$. Only factors with $i\le r<j$
+depend on it. Suppose
+\begin{equation}
+ \ap c_{ij}=-m_{ij},\quad m_{ij}\in\mathbb Z_{\ge0},
+ \qquad 2\le i<j\le n-1,\ j-i\ge2,\ i\le r<j.
+ \label{eq:crossintegers}
+\end{equation}
+All these factors together are a polynomial in $t_r$, of degree at most
+\begin{equation}
+ L_r=\sum_{\substack{2\le i<j\le n-1,\ j-i\ge2\\i\le r<j}}m_{ij}.
+\end{equation}
+The other factors may remain generic. Conditional on the other integration
+variables, their coefficients do not change the moment rule. Hence
+\begin{equation}
+ \boxed{\ap(X_{1,r+1}+X_{r,r+2})=-q,\qquad
+ q\in\mathbb Z_{\ge0},\quad q\ge L_r
+ \quad\Longrightarrow\quad Z_n=0.}
+ \label{eq:nzero}
+\end{equation}
+To justify the restriction, first integrate $t_r$ in a convergence region,
+expand its finite polynomial, continue the resulting beta functions, and then
+impose the zero. Work at generic points where the remaining integrals have
+no pole on the same restriction. Coincident zero/pole limits require separate
+analysis. This is a sufficient all-multiplicity theorem derived here from
+Euler moments, not a classification of all zeroes; its relation to known
+integer string-zero families \cite{HiddenZeros} remains to be compared in detail.
+
+The case $m_{ij}=q=0$ is especially relevant to the original research aim:
+\begin{equation}
+ c_{ij}=0\ (i\le r<j\hbox{ among the pairs in }\eqref{eq:crossintegers}),
+ \qquad X_{1,r+1}+X_{r,r+2}=0 .
+ \label{eq:fixedzero}
+\end{equation}
+These are fixed linear conditions independent of $\ap$.
+The $t_r$ integration separates into a single vanishing beta function even when
+couplings wholly to either side remain nonzero. Thus every coefficient of the
+low-energy expansion vanishes on this locus at every multiplicity.
+For an interior $r$ and larger $n$ this requires fewer equations than setting
+\emph{all} nonadjacent interior $c_{ij}$ to zero.
+
+For example take $n=7$, $r=3$:
+\begin{equation}
+ c_{24}=c_{25}=c_{26}=c_{35}=c_{36}=0,\qquad X_{14}+X_{35}=0.
+ \label{eq:seven}
+\end{equation}
+The remaining nonadjacent interior coupling $c_{46}$ can stay arbitrary:
+its factor $(1-t_4t_5)^{-\ap c_{46}}$ is independent of $t_3$.
+This explicitly extends beyond a complete product of beta functions while
+retaining an all-order zero. It is an existence result, not an assertion of
+novelty relative to known split geometries.
+
+\section{What the calculations settle and what they leave open}
+
+The scalar formulation gives three distinct, testable research targets.
+
+\begin{enumerate}
+\item \emph{Fixed common zeroes:}
+find regular linear ideals containing both $DA_n$ and $DC_{2,n}$.
+The weighted-diagram formula explains the obstruction, and
+\eqref{eq:fixedzero} gives an all-order sufficient class.
+For the specific $144/145$ phenomenon one must still supply and inspect
+the catalogue, especially the missing exceptional equations.
+\item \emph{Correction-only and moving zeroes:}
+\eqref{eq:correctionzero} proves that the scalar correction has zeroes of
+its own. Equations \eqref{eq:curveobstruction} and \eqref{eq:movingzero}
+show how an unprotected cubic zero can be continued to a displaced string zero.
+These are different questions from preserving a fixed linear locus.
+\item \emph{Finite-tension tower zeroes:}
+the pole sum requires a boundary condition, supplied explicitly in
+\eqref{eq:Regge}--\eqref{eq:telescoping}.
+For terminating Lauricella insertions, the moment condition
+\eqref{eq:moment}, rather than the contiguous relation alone, decides
+whether the answer vanishes.
+The degree bound \eqref{eq:nzero} gives a concrete extension to general $n$.
+\end{enumerate}
+
+Thus the sharpened claim that can already be proved is:
+\emph{for every multiplicity $n\ge4$ there are fixed scalar zero loci annihilating
+every $\ap$ coefficient, and there are explicit polynomial-coupling
+string-scale zeroes governed by a moment bound.}
+The claim that all cubic zeroes are protected is false.
+The existence and classification of further primitive linear common zeroes,
+and an explanation of the unique exception inside the supplied finite list,
+remain open here.
+
+The revision does not pursue a closed-string claim:
+the open scalar calculation already supplies the requested tower test.
+Passing from one ordering of a disk integral to a sphere integral or a
+full closed-string amplitude requires additional single-valued/KLT data.
+
+\paragraph{Verification and reproducibility.}
+The accompanying \texttt{check\_scalar\_zero\_mechanisms.py} constructs polygon
+triangulations and exceptional-face dissections independently, verifies
+\eqref{eq:weighted} through seven points, checks the five-point bootstrap,
+the six-point formulas and the background proportionality, and evaluates
+the finite tower and polynomial insertion examples.
+The general proofs are the combinatorial counting argument, residue and degree
+argument, telescoping identity, and finite Euler-moment argument given above.
+We have not independently audited the absent 145-entry dataset or computed a
+generic six-gluon $F^3$ amplitude.
+
+\begin{thebibliography}{9}
+\bibitem{Draft}
+\emph{New splitting formulas and zeros in ordered cubic amplitudes},
+user-supplied draft and source archive, Chapters 7--8 and Appendix D
+(PDF dated 13 September 2026).
+\bibitem{Mafra}
+C. R. Mafra and O. Schlotterer,
+\emph{Non-abelian $Z$-theory: Berends--Giele recursion for the $\alpha'$-expansion
+of disk integrals}, JHEP 01 (2017) 031,
+\href{https://arxiv.org/abs/1609.07078}{arXiv:1609.07078}.
+\bibitem{HiddenZeros}
+N. Arkani-Hamed, Q. Cao, J. Dong, C. Figueiredo and S. He,
+\emph{Hidden zeros for particle/string amplitudes and the unity of colored scalars,
+pions and gluons}, JHEP 10 (2024) 231,
+\href{https://arxiv.org/abs/2312.16282}{arXiv:2312.16282}.
+\bibitem{Lauricella}
+S.-H. Lai, J.-C. Lee, T. Lee and Y. Yang,
+\emph{Solving Lauricella string scattering amplitudes through recurrence relations},
+JHEP 09 (2017) 130,
+\href{https://arxiv.org/abs/1707.01281}{arXiv:1707.01281}.
+\bibitem{Residues}
+S.-H. Lai, J.-C. Lee and Y. Yang,
+\emph{Residues of bosonic string scattering amplitudes and the Lauricella functions},
+\href{https://arxiv.org/abs/2109.08601}{arXiv:2109.08601}.
+\bibitem{Bosonic}
+T. Azevedo, M. Chiodaroli, H. Johansson and O. Schlotterer,
+\emph{Heterotic and bosonic string amplitudes via field theory},
+JHEP 10 (2018) 012,
+\href{https://arxiv.org/abs/1803.05452}{arXiv:1803.05452}.
+\end{thebibliography}
+\end{document}

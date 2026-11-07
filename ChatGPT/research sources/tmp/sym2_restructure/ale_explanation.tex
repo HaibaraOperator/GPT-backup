@@ -1,0 +1,47 @@
+\subsection{Why the compact-to-local argument does not determine a \texorpdfstring{$(0,4)$}{(0,4)} genus}
+\label{alequestion}
+Equation (6) of the first supplied note \cite{symnote} is a useful combinatorial observation, but it does not by itself construct a new chiral seed. The correct distinction is not ``DMVV works for $(4,4)$ but fails for $(0,4)$.'' Covering-space methods also apply to consistent chiral permutation orbifolds. The missing input is the complete $(0,4)$ theory and its anomaly-compatible twisted traces.
+
+Write $R_i=(\vartheta_i(\tau,z)/\vartheta_i(\tau,0))^2$ and define the \emph{effective compact fixed-point block}
+\begin{equation}
+ L_{\rm comp}:=\frac{Z_{K3}}{16}=\frac12(R_2+R_3+R_4).
+ \label{effectiveblock}
+\end{equation}
+The Kummer computation includes an untwisted trace with inversion inserted, as well as the two spatially twisted traces. Its full answer is $8(R_2+R_3+R_4)$. The first contribution is not a Hilbert space of strings localized in one ALE patch. Thus division by sixteen distributes a global protected trace among equal local contributions; it does not exhibit the compact CFT as sixteen disconnected ALE CFTs.
+
+With $T_2$ normalized as in the DMVV derivation, the first note's equation (6) becomes the exact algebraic identity
+\begin{equation}
+ \binom{16}{2}L_{\rm comp}^2+
+ 16\left(\frac12L_{\rm comp}^2+T_2L_{\rm comp}\right)
+ =\frac12Z_{K3}^2+T_2Z_{K3}.
+ \label{sixteenidentity}
+\end{equation}
+The same-patch term must contain the disconnected contribution $\frac12L_{\rm comp}^2$ as well as the connected-cover term $T_2L_{\rm comp}$. The Hecke term alone misses $8L_{\rm comp}^2$. The binomial term correctly organizes distinct labels, but the equality uses the already known compact block and supplies no independent local CFT.
+
+There is a concrete warning against identifying $L_{\rm comp}$ with a canonical noncompact genus. Eguchi--Sugawara--Taormina's proposed holomorphic $A_1$ ALE block is
+\begin{equation}
+ Z_{A_1}^{\rm EST}=\tfrac12(R_3+R_4),\qquad
+ L_{\rm comp}-Z_{A_1}^{\rm EST}=\tfrac12R_2.
+ \label{alecomparison}
+\end{equation}
+Their decompactification prescription drops the $R_2$ term; see \cite{estale}, equations (2.29)--(2.30). At $z=0$ the two blocks give $1$ and $3/2$, respectively. This is one specified noncompact prescription, not a universal definition of the ALE index. Equivariant definitions instead retain rotation fugacities and can have poles; continuum and boundary-at-infinity contributions must be specified \cite{hlmale}. Neither operation is justified by replacing a local neighborhood inside a compact target by a whole noncompact target.
+
+\textbf{The additional chiral data.}
+The right tangent multiplets still know the target geometry, but the left sector now requires an additional bundle or chiral algebra, its connection, and its lift of every orbifold action. A fixed-point formula changes with those fiber weights and projections. The $(4,4)$ numerator uses the tangent bundle itself; keeping its bosonic-looking coefficients while replacing only $SO(8)$ characters does not specify the new coupled index. An elementary illustration is a neutral free complex left fermion: its unrefined Ramond supertrace is $\vartheta_1(\tau,0)/\eta=0$. Adding it leaves the coordinate target untouched but changes an ordinary nonzero genus to zero. A correlated GSO projection can alter this conclusion, and must be included in the definition.
+
+The order of operations also matters. In a scalar convention where the ordinary covering formula is valid, let $f$ be a seed index and $A$ a spectator character. Then
+\begin{equation}
+ Z_{\Sym^2(\mathcal T\otimes\mathcal A)}
+ =\tfrac12A^2f^2+T_2(Af),\qquad
+ Z_{\Sym^2\mathcal T\otimes\mathcal A}
+ =A\left(\tfrac12f^2+T_2f\right).
+ \label{operationorder}
+\end{equation}
+The spectator is pulled to each connected cover in the first construction. Even adding two unpermuted spectators afterward does not generally replace $T_2(Af)$ by $A^2T_2f$. Spin structures and anomalous multipliers require their corresponding refinements, rather than restoring equality.
+
+For the stripped Kummer symmetric square, the actual group is $(\mathbb Z_2)^2\rtimes S_2$. Each single-copy inversion, and the exchange, flips four right real fermions. After deleting their left partners its restricted internal anomaly is $4\bmod8$ \cite{kaidietal}, so the naive standalone orbifold average is not consistent without extra matter or inflow. A relative construction can supply such inflow, but must specify the bulk, the symmetry lift and the boundary-sector pairing; a local theta quotient does not determine them. General permutation-orbifold anomaly issues are discussed in \cite{alk}.
+
+A direct string-theory precedent is the M-strings calculation \cite{mstrings}. For more than one string, a chiral sigma model on the same symmetric-product bosonic geometry has a different genus when the fermions couple to a modification of the tangent bundle. The paper uses the opposite chirality convention, $(4,0)$, and a noncompact target; it is not a compact K3 construction. It nevertheless demonstrates exactly why symmetric-product geometry alone is insufficient.
+
+Local $(0,4)$ methods remain promising: \cite{hlmale}, section 6.2, gives a Taub--NUT GLSM, an anomaly-compensating field, an equivariant index and an ALE limit. What remains for this project is to construct the appropriate chiral local blocks, prove their compact gluing and permutation compatibility, and identify the resulting trace with the MSW entropic observable. Geometric resemblance of the symmetric-product targets is not a substitute for these steps.
+

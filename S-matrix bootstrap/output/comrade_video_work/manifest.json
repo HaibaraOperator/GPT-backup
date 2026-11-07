@@ -1,0 +1,939 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 12,
+  "seconds_per_slide": 4.0,
+  "output": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/战友温馨回忆合集_16x9_video_only.mp4",
+  "slides": [
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0001.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 215.jpg",
+      "title": "战友情深",
+      "kind": "title"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0002.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/邓宜元.jpg",
+      "title": "邓宜元",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0003.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/周文华.jpg",
+      "title": "周文华",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0004.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/周克明.jpg",
+      "title": "周克明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0005.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/叶年胜.jpg",
+      "title": "叶年胜",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0006.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/何政模.jpg",
+      "title": "何政模",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0007.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/徐建国.jpg",
+      "title": "徐建国",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0008.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/罗文钊.jpg",
+      "title": "罗文钊",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0009.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 215.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0010.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/毕伟雄.jpg",
+      "title": "毕伟雄",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0011.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/陈乐忠.jpg",
+      "title": "陈乐忠",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0012.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/陈土容.jpg",
+      "title": "陈土容",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0013.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/陈文波.jpg",
+      "title": "陈文波",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0014.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/池伟东.jpg",
+      "title": "池伟东",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0015.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/邓世发.jpg",
+      "title": "邓世发",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0016.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/邓志传.jpg",
+      "title": "邓志传",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0017.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 066.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0018.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/葛中和.jpg",
+      "title": "葛中和",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0019.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/何辉强.jpg",
+      "title": "何辉强",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0020.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/胡承柱.jpg",
+      "title": "胡承柱",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0021.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/黄定青.jpg",
+      "title": "黄定青",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0022.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/黄贵雄.jpg",
+      "title": "黄贵雄",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0023.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/黄誓昭.jpg",
+      "title": "黄誓昭",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0024.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/黄伟民.jpg",
+      "title": "黄伟民",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0025.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 078.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0026.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/江永彬.jpg",
+      "title": "江永彬",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0027.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/江志明.jpg",
+      "title": "江志明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0028.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/赖先明.jpg",
+      "title": "赖先明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0029.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/李国锋.jpg",
+      "title": "李国锋",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0030.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/李海东.jpg",
+      "title": "李海东",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0031.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/黎健明.jpg",
+      "title": "黎健明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0032.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/李琪.jpg",
+      "title": "李琪",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0033.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 146.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0034.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/梁雪友.jpg",
+      "title": "梁雪友",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0035.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/梁宗凡.jpg",
+      "title": "梁宗凡",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0036.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/梁宗军.jpg",
+      "title": "梁宗军",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0037.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/林朝海.jpg",
+      "title": "林朝海",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0038.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/刘耿军.jpg",
+      "title": "刘耿军",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0039.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/刘国用.jpg",
+      "title": "刘国用",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0040.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/刘永红.jpg",
+      "title": "刘永红",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0041.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 149.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0042.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/罗冬生.jpg",
+      "title": "罗冬生",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0043.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/罗湘提.jpg",
+      "title": "罗湘提",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0044.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/吕监洪.jpg",
+      "title": "吕监洪",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0045.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/欧全主.jpg",
+      "title": "欧全主",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0046.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/沈国发.jpg",
+      "title": "沈国发",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0047.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/沈华.jpg",
+      "title": "沈华",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0048.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/谭和平.jpg",
+      "title": "谭和平",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0049.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 155.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0050.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/谭绍强.jpg",
+      "title": "谭绍强",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0051.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/谭小波.jpg",
+      "title": "谭小波",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0052.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/唐军.jpg",
+      "title": "唐军",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0053.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/万旭东.jpg",
+      "title": "万旭东",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0054.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/照片 094.jpg",
+      "title": "王文中",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0055.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/邬品武.jpg",
+      "title": "邬品武",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0056.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/伍湘军.jpg",
+      "title": "伍湘军",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0057.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 156.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0058.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/肖新佑.jpg",
+      "title": "肖新佑",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0059.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/肖植河.jpg",
+      "title": "肖植河",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0060.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/谢朝豪.jpg",
+      "title": "谢朝豪",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0061.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/许培东.jpg",
+      "title": "许培东",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0062.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/徐庆红.jpg",
+      "title": "徐庆红",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0063.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/徐县昌.jpg",
+      "title": "徐县昌",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0064.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/徐小明.jpg",
+      "title": "徐小明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0065.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 165.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0066.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/杨建江.jpg",
+      "title": "杨建江",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0067.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/阳艳明.jpg",
+      "title": "阳艳明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0068.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/杨专.jpg",
+      "title": "杨专",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0069.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/袁志光.jpg",
+      "title": "袁志光",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0070.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/张长华.jpg",
+      "title": "张长华",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0071.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/张小平.jpg",
+      "title": "张小平",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0072.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/张永登.jpg",
+      "title": "张永登",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0073.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 168.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0074.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/郑文平.jpg",
+      "title": "郑文平",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0075.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/周承强.jpg",
+      "title": "周承强",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0076.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/周延.jpg",
+      "title": "周延",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0077.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/周作金.jpg",
+      "title": "周作金",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0078.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/邹才明.jpg",
+      "title": "邹才明",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0079.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/战友照片/韦明鹏.jpg",
+      "title": "韦明鹏",
+      "kind": "person"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0080.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 172.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0081.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 175.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0082.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 176.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0083.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 177.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0084.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 178.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0085.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 180.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0086.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 182.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0087.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 185.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0088.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 187.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0089.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 195.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0090.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 209.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0091.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 217.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0092.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 238.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0093.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 307.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0094.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 313.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0095.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 324.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0096.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 328.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0097.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 330.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0098.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 368.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0099.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 380.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0100.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 385.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0101.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 387.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0102.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 390.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0103.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 393.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0104.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 397.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0105.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 399.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0106.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 403.jpg",
+      "title": "战友家属",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0107.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 406.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0108.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 409.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0109.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 412.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0110.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 413.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0111.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 415.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0112.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 424.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0113.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 440.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0114.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 457.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0115.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 467.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0116.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 479.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0117.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 481.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0118.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 489.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0119.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 494.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0120.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 497.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0121.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 498.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0122.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 500.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0123.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 501.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0124.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 503.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0125.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 504.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0126.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 555.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0127.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 569.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0128.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 572.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0129.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 590.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0130.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 605.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0131.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 617.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0132.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 642.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0133.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 655.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0134.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 666.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0135.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 668.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0136.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 677.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0137.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 700.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0138.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 703.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0139.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 710.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0140.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 713.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0141.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 716.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0142.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 723.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0143.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 744.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0144.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 747.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0145.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 750.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0146.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 760.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0147.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 786.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0148.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 808.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0149.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 811.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0150.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 820.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0151.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 827.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0152.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 831.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0153.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 835.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0154.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 848.jpg",
+      "title": "",
+      "kind": "group"
+    },
+    {
+      "image": "/Users/zhi-zhenwang/Documents/S-matrix bootstrap/output/comrade_video_work/slides/slide_0155.jpg",
+      "source": "/Users/zhi-zhenwang/Library/CloudStorage/Dropbox/视频照片/照片 鹅泉合影1.JPG",
+      "title": "",
+      "kind": "group"
+    }
+  ]
+}

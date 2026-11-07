@@ -1,0 +1,76 @@
+\contentsline {section}{\numberline {1}Research objective and present status}{3}{section.1}%
+\contentsline {section}{\numberline {2}Established inputs and the target to be matched}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The compact $(4,4)$ starting point}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The MSW proposal: spectrum, observable, and corrected benchmark}{4}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}The target formula has a published correction}{5}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}What the theta/eta factors mean in this formula}{5}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}The Haghighat--Murthy--Vafa--Vandoren comparison}{6}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}A theta/eta factorization of the actual degree-one answer}{6}{subsubsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.4}What we retain from the two supplied notes}{7}{subsection.2.4}%
+\contentsline {section}{\numberline {3}What theta/eta splitting and locality actually determine}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Oscillator and zero-mode interpretation}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Bundle interpretation and tangent versus normal modes}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}From determinant factors to characters: what is lost}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Why the compact-to-local argument does not determine a $(0,4)$ genus}{8}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Construction methods: changing the left sector}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Field content and the $(0,2)$ starting description}{10}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Why integrating out eight left fermions is not an innocuous mass limit}{11}{subsubsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.2}Geometric coupling supplies data that a scalar genus omits}{11}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}What the chiral classifications contribute}{11}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}The actual free-fermion criterion}{12}{subsubsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.4}Changing a boundary extension instead of giving fermions a mass}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Computed candidates and what each result establishes}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Testing the note's free-fermion GSO proposal}{13}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}An exact relative CFT, even though it is not the MSW answer}{14}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}A representation-theoretic explanation of the first mismatch}{14}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}A tangent-coupled $D_{12}^{+}$ candidate}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Deleting the eight left tangent fermions}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}How these results advance the construction}{15}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Relative constructions and the information supplied by a bulk}{15}{section.6}%
+\contentsline {subsection}{\numberline {6.1}An explicit boundary with noninvertible CS sector data}{16}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}What the chiral extension and GSO examples establish}{16}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}The MSW charge-lattice bulk and remaining inflow}{16}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}For the note's example, the lattice bulk is invertible}{17}{subsubsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.4}The note's orbifold-anomaly argument and the symmetric square}{17}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Why diagonal inversion of a torus is not the same target}{18}{subsubsection.6.4.1}%
+\contentsline {section}{\numberline {7}Spectrum matching: obstructions to the proposed MSW realization}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}A divisibility obstruction for every tangent-associated fiber}{18}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}A sharper check using holomorphic $c=24$ current algebras}{19}{subsection.7.2}%
+\contentsline {section}{\numberline {8}What remains to be supplied and how to compute the final index}{20}{section.8}%
+\contentsline {subsection}{\numberline {8.1}The missing physical data}{20}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}An ordered calculation with explicit success criteria}{21}{subsection.8.2}%
+\contentsline {section}{\numberline {9}References that can supply the missing ingredients}{22}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Start from the wrapped-brane geometry and the correct protected trace}{22}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Specify what the fermions couple to before applying a product formula}{22}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Use chiral classification to select extensions, then test the coupling}{23}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Derive the relative structure and its boundary conditions}{23}{subsection.9.4}%
+\contentsline {section}{\numberline {A}Compact DMVV derivation and physical theta/eta splitting}{24}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Observable and conventions}{24}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Coefficient extraction from DMVV}{24}{subsection.A.2}%
+\contentsline {subsubsection}{\numberline {A.2.1}The four traces and their physical sectors}{25}{subsubsection.A.2.1}%
+\contentsline {subsubsection}{\numberline {A.2.2}Closed answer and exact checks}{25}{subsubsection.A.2.2}%
+\contentsline {subsection}{\numberline {A.3}Exact theta/eta splitting with physical sector labels}{25}{subsection.A.3}%
+\contentsline {subsubsection}{\numberline {A.3.1}All factors on the same torus}{26}{subsubsection.A.3.1}%
+\contentsline {subsubsection}{\numberline {A.3.2}Quarter shifts and the actual finite group}{26}{subsubsection.A.3.2}%
+\contentsline {subsection}{\numberline {A.4}An explicit specialized $SO(8)_1$ character expansion}{27}{subsection.A.4}%
+\contentsline {subsubsection}{\numberline {A.4.1}Analytic derivation}{27}{subsubsection.A.4.1}%
+\contentsline {subsubsection}{\numberline {A.4.2}Why the coefficients are not unique bosonic matter sectors}{27}{subsubsection.A.4.2}%
+\contentsline {section}{\numberline {B}Relative WZW boundary characters and modular data}{28}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}An explicit relative $(0,4)$ boundary and its index vector}{28}{subsection.B.1}%
+\contentsline {subsubsection}{\numberline {B.1.1}Ramond zero modes: when the scalar answer is zero}{29}{subsubsection.B.1.1}%
+\contentsline {subsection}{\numberline {B.2}Bulk CS data and what a slab does}{29}{subsection.B.2}%
+\contentsline {subsubsection}{\numberline {B.2.1}Extensions, condensation and invertible versus noninvertible bulk}{30}{subsubsection.B.2.1}%
+\contentsline {section}{\numberline {C}A direct mechanism: eight free fermions disappear at fixed central charge}{30}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}How this can be used with $\operatorname {Sym}^2(K3)$}{32}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}A tangent-coupled candidate with matching local anomalies}{32}{subsection.C.2}%
+\contentsline {subsection}{\numberline {C.3}The geometric Ramond index: an explicit calculation from DMVV}{33}{subsection.C.3}%
+\contentsline {subsection}{\numberline {C.4}What the fibered result says about the bulk}{34}{subsection.C.4}%
+\contentsline {section}{\numberline {D}Actual deletion: a target anomaly and a calculable formal index}{35}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}The obstruction is nonzero on $K3^{[2]}$}{35}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}A quantitative deletion diagnostic}{36}{subsection.D.2}%
+\contentsline {section}{\numberline {E}Source assessment and reproducibility}{36}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}First supplied note: \texttt {symk3eg.pdf}}{36}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}Second supplied note: \emph {Notes on the MSW CFT}}{37}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}Verification and source provenance}{37}{subsection.E.3}%
+\contentsline {subsubsection}{\numberline {E.3.1}Character, geometric, and anomaly checks}{38}{subsubsection.E.3.1}%
+\contentsline {subsubsection}{\numberline {E.3.2}MSW and GSO checks}{38}{subsubsection.E.3.2}%

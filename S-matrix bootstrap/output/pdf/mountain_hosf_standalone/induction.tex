@@ -1,0 +1,194 @@
+\section{Constructive induction for the generic cubic mountain HOSF}
+\label{app:proof}
+\textbf{Theorem.} With the definitions of 12.1 and unit cubic vertices,
+equation \eqref{eq:newmountainidentity} holds for every $n\geq2$ as a
+rational identity in independent directed surface variables.
+No mountain condition, momentum homology, or residue limit is imposed.
+The proof uses a strengthened induction: construct all ordered arc
+currents and radial-chain representations, then telescope the cell sum.
+It does not infer equality of uncut functions merely from cut tests.
+
+\subsection{Induction variables and boundary conditions}
+Unroll the cyclic boundary on the integers. For an oriented arc $u\to v$
+of length $d=v-u$, $1\leq d\leq n$, define its rooted current
+\begin{equation}
+ J(u,u+1)=1,\qquad
+ J(u,v)=\frac{A(u,u+1,\ldots,v)}{X_{uv}}\quad(d\geq2).
+ \label{eq:rootcurrent}
+\end{equation}
+For $d=n$ the two endpoints are distinct copies of the same label:
+the denominator is $X_{uu}$, retained as an independent tadpole channel.
+Indices on $X$ are reduced modulo $n$ but the arc is not shortened.
+Every triangulation contains a unique triangle adjacent to its root
+edge. Removing it gives the recursion
+\begin{equation}
+ J(u,v)=\frac1{X_{uv}}\sum_{u<k<v}J(u,k)J(k,v),\qquad d\geq2.
+ \label{eq:currentinduction}
+\end{equation}
+Both daughter lengths are smaller than $d$. The base $d=1$ is the
+empty current; at $d=2$, \eqref{eq:currentinduction} gives $J=1/X_{u,u+2}$.
+Strong induction on $d$ therefore proves that these currents enumerate
+all rooted cubic trees once and only once. In particular
+$B_{ij}=X_{ij}J(i,j)$ for each proper wrapping arc, including $i=j$.
+The exceptional short arc $n\to1$ has $J(n,1)=1$ and no propagator.
+
+Package the currents into two $n\times n$ matrices:
+\begin{equation}
+ C_{ij}=\begin{cases}J(i,j),&i<j,\\0,&i\geq j,\end{cases}
+ \qquad
+ W_{ij}=\begin{cases}J(i,j\text{ along the wrapping arc}),&i\geq j,\\
+ 0,&i<j.\end{cases}
+ \label{eq:CW}
+\end{equation}
+Thus $C$ is strictly upper triangular, $W$ is lower triangular,
+$C_{i,i+1}=W_{n1}=1$, and $W_{ii}=B_{ii}/X_{ii}$.
+No $1/X_{n1}$ is introduced.
+Set $D_a=\operatorname{diag}(a_1,\ldots,a_n)$,
+$D_b=\operatorname{diag}(b_1,\ldots,b_n)$ and
+\begin{equation}
+ V_a=(1-D_a^{-1}C)^{-1},\qquad U_b=(1-CD_b^{-1})^{-1}.
+ \label{eq:finiteinverse}
+\end{equation}
+These are finite geometric sums: $C$ with any diagonal weights is
+nilpotent of order $n$. No analytic convergence assumption is needed.
+
+\subsection{Inductive chain representation of each lower tree}
+For an interval $j\leq i$, let $d=i-j$. The entries of
+\eqref{eq:finiteinverse} satisfy
+\begin{align}
+ (V_a)_{ji}&=\delta_{ji}
+       +\sum_{k=j+1}^{i}\frac{C_{jk}}{a_j}(V_a)_{ki},\\
+ (U_b)_{ji}&=\delta_{ji}
+       +\sum_{k=j+1}^{i}\frac{C_{jk}}{b_k}(U_b)_{ki}.
+ \label{eq:chainrec}
+\end{align}
+At $d=0$ the entry is $1$. Assuming the representations for all shorter
+intervals, choose the first step $j\to k$; \eqref{eq:chainrec} adds its
+current and radial weight and then the already determined shorter
+chain. This proves by induction that the entries sum over all increasing
+chains, weighted by $C_{uv}/a_u$ or $C_{uv}/b_v$ respectively.
+
+In $T_{ij}=A(L,j,\ldots,i,R)$, choose the unique triangle $(L,k,R)$
+incident on the edge $RL$. The $L$ side is a $b$-weighted chain from $j$
+to $k$; the $R$ side is an $a$-weighted chain from $k$ to $i$.
+The rooted-current induction already includes every tree attached to a
+chain edge. Hence the same strong induction gives
+\begin{equation}
+ T_{ij}=\sum_{k=j}^{i}(U_b)_{jk}(V_a)_{ki}
+       =(U_bV_a)_{ji}.
+ \label{eq:matrixT}
+\end{equation}
+To see explicitly what is being counted, for each chain
+$j=v_0<\cdots<v_m=i$ its contribution to $T_{ij}$ is
+\begin{equation}
+ \left(\prod_{\ell=0}^{m-1}C_{v_\ell v_{\ell+1}}\right)
+ \sum_{p=0}^{m}
+ \left(\prod_{\ell=1}^{p}\frac1{b_{v_\ell}}\right)
+ \left(\prod_{\ell=p}^{m-1}\frac1{a_{v_\ell}}\right).
+ \label{eq:pivotchain}
+\end{equation}
+Empty products are $1$. At an interior pivot both $a_{v_p}$ and
+$b_{v_p}$ occur; those are distinct diagonals in the auxiliary tree,
+not a mixed-parity loop graph. At $i=j$, $T_{ii}=1$; at $i=j+1$,
+$T_{i,j}=1/a_j+1/b_i$. These are the triangle and quadrilateral bases.
+
+\subsection{Closing the chain into a one-loop graph}
+Every nonempty set of radial propagators has a unique smallest label
+$j$ and largest label $i$. Between consecutive radial endpoints, sum
+the attached rooted tree current. The increasing segment from $j$ to
+$i$ is counted by $(V_a)_{ji}/a_i$, and its closing arc by $W_{ij}$.
+Consequently
+\begin{equation}
+ I_n^+=\tr(WV_aD_a^{-1}),\qquad
+ I_n^-=\tr(WD_b^{-1}U_b).
+ \label{eq:matrixloops}
+\end{equation}
+The second equality uses
+$D_b^{-1}U_b=(1-D_b^{-1}C)^{-1}D_b^{-1}$.
+For a singleton radial set $i=j$ this gives $W_{ii}/a_i$ or
+$W_{ii}/b_i$, so tadpoles are included. For two or more radials the
+loop and its attached trees are determined uniquely. This completes
+the inductive graph enumeration, including the degenerate cases.
+
+There is one further identity, again the root-triangle recursion.
+On every proper wrapping arc $i\to j$, the third vertex of the root
+triangle lies either at $k>i$ or at $k<j$. Thus
+\begin{equation}
+ B_{ij}=\sum_{k=i+1}^{n}C_{ik}W_{kj}
+       +\sum_{k=1}^{j-1}W_{ik}C_{kj}
+       =(CW+WC)_{ij}\quad(i\geq j,\ (i,j)\ne(n,1)).
+ \label{eq:matrixB}
+\end{equation}
+At $(n,1)$ this matrix entry is $0$, not the physical convention
+$B_{n1}=1$. This is exactly what is needed: the full cell has no
+negative $B_{n1}/(a_nb_1)$ subtraction. Meanwhile $W_{n1}=1$
+retains its positive full-cell term.
+
+\page
+\subsection{Telescoping the HOSF and completing the induction}
+Write $\mathbb T=U_bV_a$ and let $H_n$ denote the proposed right side
+of \eqref{eq:newmountainidentity}. For proper cells,
+\begin{equation}
+ \frac{Q_{ij}B_{ij}}{a_ib_jX_{ij}}
+ =\left(\frac1{a_i}+\frac1{b_j}\right)W_{ij}
+       -\frac{B_{ij}}{a_ib_j}.
+ \label{eq:cellrewrite}
+\end{equation}
+Using \eqref{eq:matrixT} and \eqref{eq:matrixB}, the full sum including
+the exceptional full cell becomes
+\begin{align}
+ H_n={}&\tr\!\left[
+ W(\mathbb T D_a^{-1}+D_b^{-1}\mathbb T)
+ -(CW+WC)D_b^{-1}\mathbb T D_a^{-1}\right]\nonumber\\
+ ={}&\tr W\left[
+ (1-CD_b^{-1})\mathbb T D_a^{-1}
+ +D_b^{-1}\mathbb T(1-D_a^{-1}C)\right]\nonumber\\
+ ={}&\tr W\left[V_aD_a^{-1}+D_b^{-1}U_b\right]
+ =I_n^++I_n^-.
+ \label{eq:traceproof}
+\end{align}
+Only cyclicity of the finite matrix trace is used in the second line.
+In particular $C,W,D_a,D_b$ are \emph{not} assumed to commute.
+The cancellation removes all mixed radial chains from the auxiliary
+trees, leaving the two pure sectors in \eqref{eq:matrixloops}.
+
+\paragraph{Formal induction closure.}
+The strengthened assertion at size $N$ comprises the rooted-current
+expansions for arc lengths at most $N$, the chain expansions for interval
+lengths at most $N-1$, their loop closure, and the HOSF for $2\leq n\leq N$.
+The base currents and chain entries were given above. At $n=2$ the
+HOSF is explicitly
+\begin{align}
+ H_2={}&\frac{a_1+b_1-X_{11}}{a_1b_1X_{11}}
+ +\frac{a_2+b_2-X_{22}}{a_2b_2X_{22}}
+ +\left(\frac1{a_2}+\frac1{b_1}\right)
+  \left(\frac1{a_1}+\frac1{b_2}\right)\nonumber\\
+ ={}&\frac1{a_1a_2}+\frac1{b_1b_2}
+ +\frac1{X_{11}}\left(\frac1{a_1}+\frac1{b_1}\right)
+ +\frac1{X_{22}}\left(\frac1{a_2}+\frac1{b_2}\right).
+\end{align}
+Assume the strengthened assertion through $N-1$.
+Equation \eqref{eq:currentinduction} constructs the new length-$N$
+currents solely from shorter currents. Equation \eqref{eq:chainrec}
+then constructs the new interval chains from shorter chains and the
+already constructed currents. The unique root triangle proves
+\eqref{eq:matrixT} and \eqref{eq:matrixB} at size $N$; closing the chains
+proves \eqref{eq:matrixloops}. The exact algebra
+\eqref{eq:traceproof}, valid for these $N\times N$ matrices, proves
+the HOSF at size $N$. This closes the induction.
+\begin{equation}
+ \boxed{H_n=I_n^++I_n^-\quad\text{for every }n\geq2.}
+\end{equation}
+The proof is constructive: all bases, attachment factors, and the
+full-cell and tadpole conventions have been specified. It establishes
+the \emph{generic} cubic identity, not just its zero or its residues.
+
+\paragraph{Audit and limitation.}
+The script \texttt{verify\_chain\_proof.py} checks each tree, loop and
+trace lemma against independent graph sums at $n=2,\ldots,8$, and
+the two-point base symbolically: 267 additional checks pass.
+The appendix proof, not these samples, establishes arbitrary
+multiplicity. Replacing $1/X$ by $\lambda\cot(\lambda X)$ changes the
+root-triangle recursion and introduces contact vertices. Therefore
+\eqref{eq:matrixB} and the two pure-sector trace representations cannot
+simply be reused for inverse KLT or for a string period.

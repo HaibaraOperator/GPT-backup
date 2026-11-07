@@ -1,0 +1,29 @@
+{
+  "heptagon_seed": "205/4",
+  "restrictions": {
+    "Z7.6.1": {
+      "zero": true
+    },
+    "Z7.6.2": {
+      "zero": true
+    },
+    "Z7.6.3": {
+      "zero": true
+    },
+    "Z7.6.5": {
+      "zero": true
+    },
+    "Z7.6.6": {
+      "zero": true
+    },
+    "Z7.6.8": {
+      "zero": true
+    },
+    "Z7.6.36": {
+      "zero": true
+    },
+    "Z7.6.38": {
+      "zero": true
+    }
+  }
+}

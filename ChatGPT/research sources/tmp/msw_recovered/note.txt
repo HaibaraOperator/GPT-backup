@@ -1,0 +1,478 @@
+--- PAGE 1 ---
+Notes on the MSW CFT
+1 Review of the MSW CFT
+The MSW CFT describes the low-energy excitations of an M5-brane wrapped on a 4-cycle
+P (with P = [P]∈ H2(X, Z)) in a CY3 X. The central charges are
+cL = 6D + c2· P, c R = 6D + 1
+2 c2· P. (1.1)
+It has a contracted large N = 4 supersymmetry algebra at level k = cR
+6 on the right. The
+elliptic genus vanishes due to this algebra, or alternatively due to fermionic zero modes, but
+the modiﬁed elliptic genus with an insertion of F 2 does not vanish.
+The bosonic degrees of freedom in the MSW CFT can be understood from the 5 scalars
+ϕ the self-dual 2-form on the M5 brane. At low energies, the 5 scalars form a sigma model
+with target space
+R3× PN , where N = D + 1
+12 c2· P− 1. (1.2)
+The 2-form gives rise to (using the fact that P is K¨ ahler)
+b−
+2 (P) = h1,1(P)− 1 = 4D + 5
+6 c2· P− 1,
+b+
+2 (P) = 2h2,0(P) + 1 = 2D + 1
+6 c2· P− 1
+(1.3)
+left-moving and right-moving chiral bosons, respectively, paired via the cohomology lattice
+Γ = H2(P, Z). Among them, 2 h2,0(P) left-moving and right-moving chiral bosons form the
+cotangent bundle of PN such that the total space is a hyper-K¨ ahler manifold
+T2h2,0(P)→ ˜M→ Ph2,0(P)
+ϕ . (1.4)
+Note that
+|σ(P)| = b−
+2 (P)− b+
+2 (P) = h1,1(P)− 2h2,0(P)− 2 = 2D + 2
+3 c2· P,
+h2,0(P) = N = D + 1
+12 c2· P− 1,
+h1,1(P) = 4D + 5
+6 c2· P.
+(1.5)
+1
+
+--- PAGE 2 ---
+universal entropic c
+left R3
+ϕ× Th1,1(X)−1 V(r)→ ˜MV→ ˜M h1,1(X) + 2 + 4h2,0(P) + r
+right R3
+ϕ× S1 ˜M (4 + 4h2,0(P))× 3
+2
+Table 1: The ﬁeld content of MSW CFT, where the right-moving bosons are accompanied
+by right-movinig fermions, but the left-moving bosons are not. We assume vanishing b1(P);
+otherwise there are additional left-moving fermions. The subscript ϕ denotes modes coming
+from the M5-brane scalars ϕ. When h1,1(X) > 1, the universal T h1,1(X)−1 has a canonical
+splitting into S1⊥ Th1,1(X)−2; otherwise, if h1,1(X) = 1, the S 1 is purely right-moving.
+Next we discuss the fermions. If b1(P) = 0 (which follows from b1(X) = 0), then the
+fermions are purely right-moving, and pair up with the bosons to formN+1 scalar multiplets.
+Over ˜M, there is also a vector bundle V(r) of real rank
+r =|σ(P)|− h1,1(X) + 2, (1.6)
+in which left-moving complex fermions (or chiral bosons by bosonization) take value. 1
+The entire ﬁeld content of the MSW CFT is summarized in Table 1. The entropic piece
+is a (0 , 4) sigma model on
+V(r) ˜MV
+T2h2,0(P) ˜M
+Ph2,0(P)
+ϕ
+(1.7)
+It has central charges and gravitational anomaly
+cL = 4N + r, c R = 6N, ν = 2(cR− cL) = 4N− 2r. (1.8)
+It was proclaimed in [9904217] that the full theory factorizes into the universal piece and the
+entropic piece up to discrete identiﬁcations. We interpret this as saying that the two pieces
+are relative ﬁeld theories living on the two boundaries of a 3d bulk TQFT on a slab.
+1The|σ(P)| left-moving bosons mentioned in [9904217] consists of Th1,1(X)−2×V (r), where the ﬁrst factor
+comes from T h1,1(X)−1 = S1⊥ Th1,1(X)−2 assuming h1,1(X)> 1.
+2
+
+--- PAGE 3 ---
+2 Modiﬁed elliptic genus
+The modiﬁed elliptic genus is deﬁned as
+Z(τ, ¯τ , y) = 1
+2TrRF 2(−1)F qL0− cL
+24 ¯q
+¯L0− cR
+24 e2πiyAQA. (2.1)
+For a general CFT with contracted large (0 , 4) symmetry and d noncompact target space
+directions, the modiﬁed elliptic genus is a Jacobi form of weight (− d
+2 ,− d
+2 + 2), where the +2
+on the right comes from the insertion of F 2.
+For the MSW CFT, due to the noncompact R3, the modiﬁed elliptic genus has weight
+(− 3
+2 , 1
+2). It takes the form
+Z(τ, ¯τ , y) =
+∑
+δ
+Zδ(τ)Θδ(τ, ¯τ , y), (2.2)
+where Θδ are Riemann theta functions forming a det(6 DAB)-dimensional modular vector of
+weight ( h1,1(X)−1
+2 , 1
+2), transforming under
+T Θ
+δλ = δδλ exp
+(
+−2πi
+12 DABδAδB
+)
+, S Θ
+δλ = 1√
+6D
+exp
+(
+−2πi
+6 DABδAλB
+)
+. (2.3)
+Clearly, Θδ captures the universal piece, whereas Zδ captures the entropic sigma model .
+The form (2.2) of the modiﬁed elliptic genus suggests a factorization picture. Namely,
+that there is a 3d U(1) Chern-Simons theory on a slab with a coupling matrix given by DAB.
+On the universal boundary lives a relative Narain theory, and on the entropic boundary lives
+a relative theory describing a hyper-K¨ ahler sigma model on ˜MV.
+2.1 Examples with a single K¨ ahler modulus
+If there is a single K¨ ahler modulus, i.e. h1,1(X) = 1, then the modular representation is
+simply that of the Z6D MTC. The full MSW CFT including both the universal and entropic
+pieces has a Z6D symmetry that is anomalous when 6 D is even and non-anomalous when
+odd. In the following we list the modiﬁed elliptic genera for several examples computed in
+[0702012] and [2204.02207].
+Quintic with 6D = 5, N = 4, r = 36. The entropic part of the modiﬁed elliptic genus is
+Z[P⊂ X5](τ) = q− 55
+24
+
+
+5− 800q
+8625q
+8
+5
+−1218500q
+12
+5
+...
+
+ +··· . (2.4)
+3
+
+--- PAGE 4 ---
+X6 with 6D = 3, N = 3, r = 30. The entropic part of the modiﬁed elliptic genus is
+Z[P⊂ X6](τ) =−q− 45
+24
+
+
+4− 612q
+15768q
+5
+3
+15768q
+5
+3
+
+ +··· . (2.5)
+X8 with 6D = 2, N = 3, r = 31. The modiﬁed elliptic genus is
+Z[P⊂ X8](τ, ¯τ , y) =Z X8
+0 (τ)θ2(2¯τ ,2y)−Z X8
+1 (τ)θ3(2¯τ ,2y), (2.6)
+where the entropic part is
+Z[P⊂ X8](τ) =−q− 46
+24
+(
+4− 888q
+59008q
+7
+4
+)
++··· . (2.7)
+X10 with 6D = 1, N = 2, r = 24. The modiﬁed elliptic genus is
+Z[P⊂ X10](τ, ¯τ , y) = 3η(τ)−35(E4(τ)4− 1187E4(τ)∆(τ))θ1(¯τ , y)
+= 3× [E4(τ)4− 1187E4(τ)∆(τ)]
+η(τ)8× η(τ)24
+  
+˜MV
+θ1(¯τ , y)
+η(τ)3
+  
+R3×S1
+. (2.8)
+X6,6 with 6D = 1, N = 1, r = 16. The modiﬁed elliptic genus is 2
+Z[P⊂ X6,6](τ, ¯τ , y) =−2× E4(τ)E6(τ)
+η(τ)4× η(τ)16
+  
+˜MV
+θ1(¯τ , y)
+η(τ)3
+  
+R3×S1
+. (2.10)
+3 Sigma models with vector bundles
+Let N be an integer or half-integer, and consider a (0 , 2) sigma model with a 2 N complex-
+dimensional target space ˜M, whose holomorphic tangent bundle is denoted by T , together
+2Note that any weakly holomorphic modular form of weight 10 is an integer times E4(τ)E6(τ); moreover
+TMF considerations (see e.g. 2112.10724) demand that this coeﬃcient is even, as is indeed the case here for
+X6,6, whose Witten genus is (ν = 4− 32 =−28)
+−2× E4(τ)E6(τ)
+∆(τ)4 . (2.9)
+4
+
+--- PAGE 5 ---
+with a rank- r vector bundleV. The consistency of the theory requires that c1(E) = c1(T )
+(mod 2) (spin structure) and c2(E) = c2(T ) (twisted string structure with vanishingB-ﬁeld).
+We call this the chiral sigma model on ˜MV, and call the (2 , 2) model with r = 2N as the
+non-chiral sigma model on ˜Mnc.
+According to [9402148] (summarized in [1309.0510]), the elliptic genus of the chiral sigma
+model on ˜MV is determined from that of the non-chiral model on ˜Mnc plus the knowledge
+of the χy-genus of ˜MV. In particular, for N = 1, e.g. K3,
+Z[ ˜MV](τ, y) =
+(θ1(τ, y)
+iη(τ)
+)r−2N
+Z[ ˜M](τ, y). (3.1)
+In the following we specialize to hyper-K¨ ahler targets with N an integer, so that the
+superconformal symmetry is enhanced to (0 , 4) or (4 , 4).
+3.1 Chiral fermionic construction
+Let ψ denote the theory of a free chiral (Majoraya-Weyl) fermion. The elliptic genus of
+˜Mψ := ψ⊗2(r−2N)× ˜Mnc (3.2)
+is generally given by (3.1). When r > 2N, it vanishes at y = 0 due to fermionic zero
+modes. A remedy is the following: if r≡ 0 (mod 4), then the (−1)FL subgroup of the U(1)L
+symmetry, whose chemical potential is y, is non-anomalous and can be gauged; this gauging
+is also known as the chiral GSO projection. The GSO-projected theory has elliptic genus
+Z[ ˜Mψ/(−1)FL](τ)
+= 1
+2
+[
+Z[ ˜Mψ](τ, 1
+2) + q
+r
+8Z[ ˜Mψ](τ, τ
+2) + q
+r
+8Z[ ˜Mψ](τ, 1+τ
+2 )
+]
+= 1
+2η(τ)r−2N
+[
+θ2(τ)r−2NZ[ ˜Mnc](τ, 1
+2)
++ (−1)N θ4(τ)r−2N q
+N
+4Z[ ˜Mnc](τ, τ
+2) + θ3(τ)r−2N q
+N
+4Z[ ˜Mnc](τ, 1+τ
+2 )
+]
+= η(τ)r+4NZ[ ˜Mψ/(−1)FL](τ)
+η(τ)r+4N ,
+(3.3)
+where η(τ)r+4NZ[ ˜Mψ/(−1)FL](τ) is a weight- r
+2 holomorphic modular form. Note that the
+(−1)N factor is due to the global gravitational anomaly; see e.g. [2009.07273, (2.34)].
+To leading order,
+θ2(τ)r−2N
+η(τ)r−2N = 2r−2N q
+r−2N
+12 , θ3(τ)r−2N
+η(τ)r−2N = θ4(τ)r−2N
+η(τ)r−2N = q− r−2N
+24 , (3.4)
+5
+
+--- PAGE 6 ---
+and
+Z[ ˜Mnc](τ, 1
+2) = σ( ˜M), q
+N
+4Z[ ˜Mnc](τ, τ
+2) = q
+N
+4Z[ ˜Mnc](τ, 1+τ
+2 ) = (−1)N ρ( ˜M)q− N
+4 , (3.5)
+giving
+η(τ)r+4NZ[ ˜Mψ/(−1)FL](τ) = (−1)N ρ( ˜M) +O(q), (3.6)
+where
+ρ( ˜M) :=
+2N∑
+p=0
+(−1)php,0( ˜M). (3.7)
+The above construction can be generalized by replacing ψ⊗2(r−2N) with a general chiral
+fermionic CFTF of central charge r− 2N. The standard chiral GSO projection can also be
+generalized to an arbitrary non-anomalous chiral fermionic symmetry. To leading order, 3
+Z[F](τ, 1
+2) = qε− r−2N
+24 , Z[F](τ, τ
+2) =Z[F](τ, 1+τ
+2 ) = q− r−2N
+24 , ε ≥ 0, (3.8)
+and hence (3.6) is valid in this more general class of constructions. Chiral fermionic CFTs
+have recently been classiﬁed up to c≤ 16 in [2303.16917] and up to c≤ 24 in [2303.17190].
+3.2 Irreducibility of the hyper-K¨ ahler target space
+Notice that allZ listed in Section 2.1 have overall coeﬃcient (−1)N(N +1), which can be gen-
+erally understood through the relation to Donaldson-Thomas invariants given in [2204.02207,
+(4.10)]. From the elliptic genus point of view, this strongly suggests that ˜M is irreducible
+hyper-K¨ ahler, i.e.
+hp,0 =
+{
+1 p even,
+0 p odd,
+(3.9)
+because the chiral fermionic construction of ˜MV (taking the product of the non-chiral ˜Mnc
+with a chiral fermionic CFT and performing chiral GSO; see Section 3.1) gives an elliptic
+genus with constant coeﬃcient ( −1)N ρ( ˜M), and ρ( ˜M) = N + 1 for irreducible hyper-
+K¨ ahler˜M.
+3.3 X 6,6
+Given the form of its modiﬁed elliptic genus (2.10), we conjecture that the entropic piece
+of the X6,6 MSW CFT is the worldsheet theory of a particular compactiﬁcation of heterotic
+3Note that ε = 0 if and only if F is bosonic, which is impossible if r− 2N̸≡ 0 (mod 8).
+6
+
+--- PAGE 7 ---
+string on K3 with the tangent bundle appropriated embedded in the gauge bundle.4 Note K3
+is the unique irreducible 2-complex-dimensional hyper-K¨ ahler manifold withρ(K3) = 2; by
+contrast, the reducible T 4 has ρ(T4) = 0 and cannot be constructed as an elliptic ﬁbration
+over P1. To support this conjecture, we should compute the elliptic genus of the heterotic
+string.
+The worldsheet theory for the standard embedding of the SU(2) holonomy of K3 into the
+E8× E8 heterotic string can be described as
+(E8)1× ψ12× K3nc
+(−1)FL
+where ( E8)1 = ψ16
+(−1)FL
+. (3.10)
+This deﬁnition looks diﬀerent from the ˜Mψ deﬁned in (3.2), which is
+ψ28× K3nc
+(−1)FL
+, (3.11)
+but it turns out that they give rise to the same theory.
+The non-chiral K3 elliptic genus can be written as
+Z[K3nc](τ, y) = 8
+4∑
+i=2
+(θi(τ, y)
+θi(τ)
+)2
+. (3.12)
+Plugging this into (3.3) gives
+Z[K3ψ
+nc/(−1)FL](τ) =−2× E4(τ)E6(τ)
+η(τ)20 , (3.13)
+and
+Z[K3ψ⊗12
+nc /(−1)FL](τ) =−2× E6(τ)
+η(τ)12 . (3.14)
+Let us write things in a way that manifests the geometric picture of the standard em-
+bedding. Under the branching E8→ A1× E7→ A1× A1× D6, the partition function of the
+(E8)1 CFT can be expressed as
+χE8(τ) = χA1
+0 (τ)χE7
+0 (τ) + χA1
+1
+4
+(τ)χE7
+3
+4
+(τ), (3.15)
+and the ( E7)1 characters can in turn be expressed as
+χE7
+0 (τ) = χA1
+0 (τ)χD6
+0 (τ) + χA1
+1
+4
+(τ)χD6
+3
+4
+(τ),
+χE7
+3
+4
+(τ) = χA1
+0 (τ)χD6
+3
+4
+(τ) + χA1
+1
+4
+(τ)χD6
+1
+2
+(τ),
+(3.16)
+4If we can represent X6,6 as an elliptically ﬁbered CY3, then we may be able to track down the ˜MV
+sigma model using the duality between F-theory and heterotic string theory.
+7
+
+--- PAGE 8 ---
+where
+χA1
+0 (τ) = θ3(2τ)
+η(τ) , χ A1
+1
+4
+(τ) = θ2(2τ)
+η(τ) ,
+χD6
+0 (τ) = 1
+2
+θ3(τ)6 + θ4(τ)6
+η(τ)6 , χ D6
+1
+2
+(τ) = 1
+2
+θ3(τ)6− θ4(τ)6
+η(τ)6 , χ D6
+3
+4
+(τ) = 1
+2
+θ2(τ)6
+η(τ)6 .
+(3.17)
+Now, deﬁne (the subscripts are in conformity with [1611.01893, (2.6)])
+Z[K3nc]R(τ) :=Z[K3nc](τ, 1
+2),
+Z[K3nc]NS±(τ) := q
+1
+4
+2
+[
+Z[K3nc](τ, 1+τ
+2 )∓Z [K3nc](τ, τ
+2)
+]
+,
+(3.18)
+such that the standard embedding (ignoring the spectating E8 factor) gives
+Z[K3V](τ) = χD6
+3
+4
+(τ)Z[K3nc]R(τ) + χD6
+0 (τ)ZNS+[K3nc](τ) + χD6
+1
+2
+(τ)ZNS−[K3nc](τ)
+=−2× E6(τ)
+η(τ)12 .
+(3.19)
+The non-chiral K3 elliptic genus can be further decomposed with respect to its SU(2) 1 R-
+current algebra, such that Z[K3V](τ) can be written in terms of ( E7)1 characters. This is
+left as an exercise.
+3.4 X 10
+The fact that the leading coeﬃcient of the modiﬁed elliptic genus is 3 suggests that ˜MV may
+admit a chiral fermionic orbifold construction with ˜M an irreducible hyper-K¨ ahler manifold,
+the only two known examples of which are T 8/Z2 and Sym 2(K3); note that irreducibility
+excludes the products of T4 and K3. A direct computation shows that ˜Mψ can never produce
+the desired elliptic genus, even if irreducibility is relaxed. Hence we may need to consider
+the generalized construction of ˜MF withF belonging to the set of c = 24 chiral fermionic
+CFTs classiﬁed in [2303.17190], or optimistically ( E8)1× ˜MF withF belong to the set of
+c = 16 chiral fermionic CFTs classiﬁed in [2303.16917].
+4 Sigma model anomalies
+A hyper-K¨ ahler manifold may not admit a string structure, in which case the (0 , 4) sigma
+model deﬁned without any additional vector bundle is inconsistent as it suﬀers sigma model
+anomalies. For hyper-K¨ ahler manifolds of Kummer type, i.e. those constructed as discrete
+8
+
+--- PAGE 9 ---
+orbifolds of T4N by an isometry G, the sigma model anomaly can be understood in terms of
+the ’t Hooft anomaly of the chiral fermions under a supersymmetry-compatible G action. If
+G is anomalous, then we need to couple the T4N sigma model to a 3d SPT (a fermionic topo-
+logical quantum ﬁeld theory with a one-dimensonal Hilbert space on any spatial manifold)
+to cancel the anomaly in order for the orbifold operation to be consistent. More concretely,
+this SPT can be formualted as a fermionic twisted Dijkgraaf-Witten theory with group G.
+The above discussion suggests that if the hyper-K¨ ahler manifold is not string, e.g. K3, then
+the (0,4) sigma model only makes sense as a relative theory.
+Let us study the Kummer K3 in more detail. Here, G = Z2 acts on the chiral fermions as
+fermion parity. It is well known that the fermion parity of a single chiral fermion has a mod
+8 anomaly, which means that the fermion parity of 4 chiral fermions is still anomalous. By
+contrast, the fermion parity of the (0 , 4) sigma model on T 8 is perfectly ﬁne, so we expect
+the Kummer T8/Z2 to be string and its (0 , 4) sigma model to be well-deﬁned as an absolute
+theory.
+9

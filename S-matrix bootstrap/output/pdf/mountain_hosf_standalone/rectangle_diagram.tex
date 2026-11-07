@@ -1,0 +1,42 @@
+\paragraph{Residue, mountain, rectangle: the order of operations.}
+For the nonendpoint $a_1$ cut,
+\[
+ I_n\ \xrightarrow{\ \Res_{a_1=0}\ }\ A_{n+2}(Z),\qquad
+ Q_{ij}=0\ \xrightarrow{\ c^Z_{h,n+1}=Q_{h+1,1}-Q_{h1}\ }\ 
+ c^Z_{h,n+1}=0.
+\]
+The second arrow transports the kinematic equations; it is not another
+propagator cut. This separates the unitarity statement from the
+special-kinematics zero statement.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+ \begin{scope}
+  \foreach \i in {1,...,6}{
+   \foreach \j in {1,...,\i}{
+    \pgfmathsetmacro{\xx}{.52*(\j-1)}
+    \pgfmathsetmacro{\yy}{-.43*(\i-1)}
+    \filldraw[fill=green!12,draw=gray!65](\xx,\yy)rectangle ++(.5,-.41);
+   }}
+  \draw[blue!75!black,line width=1.2pt](0,0)rectangle(.5,-2.56);
+  \node[above,align=center]at(1.5,.3){cumulative mountain array\\$Q_{ij}=0,\ j\leq i$};
+  \node[below,align=center]at(1.55,-2.8){blue column: $Q_{11},\ldots,Q_{61}$\\array of equations, not the mesh metric};
+ \end{scope}
+ \draw[->,thick](3.4,-1.2)--node[above,align=center]{cut $a_1=0$\\take adjacent differences}(6.3,-1.2);
+ \begin{scope}[xshift=7cm,yshift=-.2cm]
+  \foreach \h in {1,...,5}{
+   \pgfmathsetmacro{\yy}{-.43*(\h-1)}
+   \filldraw[fill=blue!12,draw=blue!65!black](0,\yy)rectangle(3.6,\yy-.41);
+   \node at(1.8,\yy-.205){$c^Z_{\h,7}=Q_{\the\numexpr\h+1\relax,1}-Q_{\h1}=0$};
+  }
+  \node[above,align=center]at(1.8,.5){opened eight-point tree\\$5\times1$ rectangle};
+  \node[below]at(1.8,-2.5){$A_8^{(1,+)}=0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Exact six-point dictionary for the $a_1$ residue. Six cumulative
+equations in the highlighted column give five vanishing tree diamonds.
+The right panel is the unrolled single-column rectangle; it displays
+its equations rather than a literal isometric drawing of the mesh.
+For the peak defect only the last entry becomes $c^Z_{5,7}=w$.}
+\end{figure}

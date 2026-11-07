@@ -1,0 +1,146 @@
+\page
+\paragraph{Recovering the standard tree HOSF from the raw residue.}
+\label{sec:treerecovery}
+\textbf{Yes: the generic cubic tree HOSF is recovered exactly.}
+Equation \eqref{eq:genericResidueDecomposition} was the intermediate
+formula. The simplification is to eliminate its auxiliary variables
+\emph{after} taking the residue. For $1\leq r<n$, only $b_1,\ldots,b_r$
+occur in that formula, whereas its left side $A_{n+2}^{(r,+)}$
+depends on none of them. Therefore we may evaluate the right side at
+\begin{equation}
+ b_j=X_{rj},\qquad 1\leq j\leq r,\qquad a_r=0.
+ \label{eq:auxiliarysection}
+\end{equation}
+This is \emph{not a physical tree-kinematic constraint}, and it does
+not impose the mountain zero. It selects a convenient representative
+of an auxiliary-variable-independent expression. Work first at generic
+nonzero denominators and extend the result as a rational identity.
+
+Every endpoint coefficient in \eqref{eq:genericResidueDecomposition}
+now vanishes, $(b_j-X_{rj})/(b_jX_{rj})=0$. Define
+$\widehat T_{rj}=T_{rj}|_{b_h=X_{rh}}$. What remains is
+\begin{equation}
+\begin{aligned}
+ A_{n+2}^{(r,+)}
+ ={}&\sum_{\substack{1\leq j\leq r<i\leq n\\(i,j)\ne(n,1)}}
+ \frac{X_{rj}+a_i-X_{ij}}{X_{rj}a_iX_{ij}}\,
+ \widehat T_{rj}U_{ir}B_{ij}\\
+ &+\left(\frac1{X_{r1}}+\frac1{a_n}\right)
+       \widehat T_{r1}U_{nr}.
+\end{aligned}
+\label{eq:reducedCutHOSF}
+\end{equation}
+No residual $b$ dependence and no endpoint remainder survive.
+
+\paragraph{The exact relabelling.}
+Let $N=n+2$ and rotate the opened polygon to the cyclic order
+\begin{equation}
+ (1,2,\ldots,r',p,r,r+1,\ldots,n),\qquad J=r+2.
+ \label{eq:recoveryorder}
+\end{equation}
+Here $r'$ is the terminal copy of the cut endpoint. Assign consecutive
+positions $1,\ldots,N$ to this list, and call its ordinary tree channels
+$Z_{uv}=Z_{vu}$. Then $p$ occupies position $J-1$, the initial copy of
+$r$ occupies $J$, and an old label $i>r$ occupies $k=i+2$. The relevant
+channel dictionary and daughter polygons are
+\begin{align}
+ Z_{jJ}&=X_{rj},&
+ Z_{J-1,k}&=a_i,&
+ Z_{jk}&=X_{ij},\qquad k=i+2,\nonumber\\
+ \widehat T_{rj}&=A(j,\ldots,J),&
+ U_{ir}&=A(J-1,\ldots,k),&
+ B_{ij}&=A(k,\ldots,N,1,\ldots,j).
+ \label{eq:recoverydictionary}
+\end{align}
+The equality of the first daughter follows because its auxiliary
+$L$-to-$h$ channels $b_h$ become the physical $r$-to-$h$ channels
+$X_{rh}$. All other internal channels are inherited unchanged.
+
+Writing $\mathcal J[P]=A[P]/Z_{p_1p_m}$ for polygons with at least
+three vertices and $\mathcal J[N,1]=1$, we obtain
+\begin{equation}
+ \boxed{
+ A_N^{\phi^3}(Z)=
+ \sum_{j=1}^{J-2}\sum_{k=J+1}^{N}
+ (Z_{jJ}+Z_{J-1,k}-Z_{jk})\,
+ \mathcal J[j,\ldots,J]\,
+ \mathcal J[J-1,\ldots,k]\,
+ \mathcal J[k,\ldots,N,1,\ldots,j].
+ }
+ \label{eq:recoveredStandardHOSF}
+\end{equation}
+This is the standard three-current tree HOSF. Its numerator is
+$\sum_{u=j}^{J-2}\sum_{v=J}^{k-1}c^Z_{uv}$, with
+$c^Z_{uv}=Z_{uv}+Z_{u+1,v+1}-Z_{u,v+1}-Z_{u+1,v}$.
+The full cell $(j,k)=(1,N)$ uses $Z_{1N}=0$ and the unit exterior
+current, not division by a zero channel.
+Since $r=1,\ldots,n-1$ gives $J=3,\ldots,N-1$, \emph{every standard
+tree splitting position} is obtained. The endpoint cut $r=n$ is not
+needed for this coverage.
+
+\page
+\paragraph{Five points: see the auxiliary cancellation explicitly.}
+Take a three-point loop and cut $a_1$, so $N=5$ and $J=3$.
+Before eliminating $b_1$, the raw residue is
+\begin{equation}
+\begin{aligned}
+ A_5={}&
+ \frac{b_1-X_{11}}{b_1X_{11}}
+       \left(\frac1{X_{13}}+\frac1{X_{21}}\right)
+ +\frac{a_2+b_1-X_{21}}{a_2b_1X_{21}}\\
+ &+\left(\frac1{a_3}+\frac1{b_1}\right)
+       \left(\frac1{X_{13}}+\frac1{a_2}\right).
+\end{aligned}
+\label{eq:fiveRawRecovery}
+\end{equation}
+Expanding these coefficients, the entire $1/b_1$ coefficient is
+\[
+ -\frac1{X_{13}}-\frac1{X_{21}}
+ +\frac1{X_{21}}-\frac1{a_2}
+ +\frac1{X_{13}}+\frac1{a_2}=0.
+\]
+Thus the auxiliary cancellation is explicit, not an assumed
+termwise identification. Setting $b_1=X_{11}$ implements that
+simplification without carrying the canceled terms.
+
+In the order $(1',p,1,2,3)$, the five physical tree channels are
+\[
+ Z_{13}=X_{11},\quad Z_{24}=a_2,\quad Z_{14}=X_{21},
+ \quad Z_{25}=a_3,\quad Z_{35}=X_{13}.
+\]
+The resulting standard two-cell HOSF is
+\begin{equation}
+ \boxed{
+ A_5=
+ \frac{Z_{13}+Z_{24}-Z_{14}}{Z_{13}Z_{24}Z_{14}}
+ +\frac{Z_{13}+Z_{25}}{Z_{13}Z_{25}}
+       \left(\frac1{Z_{24}}+\frac1{Z_{35}}\right).
+ }
+ \label{eq:fiveStandardRecovery}
+\end{equation}
+Here the first numerator is $c^Z_{13}$ and the second is
+$c^Z_{13}+c^Z_{14}$, using $Z_{15}=Z_{23}=Z_{34}=0$.
+Expanding the first cell produces $-1/(Z_{13}Z_{24})$, which cancels
+the same term with positive sign from the second cell. The remainder is
+precisely the five planar cubic diagrams:
+\begin{equation}
+ A_5=\frac1{Z_{13}Z_{14}}+\frac1{Z_{14}Z_{24}}
+ +\frac1{Z_{24}Z_{25}}+\frac1{Z_{25}Z_{35}}
+ +\frac1{Z_{35}Z_{13}}.
+ \label{eq:fiveDiagramRecovery}
+\end{equation}
+This distinguishes two useful simplifications: cancellation of
+unphysical $b_1$ dependence in the raw cut, and cancellation between
+HOSF cells when they are expanded into the usual graph sum.
+
+\paragraph{Scope and checks.}
+The recovery is a generic rational identity, not a statement restricted
+to a zero or a near-zero locus. On the associated rectangular zero,
+all its cumulative numerators vanish at regular kinematics.
+The script \texttt{verify\_tree\_recovery.py} compares the raw residue,
+its auxiliary specialization, the standard tree sum, and every matched
+HOSF cell at all splitting positions for $N=4,\ldots,10$, using two
+exact rational assignments: \textbf{all 532 checks pass}.
+The all-multiplicity argument is the auxiliary independence implied
+by the proved loop identity, followed by
+\eqref{eq:auxiliarysection}--\eqref{eq:recoverydictionary}.

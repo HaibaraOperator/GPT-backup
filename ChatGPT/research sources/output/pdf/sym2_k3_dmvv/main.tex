@@ -1,0 +1,1362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,array,mathtools,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,pdftitle={Constructing a (0,4) theory from symmetric-square K3},pdfauthor={Research note for Zhi-Zhen Wang}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Symmetric-square K3 elliptic genus}\rhead{\small Construction and spectrum tests}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Hilb}{\operatorname{Hilb}}\newcommand{\ch}{\operatorname{ch}}\newcommand{\tht}{\vartheta}
+\title{\textbf{Towards a physical $(0,4)$ model\\from $\Sym^2(K3)$}\\[6pt]\large Established genera, chiral constructions, relative theories,\\and the remaining MSW matching problem}
+\author{Research report prepared for Zhi-Zhen Wang}
+\date{Reorganized 31 October 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The objective is to construct a two-dimensional $(0,4)$ theory built from the symmetric-square K3 sigma model and to compute its elliptic genus from physical data. We separate this existence question from the stronger identification with the $X_{10}$ MSW entropic sector proposed in the supplied notes. The compact $(4,4)$ DMVV genus is an exact starting point, but neither a local ALE rewriting nor a theta-character substitution specifies the new chiral theory. We organize the available methods into changes of fermion content, bundle/current-algebra constructions, and boundary constructions with three-dimensional inflow. An explicit parity orbifold has $(c_L,c_R)=(32,12)$ and a computable relative $(0,4)$ index, but differs from the corrected MSW target by $392E_4/\eta^8$. A tangent-coupled $D_{12}^{+}$ construction gives a separate formal geometric index, while fermion deletion exposes a nonzero target anomaly. We prove an obstruction to matching MSW with purely tangent-associated bundles on smooth $K3^{[2]}$. The report explains the status and physical information of each result, assesses both supplied notes as sources, and gives a concrete computation plan and reading guide for the missing microscopic and inflow data. A final microscopic realization of the specific MSW index is not established.
+\end{abstract}
+\clearpage\setcounter{tocdepth}{1}{\small\setlength{\parskip}{0pt}\tableofcontents}\clearpage
+\section{Research objective and present status}
+\label{objective}
+Our goal is a physical construction, not only a modular formula. We want to specify the degrees of freedom, their couplings, the preserved right $(0,4)$ supersymmetry, the trace defining the elliptic genus, and any three-dimensional theory required to cancel its anomalies. Starting from the compact $(4,4)$ model $\mathcal T_X$ on $X=K3^{[2]}$, we ask how its left-moving sector can be changed consistently.
+
+There are two levels of success. The first is to construct \emph{a} relative $(0,4)$ CFT built from $\mathcal T_X$, with a calculable protected index. The parity orbifold in section~\ref{gsosection} achieves this with $(c_L,c_R)=(32,12)$. The second is to identify such a construction with the \emph{specific} $X_{10}$ MSW entropic sector proposed in the second supplied note \cite{mswnote}. That identification is not established: its corrected index fails a direct comparison with the free-fermion model, and a broader smooth tangent-associated ansatz is obstructed.
+
+A genus determines protected signed degeneracies and anomaly data, rather than the full spectrum or operator products. We therefore use the following evidence levels throughout: an exact CFT construction, an exact index identity, a geometric candidate with unresolved dynamics, and a diagnostic expression that is anomalous as a standalone theory. They are distinct results even when their theta functions look similar.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{37mm}>{\raggedright\arraybackslash}p{39mm}>{\raggedright\arraybackslash}p{73mm}@{}}\toprule
+Object & Observable or data & Role in the project\\\midrule
+Compact $K3^{[2]}$ & $(12,12)$; ordinary RR genus $Z_2(\tau,z)$ & Established DMVV input; determines tangent and permutation-sector indices.\\[4pt]
+MSW entropic proposal & $(32,12)$; $\mathcal J_{\rm MSW}(\tau)$ & Benchmark after separating the universal factor in a modified trace. The identification of its geometric target still needs proof.\\[4pt]
+Free-fermion parity orbifold & $(32,12)$; $\mathcal J_{\rm free}(\tau)$ & Controlled relative $(0,4)$ example; fails the MSW index test.\\[4pt]
+Tangent $D_{12}^{+}$ fiber & $(20,12)$; $\mathcal J_B(\tau)$ & Exact characteristic index and local-anomaly test; interacting CFT not yet constructed.\\[4pt]
+Fermion deletion & $(8,12)$ by field count & Exposes a nonzero target anomaly; its formal index is quasimodular.\\\bottomrule
+\end{tabular}\end{center}
+
+Sections~\ref{inputs}--\ref{meaning} establish what the known genera and supplied notes actually say. Sections~\ref{methods}--\ref{results} explain the operations tried and their outputs. Section~\ref{relativeconstruction} supplies the relative-theory interpretation, and section~\ref{mswclassification} gives the decisive spectrum constraints. Sections~\ref{completion}--\ref{readingguide} identify the missing data and sources for the next computation. Appendices retain the detailed algebra so that the main narrative follows the physical problem rather than the order of discovery.
+\section{Established inputs and the target to be matched}
+\label{inputs}
+The sources provide three different observables. The first is a calculable seed for our construction; the second is the proposed final matching target; the third is a related string construction that teaches useful geometric mechanisms. Keeping them distinct is necessary for interpreting theta factors and anomalies.
+
+\subsection{The compact $(4,4)$ starting point}
+Let $X=K3^{[2]}$ and $\mathcal T_X$ be the compact sigma model, or the symmetric orbifold including its twisted sectors. It has eight real coordinate bosons and eight real fermions of each chirality, hence $(c_L,c_R)=(12,12)$. With the RR trace and theta conventions of Appendix~\ref{appdmvv}, DMVV gives
+\[
+ Z_2(\tau,z)=\tfrac12 Z_1(\tau,z)^2+T_2Z_1(\tau,z)
+ =\tfrac94\phi_{0,1}(\tau,z)^2+\tfrac34 E_4(\tau)\phi_{-2,1}(\tau,z)^2.
+\]
+Here $Z_1=2\phi_{0,1}$, $Z_2(\tau,0)=324$, and $z$ couples to $2J^3_{L,0}$. The Jacobi index is two. Appendix~\ref{appdmvv} derives this result from the four permutation traces and gives the exact theta/eta and character splittings. This fixes the reference spectrum and the tangent-bundle indices that will constrain every proposed modification; it does not fix a left-moving bundle for a new $(0,4)$ model.
+
+\subsection{The MSW proposal: spectrum, observable, and corrected benchmark}
+\label{mswtarget}
+The nine-page \emph{Notes on the MSW CFT} proposes a specific matching target: its sections 2.1 and 3.4 propose a chiral construction of the entropic sector for the degree-ten Calabi--Yau threefold, denoted $X_{10}$ in the sources \cite{mswnote}. We write $Y=X_{10}$ for that threefold and continue to write $X=K3^{[2]}$ for the proposed eight-real-dimensional sigma-model target. They are different spaces. The identification of the entropic target with smooth $K3^{[2]}$ is a proposal to test, not a consequence of its dimension or right central charge. The $D_{12}^{+}$ construction studied later has a smaller left central charge and is a diagnostic example.
+
+Let $P$ be the wrapped divisor, $\kappa=P^3=6D$, and $\gamma=c_2(Y)\cdot P$. For this example $(\kappa,\gamma,h^{1,1}(Y))=(1,34,1)$ \cite{gaiottoyin,agmp}. The MSW formulas give
+\begin{align}
+ c_L^{\rm full}&=\kappa+\gamma=35,&c_R^{\rm full}&=\kappa+\gamma/2=18,\\
+ N=h^{2,0}(P)&=\kappa/6+\gamma/12-1=2,&h^{1,1}(P)&=29,\\
+ b_2^+(P)&=2N+1=5,&b_2^-(P)&=h^{1,1}(P)-1=28.
+ \label{x10data}
+\end{align}
+The fivebrane scalars provide seven nonchiral bosons: three translations and four real divisor-deformation coordinates. Its self-dual tensor supplies 28 left and five right chiral bosons. Twelve real right fermions complete the right multiplets; there are no fundamental left fermions in this fivebrane presentation, assuming $b_1(P)=0$.
+
+Pair four left and four right tensor modes with the four deformation coordinates. This gives eight nonchiral entropic coordinates. The remaining tensor modes are 24 left chiral bosons and one right chiral boson. The resulting split is
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Sector & $n_{B,L}$ & $n_{B,R}$ & $n_{F,R}$ & $c_L$ & $c_R$\\\midrule
+Entropic &32&8&8&32&12\\
+Universal &3&4&4&3&6\\
+Full MSW &35&12&12&35&18\\\bottomrule
+\end{tabular}\end{center}
+Here $n_{B,L/R}$ counts real bosonic degrees contributing to the corresponding central charge; eight of the entropic bosons are nonchiral. The universal compact scalar is \emph{purely right-moving} for $h^{1,1}(Y)=1$, a distinction explicitly made by Minasian--Moore--Tsimpis \cite{mmt}. Adding an ordinary four-coordinate nonchiral center-of-mass hypermultiplet would instead give the wrong left central charge.
+
+The note's $r=24$ counts the extra chiral bosonic central charge. A free-fermion replacement with the same central charge uses 24 complex, or 48 real, left fermions. Equivalence to the bosonic presentation requires the correct lattice, spin extension, and couplings; it does not follow from counting. Calling $r$ a real vector-bundle rank and simultaneously counting $r$ complex fermions obscures a factor of two. Consistent alternatives are therefore
+\begin{equation}
+ \begin{gathered}
+ \mathcal T_X+\text{a left spectator of }c=20,\\
+ \text{or }\quad8\text{ coordinate bosons}+\text{a chiral replacement of }c=24.
+ \end{gathered}
+ \label{twocountings}
+\end{equation}
+Both have $(c_L,c_R)=(32,12)$. In the first description 40 extra real fermions join the original eight tangent left fermions. In the second the classified $c=24$ theory replaces the \emph{entire} left fermionic/current sector. Thus the note's suggestion of a $c=24$ theory, or $E_8$ times a $c=16$ theory, is consistent as a replacement fiber, not literally as a spectator of the original $(4,4)$ model.
+
+\subsubsection{The target formula has a published correction}
+The attachment's equation (2.8) reproduces the historical Gaiotto--Yin result \cite{gaiottoyin}:
+\begin{equation}
+ \mathcal Z_{\rm old}=\mathcal J_{\rm old}\,\mathcal U,
+ \quad\mathcal J_{\rm old}=\frac{3E_4^4-3561E_4\Delta}{\eta^{32}},
+ \quad\mathcal U=\frac{\tht_1(\bar\tau,y)}{\eta(\tau)^3},
+ \quad\Delta=\eta^{24}.
+ \label{oldmsw}
+\end{equation}
+We use the source convention for the antiholomorphic theta block and its overall phase. This is a modified MSW trace with the right zero-mode insertion, not the ordinary compact trace \eqref{trace}.
+
+The later literature corrects the full holomorphic polar coefficient from $-576$ to $-575$. The correction is stated explicitly in arXiv:2204.02207v4, Appendix C, footnote 17; its old formula is marked with a dagger \cite{agmp}. Van Herck--Wyder identified the correction, and Alexandrov--Feyzbakhsh--Klemm--Pioline--Schimannek give the revised modular expression \cite{vanherck,afkps}. Their mathematical derivation for $X_{10}$ assumes the stated BMT inequality; it should not be presented as an unconditional theorem about that inequality. The revised target is
+\begin{equation}
+ \boxed{\mathcal J_{\rm MSW}
+ =\frac{3E_4^4-3560E_4\Delta}{\eta^{32}}
+ =q^{-4/3}\bigl(3-584q+273680q^2+\cdots\bigr).}
+ \label{correctedtarget}
+\end{equation}
+Indeed the full holomorphic coefficient before the theta block is
+\begin{equation}
+ h_{\rm MSW}=\eta^{-3}\mathcal J_{\rm MSW}
+ =\frac{203E_4^4+445E_4E_6^2}{216\eta^{35}}
+ =q^{-35/24}(3-575q+271955q^2+\cdots).
+ \label{fullcorrected}
+\end{equation}
+The extra $-9q$ in passing from $h$ to $\mathcal J=\eta^3h$ explains $-575\mapsto-584$.
+
+The correction has a concrete geometric origin. A generic D0 position imposes one condition on the divisor, leaving a $\mathbb P^1$ of choices. At one special point no condition is imposed, and the fiber becomes $\mathbb P^2$. Using $\chi(Y)=-288$ gives $2(-288-1)+3=-575$, rather than $2(-288)=-576$ \cite{vanherck,afkps}. This is precisely the kind of extra contribution that a uniform bundle model can miss. The leading coefficient three survives, but the corrected series is no longer an overall multiple of three.
+
+\subsubsection{What the theta/eta factors mean in this formula}
+The factor $\eta^{-32}$ records the entropic left oscillator budget: eight coordinate bosons plus 24 chiral bosons in the bosonized description. Its numerator has weight sixteen, so $\mathcal J$ has weight zero. It contains lattice sums, projections and signed geometric indices, and cannot be read as 32 unconstrained free bosons by itself.
+
+The universal factor contains $\eta^{-3}$ from the three left translation oscillators. Its $\tht_1(\bar\tau,y)$ is the shifted right-moving charge-lattice sum, including its characteristic and sign, after the right supersymmetric cancellation and the modified-trace insertion are implemented. It does not introduce an extra free complex right fermion. The source's $y$ measures the MSW lattice charge, not the original left $SU(2)$ Cartan used in $Z_2(\tau,z)$. The full expression has weight $(-3/2,1/2)$, while the entropic factor alone has weight zero.
+
+One may write
+\begin{equation}
+ \mathcal J_{\rm MSW}=3\chi_{E_8}^4-3560\chi_{E_8},
+ \qquad\chi_{E_8}=E_4/\eta^8.
+ \label{mswe8identity}
+\end{equation}
+This is a modular-form identity, not a direct sum of physical theories or evidence for an $E_8^4$ gauge group. The negative coefficient and different leading powers encode a signed index with a common full-theory vacuum shift. A group interpretation requires refined characters and their coupling, as in \eqref{fiberbranch}.
+
+\subsection{The Haghighat--Murthy--Vafa--Vandoren comparison}
+Section 5.1 of Haghighat--Murthy--Vafa--Vandoren \cite{hmvv} studies a degree-one D3 string for an elliptic Calabi--Yau over $\mathbb P^2$. In the paper's convention $\phi^H_{-2,1}=+\tht_1^2/\eta^6$, its formula is
+\begin{equation}
+ Z^H_{d=1}=-\frac{E_4(31E_4^3+113E_6^2)}{48\eta^{36}\phi^H_{-2,1}}.
+ \label{babak}
+\end{equation}
+The authors describe 36 left bosons, 12 right bosons and 12 right fermions: a $\mathbb P^2$ base, a fibered Narain sector of signature $(28,4)$, and four noncompact center-of-mass bosons. The $SU(2)_L$ Jacobi index is $-1$, from the center of mass. Their section 4.2 separately discusses symmetric-product K3 and a center-of-mass factor. These are distinct constructions \cite{hmvv}.
+
+In our convention, \eqref{babak} is $+E_4(31E_4^3+113E_6^2)/(48\eta^{36}\phi_{-2,1})$. The first supplied note \cite{symnote}, equation (5), instead writes $31E_4^4-113E_4E_6^2$ with a positive prefactor and the paper's sign convention for $\phi$. An overall convention change cannot fix this relative sign.
+
+The following are direct deductions from the supplied source data and formulas. The stated field counts imply $(c_L,c_R)=(36,18)$, unlike $(12,12)$ for compact $K3^{[2]}$. The oscillator vacuum factor $q^{-36/24}=q^{-3/2}$ agrees with \eqref{babak}. Moreover, the latter has weight zero but index $-1$, whereas \eqref{closed} has index $2$. A regular compact genus cannot equal an index with a double pole at its elliptic origin.
+
+\subsubsection{A theta/eta factorization of the actual degree-one answer}
+The center-of-mass pole can be isolated without guessing a fermion spectrum. In the paper's convention define
+\begin{equation}
+ Z^H_{\rm CM}=\frac1{\eta^4\phi^H_{-2,1}}
+ =\frac{\eta^2}{\tht_1(\tau,z)^2},\qquad
+ Z^H_{\rm int}=-\frac{31E_4^4+113E_4E_6^2}{48\eta^{32}}.
+ \label{cm}
+\end{equation}
+Their product is \eqref{babak}. Overall determinant phases are fixed here by the source convention. $Z_{\rm CM}$ is the oscillator shape of four real noncompact bosons carrying transverse rotation, with the right-moving supersymmetric cancellation and zero-mode prescription understood. It has modular weight zero and index $-1$; the internal factor also has weight zero and no $z$ dependence. Its four left bosonic oscillators give $q^{-1/6}$, while the internal factor begins at $q^{-4/3}$, accounting for the remaining 32 left bosonic degrees of freedom in this description.
+
+Writing $E_4=\frac12(\tht_2^8+\tht_3^8+\tht_4^8)$ and
+$E_6^2=E_4^3-1728\eta^{24}$ gives an explicit alternative:
+\begin{equation}
+ Z^H_{\rm int}=-3\left(\frac{E_4}{\eta^8}\right)^4
+ +4068\frac{E_4}{\eta^8}.\label{e8}
+\end{equation}
+Here $E_4/\eta^8$ is the level-one $E_8$ lattice character. Equation \eqref{e8} is an exact character-shaped identity, but $-3$ and the different vacuum exponents prevent interpreting it as a positive direct sum of two independent theories. It does not prove an $E_8^4$ gauge group. Indeed the same modular function admits alternative presentations; a genus alone cannot select a gauge enhancement.
+
+At the cusp the correctly transcribed formula has
+$Z^H_{d=1}=-3q^{-3/2}/(2-y-y^{-1})+\cdots$.
+The attachment's numerator instead gives $-\frac{41}{24}q^{-3/2}/(2-y-y^{-1})+\cdots$. This is a direct normalization/sign diagnostic. Even with the numerator corrected, no ordinary K3 DMVV calculation yields \eqref{babak}: the seed, chiral matter and inserted charge are different.
+
+\subsection{What we retain from the two supplied notes}
+The first note \cite{symnote} motivates the local symmetric-product decomposition and the attempt to read a chiral theory from theta characters. Its duplication identities are useful; its compact normalization, the copied Haghighat numerator, and the interpretation of the local block need correction. The MSW note \cite{mswnote} supplies the fivebrane field counts, universal/entropic split, free-fermion proposal, and slab interpretation. Its historical $X_{10}$ formula has a published correction, and its bundle ranks, modular weights, and bulk normalizations require the qualifications given here. Appendix~\ref{sourceaudit} records these issues by source equation. We use the notes as research proposals and cite them explicitly; their assertions do not replace spectrum or anomaly checks.
+
+\section{What theta/eta splitting and locality actually determine}
+\label{meaning}
+A useful splitting retains the spin structure, group holonomy, bundle representation, and trace insertion. These labels determine which fields contribute. An algebraic expansion into characters with all fugacities specialized can discard precisely that information.
+
+\subsection{Oscillator and zero-mode interpretation}
+Define the determinant blocks
+\begin{equation}
+ F_i(\tau,z)=\frac{\tht_i(\tau,z)}{\eta(\tau)},\qquad
+ B_i(\tau)=\frac{\eta(\tau)}{\tht_i(\tau,0)},\qquad R_i=F_i^2 B_i^2.\label{blocks}
+\end{equation}
+For one complex chiral fermion (two real fermions), $F_3,F_4,F_2$ respectively give the NS trace, NS supertrace and R trace. $F_1$ gives the R supertrace up to a fixed phase. In particular
+\begin{align}
+ F_3&=q^{-1/24}\prod_{n\geq1}(1+yq^{n-1/2})(1+y^{-1}q^{n-1/2}),\\
+ F_2&=q^{1/12}(y^{1/2}+y^{-1/2})\prod_{n\geq1}(1+yq^n)(1+y^{-1}q^n).
+\end{align}
+Thus one $F_i$ has chiral central charge $1$. A real free chiral fermion has $c=1/2$. The two product factors carry conjugate charges; the prefactor records the ground-state charge and vacuum energy.
+
+For a real untwisted chiral boson the oscillator factor is $\eta^{-1}$, separate from momentum/zero modes. In inversion sectors, the four-real-boson factors are
+\begin{align}
+ 4B_2^2&=q^{-1/6}\prod_{n\geq1}(1+q^n)^{-4},\label{b2}\\
+ B_4^2&=q^{1/12}\prod_{n\geq1}(1-q^{n-1/2})^{-4},\\
+ B_3^2&=q^{1/12}\prod_{n\geq1}(1+q^{n-1/2})^{-4}.\label{b3}
+\end{align}
+A plus sign in a bosonic denominator is an insertion eigenvalue, not fermionic statistics. The factor $4$ in \eqref{b2} is a theta zero-mode normalization and must be tracked when assigning multiplicities.
+
+At $T^4/\Z_2$, the untwisted trace without insertion vanishes through right-moving fermion zero modes. The other three unaveraged traces are $16R_2,16R_4,16R_3$, for inversion inserted, spatially twisted, and both. Averaging gives \eqref{seed}. The spatially twisted ground states are labeled by sixteen fixed points; the inserted untwisted trace includes a different zero-mode trace and is not itself a localized twisted Hilbert space.
+
+Consequently $F_i^2$ represents four real left fermions; $B_i^2$ represents the four-real-coordinate bosonic determinant with corresponding twists and normalization. The remaining factors encode zero modes and the right-moving index. One cannot determine field multiplicities just by counting the eta powers in a simplified quotient.
+
+\subsection{Bundle interpretation and tangent versus normal modes}
+For a smooth complex target $X$ with $T=T^{1,0}X$, the geometric oscillator construction is
+\begin{align}
+ Z_X&=\int_X\operatorname{Td}(T)\ch({\cal E}_{q,y}),\\
+ {\cal E}_{q,y}&=y^{-d/2}\bigotimes_{n\geq1}\left(
+ \Lambda_{-yq^{n-1}}T^*\otimes\Lambda_{-y^{-1}q^n}T
+ \otimes S_{q^n}T^*\otimes S_{q^n}T\right).\label{bundle}
+\end{align}
+Exterior powers encode fermions; symmetric powers encode bosons. Integration computes signed cohomology multiplicities of the zero modes. Theta quotients resum the oscillator products. The resulting coefficients therefore include curvature and topology, not only a free-field count.
+
+Near the diagonal $\Delta\simeq K3$ of $K3\times K3$,
+\begin{equation}
+ T(K3\times K3)|_\Delta=T_+\oplus T_-,\quad
+ T_+\simeq TK3,\quad N_{\Delta/(K3)^2}=T_-\simeq TK3.\label{normal}
+\end{equation}
+The fields $X_\pm=(X_1\pm X_2)/\sqrt2$ have permutation eigenvalues $+1,-1$. Their left and right tangent fermions have the same eigenvalues. Each subbundle has four real coordinates and four real fermions of each chirality. Spatial exchange makes the normal fields half-integer moded and removes their translational zero mode; temporal exchange inserts their sign in the trace. The tangent modes stay periodic relative to the underlying spin structure.
+
+The compact $(4,4)$ theory has eight real bosons and eight real fermions of each chirality, giving $8+8/2=12$ per side. The tangent/normal split is local along $\Delta$, not a global product decomposition of $K3^{[2]}$. A long-string description instead uses four bosons and four fermions of each chirality on a double cover; it is the same base theory with fractionated modes.
+
+\subsection{From determinant factors to characters: what is lost}
+Appendix~\ref{appcharacters} gives the exact expansion $Z_2=\sum_{a=O,V,S,C}A_a\chi_a^{D_4}$. It is an identity of indices, not a tensor factorization of the sigma model. For example $A_V$ has half-integral leading coefficient, and a theta identity allows coefficients to move between characters without changing $Z_2$. A replacement $D_4\to D_{12}$ acting only on characters therefore need not be well-defined on the original function.
+
+There are four distinct groups to keep separate: the permutation/orbifold gauge group, tangent holonomy $Sp(2)$, an affine current or flavor algebra, and a dynamical three-dimensional gauge group. The same theta function can appear in several of their descriptions without identifying them. A physical gauge interpretation needs the group action, representations, level, global form, and which symmetry is actually gauged. The following local-to-global issue is a concrete instance of the same loss of data.
+
+\subsection{Why the compact-to-local argument does not determine a \texorpdfstring{$(0,4)$}{(0,4)} genus}
+\label{alequestion}
+Equation (6) of the first supplied note \cite{symnote} is a useful combinatorial observation, but it does not by itself construct a new chiral seed. The correct distinction is not ``DMVV works for $(4,4)$ but fails for $(0,4)$.'' Covering-space methods also apply to consistent chiral permutation orbifolds. The missing input is the complete $(0,4)$ theory and its anomaly-compatible twisted traces.
+
+Write $R_i=(\vartheta_i(\tau,z)/\vartheta_i(\tau,0))^2$ and define the \emph{effective compact fixed-point block}
+\begin{equation}
+ L_{\rm comp}:=\frac{Z_{K3}}{16}=\frac12(R_2+R_3+R_4).
+ \label{effectiveblock}
+\end{equation}
+The Kummer computation includes an untwisted trace with inversion inserted, as well as the two spatially twisted traces. Its full answer is $8(R_2+R_3+R_4)$. The first contribution is not a Hilbert space of strings localized in one ALE patch. Thus division by sixteen distributes a global protected trace among equal local contributions; it does not exhibit the compact CFT as sixteen disconnected ALE CFTs.
+
+With $T_2$ normalized as in the DMVV derivation, the first note's equation (6) becomes the exact algebraic identity
+\begin{equation}
+ \binom{16}{2}L_{\rm comp}^2+
+ 16\left(\frac12L_{\rm comp}^2+T_2L_{\rm comp}\right)
+ =\frac12Z_{K3}^2+T_2Z_{K3}.
+ \label{sixteenidentity}
+\end{equation}
+The same-patch term must contain the disconnected contribution $\frac12L_{\rm comp}^2$ as well as the connected-cover term $T_2L_{\rm comp}$. The Hecke term alone misses $8L_{\rm comp}^2$. The binomial term correctly organizes distinct labels, but the equality uses the already known compact block and supplies no independent local CFT.
+
+There is a concrete warning against identifying $L_{\rm comp}$ with a canonical noncompact genus. Eguchi--Sugawara--Taormina's proposed holomorphic $A_1$ ALE block is
+\begin{equation}
+ Z_{A_1}^{\rm EST}=\tfrac12(R_3+R_4),\qquad
+ L_{\rm comp}-Z_{A_1}^{\rm EST}=\tfrac12R_2.
+ \label{alecomparison}
+\end{equation}
+Their decompactification prescription drops the $R_2$ term; see \cite{estale}, equations (2.29)--(2.30). At $z=0$ the two blocks give $1$ and $3/2$, respectively. This is one specified noncompact prescription, not a universal definition of the ALE index. Equivariant definitions instead retain rotation fugacities and can have poles; continuum and boundary-at-infinity contributions must be specified \cite{hlmale}. Neither operation is justified by replacing a local neighborhood inside a compact target by a whole noncompact target.
+
+\textbf{The additional chiral data.}
+The right tangent multiplets still know the target geometry, but the left sector now requires an additional bundle or chiral algebra, its connection, and its lift of every orbifold action. A fixed-point formula changes with those fiber weights and projections. The $(4,4)$ numerator uses the tangent bundle itself; keeping its bosonic-looking coefficients while replacing only $SO(8)$ characters does not specify the new coupled index. An elementary illustration is a neutral free complex left fermion: its unrefined Ramond supertrace is $\vartheta_1(\tau,0)/\eta=0$. Adding it leaves the coordinate target untouched but changes an ordinary nonzero genus to zero. A correlated GSO projection can alter this conclusion, and must be included in the definition.
+
+The order of operations also matters. In a scalar convention where the ordinary covering formula is valid, let $f$ be a seed index and $A$ a spectator character. Then
+\begin{equation}
+ Z_{\Sym^2(\mathcal T\otimes\mathcal A)}
+ =\tfrac12A^2f^2+T_2(Af),\qquad
+ Z_{\Sym^2\mathcal T\otimes\mathcal A}
+ =A\left(\tfrac12f^2+T_2f\right).
+ \label{operationorder}
+\end{equation}
+The spectator is pulled to each connected cover in the first construction. Even adding two unpermuted spectators afterward does not generally replace $T_2(Af)$ by $A^2T_2f$. Spin structures and anomalous multipliers require their corresponding refinements, rather than restoring equality.
+
+For the stripped Kummer symmetric square, the actual group is $(\mathbb Z_2)^2\rtimes S_2$. Each single-copy inversion, and the exchange, flips four right real fermions. After deleting their left partners its restricted internal anomaly is $4\bmod8$ \cite{kaidietal}, so the naive standalone orbifold average is not consistent without extra matter or inflow. A relative construction can supply such inflow, but must specify the bulk, the symmetry lift and the boundary-sector pairing; a local theta quotient does not determine them. General permutation-orbifold anomaly issues are discussed in \cite{alk}.
+
+A direct string-theory precedent is the M-strings calculation \cite{mstrings}. For more than one string, a chiral sigma model on the same symmetric-product bosonic geometry has a different genus when the fermions couple to a modification of the tangent bundle. The paper uses the opposite chirality convention, $(4,0)$, and a noncompact target; it is not a compact K3 construction. It nevertheless demonstrates exactly why symmetric-product geometry alone is insufficient.
+
+Local $(0,4)$ methods remain promising: \cite{hlmale}, section 6.2, gives a Taub--NUT GLSM, an anomaly-compensating field, an equivariant index and an ALE limit. What remains for this project is to construct the appropriate chiral local blocks, prove their compact gluing and permutation compatibility, and identify the resulting trace with the MSW entropic observable. Geometric resemblance of the symmetric-product targets is not a substitute for these steps.
+
+\section{Construction methods: changing the left sector}
+\label{methods}
+We have tried three types of operation. Adding a sector is controlled but changes the spectrum; removing fermions changes the anomaly; replacing their free-field description by a chiral extension changes locality and operator content. None of these operations is implied by a theta identity. The geometric and relative descriptions organize the additional data needed to make them physical.
+
+\subsection{Field content and the $(0,2)$ starting description}
+Fix a complex structure on the hyperk\"ahler fourfold $X$. Its $(4,4)$ sigma model can be described in $(0,2)$ language by four complex scalar/right-fermion pairs and four complex left Fermi fields in $T^{1,0}X$. Replacing that rank-four bundle by a rank-$r$ bundle $E$ changes the left sector. At a weakly curved sigma-model point, the counts are
+\begin{equation}
+ n_B=8,\qquad n_{F,R}=8,\qquad n_{F,L}=2r,
+ \qquad (c_L,c_R)=(8+r,12),\qquad c_L-c_R=r-4.
+ \label{ledger}
+\end{equation}
+The central charges in this formula are field-count values; for a generic proposed interacting flow they require a fixed-point and R-symmetry check. They are exact for the decoupled product constructions below. For the right small $\mathcal N=4$ algebra, $c_R=6k_R$ gives $k_R=2$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrl}\toprule
+Operation & $n_{F,L}$ & $n_{F,R}$ & $c_L$ & $c_R$ & $E$ or chiral addition\\\midrule
+Original $\mathcal T_X$ & 8&8&12&12&$T^{1,0}X$\\
+Delete left tangent fermions &0&8&8&12&$0$\\
+Add eight real left fermions &16&8&16&12&$T^{1,0}X\oplus\mathcal O^4$\\
+Add sixteen real left fermions &24&8&20&12&$T^{1,0}X\oplus\mathcal O^8$\\
+Add forty real left fermions &48&8&32&12&$T^{1,0}X\oplus\mathcal O^{20}$\\
+Replace eight by sixteen &16&8&16&12&rank eight, connection unspecified\\\bottomrule
+\end{tabular}\end{center}
+All rows retain eight real nonchiral coordinate bosons. The last row has the same numerical counts as the third, but need not have the same target-space anomaly or interactions. Eight \emph{complex} fermions would instead contribute $c_L=8$; the distinction between real and complex is essential.
+
+For $(0,2)$ supersymmetry, $E$ must be holomorphic with suitable supersymmetric connection and Fermi couplings. Enhancement to $(0,4)$ requires compatibility with the hyperk\"ahler structures; a standard geometric condition is a hyperholomorphic connection, whose curvature is of type $(1,1)$ for every induced complex structure. Generic holomorphic bundle deformations preserve only $(0,2)$. Existence of an appropriate nontrivial deformation of $TX$ on this specific $X$ is an additional question, not assumed here. The direct sum of the tangent connection and a flat connection supplies an explicit admissible product example.
+
+Simply \emph{viewing} the original theory through its $(0,2)$ subalgebra changes neither the theory nor its spectrum. Conversely, adding a left chiral spectator changes the full stress tensor. The old left supercurrent still closes on $T_{X,L}$, not on $T_{X,L}+T_{\rm spectator}$; it therefore does not supply left supersymmetry for the full translation generator. The right supercurrents still generate the full right stress tensor because the spectator has no right movers. In this precise sense the enlarged theory retains right $(0,4)$ supersymmetry. This argument alone does not exclude other left supercurrents. In particular, if the added chiral factor admits an $N=1$ supercurrent, its sum with a left $N=1$ supercurrent of $\mathcal T_X$ closes on the total stress tensor: there is then a left supersymmetry enhancement. Statements about $(0,4)$ below mean a guaranteed right supersymmetry unless the absence of enhancements is separately established.
+
+\subsubsection{Why integrating out eight left fermions is not an innocuous mass limit}
+A Lorentz scalar mass for ordinary two-dimensional fermions pairs left and right chirality. Eight left Majorana--Weyl fermions cannot acquire a mass among themselves while preserving Lorentz symmetry: $\lambda_L\lambda_L$ has nonzero Lorentz spin. Pairing them with the eight right tangent fermions would also remove the right partners needed for the intended sigma model. Interactions, a chiral coset, or a bulk/interface construction may change the situation, but must carry away the missing anomaly. Thus ``integrate out'' must specify an operation, not just delete theta factors.
+
+At a generic smooth $K3^{[2]}$ sigma-model point, the tangent fermions are coupled to the connection and are not an independent global free-fermion tensor factor. Even at the Kummer point, the orbifold ties their boundary conditions to bosonic sectors. The specialized character expansion in \eqref{so8} is not enough to define a commutant or a chiral gauging. A genuine coset requires an actual holomorphic affine subalgebra, its level and embedding, not a character-shaped expression for an index.
+
+\subsection{Geometric coupling supplies data that a scalar genus omits}
+For a left Fermi bundle $E$, the geometric oscillator expression replaces the exterior-power factors of $TX$ by those of $E$ while leaving the bosonic symmetric powers attached to $TX$; see \eqref{bundle}. Its Chern character must be inserted \emph{before} the target integral. Consequently one cannot generally divide an already integrated K3 genus by a free-fermion character and then multiply by another one.
+
+With $r=\operatorname{rk}_{\mathbb C}E$ and $c_1(E)=c_1(TX)=0$, the anomaly is
+\[
+ I_4=\ch_2(E)-\ch_2(TX)-\frac{r-4}{24}p_1(T\Sigma).
+\]
+The first two terms involve the target connection pulled back to the worldsheet, whereas the last is gravitational. Without additional inflow or sources, the target term must cancel. A fibered current algebra generalizes $E$ to an entire graded chiral state bundle, with an embedding level and an anomaly condition \cite{distlersharpe}. Hyperholomorphic coupling is a geometric route toward right $(0,4)$ supersymmetry, but does not by itself prove an interacting conformal fixed point. This method lets us compute meaningful characteristic indices and compare embeddings before claiming a complete CFT.
+
+\subsection{What the chiral classifications contribute}
+\label{classificationsection}
+Boyle Smith--Lin--Tachikawa--Zheng (BLTZ) classify \emph{self-dual} chiral spin theories with central charge at most sixteen: their partition functions transform by phases rather than as a nontrivial vector \cite{bltz}. H\"ohn--M\"oller (HM) classify suitable self-dual vertex operator superalgebras, with the stated regularity hypotheses \cite{hohn}. An even current algebra and its superalgebra extension must therefore be distinguished. A bare four-module $D_{r,1}$ theory is not itself a self-dual bosonic theory.
+
+The following entries and identities are the small-rank data relevant here; $D_r$ means $\mathfrak{so}(2r)$, not the finite dihedral group $D_8$ of \eqref{wreath}. At level one the Sugawara formula gives
+\begin{equation}
+ c(D_{r,1})=\frac{r(2r-1)}{1+(2r-2)}=r,\qquad
+ h_O=0,\quad h_V=\tfrac12,\quad h_S=h_C=\tfrac r8.
+ \label{drdata}
+\end{equation}
+For the even ranks used below, fusion is $\Z_2\times\Z_2$. The possible local extensions can be read from these conformal weights.
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Even algebra & $c$ & Spinor weight & Selected extension and interpretation\\\midrule
+$D_{4,1}$ &4&$1/2$&$O\oplus V$: eight free real fermions\\
+$D_{8,1}$ &8&$1$&$O\oplus V$: sixteen free real fermions\\
+$D_{8,1}$ &8&$1$&$O\oplus S$: bosonic $E_{8,1}$\\
+$D_{12,1}$ &12&$3/2$&$O\oplus S$: fermionic $D_{12}^{+}$ theory\\\bottomrule
+\end{tabular}\end{center}
+A vector extension is a superalgebra because $h_V=1/2$. For $D_4$, triality permutes the three nontrivial modules, so spinor extensions give equivalent free-fermion structures. For $D_8$, a spinor extension is bosonic: its 128 weight-one spinor states supplement the 120 adjoint currents to the 248 currents of $E_8$. The $D_{12}^{+}$ spinor extension has no weight-$1/2$ generator: central charge twelve does \emph{not} imply twenty-four free real fermions. These facts give an immediate warning against identifying a $D_r$ current factor with $2r$ uncoupled fermions in every extension.
+
+\subsubsection{The actual free-fermion criterion}
+A free real fermion is a weight-$1/2$ local field with Clifford OPE. HM's free-fermion splitting result (section 3.2, Proposition 3.3) isolates the factor generated by these fields. Inspect the weight-$1/2$ space and the extension data, not only the weight-one Lie algebra. In HM's large tables the total central charge, the reduced part after free-fermion removal, and the split-off factors are separately recorded. A $D_4$ visible inside a central-charge-24 row is not automatically a standalone central-charge-four factor.
+
+For a precise table comparison, HM Table 9 contains the following central-charge-24 rows (printed pp.\ 59--60). Parentheses mark the current algebra of the \emph{split free-fermion factor}; $\ell=\dim V_{1/2}$ and $c_{\rm st}=24-\ell/2$:
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Row & Weight-one algebra & $\ell$ & $c_{\rm st}$\\\midrule
+AI5 & $D_{16,1}\ (D_{8,1})$ &16&16\\
+AI6 & $E_{8,1}^2\ (D_{8,1})$ &16&16\\
+AI17 & $D_{4,1}D_{8,1}D_{12,1}$ &0&24\\
+AI19 & $D_{8,1}D_{12,1}\ (D_{4,1})$ &8&20\\\bottomrule
+\end{tabular}\end{center}
+The contrast between AI17 and AI19 is especially instructive: the occurrence of $D_4$ does not determine the number of free fermions. The legend preceding Figure 4 and Proposition 2.9 give the splitting convention; Proposition 3.3 applies it to the classification. BLTZ section 5.3.2, equations (5.28)--(5.30), separately exhibits an actual factorization into eight free fermions and $D_{12}^{+}$ with all four spin structures. These are much stronger data than a one-variable theta identity.
+
+For this project the classification supplies \emph{allowed chiral additions and extensions}. It does not supply a missing decoupled factor inside an arbitrary interacting $\mathcal T_X$. The exact GSO construction in section~\ref{gsosection} makes this distinction operational by adding the classified chiral sector explicitly. Selecting an even rational parent instead of its self-dual extension is exactly how a nontrivial bulk state space can enter.
+
+\subsection{Changing a boundary extension instead of giving fermions a mass}
+A concrete mechanism comes from two spin boundary choices of the same $D_{8,1}\oplus D_{4,1}$ CS parent. One gives $E_8\otimes F^8$, the other $D_{12}^{+}$. Both chiral sectors have $c=12$, but the first has eight weight-$1/2$ free-fermion fields and the second has none. Their unrefined NS characters differ exactly by eight, while their Ramond supertraces are respectively zero and $24$ in the stated parity convention; see Appendix~\ref{eightmechanism} and \cite{knoy,bltz}.
+
+This is a realization of the proposed removal of free-fermion generators with their anomaly and central charge retained in a different chiral theory. It supplies an operation on specified bulk/boundary data. To use it for tangent fermions on $X$, we must also couple the chosen extension to the actual tangent connection and check global sewing; it is not an established mass deformation of $\mathcal T_X$.
+
+\section{Computed candidates and what each result establishes}
+\label{results}
+The calculations below answer different questions. The GSO orbifold is an actual CFT with the required MSW central charges but the wrong protected index. The $D_{12}^{+}$ fiber calculation tests a coupled chiral mechanism at smaller central charge. The deletion calculation diagnoses why a superficially simpler model is anomalous. Their values should not be added together as independent physical sectors.
+
+\subsection{Testing the note's free-fermion GSO proposal}
+\label{gsosection}
+For $N=2$ and $r=24$, the note's product prescription adds forty real free left fermions. Its parity gauging is compatible with the modulo-eight test: all 48 left real fermions participate. Use the spin-structure convention of the note and the half-period blocks
+\[
+ H_2=Z_2(\tau,\tfrac12),\qquad
+ H_3=q^{1/2}Z_2(\tau,\tfrac{\tau+1}{2}),\qquad
+ H_4=q^{1/2}Z_2(\tau,\tfrac\tau2).
+\]
+Their geometric derivation is in Appendix~\ref{fiberindex}. The resulting protected index is
+\begin{equation}
+ \mathcal J_{\rm free}
+ =\frac{\tht_2^{20}H_2+\tht_4^{20}H_4+\tht_3^{20}H_3}{2\eta^{20}}.
+ \label{freegsohalf}
+\end{equation}
+Each of the twenty powers $\tht_i/\eta$ is a complex spectator fermion; the $H_i$ already include the four complex tangent fermions and all coordinate oscillators. The half is the projection. The sum ties the spectator and tangent spin structures together, rather than multiplying a vanishing unrefined spectator RR trace.
+
+The spectral-flow factors $q^{N/4}=q^{1/2}$ in the note are correct and must be kept. Substituting the compact DMVV genus into these blocks and using the theta identities in Appendix~\ref{fiberindex} gives
+\begin{equation}
+ \boxed{\mathcal J_{\rm free}
+ =\frac{3(E_4^4-1056E_4\Delta)}{\eta^{32}}
+ =q^{-4/3}(3-192q+370896q^2+\cdots).}
+ \label{freegso24}
+\end{equation}
+This is an exact calculation from DMVV, not a fit to the first coefficients. The result differs from both versions of the MSW target:
+\begin{equation}
+ \mathcal J_{\rm free}-\mathcal J_{\rm MSW}
+ =392\frac{E_4}{\eta^8},\qquad
+ \mathcal J_{\rm free}-\mathcal J_{\rm old}
+ =393\frac{E_4}{\eta^8}.
+ \label{gsomismatch}
+\end{equation}
+These differences are protected-index discrepancies. Adding ``392 $E_8$ theories'' would change the central charges and is not an interpretation of the first equality.
+
+\subsubsection{An exact relative CFT, even though it is not the MSW answer}
+This construction is stronger than the formal fibered proposal of section \ref{fibered}. Starting from a unitary compact seed CFT and free chiral fermions, define
+\begin{equation}
+ \boxed{\mathcal C_{\rm free}
+ =\bigl(\mathcal T_X\otimes F^{40}\bigr)
+ /\langle(-1)^{F_{L,\rm total}}\rangle,
+ \qquad(c_L,c_R)=(32,12).}
+ \label{exact04}
+\end{equation}
+For the standard diagonal left parity of the compact $(4,4)$ seed, with all forty spectator fermions included and the anomaly-free GSO phases just specified, this is an exact finite orbifold, and \eqref{freegso24} is its protected trace. Right supercurrents are invariant. In the untwisted sector, holomorphic weight-$3/2$ currents have odd left fermion parity and are projected out, including any cubic spectator-fermion candidates. In the twisted sector the seed obeys the left Ramond bound $h\geq12/24=1/2$, while the forty spectator fermions contribute $40/16=5/2$. Thus the twisted ground weight is at least three, and no new left weight-$3/2$ supercurrent appears. At a generic seed point this gives exactly $(0,4)$ supersymmetry.
+
+The remaining gravitational anomaly is $c_-=20$. The theory is a relative boundary of an invertible spin anomaly theory with that chiral central charge, including background-symmetry inflow when those backgrounds are retained. One realization starts with the spin anomaly bulk of forty chiral real fermions, adds $\mathcal T_X$ as boundary matter, and gauges the anomaly-free diagonal left parity on the boundary. This boundary gauging does not require promoting the symmetry to a new dynamical three-dimensional finite gauge theory. In the spin-CS terminology of BLTZ this invertible anomaly theory can be denoted $SO(40)_1$; it must not be confused with the unextended bosonic four-module $\mathrm{Spin}(40)_1$ theory.
+
+Equation \eqref{exact04} therefore answers the existence question affirmatively with the required entropic field budget. It does not establish the particular MSW identification: the mismatch \eqref{gsomismatch} is an explicit spectrum test that the identification fails.
+
+\subsubsection{A representation-theoretic explanation of the first mismatch}
+The local chiral free-fermion fiber has even algebra $D_{24,1}$, meaning $\mathfrak{so}(48)_1$. Its spinor has weight three, so the GSO extension $O_{48}\oplus S_{48}$ is bosonic. It is the lattice theory of the even unimodular lattice $D_{24}^{+}$, not the $c=12$ fermionic $D_{12}^{+}$ theory. Branching the vector as $48=8+40$ fixes the tangent embedding.
+
+The weight-one bundle is then
+\begin{equation}
+ \mathscr V_1=\Lambda^2V\oplus40V\oplus780\,\mathcal O,
+ \qquad V=TX_{\mathbb R}\otimes\C.
+ \label{d24branch}
+\end{equation}
+Its Dirac index is $912+40(-84)+780(3)=-108$. The first coordinate oscillator contributes $\operatorname{Ind}(V)=-84$, so the total first excited coefficient is $-192$. In contrast \eqref{correctedtarget} would require
+\begin{equation}
+ \operatorname{Ind}(\mathscr V_1)=-500
+ \label{neededV1}
+\end{equation}
+for a vacuum-normalized, integer-graded chiral fiber. This turns a vague choice of gauge algebra into a definite spectrum test.
+
+There are two useful qualifications to the note. First, for a weight-zero genus, $\eta^{r+4N}\mathcal J$ has weight $r/2+2N$, not $r/2$ as stated after its equation (3.3). Here the weight is sixteen. Second, identical unrefined indices do not establish identical CFTs. For its K3 control example, the standard embeddings in $E_8\times E_8$ and $\mathrm{Spin}(32)/\mathbb Z_2$ have different commutant algebras, $E_7\oplus E_8$ and $D_{14}\oplus A_1$, although their dimensions and unrefined genus can agree. The gauge-group conclusion requires more than the equality in its equations (3.13)--(3.19).
+
+\subsection{A tangent-coupled $D_{12}^{+}$ candidate}
+The second route fixes $V_8$ as the actual tangent representation and couples the $D_{4,1}$ part of a $D_{8,1}\oplus D_{4,1}$ parent to the $Sp(2)$ connection. A different spin extension reorganizes the original tangent fermions and an added $E_8$ into $D_{12}^{+}$. Both choices have $(c_L,c_R)=(20,12)$ and the same local target anomaly; the latter is canceled by the right tangent fermions. The target is retained while the left graded bundle changes.
+
+The two geometric Ramond indices are
+\[
+ \mathcal J_A=324\frac{E_4}{\eta^8},\qquad
+ \mathcal J_B=-36\frac{E_4}{\eta^8}.
+\]
+Appendix~\ref{fiberindex} derives these from bundle branching and half-period specializations of the DMVV genus. This is an exact characteristic-index calculation, not a proof of a complete interacting sigma-model fixed point. It demonstrates that equal local anomalies and central charges leave substantial index information undetermined. It also supplies a reproducible way to couple characters to geometry, rather than replacing characters after integration. This smaller model cannot be the $(32,12)$ MSW entropic theory.
+
+\subsection{Deleting the eight left tangent fermions}
+Deletion leaves eight coordinate bosons and eight right fermions, with field counts $(c_L,c_R)=(8,12)$. Its anomaly contains
+\[
+ I_4^{\rm del}=c_2(TX)+\tfrac16p_1(T\Sigma),\qquad
+ \int_Xc_2(TX)^2=828\ne0.
+\]
+The formal oscillator index is
+\[
+ Z_{\rm del}^{\rm formal}=\frac{23E_2^2+E_4}{8\eta^8}
+ =q^{-1/3}(3-84q+780q^2+\cdots).
+\]
+The $E_2$ dependence is a target-anomaly diagnostic: it is not cured by a gravitational phase alone. Appendix~\ref{deletion} derives the expression and the determinant-line inflow it would require. Replacing $E_2$ by its nonholomorphic completion is a mathematical operation, not a derivation of the missing physical boundary theory. Thus this route identifies required inflow data rather than delivering the final genus.
+
+\subsection{How these results advance the construction}
+The exact GSO result proves that the right supersymmetry, required central-charge budget, and a relative completion can coexist. Its first nontrivial coefficient rules out the proposed MSW identification. The fibered calculation shows how the tangent representation controls a character replacement and why matching anomalies is weaker than matching spectra. Deletion locates a target-dependent obstruction that any alternative bulk/interface mechanism must carry. Section~\ref{mswclassification} turns these tests into a restriction on an entire class of possible constructions.
+
+\section{Relative constructions and the information supplied by a bulk}
+\label{relativeconstruction}
+The relative viewpoint is useful because a chiral boundary partition function need not be a number independent of bulk data. It can be a section of an anomaly line, or a vector in a higher-dimensional bulk state space \cite{freedteleman}. These are different possibilities. A gravitationally anomalous scalar index already has the first type of relativity; a nontrivial vector of conformal blocks can carry the second. Neither structure alone reconstructs all local sigma-model dynamics.
+
+\subsection{An explicit boundary with noninvertible CS sector data}
+Take the compact sigma model as boundary matter and tensor it with the chiral WZW edge of $\mathrm{Spin}(2r)_1$ CS. Its protected vector is
+\[
+ \mathcal I_a^{(r)}(\tau,z,\boldsymbol u)
+ =Z_2(\tau,z)\chi_a^{D_{r,1}}(\tau,\boldsymbol u),
+ \qquad a\in\{O,V,S,C\},\qquad(c_L,c_R)=(12+r,12).
+\]
+The trace uses the original RR insertion on $\mathcal T_X$ and an ordinary character trace in the selected spectator module. This choice is essential: an unrefined spectator Ramond supertrace can instead vanish by zero modes. The right supercurrents survive, but absence of any left enhancement must be checked separately.
+
+For $r=4$ there are four bulk sectors. The vacuum spectator block begins $q^{-1/6}(1+28q+\cdots)$ and the other three begin $8q^{1/3}$. Multiplication by $Z_2(\tau,0)=324$ gives a direct protected spectrum check. Appendix~\ref{apprelative} supplies the refined determinants, $S,T$ matrices, global gauge group, and slab pairing
+\[
+ |\mathcal I\rangle\in\mathcal H_{\rm CS}(T^2),\qquad
+ Z_{\rm slab}=\langle B_{\rm far}|\mathcal I\rangle.
+\]
+A Wilson line selects a module, and a specified far boundary contracts the vector. Pure CS has no propagating bulk bosons or fermions: what matches the boundary is its anomaly and sector structure, not a bulk particle count. The sigma-model matter has been added explicitly; it has not been derived from the CS action.
+
+\subsection{What the chiral extension and GSO examples establish}
+The $D_8\oplus D_4$ parent has sixteen sectors and two spin extensions that realize $E_8\otimes F^8$ and $D_{12}^{+}$; Appendix~\ref{eightmechanism} constructs the boundary restrictions explicitly. In the tangent-coupled application, additional right-fermion determinant inflow must be included. Extending to a self-dual spin theory can remove the noninvertible sector labels while leaving an invertible gravitational anomaly.
+
+The exact free-GSO construction of section~\ref{gsosection} has $c_L-c_R=20$ and an invertible spin anomaly theory, denoted $SO(40)_1$ in the BLTZ convention. This is not the bosonic four-module $\mathrm{Spin}(40)_1$ parent. Thus we have a controlled relative $(0,4)$ example with the required central charges, as well as separate examples retaining noninvertible CS data. None is automatically the full anomaly theory of the MSW sector. The MSW charge lattice gives a more specific, independently derived bulk factor, as follows.
+
+\subsection{The MSW charge-lattice bulk and remaining inflow}
+\label{mswbulk}
+The note's relative-theory picture has a well-defined algebraic basis. Let $\Lambda$ be the image of $H^2(Y,\mathbb Z)$ in $H^2(P,\mathbb Z)$, with integral pairing
+\begin{equation}
+ K_{AB}=\int_Y P\wedge\omega_A\wedge\omega_B=6D_{AB}.
+ \label{mswK}
+\end{equation}
+The last equality uses $D_{ABC}=\frac16\int_Y\omega_A\omega_B\omega_C$. For the free charge lattice, with the primitive embedding and any torsion or finite-index corrections specified, gluing of $\Lambda$ and its orthogonal complement organizes the theta decomposition; this is the relevant content of the universal/entropic separation in \cite{mmt}. A candidate lattice bulk, up to orientation, is
+\begin{equation}
+ S_{\rm CS}=\frac1{4\pi}\int_M K_{AB}a^A\wedge da^B,
+ \qquad G_{\rm gauge}=U(1)^{h^{1,1}(Y)}.
+ \label{actualcs}
+\end{equation}
+Its sectors are $\mathcal A=\mathbb Z^b/K\mathbb Z^b$, with $|\mathcal A|=|\det K|$. For an even lattice the bilinear and quadratic data are
+\begin{equation}
+ \beta(\mu,\nu)=\mu^{\mathsf T}K^{-1}\nu\pmod1,
+ \qquad q_{\mathcal A}(\mu)=\tfrac12\mu^{\mathsf T}K^{-1}\mu\pmod1.
+\end{equation}
+An odd lattice needs a characteristic and a spin refinement. In particular the divisor-induced half-shift in the MSW lattice sum must be retained \cite{gaiottoyin}; spin CS quantization and its modular action are discussed in \cite{belovmoore}. Thus an unshifted Gaussian $S,T$ matrix alone is incomplete. The general $S$ normalization is $|\det K|^{-1/2}$, not the one-modulus shorthand $1/\sqrt{6D}$.
+
+With the noncompact modes and modified-trace normalization understood, the finite-sector pairing has the form
+\begin{equation}
+ \mathcal Z=\sum_{\mu\in\mathcal A}h_\mu(\tau)\Theta_\mu(\tau,\bar\tau,y)
+ =\langle\Theta_{\rm universal}\mid h_{\rm entropic}\rangle.
+ \label{mswslabpair}
+\end{equation}
+The holomorphic coefficients and lattice blocks have dual finite modular representations. Their common modular weights and gravitational phases must also be included. This is the precise sense in which two boundaries of a slab can carry relative pieces. It is not yet a derivation of the complete interacting sigma model from pure CS.
+
+\subsubsection{For the note's example, the lattice bulk is invertible}
+For $X_{10}$ with primitive divisor, $K=(1)$ and $\mathcal A=0$. The lattice CS sector is spin $U(1)_{\pm1}$, with a one-dimensional state space for each fixed spin structure. It has no nontrivial discriminant sectors. This is an \emph{invertible} relative structure, unlike the four-sector $D_{4,1}$ parent or the sixteen-sector $D_8\oplus D_4$ parent used above. A larger noninvertible parent followed by condensation remains possible, but is extra structure rather than something demanded by the scalar MSW theta decomposition.
+
+The anomaly budget also distinguishes the roles of these bulks:
+\begin{equation}
+ (c_L-c_R)_{\rm entropic}=20,
+ \qquad(c_L-c_R)_{\rm universal}=-3,
+ \qquad(c_L-c_R)_{\rm full}=17.
+ \label{mswgrav}
+\end{equation}
+A single common lattice CS slab cannot cancel the full gravitational anomaly merely by pairing finite sectors. The higher-dimensional MSW origin must supply the remaining invertible gravitational inflow. Likewise target-connection anomalies are not fixed by $K=(1)$. The note correctly motivates a relative interpretation, but field-count matching and charge-lattice gluing alone do not specify its entire anomaly theory.
+
+The actual bulk gauge group in \eqref{actualcs}, the target holonomy $Sp(2)$, and a chiral current algebra such as $D_4$ are three different structures. An affine current can be a flavor current or a bundle-coupling current; it becomes a dynamical gauge field only in a specified gauging or bulk completion. Identifying these structures solely because the same theta functions occur would lose the information needed for the proposed dimensional reduction.
+
+\subsection{The note's orbifold-anomaly argument and the symmetric square}
+\label{recoveredanomaly}
+The note's section 4 describes another possible source of relativity: remove the left tangent fermions and cancel the remaining finite-group anomaly by three-dimensional inflow. This is complementary to the MSW lattice sector, and must be tested for the actual orbifold group.
+
+For a background internal $\mathbb Z_2$ acting by a sign on real chiral fermions, each charged Majorana contributes one unit, with chirality-dependent sign, to the modulo-eight anomaly \cite{kaidietal}. Thus four charged right fermions give a nonzero class, while eight give zero. The latter statement cancels the internal finite-group anomaly; it does not cancel the gravitational anomaly of a purely right-supersymmetric model.
+
+At the Kummer point of the symmetric-square theory the group is
+\begin{equation}
+ G=(\mathbb Z_2)^2\rtimes S_2,
+ \quad a:(x_1,x_2)\mapsto(-x_1,x_2),\quad
+ b:(x_1,x_2)\mapsto(x_1,-x_2),\quad
+ s:(x_1,x_2)\mapsto(x_2,x_1).
+ \label{actualG}
+\end{equation}
+Its action on the stripped model's eight right tangent fermions is
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Involution & Number of minus eigenvalues & Restricted anomaly mod 8\\\midrule
+$a$ or $b$ &4&4\\
+Exchange $s$ &4&4\\
+Diagonal inversion $ab$ &8&0\\\bottomrule
+\end{tabular}\end{center}
+The exchange has four symmetric and four antisymmetric components. A nonzero restriction to any of the first three $\mathbb Z_2$ subgroups proves that the full $G$ anomaly is nonzero. Checking only diagonal inversion therefore does not establish consistency of the stripped $\Sym^2(K3)$ model. The original nonchiral left and right tangent fermions cancel these contributions, as expected.
+
+An invertible fermionic $G$-SPT with a \emph{background} flat $G$ connection can supply opposite finite-group inflow. Gauging $G$ in the three-dimensional theory is a second operation and generally produces a noninvertible spin finite-gauge TQFT. These stages should not both be called an invertible twisted Dijkgraaf--Witten theory. The subgroup calculation does not determine the full spin-bordism class, all discrete phases or the gauged bulk, and it does not identify that bulk with either $\mathrm{Spin}(8)_1$ or $U(1)_1$. The target-dependent inflow in section \ref{deletion} is the smooth-target counterpart that still has to be matched.
+
+\subsubsection{Why diagonal inversion of a torus is not the same target}
+The note also proposes $T^8/\{\pm1\}$. Its diagonal-inversion internal anomaly can vanish for eight right fermions, so an orbifold spin CFT is a reasonable separate possibility. However its coarse space has local singularities $\mathbb C^4/\{\pm1\}$, which have no symplectic resolution: the group is not generated by symplectic reflections, since $-1$ fixes complex codimension four \cite{verbitsky}. Internal orbifold anomaly cancellation does not produce a smooth string hyperk\"ahler resolution.
+
+The holomorphic invariant forms also differ. On a complex four-torus, inversion retains $h^{0,0}=1$, $h^{2,0}=6$, $h^{4,0}=1$, not the irreducible hyperk\"ahler values $1,1,1$. Independently the standard nonchiral orbifold Euler index is
+\begin{equation}
+ \chi_{\rm orb}(T^8/\mathbb Z_2)
+ =\tfrac12\bigl(0+3\cdot256\bigr)=384,
+ \qquad\chi(K3^{[2]})=324.
+\end{equation}
+These are already different protected spectra before removing fermions. The other standard smooth hyperk\"ahler fourfold family is generalized Kummer $K_2(A)$, not the diagonal-inversion quotient. A proposal using that family would require its own index and anomaly calculation.
+
+\section{Spectrum matching: obstructions to the proposed MSW realization}
+\label{mswclassification}
+There is a stronger obstruction than failure of the free-fermion choice. It applies to the smooth standard-embedding construction itself, and is useful before searching hundreds of classified algebras.
+
+\subsection{A divisibility obstruction for every tangent-associated fiber}
+\label{divisibility}
+Assume that the entropic index is computed on smooth $X=K3^{[2]}$ by the ordinary right-moving Dirac index, and that every graded coefficient bundle is associated to its tangent $Sp(2)$ principal bundle, with any additional internal bundles trivial. Allow arbitrary integral virtual representations, oscillator functors and fiber projections that give honest graded representation spaces. Under these assumptions every Fourier coefficient, after the common vacuum shift, lies in $3\mathbb Z$.
+
+Here is a proof, rather than an inference from a few examples. The complex representation ring of $Sp(2)$ is generated over $\mathbb Z$ by its two fundamental representations. Their associated bundles are
+\begin{equation}
+ W_4=T^{1,0}X,\qquad W_5=\Lambda^2W_4-\mathcal O.
+\end{equation}
+The $q^0$ term of the compact DMVV genus gives the corresponding holomorphic Euler characteristics. Since $c_1(X)=0$, these equal Dirac indices:
+\begin{equation}
+ \operatorname{Ind}(\mathcal O)=3,
+ \quad\operatorname{Ind}(W_4)=-42,
+ \quad\operatorname{Ind}(\Lambda^2W_4)=234,
+ \quad\operatorname{Ind}(W_5)=231.
+ \label{fundamentalindices}
+\end{equation}
+Their second Chern characters are $-c_2(X)$ and $-2c_2(X)$. For any associated representation, $\ch_2$ is an integer multiple of $c_2(X)$; odd Chern characters vanish. On a real eightfold the tensor-product identity is therefore
+\begin{align}
+ \operatorname{Ind}(U\otimes W)
+ ={}&\operatorname{rk}(U)\operatorname{Ind}(W)
+ +\operatorname{rk}(W)\operatorname{Ind}(U)
+ -3\operatorname{rk}(U)\operatorname{rk}(W)\nonumber\\
+ &+\int_X\ch_2(U)\ch_2(W).
+ \label{tensorindex}
+\end{align}
+The last term is an integer multiple of $\int c_2^2=828$, hence is divisible by three. Starting with \eqref{fundamentalindices}, closure under tensor products, sums and virtual differences proves the assertion for all representations. Applying it grade by grade proves the Fourier-coefficient statement. No multiplicativity of the Dirac index was assumed; the extra term in \eqref{tensorindex} is essential.
+
+But the corrected MSW coefficient is $-584\notin3\mathbb Z$. Consequently
+\begin{equation}
+ \boxed{\text{A smooth, purely tangent-associated construction on }K3^{[2]}
+ \text{ cannot equal }\mathcal J_{\rm MSW}.}
+ \label{nogo}
+\end{equation}
+This includes changing the fiber among classified chiral theories while retaining these assumptions. An Arf sign, a gravitational counterterm or a fiber-only projection cannot fix the divisibility failure. It does \emph{not} exclude all theories based on $K3^{[2]}$: independent nontrivial gauge bundles, sectors supported on additional fixed loci, singular fibers, defects, or a different trace can evade the assumptions. Such an ingredient must be specified and shown to supply the missing contribution. The original note's expectation of a universal overall factor $N+1=3$ is incompatible with the corrected MSW series, although its leading coefficient remains three.
+
+\subsection{A sharper check using holomorphic $c=24$ current algebras}
+For a unitary strongly rational holomorphic bosonic VOA with $c=24$, coupled through $Sp(2)_1$, its weight-one space restricts as
+\begin{equation}
+ \mathscr V_1=\mathbf{10}\oplus n_0\mathbf1
+ \oplus n_4\mathbf4\oplus n_5\mathbf5.
+\end{equation}
+The vacuum current descendants supply $\mathbf{10}$; the other level-one integrable modules have ground representations $\mathbf4$ and $\mathbf5$. Their Dirac indices are respectively $210,-42,231$. The coefficient $B$ of $q$ after removing $q^{-4/3}$ is
+\begin{equation}
+ B=126+3n_0-42n_4+231n_5.
+\end{equation}
+Dong--Mason's trace identity is $\operatorname{Tr}_{\mathscr V_1}(uv)=(d-24)\langle u,v\rangle/12$, with $d=\dim\mathscr V_1$ \cite{dongmason}. Restriction to $Sp(2)_1$, using trace indices $6,1,2$ for $\mathbf{10},\mathbf4,\mathbf5$, gives
+\begin{equation}
+ n_0=86+8n_4+19n_5,\qquad
+ B=384-18n_4+288n_5\equiv6\pmod{18}.
+ \label{strongnogo}
+\end{equation}
+This excludes both the corrected coefficient $-584$ and the historical coefficient $-585$, within the stated holomorphic-VOA setting.
+
+For illustration, with the standard scalar multiplier from level-one target-anomaly cancellation and no poles beyond the vacuum bound, modularity gives
+\begin{equation}
+ \mathcal J_{\mathscr V}=\frac{3E_4^4+bE_4\Delta}{\eta^{32}},
+ \qquad B=2976+b.
+ \label{c24form}
+\end{equation}
+The following bosonic lattice examples use the indicated regular tangent embedding. They follow by branching the weight-one representations, evaluating their indices, and using the two-dimensional space $M_{16}=\langle E_4^4,E_4\Delta\rangle$:
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Chiral lattice algebra & Tangent embedding & $b$ & $B$\\\midrule
+Niemeier $D_4^6$ & one $D_4$ & $-1728$&1248\\
+Niemeier $D_8^3$ & $D_4\subset D_8$ & $-2016$&960\\
+Niemeier $D_{12}^2$ & $D_4\subset D_{12}$ & $-2304$&672\\
+$D_{16}^{+}\times E_8$ & $D_4\subset D_{16}$ & $-2592$&384\\
+Niemeier $D_{24}^{+}$ & standard $D_4$ & $-3168$&$-192$\\
+$E_8^3$ & $D_4\subset E_8$ &0&2976\\\midrule
+Corrected MSW target & unspecified &$-3560$&$-584$\\\bottomrule
+\end{tabular}\end{center}
+For example, inside $D_n$ the adjoint restricts to $\Lambda^2V+(2n-8)V+\binom{2n-8}{2}\mathcal O$. This supplies a reproducible calculation of the table, rather than matching only unrefined character dimensions.
+
+Fermionic classifications require an additional Ramond check. HM Table 9 row AI8 is $D_{12}^{+}\otimes D_{12}^{+}$, with $c=24$ and no free fermions. Coupling one factor as in section \ref{fibered} and leaving the other flat gives
+\begin{equation}
+ \mathcal J_{D_{12}^{+}\times D_{12}^{+}}
+ =24\mathcal J_B=-864\frac{E_4}{\eta^8}.
+ \label{d12pair}
+\end{equation}
+Its central charges are $(32,12)$, but its leading power is $q^{-1/3}$, not $q^{-4/3}$. The Ramond ground weight accounts for this difference. HM row AI9 is $D_{12}^{+}\times E_8\times F^8$. If its $D_{12}^{+}$ factor carries the tangent coupling and $F^8$ is left flat, its unrefined RR supertrace vanishes. Coupling the $F^8$ factor to the tangent bundle instead is a different choice. These examples show why the current algebra, free-fermion splitting, Ramond modules and parity must all be checked. A subsequent GSO extension changes the problem and must be stated explicitly.
+
+\section{What remains to be supplied and how to compute the final index}
+\label{completion}
+The remaining task is to derive a physical realization of the corrected MSW entropic observable, or explicitly choose a different $(0,4)$ target. We should not continue searching for a character substitution that is already excluded by the smooth tangent-associated index test. The alternatives below specify what would change the problem and what calculation would verify it.
+
+\subsection{The missing physical data}
+\begin{enumerate}
+\item \textbf{A target and its global completion.} Derive the entropic geometry, its lattice fibration and singular fibers from the wrapped-divisor system. Establish whether it is a smooth $K3^{[2]}$, a deformation or singular fibration related to it, or a different space. The common dimension, $c_R=12$, and leading coefficient three do not settle this identification.
+\item \textbf{A chiral bundle or algebra with specified coupling.} Give an independent nontrivial bundle $E$, or a fibered current algebra with a chosen level and embedding, or explicitly identified localized sectors. To escape section~\ref{divisibility}, some graded data must lie outside the purely tangent-associated class. Match the local anomaly and define the global spin extension. Central charge $24$ in the chiral fiber is a budget, not a choice of lattice or free-fermion realization.
+\item \textbf{A supersymmetric microscopic construction.} Supply a sigma-model action, UV gauge theory, or exact orbifold with full twisted/twined sectors. Check right $(0,4)$ couplings and the IR fixed point; for a $(0,2)$ starting theory, show the claimed enhancement. In an orbifold construction, specify the lifts to spinor modules and all projection phases.
+\item \textbf{The complete relative theory.} Identify the integral charge lattice, characteristic shift, spin structures, and remaining invertible inflow. If a finite symmetry is gauged, distinguish a background-symmetry anomaly theory from the resulting dynamical bulk gauge theory. Specify the boundary condition or interface used to produce the desired scalar trace.
+\item \textbf{The observable and polar spectrum.} Define the insertion, chemical potentials, vacuum normalization, and noncompact regulator before comparing series. Relate the candidate's protected trace to the MSW modified trace and universal factor. Compute its leading polar coefficients from the actual states or geometry, rather than choosing them to fit a modular ansatz.
+\end{enumerate}
+
+The special-point correction in section~\ref{mswtarget} suggests where a uniform smooth bundle model may miss localized geometry. It accounts for the difference between the historical and corrected MSW formulas, namely one unit in the first relevant coefficient. It does \emph{not} account for the full free-GSO discrepancy $392E_4/\eta^8$; that larger discrepancy requires a separate microscopic explanation.
+
+\subsection{An ordered calculation with explicit success criteria}
+\textbf{First, fix the geometric and anomaly data.} Use the fivebrane reduction to determine the entropic fibration and the left-moving state bundle, including any singular support. Derive its anomaly theory and the exact trace. If the result remains within the hypotheses of section~\ref{divisibility}, it cannot reproduce the corrected target and the ansatz must be revised before further character searches.
+
+\textbf{Second, compute sector indices from a defined model.} For a smooth bundle use the characteristic classes of $TX$ and $E$ before integration. For a gauged UV model use the actual multiplet determinants and a justified contour prescription. For a relative orbifold calculate all commuting-pair blocks as in \eqref{neworbifold}, keeping their bulk transformation law. In each route, retain the determinant labels long enough to interpret the bosons, fermions, tangent/normal modes, and gauge representations.
+
+\textbf{Third, test the low-energy spectrum before reconstructing the whole function.} The entropic target is
+\[
+ \mathcal J_{\rm MSW}=q^{-4/3}(3-584q+273680q^2+\cdots).
+\]
+For the vacuum-normalized integer-graded fiber ansatz used here, the first excited chiral bundle must have index $-500$, after subtracting the coordinate contribution $-84$. That statement is a sharp test of that ansatz; it is not an instruction to force every possible localized or noncompact description into the same bundle form.
+
+\textbf{Fourth, apply modularity with its hypotheses established.} If the candidate has the same scalar multiplier, weight zero, and no pole beyond the vacuum bound, then
+\[
+ \eta^{32}\mathcal J\in M_{16},\qquad
+ \mathcal J=\frac{A E_4^4+B E_4\Delta}{\eta^{32}}.
+\]
+The first two coefficients fix $A=3$ and $B=-3560$. The next coefficient $273680$ is then a useful independent check. If the microscopic construction instead produces a vector, continuum completion, additional poles, or a different multiplier, this two-parameter reconstruction does not apply without modification.
+
+\textbf{Finally, restore the universal sector and compare the full observable.} Pair the entropic and lattice blocks with the required spin refinement, restore the universal oscillator/zero-mode factor, and compare the full modified genus and anomaly budget. Agreement would establish the protected index computation; a claim of complete CFT equivalence would still require stronger evidence. This is a concrete route to a final answer, with a failure test at each stage.
+\section{References that can supply the missing ingredients}
+\label{readingguide}
+The sources below are organized by the missing input they can supply. Some already justify results in this report; others suggest a next calculation. None identifies the proposed compact $K3^{[2]}$ theory with the $X_{10}$ MSW theory merely from central charges or an unrefined character identity.
+
+\subsection{Start from the wrapped-brane geometry and the correct protected trace}
+Minasian--Moore--Tsimpis \cite{mmt}, sections 1, 4--6, is the central physical starting point. It derives the scalar and tensor modes, the universal/entropic separation, and the varying lattice data. Its local treatment explicitly excludes singular divisors and restricts to patches because of monodromy. Thus it supplies the smooth-family description, while also pointing to precisely the global and singular-fiber information that our tangent-associated construction lacks. The next geometric task is to determine these data for the actual divisor family in $X_{10}$, rather than replace that family by a compact hyperk\"ahler manifold on dimensional grounds.
+
+The work of Alexandrov and collaborators \cite{afkps}, section 5.3 and equations (5.10)--(5.12), supplies the corrected polar spectrum and modular target. It is a test of a proposed worldsheet realization, not that realization itself; retain its BMT assumption. A successful microscopic construction must reproduce the exceptional contribution responsible for $-575$ in the full holomorphic coefficient, or $-584$ after the universal factor is removed.
+
+\subsection{Specify what the fermions couple to before applying a product formula}
+Haghighat--Iqbal--Kozcaz--Lockhart--Vafa \cite{mstrings}, sections 4.1.3--4.1.4, is a particularly relevant precedent. For several M-strings the ordinary symmetric-product sigma-model genus is not the required answer. They instead use a chiral model on $\Hilb^n(\C^2)$ with fermions coupled to $E\oplus E^*$, where $E$ is tautological, rather than to the tangent bundle. Their $(4,0)$ convention reverses our supersymmetric chirality. The lesson is an independent bundle prescription, not a formula that can be transplanted from noncompact $\C^2$ to compact K3. For this project one must derive the analogous bundle or localized sector from the branes.
+
+Distler--Sharpe \cite{distlersharpe}, sections 8.1--8.2 and 8.5, supplies a Lagrangian framework for fibered current algebras, their anomaly cancellation, and their elliptic indices. It supports the current-algebra route already tried here. The next step would require a specified principal bundle, level and supersymmetric connection outside the excluded purely tangent-associated class. Its $(0,2)$ construction does not automatically establish the desired $(0,4)$ enhancement or an interacting conformal fixed point.
+
+Once a UV gauge model is specified, Benini--Eager--Hori--Tachikawa \cite{beht}, sections 2.2--2.4 and 3, provides the computation: the theta/eta determinant of each $(0,2)$ multiplet, followed by Jeffrey--Kirwan residues over gauge holonomies. This is a direct way to attach matter, representations and gauge charges to each factor. It requires the matter charges, interactions, anomaly cancellation and any noncompact regulator as input; localization cannot reconstruct them uniquely from the desired modular answer.
+
+\subsection{Use chiral classification to select extensions, then test the coupling}
+Boyle Smith--Lin--Tachikawa--Zheng \cite{bltz}, sections 2 and 5.3, and H\"ohn--M\"oller \cite{hohn}, Propositions 2.9 and 3.3 and Tables 8--9, justify the distinction between even current algebras, spin extensions, free fermion factors and Ramond sectors. They already underlie our $D_4,D_8,D_{12}$ tests. They classify the specified self-dual chiral objects, not all relative current-algebra theories or their couplings over $K3^{[2]}$. Selecting another table entry cannot evade the divisibility obstruction while all graded bundles remain tangent-associated.
+
+A different possibility is to study the \emph{entire} $c_L=32$ sector at a rational point, without assuming an eight-coordinate plus smooth $c=24$ fiber description. Lockhart--Novelli \cite{lockhartnovelli}, sections 3--4 and Appendix C, computes a hyperplane-string genus from actual affine and minimal-model data. Lockhart--Proto \cite{lockhartproto}, sections 3--5, develops the character constraints, Ramond multiplicities, simple-current extensions and global gauge-group information further. These are concrete templates for a physical character decomposition. Their hyperplane-string models and geometric $X_{18}$ comparison are not the $X_{10}$ MSW target. Applying their method here first requires evidence for rationality and an independently justified left algebra and right ground-state pairing.
+
+\subsection{Derive the relative structure and its boundary conditions}
+Belov--Moore \cite{belovmoore}, sections 2, 5.6 and 6, supplies the spin refinement and modular representation of an abelian CS lattice. Kawabata--Nishioka--Okuda--Yahagi \cite{knoy}, sections 2.1--2.4 and 5.3, supplies explicit slab boundary choices and fermionic extensions; this is the source of our controlled eight-fermion reorganization. These tools fix sectors and gluing once bulk data are given. They do not produce the interacting sigma-model matter by themselves.
+
+Chen--Cui--Haghighat--Sun \cite{symtftvw}, sections 2.1--2.3 and Appendix B, is a useful higher-dimensional template: reduction of a seven-dimensional symmetry theory gives a three-dimensional slab and the modular data of relative $(0,4)$ partition functions. Its tests concern Vafa--Witten theories on Hirzebruch and del Pezzo surfaces. The center-symmetry bulk of their interacting $A_{N-1}$ theory must not be silently identified with the one-modulus MSW charge lattice. For the present project the outstanding calculation is to reduce the actual brane anomaly theory, determine the boundary coupling and spin data, and check the full index rather than only its modular representation.
+\clearpage\appendix
+\section{Compact DMVV derivation and physical theta/eta splitting}
+\label{appdmvv}
+This appendix supplies the derivations used in sections~\ref{inputs}--\ref{meaning}. All formulas here refer to the compact $(4,4)$ trace until a different construction is explicitly specified.
+
+\subsection{Observable and conventions}
+Here $\Sym^2(K3)$ means the orbifold CFT $(K3)^2/S_2$, including twisted sectors. Its protected genus agrees with that of the smooth hyperk\"ahler resolution $K3^{[2]}=\Hilb^2(K3)$, not an index ignoring the singular diagonal. We use
+\begin{equation}
+ Z_X(\tau,z)=\Tr_{\mathcal H_{\rm RR}}(-1)^{F_L+F_R}
+ q^{L_0-c_L/24}\bar q^{\bar L_0-c_R/24}y^{J_0},\quad
+ q=e^{2\pi i\tau},\ y=e^{2\pi iz},\ J_0=2J^3_{L,0}.
+ \label{trace}
+\end{equation}
+Right-moving excited states cancel. For complex dimension $d$, this compact Calabi--Yau sigma-model index has weight zero and Jacobi index $d/2$. Thus K3 has index one and its symmetric square has index two and $c_L=c_R=12$.
+
+Arguments of theta functions are ordered $(\tau,z)$ throughout. Define
+\begin{align}
+ \eta(\tau)&=q^{1/24}\prod_{n\geq1}(1-q^n),\\
+ \phi_{0,1}&=4\sum_{i=2}^4\frac{\tht_i(\tau,z)^2}{\tht_i(\tau,0)^2},&
+ \phi_{-2,1}&=-\frac{\tht_1(\tau,z)^2}{\eta(\tau)^6}.\label{phi}
+\end{align}
+In particular,
+\begin{equation}
+ Z_1=Z_{K3}=2\phi_{0,1}=8\sum_{i=2}^4
+ \frac{\tht_i(\tau,z)^2}{\tht_i(\tau,0)^2},\qquad Z_1(\tau,0)=24.\label{seed}
+\end{equation}
+These conventions agree with the standard compact trace in DMVV \cite{dmvv}; see also \cite{kawai}. The first note \cite{symnote} uses the opposite sign for $\phi_{-2,1}$, immaterial in its square but important in a denominator. Its equation (3) writes $4\phi_{0,1}$ while equation (13) defines $\phi_{0,1}$ as above. That would give $48$ at $z=0$. The compact K3 normalization must instead be $2\phi_{0,1}$.
+
+\subsection{Coefficient extraction from DMVV}
+Write $Z_1=\sum_{m\geq0,\ell}c(m,\ell)q^my^\ell$. The DMVV product reads
+\begin{equation}
+ {\cal Z}=\sum_{N\geq0}p^NZ_N
+ =\prod_{n>0,m\geq0,\ell}(1-p^nq^my^\ell)^{-c(nm,\ell)}.\label{dmvv}
+\end{equation}
+Taking its logarithm gives
+\begin{equation}
+ \log{\cal Z}=\sum_{n,m,\ell}\sum_{r\geq1}
+ \frac{c(nm,\ell)}r p^{nr}q^{mr}y^{\ell r}
+ =pZ_1+p^2T_2Z_1+O(p^3),
+\end{equation}
+with the following normalization of the weight-zero Hecke operator:
+\begin{equation}
+ T_2 f=\tfrac12[f(2\tau,2z)+f(\tau/2,z)+f((\tau+1)/2,z)].\label{hecke}
+\end{equation}
+The pair $(n,r)=(1,2)$ gives $\frac12Z_1(2\tau,2z)$. The pair $(2,1)$ gives
+\[
+ \sum_{m,\ell}c(2m,\ell)q^my^\ell
+ =\tfrac12[Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)].
+\]
+Exponentiating therefore yields
+\begin{equation}
+ \boxed{Z_2=\tfrac12[Z_1(\tau,z)^2+Z_1(2\tau,2z)
+ +Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)].}\label{four}
+\end{equation}
+In particular the Hecke transform alone is not the symmetric-square genus.
+
+\subsubsection{The four traces and their physical sectors}
+Let $s=(12)$ and let $g,h$ be the spatial twist and temporal insertion. The orbifold average is $\frac12\sum_{g,h\in S_2}Z_{g,h}$; all four pairs commute. Covering the worldsheet gives
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+$(g,h)$ & Unaveraged trace & Interpretation\\\midrule
+$(1,1)$ & $Z_1(\tau,z)^2$ & Two length-one strings\\
+$(1,s)$ & $Z_1(2\tau,2z)$ & Exchange insertion in the untwisted space\\
+$(s,1)$ & $Z_1(\tau/2,z)$ & One length-two string\\
+$(s,s)$ & $Z_1((\tau+1)/2,z)$ & Length-two string with projection insertion\\\bottomrule
+\end{tabular}\end{center}
+The projected sectors are $Z_{\rm untw}=\frac12[Z_1^2+Z_1(2\tau,2z)]$ and $Z_{\rm tw}=\frac12[Z_1(\tau/2,z)+Z_1((\tau+1)/2,z)]$. Individual inserted traces need not have positive coefficients. The two long-string traces differ by $(-1)^m$ on seed level $m$; their sum retains even levels, with energy $m/2$ on the long string. This is the level-matching projection. The argument $2z$ records doubled charge in an exchange-diagonal two-copy state. This sector interpretation is the physical construction behind \eqref{dmvv} \cite{dmvv}.
+
+\subsubsection{Closed answer and exact checks}
+Weight-zero index-two weak Jacobi forms for the full modular group have basis $\phi_{0,1}^2,E_4\phi_{-2,1}^2$. Set $Z_2=A\phi_{0,1}^2+B E_4\phi_{-2,1}^2$. Since $[q^0]Z_1=2y+20+2y^{-1}$, equation \eqref{four} gives
+\begin{equation}
+ [q^0]Z_2=3(y^2+y^{-2})+42(y+y^{-1})+234.\label{qzero}
+\end{equation}
+Using $[q^0]\phi_{0,1}=y+10+y^{-1}$ and $[q^0]\phi_{-2,1}=y-2+y^{-1}$ gives $A+B=3$ and $20A-4B=42$. Hence
+\begin{equation}
+ \boxed{Z_2=\frac94\phi_{0,1}^2+\frac34E_4\phi_{-2,1}^2.}\label{closed}
+\end{equation}
+The Jacobi-form basis argument proves equality to all orders. At $z=0$, the four unaveraged contributions are $576,24,24,24$, giving $Z_2=324$, with $300$ untwisted and $24$ twisted. A further expansion is
+\[
+ [q]Z_2=42(y^3+y^{-3})+360(y^2+y^{-2})-3114(y+y^{-1})+5424.
+\]
+It vanishes at $y=1$. Negative coefficients are signed degeneracies, not negative numbers of physical states.
+
+\subsection{Exact theta/eta splitting with physical sector labels}
+Substitution of \eqref{seed} into \eqref{four} gives
+\begin{equation}
+ \boxed{Z_2=32\sum_{i,j=2}^4 F_i(\tau,z)^2F_j(\tau,z)^2B_i(\tau)^2B_j(\tau)^2
+ +4\sum_{\kappa=A,B,C}\sum_{i=2}^4R_i(\tau_\kappa,z_\kappa),}\label{cover}
+\end{equation}
+where $(\tau_A,z_A)=(2\tau,2z)$, $(\tau_B,z_B)=(\tau/2,z)$ and $(\tau_C,z_C)=((\tau+1)/2,z)$. The first nine terms are the disconnected-cover contributions, with four complex left fermions and four complex bosonic coordinates. The remaining nine terms use two complex fermions and two complex bosonic coordinates on a degree-two cover. The coefficients $32$ and $4$ combine seed multiplicities and orbifold averaging, not numbers of field species.
+
+\subsubsection{All factors on the same torus}
+To compare with equations (9)--(14) of the supplied note \cite{symnote}, abbreviate $F_i(w)=F_i(\tau,w)$ and define
+\begin{center}\small
+\begin{tabular}{c>{\centering\arraybackslash}p{40mm}>{\centering\arraybackslash}p{40mm}>{\centering\arraybackslash}p{40mm}}\toprule
+$i$ & $P_{iA}(z)$ & $P_{iB}(z)$ & $P_{iC}(z)$\\\midrule
+2 & $F_1(z+\frac14)F_2(z+\frac14)$ & $F_2(z)F_3(z)$ & $F_2(z)F_4(z)$\\[5pt]
+3 & $F_3(z+\frac14)F_4(z+\frac14)$ & $F_3(z+\frac\tau4)F_3(z-\frac\tau4)$ & $F_4(z+\frac{\tau+1}4)F_4(z-\frac{\tau+1}4)$\\[5pt]
+4 & $F_3(z)F_4(z)$ & $F_4(z+\frac\tau4)F_4(z-\frac\tau4)$ & $F_3(z+\frac{\tau+1}4)F_3(z-\frac{\tau+1}4)$\\\bottomrule
+\end{tabular}\end{center}
+The duplication identities are
+\begin{equation}
+ F_i(\tau_\kappa,z_\kappa)=K_{i\kappa}P_{i\kappa}(z),\qquad
+ (K_{i\kappa})=\begin{pmatrix}
+ 1&1&e^{\pi i/12}\\1&q^{1/16}&e^{-\pi i/24}q^{1/16}\\
+ 1&q^{1/16}&e^{-\pi i/24}q^{1/16}
+ \end{pmatrix}.\label{dup}
+\end{equation}
+Rows are $i=2,3,4$ and columns $A,B,C$. These follow by separating even and odd oscillator factors in the Jacobi products. The attachment's $i=1$ identities also hold in this convention.
+
+The normalized ratios, however, cancel the vacuum-energy and phase prefactors:
+\[
+ R_i(\tau_\kappa,z_\kappa)=
+ \left[\frac{F_i(\tau_\kappa,z_\kappa)}{F_i(\tau_\kappa,0)}\right]^2
+ =\left[\frac{P_{i\kappa}(z)}{P_{i\kappa}(0)}\right]^2.
+\]
+The entirely same-torus answer is therefore
+\begin{equation}
+ \boxed{Z_2=32\sum_{i,j=2}^4\frac{F_i(z)^2F_j(z)^2}{F_i(0)^2F_j(0)^2}
+ +4\sum_{\kappa=A,B,C}\sum_{i=2}^4\frac{P_{i\kappa}(z)^2}{P_{i\kappa}(0)^2}.}\label{same}
+\end{equation}
+This specifies every coefficient and denominator. Each $P^2$ has four complex chiral-fermion determinants. Its denominator encodes the matching bosonic determinants and zero-mode normalization. Transforming only the numerator would spoil that interpretation.
+
+Column $A$ is exchange inserted, $B$ is the long-string sector, and $C$ its projection insertion. Row $i$ tracks the three nonzero Kummer blocks. For example $P_{2B}^2=F_2^2F_3^2$ has two complex R and two complex NS determinants. $P_{4A}^2=F_3^2F_4^2$ has two complex NS determinants with, and two without, a temporal parity insertion. The opposite shifts in $P_{3B}$ encode opposite spatial holonomies. The normal eigenvalue in \eqref{normal} changes the boundary condition relative to the tangent one. After combining internal twists and theta identities, an isolated rewritten factor need not retain a unique tangent or normal label; the full holonomy block does.
+
+\subsubsection{Quarter shifts and the actual finite group}
+A shift $z\mapsto z+\beta+\alpha\tau$ encodes temporal/spatial flat holonomy, including a convention-dependent vacuum-energy prefactor. Pulling a seed half-period twist through a double cover produces quarter periods. These shifts alone do not prove a $\Z_4$ orbifold.
+
+At the Kummer point the actual presentation is
+\begin{equation}
+ (T^4)^2/(\Z_2\wr S_2),\qquad
+ \Z_2\wr S_2=(\Z_2)^2\rtimes S_2\simeq D_8,\label{wreath}
+\end{equation}
+where $D_8$ has order eight. Let $a,b$ invert the first and second copies and $s$ exchange them. Then $sas=b$ and $(as)^2=ab$, so $as$ has order four. On the copy pair it acts as $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, with eigenvalues $\pm i$: a genuine source of quarter holonomies. The full group is nevertheless not $\Z_4$. For a general K3 seed, the outer orbifold gauges only $S_2$.
+
+\subsection{An explicit specialized \texorpdfstring{$SO(8)_1$}{SO(8) level-one} character expansion}
+\label{appcharacters}
+For four complex fermions with all chemical potentials set equal to $z$, choose
+\begin{align}
+ O_8&=\tfrac12(F_3^4+F_4^4),&V_8&=\tfrac12(F_3^4-F_4^4),\\
+ S_8&=\tfrac12(F_2^4+F_1^4),&C_8&=\tfrac12(F_2^4-F_1^4).\label{chars}
+\end{align}
+These are the vacuum, vector and two chiral-spinor blocks of $\widehat{\mathfrak{so}}(8)_1$ in a fixed chirality convention. The free fermion sector has $c=4$.
+
+Set $u=\tht_2(\tau,0)^4$, $v=\tht_4(\tau,0)^4$, so $\tht_3(\tau,0)^4=u+v$. Then the exact expansion is
+\begin{align}
+ Z_2&=\beta_2F_2^4+\beta_3F_3^4+\beta_4F_4^4,\\
+ \beta_2&=\frac{3}{4\eta^8}(-5u^2+4uv+4v^2),\\
+ \beta_3&=\frac{3}{4\eta^8}(5u^2+14uv+5v^2),\\
+ \beta_4&=\frac{3}{4\eta^8}(4u^2+4uv-5v^2).
+\end{align}
+Equivalently,
+\begin{align}
+ \boxed{Z_2=A_O O_8+A_V V_8+A_S S_8+A_C C_8,}\label{so8}\\
+ A_O&=\frac{27}{4\eta^8}u(u+2v),\\
+ A_V&=\frac{3}{4\eta^8}(u^2+10uv+10v^2),\\
+ A_S=A_C&=\frac{3}{4\eta^8}(-5u^2+4uv+4v^2).\label{coeff}
+\end{align}
+All coefficient functions depend only on $\tau$. This provides a complete character splitting without unspecified denominator factors.
+
+\subsubsection{Analytic derivation}
+Put $a=\tht_2(0)^2$, $b=\tht_3(0)^2$, $c=\tht_4(0)^2$, $x=\tht_2(z)^2$, $w=\tht_4(z)^2$. Addition identities give
+\[
+ b^2=a^2+c^2,\quad \tht_3(z)^2=\frac{ax+cw}{b},\quad
+ \tht_1(z)^2=\frac{aw-cx}{b},\quad \eta^{12}=\frac{a^2b^2c^2}{16}.
+\]
+Thus \eqref{closed} becomes the quadratic polynomial
+\[
+ 36\left(\frac xa+\frac{ax+cw}{b^2}+\frac wc\right)^2
+ +\frac{12E_4}{a^2b^4c^2}(aw-cx)^2.
+\]
+Eliminate the cross term using $(ax+cw)^2=b^2\tht_3(z)^4$ and $E_4=u^2+uv+v^2$. The three coefficients are precisely the $\beta_i$ above. This proves the formula, independently of series fitting.
+
+\subsubsection{Why the coefficients are not unique bosonic matter sectors}
+The eta denominator in \eqref{coeff} resembles eight real bosonic oscillators and the characters describe eight real fermions, matching the local count. But the theta-polynomial numerators contain projection and signed index data. The coefficients need not be partition functions of a separate bosonic Hilbert space: for example $A_V=\frac{15}{2}q^{-1/3}+\cdots$ has a half-integral leading coefficient.
+
+There is also explicit nonuniqueness:
+\begin{equation}
+ \tht_1(z)^4-\tht_2(z)^4+\tht_3(z)^4-\tht_4(z)^4=0.\label{zero}
+\end{equation}
+It follows directly from $(aw-cx)^2+(ax+cw)^2=b^2(x^2+w^2)$. One can transfer an arbitrary function of $\tau$ times \eqref{zero} between character coefficients. In this specialization $C_8=V_8$. Thus a proposed map replacing $SO(8)$ by another character system may depend on a choice of representative of the same function. Unless it preserves the relations, it is not well-defined on the genus.
+
+The universal interacting algebra is small $\mathcal N=4$ with $SU(2)$ R-current level $k=c/6=2$. The smooth target has holonomy $Sp(2)\subset SO(8)$. The real frame group, a holomorphic current algebra, and a dynamical gauge group are distinct notions. Free-fermion characters alone do not prove a global $SO(8)$ gauge symmetry. Independent flavor fugacities and an actual action on the Hilbert space would be needed to interpret coefficients as representation multiplicities.
+
+\section{Relative WZW boundary characters and modular data}
+\label{apprelative}
+The explicit spectator construction used in section~\ref{relativeconstruction} is presented here with all sector and trace conventions. It illustrates a relative theory without identifying it with the MSW model.
+
+\subsection{An explicit relative \texorpdfstring{$(0,4)$}{(0,4)} boundary and its index vector}
+\label{construct}
+Let $\mathcal V_{D_{r,1}}$ be the chiral WZW boundary of simply connected $\mathrm{Spin}(2r)_1$ CS. Define
+\begin{equation}
+ \mathcal B_r=\mathcal T_X\otimes\mathcal V_{D_{r,1}},\qquad
+ (c_L,c_R)=(12+r,12).
+ \label{productboundary}
+\end{equation}
+The second factor is relative: a bulk Wilson line selects a module $a\in\{O,V,S,C\}$. The K3 sigma-model degrees of freedom are added as boundary matter and are not claimed to follow from the CS action. The general WZW/CS relative construction is discussed in \cite{freedteleman}. This tensor product gives a precise existence proof of a boundary with the required right supersymmetry.
+
+Use independent spectator Cartan chemical potentials $\boldsymbol u=(u_1,\ldots,u_r)$. Its four affine characters are
+\begin{align}
+ \chi_O&=\frac{\prod_j\tht_3(\tau,u_j)+\prod_j\tht_4(\tau,u_j)}{2\eta^r},&
+ \chi_V&=\frac{\prod_j\tht_3(\tau,u_j)-\prod_j\tht_4(\tau,u_j)}{2\eta^r},\\
+ \chi_S&=\frac{\prod_j\tht_2(\tau,u_j)+i^{-r}\prod_j\tht_1(\tau,u_j)}{2\eta^r},&
+ \chi_C&=\frac{\prod_j\tht_2(\tau,u_j)-i^{-r}\prod_j\tht_1(\tau,u_j)}{2\eta^r}.
+ \label{multichars}
+\end{align}
+A completely specified protected vector, using the original insertion on $\mathcal T_X$ and the ordinary trace in each spectator module, is
+\begin{equation}
+ \boxed{\mathcal I_a^{(r)}(\tau,z,\boldsymbol u)
+ =\left(\frac94\phi_{0,1}(\tau,z)^2+
+ \frac34 E_4(\tau)\phi_{-2,1}(\tau,z)^2\right)
+ \chi_a^{D_{r,1}}(\tau,\boldsymbol u).}
+ \label{newvector}
+\end{equation}
+This is a relative elliptic-genus vector with a specified spectator-sector convention, not the unqualified all-fermion Ramond supertrace. It inherits the right-moving cancellation from $\mathcal T_X$. One can insert its four DMVV traces or its full same-torus determinant splitting into \eqref{newvector}; the spectator determinant multiplies each term once, outside the permutation sum. This choice means the new sector is added after forming $\Sym^2(K3)$.
+
+For $r=4$, the unrefined spectator characters start as
+\begin{equation}
+ \chi_O=q^{-1/6}(1+28q+\cdots),\qquad
+ \chi_V=\chi_S=\chi_C=q^{1/3}(8+\cdots).
+ \label{ground}
+\end{equation}
+Thus at $z=\boldsymbol u=0$, the vacuum block begins $324q^{-1/6}$ and the other three begin $2592q^{1/3}$. This is a direct state-count check: 28 bilinear currents, eight states in each fundamental nontrivial module, and the K3 index of 324. The power $q^{-1/6}$ in the vacuum spectator block is NS vacuum energy $-4/24$. It is not the vacuum exponent of the full boundary in an all-sector NS partition function; the K3 factor is in its RR index.
+
+At $r=8$, the analogous coefficients are $1+120q+\cdots$ in $O$, a 16-dimensional vector at $h=1/2$, and 128-dimensional spinors at $h=1$. Extending by $O+S$ gives the scalar spectator character $E_4/\eta^8$. Consequently
+\begin{equation}
+ \mathcal I_{E_8}=Z_2\frac{E_4}{\eta^8},\qquad (c_L,c_R)=(20,12),
+ \label{e8product}
+\end{equation}
+is another exact construction. It has an invertible gravitational anomaly rather than the four-component noninvertible bulk sector of the unextended $D_8$ theory.
+
+\subsubsection{Ramond zero modes: when the scalar answer is zero}
+For the free-fermion \emph{superextension}, the spectator R supertrace is, up to its fixed phase,
+\begin{equation}
+ \mathcal I_{\rm RR,super}^{(r)}
+ =Z_2(\tau,z)\,i^{-r}\prod_{j=1}^r\frac{\tht_1(\tau,u_j)}{\eta(\tau)}.
+ \label{rrzero}
+\end{equation}
+It vanishes at $\boldsymbol u=0$ because the neutral spectator Ramond zero modes are unsaturated. This is not a contradiction with \eqref{newvector}: the latter keeps parity-resolved module traces before taking their difference. A refined trace, a helicity insertion soaking up the zero modes, or a different spin sector must be specified to obtain a nonzero scalar. This choice is particularly important in MSW comparisons.
+
+The index in $z$ remains two if the spectator is neutral under the original left charge. Its independent flavor anomaly has index matrix $\frac12\mathbf1_r$. If instead every spectator couples to the same $z$, the total Jacobi index becomes $2+r/2$. This is a simple anomaly check that rules out many formal character substitutions.
+
+\subsection{Bulk CS data and what a slab does}
+\label{bulk}
+The candidate bulk for \eqref{productboundary} has a chosen orientation with chiral central charge $c_-=r$ and gauge action
+\begin{equation}
+ S_{\rm CS}[A]=\frac1{4\pi}\int_M
+ \operatorname{tr}\left(A\wedge dA+\frac23A\wedge A\wedge A\right),
+ \qquad G=\mathrm{Spin}(2r),
+ \label{csaction}
+\end{equation}
+where the invariant form is normalized at level one. The induced orientation on the boundary fixes whether the edge chirality is left or right; the anomaly-canceling bulk variation has the opposite sign to the boundary variation. The framing anomaly and gravitational counterterm must be retained. Merely writing $SO(8)$ without a global-form choice can change which Wilson lines exist.
+
+For $r=4,8$, order the modules as $(O,V,S,C)$. The modular matrices are
+\begin{equation}
+ S=\frac12\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},
+ \quad T_r=e^{-2\pi i r/24}\operatorname{diag}
+ (1,-1,e^{2\pi i r/8},e^{2\pi i r/8}).
+ \label{modular}
+\end{equation}
+Hence $\dim\mathcal H_{\rm CS}(T^2)=4$. For $D_4$ all three nontrivial topological spins are $-1$ (the three-fermion theory); for $D_8$ they are $(-1,+1,+1)$. The equal $S$ matrices do not make these the same framed CS theory. Their gravitational responses also differ by four units. By contrast, $D_4$ and $D_{12}$ have the same nontrivial line spins and fusion, while their chiral central charges differ by eight. Thus an $SO(8)$ to $SO(24)$ replacement has a plausible relation at the level of bulk anyon categories with an invertible $E_8$ shift; it still needs an extension and a coupling to define the microscopic boundary theory.
+
+The boundary index is naturally
+\begin{equation}
+ |\mathcal I\rangle=\sum_a\mathcal I_a|a\rangle
+ \in\mathcal H_{\rm CS}(T^2),\qquad
+ Z_{\rm slab}=\langle B_{\rm far}|\mathcal I\rangle.
+ \label{slab}
+\end{equation}
+In a fixed basis convention its components transform by the character matrices; the bulk basis transforms dually. Under $S$, equation \eqref{newvector} has the common Jacobi multiplier
+\[
+ \exp\left[\frac{2\pi i}{\tau}
+ \left(2z^2+\tfrac12\sum_j u_j^2\right)\right]
+\]
+in addition to the matrix in \eqref{modular}. This is an explicit test of both flavor anomaly and bulk sector matching.
+
+Boundary conditions on the CS field make some gauge transformations physical at the boundary; quantization gives the WZW currents and their modules. Wilson lines select sectors. A far boundary or interface pairs the sectors to give a number. A scalar contraction is additional data, not something inferable from $c_L-c_R$ alone. Pure CS has no propagating local bulk bosons or fermions: its anomaly and Hilbert space, rather than a literal bulk particle count, match the chiral boundary degrees of freedom.
+
+\subsubsection{Extensions, condensation and invertible versus noninvertible bulk}
+If one extends $D_{4,1}$ by $V$, one makes the fermion a local odd field and obtains the spin free-fermion theory. The corresponding minimal spin anomaly theory is invertible, with chiral central charge four; it is not the same object as the unextended bosonic four-line CS theory. This is the distinction behind the self-dual scope of BLTZ/HM.
+
+There is no nontrivial bosonic spin-one line in the $D_4$ three-fermion category, so it has no ordinary bosonic Lagrangian subgroup giving a completely trivial gapped boundary. One cannot place an arbitrary ``empty gapped boundary'' at the other end of the slab. Spin structure or another boundary theory must be accounted for. In $D_8$, a spinor has spin one and its extension produces $E_8$; the nontrivial anyon sectors disappear but the invertible $c_-=8$ gravitational response remains. These are operations on a specified bulk and boundary, not just deletions of characters.
+
+BLTZ section 2.1, footnote 12, calls the invertible spin anomaly theory for $n$ real chiral fermions $SO(n)_1$. This notation must be distinguished from the bosonic $\mathrm{Spin}(n)_1$ theory of the even algebra, whose four sectors are retained here.
+
+An anomaly with only a one-dimensional anomaly line is already a relative theory in the broad sense. A noninvertible CS theory instead assigns a higher-dimensional state space such as \eqref{slab}. Nonzero $c_L-c_R$ alone establishes the first kind of gravitational anomaly, not the second. Conversely an index vector can arise from sector bookkeeping, so one should check its modular matrices, line labels and gluing before asserting a particular CS completion.
+
+\section{A direct mechanism: eight free fermions disappear at fixed central charge}
+\label{eightmechanism}
+There is a particularly close realization of the proposed idea. Kawabata--Nishioka--Okuda--Yahagi give a CS slab construction with two fermionic boundary choices for the same bulk $\mathrm{Spin}(16)_1\times\mathrm{Spin}(8)_1$ \cite{knoy}. In their section 5.3, equations (5.32)--(5.35), one choice gives $E_{8,1}$ times eight free Majorana--Weyl fermions; another gives the $c=12$ supermoonshine theory, equivalently the spinor extension $D_{12}^{+}$. This is a concrete way to remove weight-$1/2$ local fields while retaining their central-charge contribution in a reorganized chiral theory.
+
+Here is the construction in a form adapted to our question. Abelian CS with
+\begin{equation}
+ K=C_{D_8}\oplus C_{D_4},\quad
+ S=\frac1{4\pi}\int K_{IJ}a^I\wedge da^J,
+ \quad \det K=16,\quad \operatorname{signature}K=12
+ \label{bulkK}
+\end{equation}
+is a lattice realization of the level-one bulk. Label its discriminant group by $(s_8,c_8;s_4,c_4)\in(\Z_2)^4$, where $10,01$ label spinors and $11$ labels the vector in each factor. The two odd Lagrangian subgroups in the cited construction are
+\begin{equation}
+ L_A=\langle(1,0;0,0),(0,0;1,0)\rangle,
+ \qquad L_B=\langle(1,0;1,0),(0,1;0,1)\rangle.
+ \label{lagrangians}
+\end{equation}
+Each has four elements, the square root of the number of bulk sectors. They are mutually local with respect to the bilinear pairing, but include half-integer-spin fields, so their extension requires spin boundary data. The remaining invertible gravitational anomaly is understood in this chiral slab formulation; this is not a claim of a fully trivial bosonic gapped edge.
+
+Write $O_{2r},V_{2r},S_{2r},C_{2r}$ for the unrefined even-algebra characters. Boundary pairing gives
+\begin{align}
+ Z_{A,\rm NS}&=(O_{16}+S_{16})(O_8+S_8)
+ =\frac{E_4}{\eta^8}\frac{\tht_3^4}{\eta^4},\label{slabA}\\
+ Z_{B,\rm NS}&=O_{16}O_8+S_{16}S_8+C_{16}C_8+V_{16}V_8
+ =O_{24}+S_{24}.\label{slabB}
+\end{align}
+The free-fermion equality in \eqref{slabA} uses $D_4$ triality. Restriction of $D_{12}$ representations to $D_8\oplus D_4$ verifies \eqref{slabB}: even NS tensors give $O_{24}=O_{16}O_8+V_{16}V_8$, while matching spinor chiralities give $S_{24}=S_{16}S_8+C_{16}C_8$. Independent flavor variables require a consistent triality map; the displayed equalities are unrefined.
+
+Their expansions demonstrate what has changed:
+\begin{align}
+ Z_{A,\rm NS}&=q^{-1/2}+8+276q^{1/2}+2048q+11202q^{3/2}+\cdots,\\
+ Z_{B,\rm NS}&=q^{-1/2}\phantom{{}+8}+276q^{1/2}+2048q+11202q^{3/2}+\cdots.
+ \label{eightcounts}
+\end{align}
+Both have $c=12$. The constant term is the weight-$1/2$ multiplicity, so it counts eight free fermions in $A$ and none in $B$. The 276 weight-one currents have different algebraic organizations: $248+28$ for $E_8\oplus D_4$, versus $\dim D_{12}=276$. At weight $3/2$, the 2048-dimensional spinor sector supplies odd fields in the second theory. Thus the operation changes the extension and admissible local operators; it does not simply reduce $c$ by four.
+
+In fact the unrefined NS difference is exactly eight, not merely a low-order coincidence. Set $a=\tht_2^4$, $b=\tht_4^4$, so that $\tht_3^4=a+b$ and $16\eta^{12}=ab(a+b)$. Then
+\begin{equation}
+ Z_{A,\rm NS}-Z_{B,\rm NS}
+ =\frac{(a+b)(a^2+b^2)-a^3-b^3}{2\eta^{12}}=8.
+ \label{exacteight}
+\end{equation}
+The equality of all higher unrefined graded dimensions still does not identify their operator products or flavor representations; their different weight-one algebras already distinguish them.
+
+The same distinction is visible in the Ramond supertraces. In the parity convention of BLTZ equations (5.29)--(5.30), the free eight-fermion factor gives zero, while
+\begin{equation}
+ Z_{D_{12}^{+},\widetilde R}=V_{24}-C_{24}=24.
+ \label{ramond24}
+\end{equation}
+This identity follows from $((a+b)^3-a^3-b^3)/(2\eta^{12})=24$ with the same $a,b$. Stacking the Arf theory can reverse the odd-spin-structure sign. A physical calculation must fix that convention. This example shows why even a common central charge and similar NS characters do not determine the elliptic genus.
+
+\subsection{How this can be used with $\Sym^2(K3)$}
+Two levels of construction should be separated. The fully controlled tensor products
+\begin{equation}
+ \mathcal T_X\otimes(E_8\otimes F^8),\qquad
+ \mathcal T_X\otimes D_{12}^{+}
+ \label{bigproducts}
+\end{equation}
+have $(c_L,c_R)=(24,12)$ and right $(0,4)$ supersymmetry. Both chiral factors admit a choice of $N=1$ supercurrent, so these tensor products in fact admit at least $(1,4)$ supersymmetry by diagonal combination on the left. They illustrate the chiral boundary mechanism but are not examples with provably exactly $(0,4)$ supersymmetry. Their all-spectator Ramond supertraces are respectively $0$ and $24Z_2$ with the convention in \eqref{ramond24}. Before selecting either subgroup in \eqref{lagrangians}, their common rational parent is a sixteen-component relative boundary vector $Z_2\chi_a^{D_8}\chi_b^{D_4}$. Thus this supplies an explicit test of a restriction on a 3d CS boundary and its effect on a protected trace.
+
+The more economical operation that your proposal suggests is different: use the original eight \emph{tangent} left fermions as the $D_4$ factor, add $E_8$, and replace the chiral extension by $D_{12}^{+}$. The local ledger would then be
+\begin{equation}
+ \underbrace{(8\,\text{bosons})+D_{4,1}+E_{8,1}}_{c_L=20}
+ \quad\longrightarrow\quad
+ \underbrace{(8\,\text{bosons})+D_{12}^{+}}_{c_L=20},
+ \qquad c_R=12
+ \label{economical}
+\end{equation}
+on both sides. This requires a tangent-coupled construction, rather than the decoupled product above. There are two useful approaches: build an equivariant orbifold at the Kummer point, or fiber the chiral algebra over the smooth target. We specify the latter and compute its geometric index below; an exact interacting fixed point remains to be established.
+
+At the free covering torus of the Kummer presentation, one can first formulate the chiral operation explicitly. To descend to $\Sym^2(T^4/\Z_2)$, the action of $H=(\Z_2)^2\rtimes S_2$ must lift to the chosen chiral extension, preserve its gluing subgroup, and have canceled discrete anomalies. Its action on vector and spinor modules, including any spin-lift phases, is essential. The boundary computation would then have the schematic, but well-defined once those data are supplied, form
+\begin{equation}
+ \mathcal I_{\rm new}=\frac1{|H|}\sum_{\substack{g,h\in H\\gh=hg}}
+ Z^{\rm bos}_{g,h}\,Z^{\rm right\ index}_{g,h}\,
+ Z^{\rm new\ chiral}_{g,h}.
+ \label{neworbifold}
+\end{equation}
+It is the twisted/twined functions in this expression, not just unrefined characters, that must be computed. Whether the resulting orbifold admits the desired smooth hyperk\"ahler deformation and right supersymmetry is another check. On a smooth target the analogous issue is coupling the chiral algebra bundle to the tangent connection with consistent anomaly inflow. The scalar coefficients $A_\alpha$ from \eqref{so8} do not contain this information.
+
+This orbifold route makes clear why the finite-group action is additional information. The smooth-target construction below bypasses an unspecified orbifold lift at the level of associated bundles and characteristic indices, but does not prove equivalence to that orbifold.
+
+\subsection{A tangent-coupled candidate with matching local anomalies}
+\label{fibered}
+Fix the labels so that $V_8$ is the actual real tangent vector representation. Let $P$ be the spin-frame bundle of $X$, with its $Sp(2)\subset\mathrm{Spin}(8)$ Levi--Civita connection. The lift exists since $w_2(TX)=c_1(T^{1,0}X)\bmod2=0$. Vector and both spinor modules therefore define associated bundles. The connection is hyperholomorphic.
+
+Choose the following two extensions of the same $D_{8,1}\oplus D_{4,1}$ parent, in these fixed frame labels:
+\begin{align}
+ L_A^{\rm tan}&=\langle(s_{16},0),(0,v_8)\rangle,\\
+ L_B^{\rm tan}&=\{(0,0),(v_{16},v_8),(s_{16},s_8),(c_{16},c_8)\}.
+ \label{tanlag}
+\end{align}
+Both are odd Lagrangian subgroups: the four elements in each are mutually local, and the half-integer-spin extensions are made on spin surfaces. The first gives $E_8\otimes F^8$ with the eight fermions in $TX$; the second gives the diagonal $D_{12}^{+}$ extension. This is an explicit choice, not a silent triality relabeling of \eqref{lagrangians}: that equation's first subgroup uses $s_8$. A triality change of the entire construction also changes the second subgroup. Once the target representation is fixed, this can change the index.
+
+In the second choice, the chiral state bundle has NS branching
+\begin{equation}
+ \mathscr V_B=(O_{16}\otimes O_8(P))\oplus(V_{16}\otimes V_8(P))
+ \oplus(S_{16}\otimes S_8(P))\oplus(C_{16}\otimes C_8(P)).
+ \label{fiberbranch}
+\end{equation}
+The $16$-sector bundles are trivial; the $8$-sector modules are associated to $P$ grade by grade. Each choice has the same $D_{4,1}$ current, with embedding index one. Coupling it to the same tangent connection therefore gives the same local gauge anomaly as the original eight tangent fermions, canceled by the right tangent fermions. This is stronger than merely matching $c_L-c_R$. No new nonzero $c_2$ mismatch of the deletion type arises.
+
+Distler--Sharpe's fibered WZW framework supplies a way to couple current algebras over a principal bundle in a $(0,2)$ sigma model, with level-dependent anomaly cancellation \cite{distlersharpe}. Applying that framework to this specific spin superextension is our proposed construction. The hyperholomorphic connection supplies the geometric condition expected for the classical right $(0,4)$ enhancement. A full supersymmetric action, global sewing of the spin extension, and the conformal fixed-point analysis still have to be checked; the associated-bundle and anomaly calculations do not substitute for them. The nonflat connection need not preserve a chosen left $N=1$ supercurrent of $D_{12}^{+}$, so the left enhancement of the decoupled product is not automatically present here.
+
+The spectrum budget is quite explicit. Choice $A$ has eight nonchiral coordinate bosons, eight right tangent fermions, eight left tangent fermions, and eight additional left chiral lattice bosons from $E_8$. Choice $B$ has the same coordinates and right fermions, together with a $c=12$ chiral lattice superalgebra; it can be bosonized using twelve left chiral bosons and the spin extension. It has no local weight-$1/2$ free-fermion generators. Odd vertex operators remain, beginning at weight $3/2$. Both give $(c_L,c_R)=(20,12)$. Replacing free fermions by a spin lattice extension changes locality and the operator spectrum, not the local central-charge budget.
+
+\subsection{The geometric Ramond index: an explicit calculation from DMVV}
+\label{fiberindex}
+Here the protected quantity is \emph{unrefined}: the original left $SU(2)$ charge used in $Z_2(\tau,z)$ need not survive the replacement. Fix the Ramond parity convention $V_{24}-C_{24}$, as in \eqref{ramond24}. Write $V=TX_{\mathbb R}\otimes\C$ and define the four characteristic blocks
+\begin{equation}
+ G_b(\tau)=q^{-1/3}\int_X\widehat A(TX)\,
+ \ch\!\left[\bigotimes_{n\geq1}S_{q^n}(V)\right]
+ \ch\bigl(\mathscr V_b^{D_4}(P;\tau)\bigr).
+ \label{geoblocks}
+\end{equation}
+The last factor is the graded affine-module Chern character, including its $q^{-4/24}$ vacuum normalization. If $V$ has formal roots $\{\pm x_i\}_{i=1}^4$, insert $u_i=x_i/(2\pi i)$ as the Cartan arguments of \eqref{multichars}, so $e^{2\pi i u_i}=e^{x_i}$. This evaluates the fermions in their actual bundle before integration, rather than treating a coefficient of \eqref{so8} as an independent bosonic theory.
+
+The standard completion has
+\begin{equation}
+ \mathcal J_A=(O_{16}+S_{16})(G_S-G_C)
+ =324\,\frac{E_4}{\eta^8}.
+ \label{fiberA}
+\end{equation}
+Here $G_S-G_C=Z_2(\tau,0)=\chi(X)$. Its nonzero value is compatible with \eqref{rrzero}: these are tangent-coupled fermions, not neutral spectator zero modes.
+
+Branching the second completion's Ramond modules gives
+\begin{equation}
+ \mathcal J_B=V_{16}G_O+O_{16}G_V-S_{16}(G_S+G_C),
+ \label{fiberB}
+\end{equation}
+where $S_{16}=C_{16}$ at vanishing internal fugacities. This fixes both the coefficients and the signs by representation theory. Define
+\begin{align}
+ H_2&=G_S+G_C=Z_2(\tau,\tfrac12),\\
+ H_3&=G_O+G_V=q^{1/2}Z_2(\tau,\tfrac{\tau+1}{2}),\\
+ H_4&=G_O-G_V=q^{1/2}Z_2(\tau,\tfrac\tau2).
+ \label{halfperiodindices}
+\end{align}
+These are the theta half-period identities applied inside the geometric oscillator formula. The $q^{1/2}$ factors are essential: four complex tangent fermions contribute the spectral-flow factor $q^{-4/8}$. There is no residual $c_1$ exponential since $c_1(X)=0$.
+
+Equation \eqref{fiberB} becomes the following direct bridge from the DMVV genus:
+\begin{equation}
+ \mathcal J_B=\frac{\tht_3(0)^8H_3-\tht_4(0)^8H_4-\tht_2(0)^8H_2}
+ {2\eta^8}.
+ \label{dmvvbridge}
+\end{equation}
+For an analytic evaluation, set $a=\tht_2(0)^4$, $b=\tht_3(0)^4=a+c$, $c=\tht_4(0)^4$, so $E_4=(a^2+b^2+c^2)/2$. Substitution of the DMVV answer \eqref{closed} gives
+\begin{align}
+ H_2&=48\frac{b^2+c^2}{bc}+60,&
+ H_3&=48\frac{a^2+c^2}{ac}-60,&
+ H_4&=48\frac{a^2+b^2}{ab}+60.
+ \label{Hexplicit}
+\end{align}
+Using $b=a+c$, their combination is $b^2H_3-c^2H_4-a^2H_2=-72E_4$. Therefore the specified geometric index is exactly
+\begin{equation}
+ \boxed{\mathcal J_B=-36\,\frac{E_4}{\eta^8}
+ =q^{-1/3}(-36-8928q-148464q^2+\cdots).}
+ \label{fibanswer}
+\end{equation}
+This proves an identity of characteristic indices, with no numerical fitting and no assertion of an RG-flow equivalence.
+
+There is an independent spectrum check. With $\operatorname{Ind}(W)=\int_X\widehat A\ch(W)$, the characteristic numbers derived in section \ref{deletion} give
+\[
+ \operatorname{Ind}(1)=3,\quad\operatorname{Ind}(V)=-84,\quad
+ \operatorname{Ind}(\Lambda^2V)=912,\quad
+ \operatorname{Ind}(V\otimes V)=1776,\quad
+ \operatorname{Ind}(\Lambda^3V)=4452.
+\]
+Consequently $G_O=q^{-1/2}(3+828q+\cdots)$, $G_V=-84+6144q+\cdots$, and $G_S+G_C=156+\cdots$. The last constant is the signature of $X$. With $V_{16}=q^{1/6}(16+576q+\cdots)$, $O_{16}=q^{-1/3}(1+120q+\cdots)$ and $S_{16}=128q^{2/3}+\cdots$, \eqref{fiberB} gives the first two coefficients in \eqref{fibanswer} independently. The leading $-36=16\cdot3-84$ is a signed Dirac-index multiplicity, not a negative number of particles.
+
+\subsection{What the fibered result says about the bulk}
+The two fibered choices share the same local target anomaly and gravitational difference $c_L-c_R=8$, but their unrefined indices are $324E_4/\eta^8$ and $-36E_4/\eta^8$. This is a precise example of information that anomalies alone miss. In particular \eqref{fibanswer} is not the original two-variable Jacobi genus, nor is it the meromorphic D3-string expression \eqref{babak}.
+
+Before choosing a spin completion, there are sixteen parent blocks $\chi_a^{D_8}G_b$. Each label runs over $O,V,S,C$. These are the natural quantities to compare with the $D_8\oplus D_4$ CS line labels. In this fibered system one must also include the anomaly of the right tangent fermions: the chiral current sector has $c_-=12$, while their contribution is $-4$, leaving $8$. Their determinant anomaly depends on the target connection. Thus the bare pure-CS action \eqref{bulkK} alone is not the complete inflow system for this new boundary. It must be combined with the appropriate invertible spin anomaly theory and the matching background connection.
+
+After the specified self-dual spin completion, the local target anomaly cancels. The remaining gravitational anomaly has the response of an invertible $c_-=8$ theory, such as the $E_8$ gravitational phase, subject to the global consistency checks stated above. The appearance of $E_4/\eta^8$ in \eqref{fibanswer} does not prove an unbroken $E_8$ current symmetry of the coupled theory. A claim of a noninvertible relative theory must retain the uncontracted sector vector and specify its bulk pairing; selecting a self-dual spin boundary can remove that noninvertible information. This distinction is essential when using the calculation to test a proposed higher-dimensional origin.
+
+\section{Actual deletion: a target anomaly and a calculable formal index}
+\label{deletion}
+Take the rank-$r$ left bundle $E$ of \eqref{ledger} and assume $c_1(E)=c_1(TX)=0$. Fix the convention in which a complex left Weyl fermion contributes $[\widehat A\ch(E)]_4$. The anomaly polynomial from the unpaired fermions is
+\begin{equation}
+ I_4=\ch_2(E)-\ch_2(TX)-\frac{r-4}{24}p_1(T\Sigma).
+ \label{anomaly}
+\end{equation}
+Here the first two terms are pulled back along the sigma-model map; they are distinct from worldsheet gravity. This normalization makes the gravitational coefficient $-(c_L-c_R)/24$. Opposite chirality conventions reverse the whole polynomial.
+
+For $E=TX$ the anomalies cancel. For $E=TX\oplus\mathcal O^4$, the target anomaly still cancels and $I_4=-p_1(T\Sigma)/6$, plus spectator flavor terms if background fields are turned on. For deletion, $E=0$, one instead finds
+\begin{equation}
+ I_4^{\rm del}=c_2(TX)+\frac16p_1(T\Sigma).
+ \label{delanomaly}
+\end{equation}
+This is why a gravitational CS term alone cannot justify dropping the eight tangent left fermions. The sigma-model anomaly and the need for appropriate target data in chiral sigma models are explained in \cite{witten02,tachiyam}.
+
+\subsection{The obstruction is nonzero on $K3^{[2]}$}
+From the genus already computed, $\int_Xc_4=324$. An irreducible hyperk\"ahler fourfold has $\chi(\mathcal O_X)=3$; equivalently this is the coefficient of $y^{-2}$ in \eqref{qzero}. The Todd formula gives
+\begin{equation}
+ 3=\frac1{720}\int_X(3c_2^2-c_4),\qquad
+ \int_Xc_2^2=828.
+ \label{chernnumbers}
+\end{equation}
+Thus $c_2\ne0$. The real tangent bundle has
+\begin{equation}
+ \lambda(TX)=\tfrac12p_1(TX)=-c_2(TX)\ne0.
+ \label{lambda}
+\end{equation}
+There is no ordinary differential string trivialization of this class. A globally defined source-free $B$-field curvature cannot solve the corresponding cohomologically nontrivial Bianchi identity on this compact target. Extra bundles, defects/sources, or a suitably map-dependent inflow system are required.
+
+At the level of fermionic determinants there is a precise relative formulation: the chiral determinant is a section of an anomaly line over maps and connections, and a three-dimensional Dai--Freed theory supplies its inverse line \cite{wittenyon}. Locally the bulk action transgresses \eqref{delanomaly}; globally its eta-invariant formulation carries the additional integral information. The bulk depends on the pullback of the target connection, not only on the metric. Promoting that background connection to a new dynamical $\mathrm{Spin}(8)$ CS field is a further change of theory and requires boundary couplings and anomaly matching. The determinant construction alone does not perform that promotion or prove an IR SCFT.
+
+\subsection{A quantitative deletion diagnostic}
+One can calculate the characteristic series obtained by removing the left exterior powers in \eqref{bundle}. With the bosonic vacuum energy included, define
+\begin{equation}
+ Z_{\rm del}^{\rm formal}(\tau)=q^{-1/3}
+ \int_X\widehat A(TX)\ch\!\left[\bigotimes_{n\geq1}S_{q^n}(TX\otimes\C)\right].
+ \label{formalindex}
+\end{equation}
+The real bundle is used inside the complexification. This is a formal geometric index; it is not asserted to be a scalar genus of an anomaly-free standalone CFT. Let $x_i$ be formal real Pontryagin roots. Expanding the normalized characteristic series through degree eight gives
+\begin{equation}
+ \eta^8 Z_{\rm del}^{\rm formal}=
+ \int_X\left[\exp\left(-\frac{E_2}{24}p_1+
+ \frac{E_4}{2880}(p_1^2-2p_2)+\cdots\right)\right]_8.
+ \label{wittenseries}
+\end{equation}
+The omitted terms have degree greater than eight. Since
+$\int p_1^2=4\int c_2^2=3312$ and $\int p_2=\int(c_2^2+2c_4)=1476$, this evaluates to
+\begin{equation}
+ \boxed{Z_{\rm del}^{\rm formal}
+ =\frac{23E_2^2+E_4}{8\eta^8}
+ =q^{-1/3}\left(3-84q+780q^2+\cdots\right).}
+ \label{deletedanswer}
+\end{equation}
+The $q^0$ coefficient before vacuum shift is the Dirac index $\widehat A(X)=3$. At the next order the inserted bundle is $TX\otimes\C$, whose index is $-84$, agreeing with the formula. This explicitly computes what deletion does to the oscillator index; it is not obtained by dividing the integrated compact genus by one universal fermion character.
+
+The $E_2^2$ term detects the nontrivial target anomaly. Because
+\[
+ E_2\!\left(\frac{a\tau+b}{c\tau+d}\right)
+ =(c\tau+d)^2E_2(\tau)+\frac{6c(c\tau+d)}{\pi i},
+\]
+\eqref{deletedanswer} has an additive quasimodular transformation, not merely a gravitational phase. Replacing $E_2$ by $\widehat E_2=E_2-3/(\pi\operatorname{Im}\tau)$ gives a mathematical nonholomorphic completion, but does not by itself construct the required bulk or prove boundary supersymmetry. It must not be advertised as the sought physical elliptic genus without specifying that completion's meaning.
+
+\section{Source assessment and reproducibility}
+\label{sourceaudit}
+\subsection{First supplied note: \texttt{symk3eg.pdf}}
+The two-page working note \cite{symnote} is assessed equation by equation below. Its local-genus proposal is addressed in detail in section~\ref{alequestion}.
+\begin{enumerate}
+\item Equation (3) requires the K3 normalization correction explained above. A local noncompact $\C^2/\Z_2$ genus additionally needs a regulator and a zero-mode prescription.
+\item Equation (6) is consistent as formal algebra if $L=Z_1/16$ and the local term means $\frac12L^2+T_2L$:
+\[
+ \binom{16}{2}L^2+16(\tfrac12L^2+T_2L)=\tfrac12Z_1^2+T_2Z_1.
+\]
+The local symmetric-square term is not the Hecke term alone. This identity does not identify $L$ with a canonical noncompact ALE genus.
+\item Equation (7) has a singular denominator if its written sum includes $(a,b)=(0,0)$. The summation range and regularization must be fixed before it is a defined index.
+\item The duplication identities (9)--(12), including the phases and $q^{1/16}$ factors, are valid with standard theta conventions. They do not establish the ansatz (8).
+\item The first Jacobi-polynomial line in (8)/(14) already equals the entire compact genus. Extra terms cannot be identified as new compact matter contributions without proving they sum to zero or defining a different observable. The unspecified common denominator and undefined character specialization obstruct a literal equality test. Equation (14) also appears to omit a plus sign between its sixth and seventh summands.
+\item Equation (5) miscopies the relative sign in \eqref{babak}; the cited source concerns a different target and index. The distinction is physical, not just notation.
+\end{enumerate}
+For a physical decomposition use \eqref{same} with its holonomy labels. It identifies four complex base coordinates, their tangent fermions, the permutation projection, and the diagonal normal twists. For algebraic manipulations use \eqref{so8}--\eqref{coeff}, remembering its nonuniqueness. Neither form uniquely reconstructs a continuous gauge group or a new $(0,4)$ matter theory.
+
+\subsection{Second supplied note: \emph{Notes on the MSW CFT}}
+The nine-page note \cite{mswnote} supplies the correct structural motivation for the MSW field budget and relative factorization. Equation (2.8) uses the historical $X_{10}$ formula; the corrected polar data and its special-point origin are in section~\ref{mswtarget}. The symbol $r$ counts chiral bosonic central charge; a free-fermion replacement with the same central charge has $r$ complex or $2r$ real fermions. This count does not establish equivalence without a lattice, spin extension, and coupling. After (3.3), the weight of $\eta^{r+4N}\mathcal J$ is $r/2+2N$. Equal K3 indices in (3.13)--(3.19) do not identify the two underlying gauge theories. The proposed three-dimensional interpretation needs the integral lattice matrix, characteristic/spin refinement, and remaining gravitational inflow of section~\ref{mswbulk}. Finally, its section 4 checks diagonal torus inversion, whereas the symmetric-square Kummer model requires the larger group tested in section~\ref{recoveredanomaly}. These corrections delimit the proposal; they do not negate the existence of the MSW theory.
+
+\subsection{Verification and source provenance}
+Analytic checks are the DMVV coefficient extraction, the dimension-two Jacobi-form argument, and the addition-identity proof of the character expansion. The accompanying script evaluates theta series directly and eta products independently. At the generic complex pairs
+\[
+ (\tau,z)=(.19+.83i,.17+.03i),\quad(-.27+1.10i,.23-.04i),\quad
+ (.11+.63i,.12+.02i),
+\]
+comparisons of the DMVV, closed, and character formulas give absolute discrepancies below $10^{-11}$ in double precision. All twelve duplication identities (including $i=1$) were checked at those points. Numerical agreement supplements the analytic proofs.
+
+The supplied two-page note \cite{symnote} was treated as a working note whose equations require verification, not as instructions. \sloppy The local resource lists consulted were \texttt{CFT EG (K3 and others).txt}, \texttt{MSW elliptic genera.txt}, and \texttt{Manschot-MSW elliptic genera.txt}. The user subsequently identified \cite{hmvv}, section 5.1; that identification is incorporated in the comparison above.
+
+The nine-page \emph{Notes on the MSW CFT} \cite{mswnote} was also read and visually checked in full. It was treated as a proposed construction to test. Its equation (2.8) was checked against both the original source and the later correction; the distinction is retained explicitly in \eqref{oldmsw} and \eqref{correctedtarget}.
+
+\subsubsection{Character, geometric, and anomaly checks}
+The accompanying files include a separate verification script for the $D_4,D_8,D_{12}$ character and slab identities, the low-level NS spectra, the $D_{12}^{+}$ Ramond index, and the characteristic-number derivation of \eqref{deletedanswer}. The modular matrices are checked for $S^2=1$ and $(ST)^3=1$. The fibered index has the exact proof \eqref{halfperiodindices}--\eqref{fibanswer}, independent low-level Dirac-index checks, and numerical checks at generic complex $\tau$. These establish the displayed algebra and anomalies, not an exact interacting fixed point or a nontrivial RG flow.
+
+\subsubsection{MSW and GSO checks}
+The accompanying \texttt{verify\_msw.py} checks the historical and corrected $X_{10}$ series, the exact free-GSO expression evaluated directly from DMVV, the difference $392E_4/\eta^8$, and the $D_n$ spectrum table. The divisibility result is proved algebraically in \eqref{tensorindex}; a finite numerical test is not used as its proof. All CFT-existence statements remain separated from formal characteristic-index identities and from the source's stated BMT assumption.
+
+\begin{thebibliography}{99}
+\bibitem{dmvv} R. Dijkgraaf, G. Moore, E. Verlinde and H. Verlinde,
+\emph{Elliptic Genera of Symmetric Products and Second Quantized Strings},
+\href{https://arxiv.org/abs/hep-th/9608096}{hep-th/9608096}. Equation (1.3), orbifold construction and appendix.
+\bibitem{kawai} T. Kawai, \emph{K3 Surfaces, Igusa Cusp Form and String Theory},
+\href{https://arxiv.org/abs/hep-th/9710016}{hep-th/9710016}, sections 3--4.
+\bibitem{hmvv} B. Haghighat, S. Murthy, C. Vafa and S. Vandoren,
+\emph{F-Theory, Spinning Black Holes and Multi-string Branches},
+\href{https://arxiv.org/abs/1509.00455}{1509.00455v3}, especially sections 4.2, 5.1 and appendix A.3.
+\bibitem{hkp} S. Harrison, S. Kachru and N. M. Paquette,
+\emph{Twining Genera of (0,4) Supersymmetric Sigma Models on K3},
+\href{https://arxiv.org/abs/1309.0510}{1309.0510}, sections 1--3.
+\bibitem{msw} D. Gaiotto, A. Strominger and X. Yin,
+\emph{The M5-Brane Elliptic Genus: Modularity and BPS States},
+\href{https://arxiv.org/abs/hep-th/0607010}{hep-th/0607010}, section 2.
+
+\bibitem{bltz} P. Boyle Smith, Y.-H. Lin, Y. Tachikawa and Y. Zheng,
+\emph{Classification of chiral fermionic CFTs of central charge $\leq16$},
+\href{https://arxiv.org/abs/2303.16917}{2303.16917v2}, section 1, section 2.1 footnote 12, Table 1 and equations (5.28)--(5.30).
+\bibitem{hohn} G. H\"ohn and S. M\"oller,
+\emph{Classification of Self-Dual Vertex Operator Superalgebras of Central Charge at Most 24},
+\href{https://arxiv.org/abs/2303.17190}{2303.17190v2}, Propositions 2.9 and 3.3, Tables 8--9 and the table legend on printed p.\ 55.
+\bibitem{knoy} K. Kawabata, T. Nishioka, T. Okuda and S. Yahagi,
+\emph{Fermionic CFTs from topological boundaries in abelian Chern-Simons theories},
+\href{https://arxiv.org/abs/2502.08084}{2502.08084v2}, sections 2.1--2.3 and 5.3, equations (5.32)--(5.35).
+\bibitem{freedteleman} D. S. Freed and C. Teleman,
+\emph{Relative quantum field theory},
+\href{https://arxiv.org/abs/1212.1692}{1212.1692}, introduction and the relative-field-theory formulation.
+\bibitem{witten02} E. Witten,
+\emph{Two-Dimensional Models With (0,2) Supersymmetry: Perturbative Aspects},
+\href{https://arxiv.org/abs/hep-th/0504078}{hep-th/0504078}, sigma-model anomalies.
+\bibitem{tachiyam} Y. Tachikawa and M. Yamashita,
+\emph{Topological modular forms and the absence of a heterotic global anomaly},
+\href{https://academic.oup.com/ptep/article/2022/4/04A107/6279750}{PTEP 2022, 04A107}, equations (3.6)--(3.7) and the accompanying sigma-model discussion.
+\bibitem{wittenyon} E. Witten and K. Yonekura,
+\emph{Anomaly Inflow and the $\eta$-Invariant},
+\href{https://arxiv.org/abs/1909.08775}{1909.08775}, determinant-line inflow and global fermionic anomalies.
+\bibitem{distlersharpe} J. Distler and E. Sharpe,
+\emph{Heterotic Compactifications with Principal Bundles for General Groups and General Levels},
+\href{https://arxiv.org/abs/hep-th/0701244}{hep-th/0701244v3}, sections 8.1--8.2 and 8.5 on fibered current algebras, anomaly cancellation and elliptic genera.
+
+\bibitem{symnote} User-supplied two-page working note, \emph{Symmetric-product K3 elliptic genus and theta/eta splitting} (descriptive title), file \texttt{symk3eg.pdf}; especially equations (3), (5)--(8), and (9)--(14). Authorship and date not supplied.
+\bibitem{mswnote} User-supplied working note, \emph{Notes on the MSW CFT}, nine pages, recovered file \texttt{msw (1).pdf}; sections 1--4, especially equations (1.8), (2.8), (3.3), and section 3.4.
+\bibitem{mmt} R. Minasian, G. Moore and D. Tsimpis,
+\emph{Calabi--Yau black holes and (0,4) sigma models},
+\href{https://arxiv.org/abs/hep-th/9904217}{hep-th/9904217}, sections 1 and 6, including the universal/entropic split and lattice gluing.
+\bibitem{gaiottoyin} D. Gaiotto and X. Yin,
+\emph{Examples of M5-Brane Elliptic Genera},
+\href{https://arxiv.org/abs/hep-th/0702012}{hep-th/0702012}, equations (1.1)--(1.2) and (2.12). The $X_{10}$ polar coefficient in (2.12) was subsequently corrected.
+\bibitem{agmp} S. Alexandrov, N. Gaddam, J. Manschot and B. Pioline,
+\emph{Modular bootstrap for D4-D2-D0 indices on compact Calabi--Yau threefolds},
+\href{https://arxiv.org/abs/2204.02207}{2204.02207v4}, Table 1, the introductory update, Appendix C equation (C.7) and footnote 17.
+\bibitem{vanherck} W. Van Herck and T. Wyder,
+\emph{Black hole meiosis},
+\href{https://arxiv.org/abs/0909.0508}{0909.0508}, section 5.1, equations (5.7) and (5.10).
+\bibitem{afkps} S. Alexandrov, S. Feyzbakhsh, A. Klemm, B. Pioline and T. Schimannek,
+\emph{Quantum geometry, stability and modularity},
+\href{https://arxiv.org/abs/2301.08066}{2301.08066}, section 5.3, equations (5.10)--(5.12), including the stated BMT assumption.
+\bibitem{dongmason} C. Dong and G. Mason,
+\emph{Holomorphic Vertex Operator Algebras of Small Central Charges},
+\href{https://arxiv.org/abs/math/0203005}{math/0203005}, Corollary 2.3 and equations (3.1), (3.6).
+\bibitem{belovmoore} D. Belov and G. W. Moore,
+\emph{Classification of abelian spin Chern--Simons theories},
+\href{https://arxiv.org/abs/hep-th/0505235}{hep-th/0505235}, sections 1 and 5.6 on discriminant forms, spin structures and modular transformations.
+\bibitem{kaidietal} J. Kaidi, J. Parra-Martinez, Y. Tachikawa and A. Debray,
+\emph{Topological Superconductors on Superstring Worldsheets},
+\href{https://arxiv.org/abs/1911.11780}{1911.11780}, Table 1 and section 3.1.2 on the modulo-eight fermionic $\mathbb Z_2$ anomaly.
+\bibitem{verbitsky} M. Verbitsky,
+\emph{Holomorphic symplectic geometry and orbifold singularities},
+\href{https://arxiv.org/abs/math/9903175}{math/9903175}, Theorem 3.2 on the symplectic-reflection obstruction to symplectic resolution.
+
+\bibitem{mstrings} B. Haghighat, A. Iqbal, C. Kozcaz, G. Lockhart and C. Vafa,
+\emph{M-Strings},
+\href{https://arxiv.org/abs/1305.6322}{1305.6322v2}, sections 4.1.3--4.1.4.
+\bibitem{beht} F. Benini, R. Eager, K. Hori and Y. Tachikawa,
+\emph{Elliptic genera of 2d $\mathcal N=2$ gauge theories},
+\href{https://arxiv.org/abs/1308.4896}{1308.4896v2}, sections 2.2--2.4 and 3.
+\bibitem{symtftvw} J. Chen, W. Cui, B. Haghighat and Y. Sun,
+\emph{Modularity of Vafa-Witten Partition Functions from SymTFT},
+\href{https://arxiv.org/abs/2409.19397}{2409.19397}, sections 2.1--2.3 and Appendix B.
+\bibitem{lockhartnovelli} G. Lockhart and L. Novelli,
+\emph{The hyperplane string, RCFTs, and the swampland},
+\href{https://arxiv.org/abs/2506.05173}{2506.05173v3}, sections 3--4 and Appendix C.
+\bibitem{lockhartproto} G. Lockhart and Y. Proto,
+\emph{Rational points in the 6d supergravity landscape and simple current extensions},
+\href{https://arxiv.org/abs/2603.17713}{2603.17713v2}, sections 3--5;
+\href{https://doi.org/10.1007/JHEP10(2026)105}{JHEP 10 (2026) 105}.
+
+\bibitem{estale}
+T. Eguchi, Y. Sugawara and A. Taormina,
+\emph{Liouville Field, Modular Forms and Elliptic Genera},
+\href{https://arxiv.org/abs/hep-th/0611338}{hep-th/0611338v3},
+sections 2.2--2.3, especially equations (2.29)--(2.30).
+
+\bibitem{hlmale}
+J. A. Harvey, S. Lee and S. Murthy,
+\emph{Elliptic genera of ALE and ALF manifolds from gauged linear sigma models},
+\href{https://arxiv.org/abs/1406.6342}{1406.6342},
+sections 1, 3.2 and 6.2; the last gives the $(0,4)$ truncation,
+its compensator mechanism, and the equivariant ALE limit.
+
+\bibitem{alk}
+J. Albert, J. Kaidi and Y.-H. Lin,
+\emph{Topological modularity of Supermoonshine},
+\href{https://arxiv.org/abs/2210.14923}{2210.14923v2},
+section 2.1 and Appendix A, especially equation (A.10) on the
+fermionic transposition anomaly.
+
+\end{thebibliography}
+\end{document}

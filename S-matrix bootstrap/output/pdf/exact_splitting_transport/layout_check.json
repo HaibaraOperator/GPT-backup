@@ -1,0 +1,104 @@
+[
+  {
+    "page": 1,
+    "characters": 2059,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nTransporting exact splitting\nTree-level proofs, disk periods, and two route"
+  },
+  {
+    "page": 2,
+    "characters": 1530,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n1 Notation and the precise theory map\nSet a = \u03b1\u2032, \u03bb = \u03c0a, and\nX = (k +\u00b7\u00b7\u00b7+k"
+  },
+  {
+    "page": 3,
+    "characters": 1427,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n2 What transport of a zero or a splitting actually requires\nSuppose a finit"
+  },
+  {
+    "page": 4,
+    "characters": 1354,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n3 The ordinary cubic equation gives the finite tree HOSF\nChoose 3 \u2264 j \u2264 n\u22121"
+  },
+  {
+    "page": 5,
+    "characters": 2051,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n4 A classical bridge to NLSM and a termwise proof\n4.1 Put parity into a two"
+  },
+  {
+    "page": 6,
+    "characters": 2066,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nso they commute. Q2 = 1 supplies the algebraic equation; the off-diagonal p"
+  },
+  {
+    "page": 7,
+    "characters": 1731,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n5 Inverse KLT: the EOM, sine kernel, and finite pion shift\nAn exact tree-ge"
+  },
+  {
+    "page": 8,
+    "characters": 1869,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nSines become signed cosines under the shift; only the cotangent propagator "
+  },
+  {
+    "page": 9,
+    "characters": 2203,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nin the right one. These are integer exponent shifts of the lower periods, w"
+  },
+  {
+    "page": 10,
+    "characters": 2265,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n6.4 Why the generic disk cannot have the proposed finite support\nAt five po"
+  },
+  {
+    "page": 11,
+    "characters": 729,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nthen performing the analogous subtraction yields an NLSM action equivalent "
+  },
+  {
+    "page": 12,
+    "characters": 1990,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n8 Loop route I: mountain zeros\n8.1 Which zero is being used?\nWe use the dou"
+  },
+  {
+    "page": 13,
+    "characters": 1849,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\none obtains\nIF = K (a ,b ;h )+K (a ,b ;h )\n2,1 \u03bb 1 1 1 \u03bb 2 2 2\nS (Q ) (8.8)"
+  },
+  {
+    "page": 14,
+    "characters": 2154,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n9 Loop route II: boundary zeros from surface splits\n9.1 The exact special-l"
+  },
+  {
+    "page": 15,
+    "characters": 1796,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n9.3 Pion projection and what it does not automatically give\nThe finite pari"
+  },
+  {
+    "page": 16,
+    "characters": 2634,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\n10 Scope of the loop program and next proof targets\nZhou\u2019s alternative loop"
+  },
+  {
+    "page": 17,
+    "characters": 2252,
+    "outside": [],
+    "text_start": "Exact splitting: maps, equations, and loop zeros 27 October 2026\nA Reproducible checks and limitations\nThe accompanying verify.py uses exact"
+  }
+]

@@ -1,0 +1,250 @@
+\setcounter{equation}{0}
+\renewcommand{\theequation}{G\arabic{equation}}
+\renewcommand{\theHequation}{G\arabic{equation}}
+\phantomsection\label{appendix:pion-loop}
+\section*{Appendix G: Complete lower functions for one-loop pion splitting}
+
+\subsection*{G.1. Shift relations and the general bound}
+There is a related finite-string connection~\cite{colored}. At fixed $\lambda$, shifting the same-parity channels by half a trigonometric period gives
+\begin{equation}
+\lambda\cot\!\left[\lambda\left(X_{ij}\mathbin{\pm}\frac{\pi}{2\lambda}\right)\right]
+=-\lambda\tan(\lambda X_{ij}).
+\label{finite-pion-shift}
+\end{equation}
+Opposite-parity channels remain unchanged. The rescaled function $\lambda^{2-n}\F_{\lambda,n}$ at these shifted arguments generates a finite-string pion amplitude whose $\lambda\to0$ limit is $A_n^\pi$. The opposite signs on even--even and odd--odd channels preserve the sums in Eq.~\eqref{zeros}; the sine attachments become signed cosines. Thus the finite identity also transfers to the shifted pion and mixed functions. The large-$\delta$ field-theory limit and this half-period shift are distinct operations; the low-energy limit of an unshifted inverse-KLT function gives cubic scalars.
+
+
+Let $P=(p_1,\ldots,p_m)$ be a tree polygon, with signs $s_{p_a}=\pm1$ inherited from the parent. Shift its internal channels by
+\begin{equation}
+ X_{p_ap_b}^{(\delta)}=X_{p_ap_b}
+ +\frac\delta2(s_{p_a}+s_{p_b}).
+ \label{app:pion-color-shift}
+\end{equation}
+Every actual lower boundary is omitted from its propagator sum, including an equal-sign closing edge. Let $d(P)$ count equal-sign neighboring edges, cyclically, and let $p(P)=m-d(P)$ count opposite-sign edges. The number $p(P)$ is even. Then
+\begin{equation}
+ A_m^{\phi^3}(P;X^{(\delta)})
+ =O\!\left(\delta^{-(m-2-d(P))}\right).
+ \label{app:pion-general-bound}
+\end{equation}
+For $p(P)\geq2$, define the finite coefficient
+\begin{equation}
+ \mathscr A(P)=\lim_{\delta\to\infty}
+ \delta^{m-2-d(P)}A_m^{\phi^3}(P;X^{(\delta)}).
+ \label{app:pion-source-tree}
+\end{equation}
+For an all-equal-sign polygon the corresponding scaled coefficient is zero. Unit factors have their separate conventions; this does not define a two-point tree amplitude.
+
+Here is a factorization proof of Eq.~\eqref{app:pion-general-bound}. Write the complete tree as $\sum_{k\geq0}\delta^{-k}F_{m,k}(X)$. Expanding each shifted propagator shows that $F_{m,k}$ has only simple poles on unshifted, opposite-sign chords and has homogeneous degree $k+3-m$ in the channels. On an unshifted cut,
+\begin{equation}
+ p(P_L)+p(P_R)=p(P)+2,\qquad d(P_L)+d(P_R)=d(P).
+\end{equation}
+Inductively its residue starts at order $\delta^{-(p(P)-2)}$. Every possible residue of $F_{m,k}$ therefore vanishes for $k<p(P)-2$. It is then a polynomial. If $d(P)\geq1$, its degree is at most $-d(P)<0$, so it vanishes.
+
+For an alternating polygon, the same argument leaves only a possible constant at $k=m-3$. A one-step cyclic rotation flips all signs and sends $\delta\to-\delta$. Since $m$ is even, this constant equals its own negative and vanishes. The three-point seed with two opposite-sign edges is $A_3=1$ and starts the induction. This proves the bound for every coloring without assuming the NLSM interpretation. The ordinary alternating limit is the known NLSM shift~\cite{NLSM}.
+
+The degree of the leading coefficient is
+\begin{equation}
+ \deg_X\mathscr A(P)=1-d(P).
+ \label{app:pion-source-degree}
+\end{equation}
+In particular, a two-insertion tree has degree $-1$. Once its allowed residues are specified, there is no polynomial contact ambiguity.
+
+\subsection*{G.2. The required composite insertions}
+There is a terminating prescription for every projected lower function used here. Generate the complete ordered cubic current using Eq.~\eqref{cubic-eom} and its unit adjacent seed; amputate when an amplitude is required; apply the inherited parity shifts; and extract the stated Laurent coefficient after summing the complete function. Attach the factors in Eq.~\eqref{app:pion-attachment} only afterward. This fixes exchanges and contact terms together. The local source construction below gives an equivalent interpretation for the required one- and two-defect trees, without identifying the latter with arbitrary four-biadjoint-scalar amplitudes.
+
+In the minimal pion coordinates write
+\begin{equation}
+\begin{aligned}
+ U&=1-2C+2i\pi,\\
+ C(\pi)&=\frac{1-\sqrt{1-4\pi^2}}2
+ =\pi^2+\pi^4+2\pi^6+\cdots.
+\end{aligned}
+ \label{app:pion-composite}
+\end{equation}
+The normalization of the ordinary NLSM is $A_4^\pi=-(X_{13}+X_{24})$. The leading function in Eq.~\eqref{app:pion-source-tree} is a complete connected tree response with a pion on each opposite-sign edge and a $C$ insertion on each equal-sign edge. Composite insertions have no artificial external propagator.
+
+An equivalent local realization uses a matrix probe scalar $S$,
+\begin{equation}
+ \mathcal L_{\pi,S}=\mathcal L_{\rm NLSM}
+ +\frac12\Tr(\partial S)^2+g\Tr[S C(\pi)].
+ \label{app:pion-probe-action}
+\end{equation}
+Take the coefficient of $g^{d(P)}$ with exactly $d(P)$ external probes. Each source vertex has one $S$, so at that order there are no internal $S$ propagators: any such propagator would require two additional vertices and two extra powers of $g$. The ordered vertices are
+\begin{equation}
+ V_{S\pi^{2h}}=\frac1h\binom{2h-2}{h-1},\qquad h\geq1.
+ \label{app:pion-probe-vertices}
+\end{equation}
+All remaining vertices are the ordinary minimal-NLSM ones. This specifies complete amplitudes at a coupling order. In particular, no $S^3$ or multi-$S$ contact is present. This auxiliary realization is different from assigning arbitrary four-biadjoint-scalar amplitudes to the two-insertion sector.
+
+The source interpretation follows by retaining diagonal sources in the known two-color cubic realization of the shift~\cite{NLSM}. Its formal equation can be normalized as
+\begin{equation}
+ D\Phi+\frac\delta2\{\Gamma,\Phi\}=\Phi^2,
+ \qquad D=-\Box,\quad \Gamma^2=1.
+\end{equation}
+For $\Phi=\delta F$, the leading algebraic equation is $\{\Gamma,F\}=2F^2$. On the branch analytic in the off-diagonal pion field, the two diagonal blocks are $C(\pi\pi^\dagger)$ and $-C(\pi^\dagger\pi)$. Eliminating them gives the minimal-NLSM kinetic action with overall factor $\delta^2$. A diagonal external leg has inverse propagator $s\delta$ at leading order, while its eliminated field is $s\delta C$; the signs cancel after amputation.
+
+Normalize an external diagonal source with this inverse propagator before eliminating the diagonal fields. Its leading effective coupling is linear in $C$. More explicitly, the potential scales as $\delta^3$, whereas a normalized linear source scales as $\delta^2$. The source changes the stationary diagonal solution by $O(\delta^{-1})$. A local term with two sources is therefore at most $O(\delta)$, and one with $q$ sources is at most $O(\delta^{3-q})$. Only the linear $\delta^2\Tr(jC)$ term survives at the leading order. Multiple source insertions consequently interact through ordinary pion propagation and vertices. A connected tree has overall factor $\delta^2$ and one $\delta^{-1}$ per canonically normalized pion, giving $\delta^{2-p(P)}$, exactly the power in Eq.~\eqref{app:pion-general-bound}. This establishes the leading source realization, including contacts. It is a generating-theory argument, without an assumption of a positive-norm completion for the shifted diagonal fields.
+
+Alternatively, after the zero- and one-insertion identifications, all $d\geq2$ sectors follow by residues and Eq.~\eqref{app:pion-source-degree}. An unshifted cut carries a pion and distributes the actual insertions between its two sides. The difference from the local source theory has no poles and negative degree, and hence vanishes.
+
+For four-point cyclic signs $(-,-,-,+)$ and $(+,+,-,-)$, respectively,
+\begin{equation}
+ \mathscr A(S,S,\pi,\pi)=\frac1{X_{24}},\qquad
+ \mathscr A(S,\pi,S,\pi)=\frac1{X_{13}}+\frac1{X_{24}}.
+ \label{app:pion-two-probe-four}
+\end{equation}
+The difference in allowed poles is fixed by the probe positions. For the opened polygon $(p,3,4,5,6,1)$ with $p$ odd, the complete two-insertion function is
+\begin{equation}
+\begin{aligned}
+ \mathscr A(p,3,4,5,6,1)={}&\frac1{Y_4}+\frac1{Y_6}
+ -\frac{Y_5+X_{46}}{Y_4Y_6}\\
+ &-\frac{X_{35}+X_{46}}{X_{36}Y_6}
+ -\frac{X_{46}+X_{51}}{X_{41}Y_4}.
+\end{aligned}
+\label{app:pion-two-probe-six}
+\end{equation}
+Its first two terms use $S\pi^4$ and $S\pi^2$ vertices. Its remaining three terms use two $S\pi^2$ vertices and a four-pion vertex. Thus all five diagrams follow from Eq.~\eqref{app:pion-probe-action}.
+
+\subsection*{G.3. The loop bound and the precise surface representative}
+For a lower loop polygon $P$ of $m$ vertices, assign puncture sign $\epsilon=\pm1$ and shift
+\begin{equation}
+ Y_i^{(\delta,\epsilon)}=Y_i+\frac\delta2(s_i+\epsilon).
+\end{equation}
+The complete one-sector surface function satisfies
+\begin{equation}
+\begin{aligned}
+ \I^{(1)}(P;\delta)&=O\!\left(\delta^{-(m-d(P))}\right),\\
+ \mathscr L_\epsilon(P)&=\lim_{\delta\to\infty}
+ \delta^{m-d(P)}\I^{(1)}(P;\delta).
+\end{aligned}
+\label{app:pion-loop-bound}
+\end{equation}
+To prove this, use the exact forward-tree representation~\cite{causal}
+\begin{equation}
+ \I^{(1)}(P)=\sum_{i\in P}\frac1{Y_i}
+ A_{m+2}(C_i;\widehat X^{(i)}),\qquad
+ \widehat X^{(i)}_{p_i j}=Y_j-Y_i.
+ \label{app:pion-forward}
+\end{equation}
+Here $C_i=(p_i,i,\ldots,i^-)$ has two copies of the cut boundary vertex, with all other directed channels inherited. On each diagram the identity is the partial-fraction decomposition of its product of radial propagators; summing all cuts at fixed $i$ gives the complete tree. It is first evaluated at distinct radials and then continued rationally.
+
+After the shift, the cut chord changes by $\delta(s_j-s_i)/2$. Assigning $s_{p_i}=-s_i$ makes this precisely the ordinary tree shift. The two new boundary edges are opposite-sign, so $p(C_i)=p(P)+2$ and $d(C_i)=d(P)$. Equation~\eqref{app:pion-general-bound} proves Eq.~\eqref{app:pion-loop-bound}, and gives
+\begin{equation}
+ \mathscr L_\epsilon(P)=
+ \sum_{\substack{i\in P\\s_i=-\epsilon}}
+ \frac1{Y_i}\mathscr A(C_i;\widehat X^{(i)}).
+ \label{app:pion-loop-leading}
+\end{equation}
+Only the unshifted radial attachments contribute at leading order. The rational continuation defines coincident radial values. An odd consecutive lower polygon has $d=1$ and uses a one-insertion loop representative, not a pure odd-pion amplitude. The one-vertex seed is $1/Y_a$ if $s_a=-\epsilon$ and zero otherwise.
+
+For an alternating even parent the sum over $\epsilon$ is the established shifted NLSM surface representative~\cite{NLSM}. The lower loops in Eq.~\eqref{app:pion-loop-leading} are specified by this surface prescription. A comparison to loop diagrams from another action or subtraction scheme must retain or explicitly track scaleless terms; the tree probe realization by itself does not prove equality of every conventional loop representative.
+
+\subsection*{G.4. Why the projection contains only leading products}
+Every zero prefactor of the cubic boundary and mountain formulas is invariant. For example,
+\begin{equation}
+\begin{aligned}
+ &\Delta_\delta(X_{a,r+1}+X_{rb}-X_{ab})\\
+ &\hspace{8mm}=\frac\delta2(s_{r+1}+s_r)=0,\\
+ &\Delta_\delta(X_{a,r+1}+Y_r-Y_a)=0.
+\end{aligned}
+\end{equation}
+Let $h_{uv}$ equal one when the channel endpoints have equal signs and zero otherwise. This integer counts powers of $\delta$; it is not a channel variable. Each explicit attaching propagator obeys
+\begin{equation}
+ \lim_{\delta\to\infty}\frac{\delta^{h_{uv}}}
+ {X_{uv}+\frac\delta2(s_u+s_v)}
+ =\begin{cases}1/X_{uv},&s_u\ne s_v,\\s_u,&s_u=s_v.\end{cases}
+ \label{app:pion-attachment}
+\end{equation}
+For a radial, replace $X_{uv}$ by $Y_u$ and $s_v$ by $\epsilon$.
+
+A proper separating boundary term has two trees and one loop with $m_1+m_2+m_3=n+4$. Their equal-sign boundaries are precisely the shifted attaching edges, so $d_1+d_2+d_3=h_{a,r+1}+h_{rb}+h_{ab}$ for the first family, and the analogous equality holds for the second. The total inverse-shift power is
+\begin{equation}
+ (m_1-2-d_1)+(m_2-2-d_2)+(m_3-d_3)
+ +(d_1+d_2+d_3)=n.
+\end{equation}
+A connecting term has two trees whose sizes sum to $n+4$ and whose defect counts sum to the three attachment exponents; its total is again $n$. The full-boundary term has a tree and a loop with total size $n+2$ and two attachments, also giving $n$. The one-point loop convention above includes the exceptional vanishing leading coefficient.
+
+For a mountain term, the inner tree is $(L,j,\ldots,i,R)$ with $s_L=+1,s_R=-1$. Its defect count is
+\begin{equation}
+ d_T=\mathbf1_{j\,\mathrm{even}}+\mathbf1_{i\,\mathrm{odd}},
+ \qquad d_O=\mathbf1_{i\equiv j\pmod2}.
+\end{equation}
+The two sizes sum to $n+4$ and the three attachment exponents to $d_T+d_O$. The peak has an alternating $(n+2)$-point tree and two unshifted attachments. Every term therefore starts at order $\delta^{-n}$ or later. Its coefficient at that order is one product of leading complete functions. No convolution of subleading coefficients, or cancellation of earlier orders between different source terms, is needed.
+
+\subsection*{G.5. Explicit projected identities}
+Lower polygons retain their parent signs. If $d(P)$ counts equal-parity boundary edges of a polygon with $m$ vertices, its complete tree and loop functions obey
+\begin{equation}
+\begin{aligned}
+ A_m(X^{(\delta)})&=O(\delta^{-(m-2-d(P))}),\\
+ \I_m^{(1)}(\delta)&=O(\delta^{-(m-d(P))}).
+\end{aligned}
+ \label{pion-bound}
+\end{equation}
+
+For the boundary identity, apply the following prescription to every factor in Eq.~\eqref{app:boundary-full}: replace each complete tree by $\mathscr A$, each complete loop by $\mathscr L_\epsilon$, and each explicit attaching propagator by the corresponding case in Eq.~\eqref{app:pion-attachment}. Keep every displayed zero numerator unchanged. The full-boundary coefficient is projected as $(X_{1,r+1}+X_{nr})/(X_{1,r+1}X_{nr})$ before taking the limit; it has no $X_{n1}$ denominator. The previous power count proves this prescription at all multiplicities. It is a complete finite formula because every sum, channel and factor is already specified in Eq.~\eqref{app:boundary-full}.
+
+For the mountain use independent copies
+\begin{equation}
+\begin{aligned}
+ (Y_i^+)^{(\delta)}&=Y_i^++\frac\delta2[(-1)^i-1],\\
+ (Y_j^-)^{(\delta)}&=Y_j^-+\frac\delta2[(-1)^j+1].
+\end{aligned}
+\end{equation}
+Put $P_T=(L,j,\ldots,i,R)$ with $s_L=+1,s_R=-1$ and $P_E=(i,\ldots,n,1,\ldots,j)$. The final identity is Eq.~\eqref{pion-loop} in the main text, where the complete attached functions are
+\begin{equation}
+\begin{aligned}
+\mathscr T_{ji}&=\mathscr A[P_T]
+ \begin{cases}
+ (Y_i^+Y_j^-)^{-1},&i\ \mathrm{even},\ j\ \mathrm{odd},\\
+ (Y_i^+)^{-1},&i,j\ \mathrm{even},\\
+ -(Y_j^-)^{-1},&i,j\ \mathrm{odd},\\
+ -1,&i\ \mathrm{odd},\ j\ \mathrm{even},
+ \end{cases}\\
+\mathscr J_{ij}&=\mathscr A[P_E]
+ \begin{cases}
+ X_{ij}^{-1},&i\not\equiv j\pmod2,\\
+ (-1)^i,&i\equiv j\pmod2.
+ \end{cases}
+\end{aligned}
+\label{pion-loop-factors}
+\end{equation}
+The full-boundary peak has $\mathscr J_{n1}=1$. All unshown lower arguments are fixed by the same inherited maps as in the cubic mountain formula. Only the inner opened tree can have two insertions; the outside tree has at most one. The coefficient of the peak is unchanged.
+
+At four points, the term $(i,j)=(3,2)$ is
+\begin{equation}
+ -\frac{Y_3^++Y_2^--X_{32}}{X_{32}}
+ \left(\frac1{Y_2^+}+\frac1{Y_3^-}\right)
+ A_4^\pi[3,4,1,2].
+\end{equation}
+The inner amplitude is the separated-probe amplitude in Eq.~\eqref{app:pion-two-probe-four}; omitting it loses a nonzero source term.
+
+For $n=6,r=3$, the two puncture signs of the first connecting term combine to
+\begin{equation}
+\begin{aligned}
+&\frac{X_{14}+Y_3-Y_1}{X_{14}}A_4^\pi[1,2,3,4]\\
+&\quad\times\left[
+\frac{A_6^\pi(p,3,4,5,6,1)}{Y_3Y_1}
++\mathscr A(p,3,4,5,6,1)\right].
+\end{aligned}
+\end{equation}
+The first term has $p$ even and is a pure-pion tree. The second has $p$ odd and is Eq.~\eqref{app:pion-two-probe-six}.
+
+For even parent $n$ and odd $r$, the boundary restriction contains only ordinary even-pion factors:
+\begin{equation}
+\begin{aligned}
+ \Pi_n\big|_{\rm restricted}
+ ={}&\left(\frac1{X_{1,r+1}}+\frac1{X_{nr}}\right)\\
+ &\times A_{r+1}^\pi[1,r+1]\Pi_{n-r+1}[r,n].
+\end{aligned}
+\end{equation}
+It follows from Eq.~\eqref{app:boundary-restricted}, since both joining channels are unshifted and the lower powers add to $n$.
+
+As a physical-cut check, only the even-puncture sector has simultaneous unshifted poles at $Y_1,Y_3$ for a four-point parent. Projecting Eq.~\eqref{app:boundary-doublecut} gives
+\begin{equation}
+ \mathop{\rm Res}_{Y_1=0}\mathop{\rm Res}_{Y_3=0}\Pi_4
+ =(X_{13}+Y_2)(X_{31}+Y_4),
+\end{equation}
+the product of its two complete four-pion trees. This verifies the expected cut within the retained surface convention and does not infer an integrated hidden zero.
+
+% Replacement Appendix H. Uses the existing F, I, J commands and surfaceKLT bibliography key.
+\par

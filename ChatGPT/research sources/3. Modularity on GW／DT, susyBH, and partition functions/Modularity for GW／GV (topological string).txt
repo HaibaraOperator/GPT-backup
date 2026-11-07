@@ -1,0 +1,13 @@
+https://inspirehep.net/files/d332c30d2788abf598f73b1685bd1819
+compact: https://arxiv.org/pdf/2010.02910
+klemm data: http://www.th.physik.uni-bonn.de/Groups/Klemm/data.php
+direct int: https://arxiv.org/pdf/hep-th/0702187
+compact: https://arxiv.org/pdf/hep-th/0612125
+Klemm: https://arxiv.org/pdf/2301.08066
+https://arxiv.org/pdf/2312.12629
+Marino: https://www.math.tecnico.ulisboa.pt/~strings/AGTS/gwmodular.pdf
+https://arxiv.org/pdf/2510.23722
+Wang Xin: https://arxiv.org/pdf/2503.16270
+non-commutative res: https://arxiv.org/pdf/2212.08655
+GV Thorsten: https://arxiv.org/pdf/2108.09311
+GV original: https://arxiv.org/pdf/hep-th/9809187

@@ -1,0 +1,37 @@
+--- v18_main.tex
++++ v19_main.tex
+@@ -96,7 +96,7 @@
+ Appendix~D.4 gives the four-term six-point rectangle; setting one row to zero recovers the restricted split~\cite{JP}.
+ 
+ \subsection{One loop}\label{sec:one-loop}
+-Work with planar surface integrands before integration, keeping independent curve channels and retaining tadpoles and external bubbles~\cite{allsplits,BR}. The sum of the two radial sectors obeys
++At one loop, exact splitting expresses the planar surface integrand in terms of complete trees. We work before integration, keeping independent curve channels and retaining tadpoles and external bubbles~\cite{allsplits,BR}. The sum of the two radial sectors obeys
+ \begin{equation}
+ \begin{aligned}
+ \I_n^{(1)}&=\I_n^+(Y^+)+\I_n^-(Y^-),\\
+@@ -117,7 +117,11 @@
+ \end{equation}
+ Here $Y_i^\pm$ are the radial channels and $X_{ij}$ the directed boundary channels. Appendix~E specifies the inherited channels of the two trees and proves the identity.
+ 
+-The numerators are the cumulative mountain-zero conditions~\cite{BR}; all remain unrestricted. Keeping only the peak condition nonzero recovers the restricted split. Appendix~D.3 gives the two-point example. Restricted splittings~\cite{allsplits,BR} and forward-tree recursions~\cite{causal,cut} precede this representation. A complementary boundary-zero identity, with lower loops and opened trees, is proved in Appendix~F. All statements precede physical channel identifications and loop integration.
++The numerators are the cumulative mountain-zero conditions~\cite{BR}; all remain unrestricted. Keeping only the peak condition nonzero recovers the restricted split. Appendix~D.3 gives the two-point example.
++
++\emph{Tree splitting from a loop residue.} Equation~\eqref{loop} also contains the full tree splitting at generic kinematics. Taking the residue at $Y_r^+=0$, with $1\leq r<n$, opens the loop into an $(n+2)$-point tree. The residue is independent of the auxiliary $Y_h^-$ channels, allowing the choice $Y_h^-=X_{rh}$ for $h\leq r$ after the cut. Endpoint terms then vanish, and the remaining terms reproduce the three-current identity~\eqref{tree}. Varying $r$ covers every tree splitting position. This auxiliary choice imposes no constraint on the opened tree kinematics: no mountain-zero condition is needed. Section~\ref{sec:compatibility} and Appendix~E.2 give the channel map.
++
++Restricted splittings~\cite{allsplits,BR} and forward-tree recursions~\cite{causal,cut} precede this representation. A complementary boundary-zero identity, with lower loops and opened trees, is proved in Appendix~F. All statements precede physical channel identifications and loop integration.
+ 
+ \section{The inverse string KLT kernel}\label{sec:klt}
+ Inverse string KLT combines trigonometric propagators with a fixed contact tower, testing whether exact splitting survives when both poles and vertices change.
+@@ -361,7 +365,11 @@
+ The disk limit has a complementary mechanism. It first produces a finite sum with an extra intermediate index. The classical source-response operators then regroup that sum into Eq.~\eqref{tree} for every rectangle (Appendix~C.6). This establishes compatibility of the resummed string limit with the tree recursion, without exchanging the limit with the infinite lower-disk sum. The subsequent parity shift gives Eq.~\eqref{pion}.
+ 
+ \section{Outlook}\label{sec:outlook}
+-Zeros, classical sources, cuts, and theory limits thus constrain the same recursive structure. Extending the classical derivation directly to pions, polarized theories, and cosmological wavefunctions remains open. The known ordering-matrix pairing produces inverse KLT from disks at finite $\alpha'$, but its action on the lower-disk splitting is not established. A corresponding construction for complete loop string amplitudes would require additional input beyond the scalar surface identities proved here.
++Hidden zeros contain information about amplitudes far from the loci on which they vanish. Exact splitting makes this information constructive: the zero conditions weight products of complete lower processes and reconstruct the answer at generic kinematics. The classical derivation explains the three factors as two currents that create a source and a third that supplies its full interacting response. Within the stated nonderivative matrix-scalar class, the zeros also select the inverse-KLT family, constraining the dynamics themselves.
++
++These identities remain connected across loop order and theory limits. Radial residues of the cubic and inverse-KLT mountain identities recover the full tree splittings, while the resummed low-energy disk expansion yields the cubic identity at every multiplicity. Together, these results show how cancellations at special kinematics can organize complete amplitudes and survive the operations relating them.
++
++The same connections sharpen the open questions. Can the classical source construction be extended directly to pions, polarized theories, and cosmological wavefunctions? Such an extension would test how broadly this mechanism explains zeros. The known ordering-matrix pairing produces inverse KLT from disks at finite $\alpha'$, but its action on the lower-disk splitting has not been established: understanding it would connect the two finite-string-scale constructions directly. Finally, extending the scalar surface identities to complete loop string amplitudes requires additional input. The residue compatibility established here provides a concrete constraint for that still-open construction.
+ 
+ % CORE-END
+ \begin{thebibliography}{99}

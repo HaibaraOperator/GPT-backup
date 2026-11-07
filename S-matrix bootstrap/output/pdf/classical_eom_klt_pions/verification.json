@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "check": "Change of current",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=3",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=3",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=4",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=4",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=5",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=5",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=6",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=6",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=7",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=7",
+      "result": "PASS"
+    },
+    {
+      "check": "Geometric vs Catalan trees n=8",
+      "result": "PASS"
+    },
+    {
+      "check": "BKNT recursion n=8",
+      "result": "PASS"
+    },
+    {
+      "check": "Shifted five-point",
+      "result": "PASS"
+    },
+    {
+      "check": "Shifted six-point",
+      "result": "PASS"
+    },
+    {
+      "check": "Pion HOSF joining",
+      "result": "PASS"
+    },
+    {
+      "check": "First joining zero",
+      "result": "PASS"
+    },
+    {
+      "check": "Second joining zero",
+      "result": "PASS"
+    },
+    {
+      "check": "Double-zero splitting",
+      "result": "PASS"
+    },
+    {
+      "check": "Adler cancellation",
+      "result": "PASS"
+    },
+    {
+      "check": "Mixed zero on soft intersection",
+      "result": "PASS"
+    },
+    {
+      "check": "Massless pole residue",
+      "result": "PASS"
+    }
+  ],
+  "total": 22
+}

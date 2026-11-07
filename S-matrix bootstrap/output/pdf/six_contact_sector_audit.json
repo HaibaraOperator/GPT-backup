@@ -1,0 +1,282 @@
+[
+  {
+    "id": "Z6.3.2",
+    "Q": "-3*(X24 + X35)/(X24*X35)",
+    "P": "3*(X24 + X35)/(X24*X35)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 17,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.3.3",
+    "Q": "0",
+    "P": "0",
+    "D2": "0",
+    "Q_zero": true,
+    "P_zero": true,
+    "nonzero_quartic_graphs": 15,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.1",
+    "Q": "-3*(X13*X15*X26**2*X36 - X13*X15*X26*X36**2 + 2*X13*X15*X26*X36*X46 - 2*X13*X15*X26*X46**2 - X13*X15*X36**2*X46 + X13*X15*X36*X46**2 + X13*X26**2*X36*X46 - X13*X26**2*X46**2 - X13*X26*X36**2*X46 + X13*X26*X36*X46**2 + X15*X26**2*X36*X46 - X15*X26**2*X46**2 - X15*X26*X36**2*X46 + X15*X26*X36*X46**2)/(X13*X15*X26*X46*(X26 - X36)*(X36 - X46))",
+    "P": "3*(X13*X15*X26**2*X36 - X13*X15*X26*X36**2 + 2*X13*X15*X26*X36*X46 - 2*X13*X15*X26*X46**2 - X13*X15*X36**2*X46 + X13*X15*X36*X46**2 + X13*X26**2*X36*X46 - X13*X26**2*X46**2 - X13*X26*X36**2*X46 + X13*X26*X36*X46**2 + X15*X26**2*X36*X46 - X15*X26**2*X46**2 - X15*X26*X36**2*X46 + X15*X26*X36*X46**2)/(X13*X15*X26*X46*(X26 - X36)*(X36 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.2",
+    "Q": "-3*(X13*X26*X36 - X13*X36**2 + X13*X36*X46 - X13*X46**2 + X26*X36*X46 - X26*X46**2 - X36**2*X46 + X36*X46**2)/(X13*X46*(X26 - X36)*(X36 - X46))",
+    "P": "3*(X13*X26*X36 - X13*X36**2 + X13*X36*X46 - X13*X46**2 + X26*X36*X46 - X26*X46**2 - X36**2*X46 + X36*X46**2)/(X13*X46*(X26 - X36)*(X36 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 18,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.4",
+    "Q": "-3*(X13 + X46)/(X13*X46)",
+    "P": "3*(X13 + X46)/(X13*X46)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 16,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.5",
+    "Q": "-3*(X15**2*X24*X26*X36 + X15**2*X24*X36*X46 - X15**2*X24*X46**2 + X15**2*X26*X36*X46 - X15**2*X26*X46**2 + 3*X15*X24*X26*X36*X46 - 2*X15*X24*X26*X46**2 + X15*X24*X36*X46**2 - X15*X24*X46**3 + X15*X26*X36*X46**2 - X15*X26*X46**3 + X24*X26*X36*X46**2 - X24*X26*X46**3)/(X15*X24*X26*X46*(X15 + X46)*(X36 - X46))",
+    "P": "3*(X15**2*X24*X26*X36 + X15**2*X24*X36*X46 - X15**2*X24*X46**2 + X15**2*X26*X36*X46 - X15**2*X26*X46**2 + 3*X15*X24*X26*X36*X46 - 2*X15*X24*X26*X46**2 + X15*X24*X36*X46**2 - X15*X24*X46**3 + X15*X26*X36*X46**2 - X15*X26*X46**3 + X24*X26*X36*X46**2 - X24*X26*X46**3)/(X15*X24*X26*X46*(X15 + X46)*(X36 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.6",
+    "Q": "0",
+    "P": "0",
+    "D2": "0",
+    "Q_zero": true,
+    "P_zero": true,
+    "nonzero_quartic_graphs": 16,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.7",
+    "Q": "-3*(X15*X24*X26**2*X36 - X15*X24*X26*X36*X46 - X15*X24*X36*X46**2 + X15*X24*X46**3 + X15*X26**2*X36*X46 - X15*X26**2*X46**2 - X15*X26*X36*X46**2 + X15*X26*X46**3 + X24*X26**2*X36*X46 - X24*X26**2*X46**2 - X24*X26*X36*X46**2 + X24*X26*X46**3)/(X15*X24*X26*X46*(X26 - X46)*(X36 - X46))",
+    "P": "3*(X15*X24*X26**2*X36 - X15*X24*X26*X36*X46 - X15*X24*X36*X46**2 + X15*X24*X46**3 + X15*X26**2*X36*X46 - X15*X26**2*X46**2 - X15*X26*X36*X46**2 + X15*X26*X46**3 + X24*X26**2*X36*X46 - X24*X26**2*X46**2 - X24*X26*X36*X46**2 + X24*X26*X46**3)/(X15*X24*X26*X46*(X26 - X46)*(X36 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.4.8",
+    "Q": "-3*(X26*X35*X36 - X26*X35*X46 + X26*X36*X46 + X35**2*X36 - X35**2*X46 - X35*X36**2 + X35*X36*X46 - X36**2*X46)/(X35*X36*X46*(X26 + X35 - X36))",
+    "P": "3*(X26*X35*X36 - X26*X35*X46 + X26*X36*X46 + X35**2*X36 - X35**2*X46 - X35*X36**2 + X35*X36*X46 - X36**2*X46)/(X35*X36*X46*(X26 + X35 - X36))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 18,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.5.1",
+    "Q": "-3*(X13*X35**2*X36**2 - 3*X13*X35**2*X46**2 - X13*X35*X36**3 + 2*X13*X35*X36**2*X46 + 3*X13*X35*X36*X46**2 - 2*X13*X35*X46**3 - X13*X36**3*X46 + X13*X36*X46**3 + X35**2*X36**2*X46 - X35**2*X46**3 - X35*X36**3*X46 + X35*X36*X46**3)/(X13*X35*X46*(X35 - X36)*(X36 - X46)*(X36 + X46))",
+    "P": "3*(X13*X35**2*X36**2 - 3*X13*X35**2*X46**2 - X13*X35*X36**3 + 2*X13*X35*X36**2*X46 + 3*X13*X35*X36*X46**2 - 2*X13*X35*X46**3 - X13*X36**3*X46 + X13*X36*X46**3 + X35**2*X36**2*X46 - X35**2*X46**3 - X35*X36**3*X46 + X35*X36*X46**3)/(X13*X35*X46*(X35 - X36)*(X36 - X46)*(X36 + X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.5.2",
+    "Q": "3*(X26 - X36)/(X26*X36)",
+    "P": "-3*(X26 - X36)/(X26*X36)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.5.3",
+    "Q": "-3*(X26**4*X35 + X26**4*X46 - X26**3*X35**2 - 4*X26**3*X35*X36 + 2*X26**3*X35*X46 - 4*X26**3*X36*X46 + X26**3*X46**2 + 3*X26**2*X35**2*X36 - 4*X26**2*X35**2*X46 + 5*X26**2*X35*X36**2 - 6*X26**2*X35*X36*X46 + 5*X26**2*X36**2*X46 - 3*X26**2*X36*X46**2 - 2*X26*X35**2*X36**2 + 8*X26*X35**2*X36*X46 - 2*X26*X35**2*X46**2 - 2*X26*X35*X36**3 + 6*X26*X35*X36**2*X46 - 2*X26*X36**3*X46 + 2*X26*X36**2*X46**2 - 2*X35**2*X36**2*X46 + 2*X35**2*X36*X46**2 - 2*X35*X36**3*X46 + 2*X35*X36**2*X46**2)/(X26*X35*X46*(X26 - 2*X36)*(X26 - X35 - X36)*(X26 - X36 + X46))",
+    "P": "3*(X26**4*X35 + X26**4*X46 - X26**3*X35**2 - 4*X26**3*X35*X36 + 2*X26**3*X35*X46 - 4*X26**3*X36*X46 + X26**3*X46**2 + 3*X26**2*X35**2*X36 - 4*X26**2*X35**2*X46 + 5*X26**2*X35*X36**2 - 6*X26**2*X35*X36*X46 + 5*X26**2*X36**2*X46 - 3*X26**2*X36*X46**2 - 2*X26*X35**2*X36**2 + 8*X26*X35**2*X36*X46 - 2*X26*X35**2*X46**2 - 2*X26*X35*X36**3 + 6*X26*X35*X36**2*X46 - 2*X26*X36**3*X46 + 2*X26*X36**2*X46**2 - 2*X35**2*X36**2*X46 + 2*X35**2*X36*X46**2 - 2*X35*X36**3*X46 + 2*X35*X36**2*X46**2)/(X26*X35*X46*(X26 - 2*X36)*(X26 - X35 - X36)*(X26 - X36 + X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.1",
+    "Q": "-3*(X13 + X36)/(X13*X36)",
+    "P": "3*(X13 + X36)/(X13*X36)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 18,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.2",
+    "Q": "3*(X13 - X46)/(X13*X46)",
+    "P": "-3*(X13 - X46)/(X13*X46)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.3",
+    "Q": "3*(X13 - X36)/(X13*X36)",
+    "P": "-3*(X13 - X36)/(X13*X36)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 18,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.4",
+    "Q": "-6*(X15 + X46)/(X15*(X15 + 2*X46))",
+    "P": "6*(X15 + X46)/(X15*(X15 + 2*X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.5",
+    "Q": "-2*(X36 + X46)*(3*X36 - 2*X46)/(X36*X46*(2*X36 - X46))",
+    "P": "2*(X36 + X46)*(3*X36 - 2*X46)/(X36*X46*(2*X36 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.6",
+    "Q": "-6*(X15 + X46)*(6*X15 + X46)/(X15*X46*(3*X15 + 2*X46))",
+    "P": "6*(X15 + X46)*(6*X15 + X46)/(X15*X46*(3*X15 + 2*X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.7",
+    "Q": "-6*(X35 - X46)/(X46*(2*X35 - X46))",
+    "P": "6*(X35 - X46)/(X46*(2*X35 - X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.8",
+    "Q": "-3*(X15 + X46)*(15*X15 + 2*X46)/(2*X15*X46*(3*X15 + X46))",
+    "P": "3*(X15 + X46)*(15*X15 + 2*X46)/(2*X15*X46*(3*X15 + X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.9",
+    "Q": "-(X35 + 5*X46)*(3*X35 + 2*X46)/(X35*X46*(X35 + 2*X46))",
+    "P": "(X35 + 5*X46)*(3*X35 + 2*X46)/(X35*X46*(X35 + 2*X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.10",
+    "Q": "3*(X25 - X46)/(X25*X46)",
+    "P": "-3*(X25 - X46)/(X25*X46)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.11",
+    "Q": "6*(X26 - 2*X46)/(X46*(X26 - X46))",
+    "P": "6*(X26 - 2*X46)/(X46*(X26 - X46))",
+    "D2": "12*(X26 - 2*X46)/(X46*(X26 - X46))",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.12",
+    "Q": "-12*(X35 + X46)/(X35*(X35 + 2*X46))",
+    "P": "12*(X35 + X46)/(X35*(X35 + 2*X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.13",
+    "Q": "-6*X35/((X35 - X46)*(X35 + X46))",
+    "P": "6*X35/((X35 - X46)*(X35 + X46))",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.14",
+    "Q": "3*(X35 - X36)/(X35*X36)",
+    "P": "-3*(X35 - X36)/(X35*X36)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 20,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.15",
+    "Q": "0",
+    "P": "0",
+    "D2": "0",
+    "Q_zero": true,
+    "P_zero": true,
+    "nonzero_quartic_graphs": 17,
+    "nonzero_quintic_graphs": 6
+  },
+  {
+    "id": "Z6.6.16",
+    "Q": "-3*(X35 + X46)/(X35*X46)",
+    "P": "3*(X35 + X46)/(X35*X46)",
+    "D2": "0",
+    "Q_zero": false,
+    "P_zero": false,
+    "nonzero_quartic_graphs": 19,
+    "nonzero_quintic_graphs": 6
+  }
+]

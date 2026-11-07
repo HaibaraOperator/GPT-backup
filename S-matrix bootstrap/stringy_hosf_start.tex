@@ -1,0 +1,304 @@
+\section{Toward a Stringy Higher-Order Splitting Formula}
+
+In this section we begin to explore the second direction mentioned in the outlook:
+whether the compatibility between hidden zeroes and open-string integrals points toward
+a higher-order splitting formula for string amplitudes.  We first record the relevant
+tree-level open-string integrals in a bosonic open-string toy model, then compare their
+factorization structure with the field-theoretic HOSF and with BCFW recursion.
+
+\subsection{Tree-level bosonic open-string integrals}
+
+Consider the color-ordered disk integral with cyclic ordering
+$(1,2,\ldots,n)$.  After quotienting by $SL(2,\mathbb R)$, fix
+\begin{equation}
+  z_1=0,\qquad z_{n-1}=1,\qquad z_n=\infty .
+\end{equation}
+The basic Koba--Nielsen integral is
+\begin{equation}
+  Z_n(1,\ldots,n)
+  =
+  (\alpha')^{n-3}
+  \int_{0<z_2<\cdots<z_{n-2}<1}
+  \prod_{a=2}^{n-2} dz_a\,
+  \prod_{1\leq i<j\leq n-1}
+  |z_{ij}|^{\alpha' s_{ij}} ,
+  \label{eq:open-string-integral}
+\end{equation}
+where $z_{ij}=z_i-z_j$.  Depending on conventions, the exponents may be shifted by
+integer powers coming from the particular bosonic-string vertex operators.  For the
+present purpose, \eqref{eq:open-string-integral} is the clean scalar toy-model integral
+whose singularity and hidden-zero structure we want to compare with the canonical-form
+amplitudes.
+
+For fewer than three marked points, the quotient by $SL(2,\mathbb R)$ is unstable, so we
+set
+\begin{equation}
+  Z_1=0,\qquad Z_2=0 .
+\end{equation}
+The first nontrivial seed is the three-point integral,
+\begin{equation}
+  Z_3(1,2,3)=1 .
+  \label{eq:Z3}
+\end{equation}
+
+At four points, using planar variables $X_{1,3}$ and $X_{2,4}$, the integral becomes
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \alpha'\int_0^1 dt\,
+  t^{\alpha' X_{1,3}-1}
+  (1-t)^{\alpha' X_{2,4}-1}.
+\end{equation}
+Hence
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \alpha' B(\alpha' X_{1,3},\alpha' X_{2,4})
+  =
+  \alpha'
+  \frac{
+    \Gamma(\alpha' X_{1,3})\Gamma(\alpha' X_{2,4})
+  }{
+    \Gamma\!\left(\alpha'(X_{1,3}+X_{2,4})\right)
+  } .
+  \label{eq:Z4-beta}
+\end{equation}
+The field-theory limit gives
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \frac{1}{X_{1,3}}
+  +
+  \frac{1}{X_{2,4}}
+  +O(\alpha') ,
+  \label{eq:Z4-field-limit}
+\end{equation}
+which reproduces the canonical four-point expression
+\begin{equation}
+  A[i_1,i_2,i_3,i_4]
+  =
+  \frac{1}{X_{i_1,i_3}}
+  +
+  \frac{1}{X_{i_2,i_4}} .
+\end{equation}
+
+\subsection{Low-point string recursion}
+
+The three-point integral \eqref{eq:Z3} is the basic seed.  At four points, the beta
+function has a partial-fraction expansion in either planar channel.  In the
+$X_{1,3}$ channel one may write
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \sum_{N=0}^{\infty}
+  \frac{(1-\alpha' X_{2,4})_N}{N!}
+  \frac{1}{X_{1,3}+N/\alpha'}
+  \,
+  Z_3(1,2,P_N)\,
+  Z_3(-P_N,3,4),
+  \label{eq:Z4-recursion-s}
+\end{equation}
+where $(a)_N$ is the Pochhammer symbol and $P_N$ denotes an intermediate open-string
+state at level $N$.  Since $Z_3=1$, this is simply the partial-fraction decomposition of
+\eqref{eq:Z4-beta}.  Similarly, in the $X_{2,4}$ channel,
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \sum_{N=0}^{\infty}
+  \frac{(1-\alpha' X_{1,3})_N}{N!}
+  \frac{1}{X_{2,4}+N/\alpha'}
+  \,
+  Z_3(2,3,Q_N)\,
+  Z_3(-Q_N,4,1).
+  \label{eq:Z4-recursion-t}
+\end{equation}
+Thus the string recursion differs from the field-theory recursion by the presence of the
+infinite tower of massive poles
+\begin{equation}
+  X_I=-\frac{N}{\alpha'},\qquad N=0,1,2,\ldots .
+\end{equation}
+In the limit $\alpha'\to 0$, only the leading low-energy data survive in such a way that
+\eqref{eq:Z4-recursion-s} and \eqref{eq:Z4-recursion-t} reduce to the two terms in
+\eqref{eq:Z4-field-limit}.
+
+\subsection{Comparison with the field-theoretic HOSF}
+
+The field-theoretic HOSF used in the draft has the schematic form
+\begin{equation}
+  A_n^{\phi^3}[1,\ldots,n]
+  \xrightarrow{Z(X_B)}
+  \sum_{\text{splittings}}
+  \mathcal C_{\text{split}}(X,c)\,
+  A_L^{\phi^3}\,A_R^{\phi^3},
+  \label{eq:field-hosf-schematic}
+\end{equation}
+where the coefficients $\mathcal C_{\text{split}}(X,c)$ encode the hidden-zero locus
+$Z(X_B)$ associated with a bottom variable $X_B$.  In the case $j=3$, this gives an
+iterative expansion of $A_n^{\phi^3}$ into lower-point amplitudes.  Hidden zeroes are
+therefore exposed in two ways: directly through the coefficients in the HOSF expansion,
+and recursively through the lower-point amplitudes appearing in the expansion.
+
+For string integrals, the analogous formula should keep the same splitting logic but
+replace each field-theory factorization pole by the full string tower.  A natural
+low-point prototype is
+\begin{equation}
+  Z_n\big|_{Z(X_B)}
+  =
+  \sum_{\text{HOSF channels }I}
+  \sum_{N_I=0}^{\infty}
+  \frac{
+    \mathcal R_{I,N_I}(X,c;\alpha')
+  }{
+    X_I+N_I/\alpha'
+  }
+  \,
+  Z_L^{(N_I)}\,Z_R^{(N_I)}
+  +
+  \mathcal B_n .
+  \label{eq:string-hosf-ansatz}
+\end{equation}
+Here $Z_L^{(N_I)}$ and $Z_R^{(N_I)}$ are lower-point open-string integrals coupled through
+a level-$N_I$ intermediate state, $\mathcal R_{I,N_I}$ is the corresponding residue
+polynomial, and $\mathcal B_n$ denotes a possible boundary term.  A stringy HOSF would
+amount to finding a deformation and hidden-zero locus for which $\mathcal B_n$ either
+vanishes or becomes recursively controlled.
+
+\subsection{Hidden zeroes in the string recursion}
+
+At four points, the field-theory hidden zero is
+\begin{equation}
+  X_{1,3}+X_{2,4}=0,
+  \label{eq:field-hidden-zero}
+\end{equation}
+because
+\begin{equation}
+  \frac{1}{X_{1,3}}+\frac{1}{X_{2,4}}=0
+  \qquad\text{when}\qquad
+  X_{1,3}+X_{2,4}=0 .
+\end{equation}
+The beta-function representation \eqref{eq:Z4-beta} shows that this zero is not destroyed
+by string corrections:
+\begin{equation}
+  Z_4(1,2,3,4)
+  =
+  \alpha'
+  \frac{
+    \Gamma(\alpha' X_{1,3})\Gamma(\alpha' X_{2,4})
+  }{
+    \Gamma\!\left(\alpha'(X_{1,3}+X_{2,4})\right)
+  } .
+\end{equation}
+Therefore
+\begin{equation}
+  Z_4(1,2,3,4)=0
+  \qquad\text{on}\qquad
+  X_{1,3}+X_{2,4}=0,
+  \label{eq:string-hidden-zero}
+\end{equation}
+provided this zero is not canceled by a numerator pole.  More generally, the string
+integral has shifted zero loci
+\begin{equation}
+  X_{1,3}+X_{2,4}
+  =
+  -\frac{M}{\alpha'},
+  \qquad M=0,1,2,\ldots ,
+  \label{eq:string-shifted-zeroes}
+\end{equation}
+again away from collisions with numerator poles.  The field-theory hidden zero is the
+$M=0$ member of this stringy family.
+
+\subsection{Comparison with BCFW recursion}
+
+In ordinary BCFW recursion, one complexifies the kinematics by a deformation parameter
+$z$ and reconstructs the amplitude from its finite-$z$ poles, assuming sufficiently good
+large-$z$ behavior.  The hidden-zero-compatible HOSF can be understood as choosing a
+deformation such that some special value $z=z_\ast$ lands on a hidden-zero locus.  This
+improves the contour argument and allows the amplitude to be rewritten in terms of
+splitting data adapted to that zero.
+
+For string integrals, the same logic should apply to
+\begin{equation}
+  Z_n(z).
+\end{equation}
+However, the finite-$z$ poles now occur whenever
+\begin{equation}
+  X_I(z)=-\frac{N}{\alpha'},\qquad N=0,1,2,\ldots .
+\end{equation}
+Thus a BCFW-type derivation of \eqref{eq:string-hosf-ansatz} would have the schematic
+form
+\begin{equation}
+  Z_n(0)
+  =
+  \sum_I\sum_{N=0}^{\infty}
+  \frac{
+    \operatorname*{Res}_{X_I=-N/\alpha'} Z_n
+  }{
+    X_I+N/\alpha'
+  }
+  +
+  \mathcal B_n .
+  \label{eq:string-bcfw-schematic}
+\end{equation}
+The role of the hidden zero is to force or improve the vanishing of $\mathcal B_n$, just
+as in the field-theoretic HOSF.  The difference is that the recursive data must include
+the complete massive string tower.
+
+\subsection{Possible higher-multiplicity generalization}
+
+The expected generalization is that every HOSF splitting channel in the field-theory
+formula is replaced by an infinite tower of string factorization channels:
+\begin{equation}
+  A_L^{\phi^3}\,
+  \frac{1}{X_I}\,
+  A_R^{\phi^3}
+  \quad\longrightarrow\quad
+  \sum_{N=0}^{\infty}
+  Z_L^{(N)}
+  \frac{\mathcal R_{I,N}(X,c;\alpha')}{X_I+N/\alpha'}
+  Z_R^{(N)} .
+\end{equation}
+Consequently, a general stringy HOSF should take the form
+\begin{equation}
+  Z_n\big|_{Z(X_B)}
+  =
+  \sum_{\Gamma\in \mathcal S(X_B)}
+  \sum_{\{N_e\}_{e\in E(\Gamma)}}
+  \mathcal C_{\Gamma,\{N_e\}}(X,c;\alpha')
+  \prod_{e\in E(\Gamma)}
+  \frac{1}{X_e+N_e/\alpha'}
+  \prod_{v\in V(\Gamma)}
+  Z_v^{(\{N_e\})}.
+  \label{eq:general-string-hosf}
+\end{equation}
+Here $\mathcal S(X_B)$ is the set of splittings compatible with the chosen hidden-zero
+locus, $E(\Gamma)$ is the set of internal channels, and $V(\Gamma)$ is the set of
+lower-point string subintegrals.  The coefficients
+$\mathcal C_{\Gamma,\{N_e\}}(X,c;\alpha')$ should reduce to the field-theoretic HOSF
+coefficients in the low-energy limit.
+
+This proposal suggests the following first checks.
+\begin{enumerate}
+  \item Verify explicitly that the four-point beta function obeys the stringy hidden-zero
+  condition \eqref{eq:string-hidden-zero}.
+  \item Derive the five-point analogue of \eqref{eq:Z4-recursion-s} from a BCFW-like
+  deformation and identify which hidden-zero locus removes the boundary term.
+  \item Compare the $\alpha'\to 0$ limit of the five-point formula with the draft's
+  HOSF expression for $A_5^{\phi^3}$.
+  \item Check whether the lower-point string factors recursively expose hidden zeroes in
+  the same iterative way as in the field-theory expansion.
+\end{enumerate}
+
+\subsection{Applicability to other string theories}
+
+For Type I open superstrings, the same strategy should be applicable with relatively mild
+modifications.  The disk ordering, Koba--Nielsen factor, and infinite tower of massive
+open-string states remain, while the tachyon is absent and the residues are constrained
+by supersymmetry.  Thus Type I open strings are a promising next target after the
+bosonic open-string toy model.
+
+For bosonic closed strings, the relevant objects are sphere integrals rather than disk
+integrals.  One expects a doubled or KLT-like structure, schematically involving products
+of left- and right-moving open-string data.  Hidden zeroes may persist, but the recursion
+will involve closed-string massive levels and products of open-string residue data.  This
+makes closed strings a natural but technically heavier second generalization.
+

@@ -1,0 +1,524 @@
+\section{Residues of the mountain splitting formula}
+\label{sec:mountainresidue}
+\textbf{Input, attribution and scope.} The generic identity below is
+equation (2.1) of the supplied note \cite{newloopnote}.
+Backus--Rodina \cite{br} establish the mountain-zero and near-zero
+factorization mechanisms; the unrestricted cell sum is attributed here
+to the collaborator's summary, not to a displayed equation in that paper.
+This distinction matters. We derive its residues and now prove the cubic
+cell sum in Appendix A. The finite-string extension remains a separate
+problem. All channels are independent directed surface variables;
+tadpoles and external bubbles are retained.
+
+\subsection{Notation and the supplied identity}
+Set
+\begin{equation}
+ a_i=Y_i^+,\quad b_i=Y_i^-,\quad
+ Q_{ij}=a_i+b_j-X_{ij}\quad(1\leq j\leq i\leq n),\qquad
+ Q_{n1}=a_n+b_1=:w,
+ \label{eq:mountainQnew}
+\end{equation}
+where $X_{n1}=0$ is an external boundary edge, not a propagator.
+Denote the complete trees by
+\begin{equation}
+ T_{ij}=A^{\ph}(L,j,j+1,\ldots,i,R),\quad
+ B_{ij}=A^{\ph}(i,i+1,\ldots,n,1,\ldots,j),\quad T=T_{n1}.
+ \label{eq:mountainTrees}
+\end{equation}
+In $T_{ij}$, $X_{Lh}=b_h$ and $X_{hR}=a_h$ for internal diagonals;
+ordinary diagonals retain $X_{hk}$. Each lower polygon's boundary edges
+are external, so $Lj$, $iR$, $RL$ carry no denominators. For $i=j$, the
+two copies of $i$ in $B_{ii}$ are distinct boundary marks. For $(n,1)$,
+the outside object is the unit $B_{n1}=1$ with no $1/X_{n1}$ attachment.
+
+The generic cubic HOSF supplied in \cite{newloopnote} is
+\begin{equation}
+ \boxed{I_n^++I_n^-
+ =\sum_{\substack{1\leq j\leq i\leq n\\(i,j)\ne(n,1)}}
+   \frac{Q_{ij}}{a_i b_j X_{ij}}\,T_{ij}B_{ij}
+ +\underbrace{\left(\frac1{a_n}+\frac1{b_1}\right)}_{P=w/(a_nb_1)}T.}
+ \label{eq:newmountainidentity}
+\end{equation}
+We use this supplied identity to derive the next formulas algebraically.
+Independently, we evaluate both sides against complete cubic graph sums
+at two generic rational assignments for every $n=2,\ldots,8$; all pass.
+Those checks are supplemented, rather than promoted to a proof, by the
+constructive induction and chain cancellation in Appendix A.
+
+\textbf{The unrestricted single cut.} Before imposing any zero, define
+$\mathscr R_r^+=\Res_{a_r=0}$ as a simple pole coefficient. Then
+\begin{equation}
+ \mathscr R_r^+(I_n^++I_n^-)=\mathscr R_r^+I_n^+
+ =A_{n+2}^{(r,+)}.
+ \label{eq:mountainSingleCut}
+\end{equation}
+The opened polygon is $(r,r+1,\ldots,n,1,\ldots,r',p)$, with $r'$ a
+second copy of $r$. It is distinct from the auxiliary polygon of $T$:
+the former initially uses only $a$-radials, whereas $T$ uses both $a$ and
+$b$. Their identification requires the stated near-mountain map.
+
+\page
+\subsection{Taking the residue of the generic formula}
+This calculation explains the factor count without assuming that every
+prefactor is a zero condition. A term in \eqref{eq:newmountainidentity}
+can have an $a_r$ pole in just two ways.
+
+\textbf{Endpoint pole, $i=r$.} The explicit attachment contributes:
+\begin{equation}
+ \mathscr R_r^+\left(\frac{Q_{rj}}{a_r b_jX_{rj}}T_{rj}B_{rj}\right)
+ =\frac{b_j-X_{rj}}{b_jX_{rj}}T_{rj}B_{rj}.
+ \label{eq:mountainEndpointTerm}
+\end{equation}
+There is no additional $a_r$ pole inside $T_{rj}$ because $rR$ is its
+external edge. This remains a product of two lower trees.
+
+\textbf{Internal pole, $j\leq r<i$.} The chord $(r,R)$ belongs to
+$T_{ij}$, and ordinary tree unitarity gives
+\begin{equation}
+ \Res_{a_r=0}T_{ij}
+ =\underbrace{A^{\ph}(L,j,\ldots,r,R)}_{T_{rj}}
+  \underbrace{A^{\ph}(r,r+1,\ldots,i,R)}_{U_{ir}}.
+ \label{eq:internalTreeResidue}
+\end{equation}
+Consequently a two-tree loop term becomes a three-tree term:
+\begin{equation}
+ \boxed{\mathscr R_r^+\left(\frac{Q_{ij}}{a_i b_j X_{ij}}T_{ij}B_{ij}\right)
+ =\left.\frac{Q_{ij}}{a_i b_j X_{ij}}T_{rj}U_{ir}B_{ij}\right|_{a_r=0}.}
+ \label{eq:twoToThree}
+\end{equation}
+The attachment is regular at this cut. Terms with $r<j$ or $r>i$ have
+no such pole. Define the full-cell contribution
+\begin{equation}
+ E_r=\begin{cases}
+       P\,T_{r1}U_{nr},&r<n,\\
+       T,&r=n.
+     \end{cases}
+ \label{eq:Er}
+\end{equation}
+The complete residue formula is therefore
+\begin{equation}
+\boxed{\begin{aligned}
+ A_{n+2}^{(r,+)}={}&E_r
+ +\sum_{\substack{1\leq j\leq r\\(r,j)\ne(n,1)}}
+       \frac{b_j-X_{rj}}{b_jX_{rj}}T_{rj}B_{rj}\\
+ &+\sum_{\substack{1\leq j\leq r<i\leq n\\(i,j)\ne(n,1)}}
+       \frac{Q_{ij}}{a_i b_j X_{ij}}T_{rj}U_{ir}B_{ij},
+       \qquad a_r=0.
+\end{aligned}}\label{eq:genericResidueDecomposition}
+\end{equation}
+This is the raw tree decomposition induced by the loop formula.
+Before eliminating auxiliary variables it contains three-factor,
+two-factor and degenerate cells. The reduction below puts it into
+the standard tree HOSF, cell by cell.
+
+In particular, the right side may contain the auxiliary $b$ variables,
+but its \emph{sum} is independent of them, since the left side is the
+positive-sector single cut. A purported termwise identification which
+retains spurious $b$ dependence would miss cancellations. We checked
+\eqref{eq:genericResidueDecomposition} for every positive radial cut,
+two generic data sets, at $n=2,\ldots,8$.
+
+\textbf{Interpretation.} The change $n\mapsto n+2$ counts the new cut
+legs; it does not by itself count lower factors. Equation~\eqref{eq:twoToThree}
+is the actual mechanism behind the change from two factors to three.
+Conversely, an endpoint residue can leave the number unchanged.
+
+\input{tree_recovery}
+
+\page
+\subsection{The near-mountain loop--tree split and its cuts}
+Let $\mathfrak M_*$ impose every proper cumulative mountain equation,
+\begin{equation}
+ Q_{ij}=0\quad\text{for }(i,j)\ne(n,1),\qquad w=a_n+b_1
+ \text{ left free}.
+ \label{eq:nearMountainLocus}
+\end{equation}
+Then the supplied identity gives exactly its equation (2.3):
+\begin{equation}
+ (I_n^++I_n^-)\big|_{\mathfrak M_*}
+ =\underbrace{\frac{a_n+b_1}{a_n b_1}}_{P}\,
+     A_{n+2}^{\ph}(L,1,\ldots,n,R).
+ \label{eq:nearMountainProduct}
+\end{equation}
+This is the peak-defect version of the loop-to-tree behavior in
+Backus--Rodina. The lower tree retains its complete set of diagrams.
+
+For a nonendpoint positive cut $r<n$, no second pole is generically
+forced onto $a_r=0$ by $\mathfrak M_*$. Thus taking the residue of
+\eqref{eq:nearMountainProduct} produces the tree splitting
+\begin{equation}
+ \boxed{A_{n+2}^{(r,+)}\big|_{\mathfrak M_*,a_r=0}
+ =\frac{a_n+b_1}{a_n b_1}\,
+       A_{r+2}^{\ph}(L,1,\ldots,r,R)
+       A_{n-r+2}^{\ph}(r,r+1,\ldots,n,R).}
+ \label{eq:nearMountainTreeProduct}
+\end{equation}
+This is the desired recursive consistency: the loop product descends to
+a tree product with the \emph{same joining factor}. One may regard $P$
+itself as $A_4^{\ph}(a_n,b_1)$, but it is useful to distinguish that
+elementary prefactor from the two nontrivial lower trees.
+
+For six points and $r=3$, both lower factors are five-point trees:
+\begin{align}
+ \Res_{Y_3^+=0}(I_6^++I_6^-)\big|_{\mathfrak M_*}
+ ={}&\frac{Y_6^++Y_1^-}{Y_6^+Y_1^-}\,
+ T_5(Y_2^-,Y_3^-,X_{13},Y_1^+,Y_2^+)\nonumber\\
+ &\hspace{21mm}\times
+ T_5(X_{35},X_{36},X_{46},Y_4^+,Y_5^+),
+ \label{eq:sixMountainCutExplicit}
+\end{align}
+where
+\[
+ T_5(u,v,a,b,c)=\frac1{uv}+\frac1{ab}+\frac1{uc}+\frac1{va}+\frac1{bc}.
+\]
+All the original $X$ variables are retained; the only restriction is
+\eqref{eq:nearMountainLocus} and the displayed cut. Setting
+$Y_1^-=-Y_6^+\ne0$ now gives a tree zero if the two lower functions stay
+regular.
+
+\paragraph{Why two lower factors can become three.}
+\textbf{A residue inside one lower tree converts a two-factor loop
+splitting into three tree factors.}
+Count complete lower amplitudes separately from the joining coefficient:
+$J_{ij}T_{ij}B_{ij}$ becomes $J_{ij}T_{rj}U_{ir}B_{ij}$ when an internal
+chord of $T_{ij}$ is cut. The joining factor is unchanged.
+An attachment cut instead consumes $1/a_i$ in $J_{ij}$ and leaves two
+trees. The full cell $PT$ has only one tree: an internal cut gives two,
+or three factors counting $P=A_4$; an endpoint cut consumes the pole
+in $P$ and leaves just $T$. The endpoint is checked in 12.4.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+Uncut term & Location of pole & Residue structure\\
+\midrule
+$J_{ij}T_{ij}B_{ij}$ & inside $T_{ij}$ & $J_{ij}T_{rj}U_{ir}B_{ij}$\\
+$J_{rj}T_{rj}B_{rj}$ & in $J_{rj}$ & $(\Res J_{rj})T_{rj}B_{rj}$\\
+$PT$ & inside $T$ & $P\,T_{r1}U_{nr}$\\
+$PT$ & endpoint in $P$ & $T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the factor count follows from \emph{where the cut acts}, not from
+the number of new external legs. A loop radial cut opens the punctured
+surface; a diagonal cut of a lower tree disconnects that lower polygon.
+
+\page
+\subsection{A six-point example with three nontrivial factors after cutting}
+The factor-count mechanism can be made even more direct than
+\eqref{eq:sixMountainCutExplicit}. Select the proper cell $(i,j)=(4,1)$
+and define a one-defect \emph{cumulative} locus
+\begin{equation}
+ \mathfrak M_{41}:\quad Q_{41}=\rho\ne0,\qquad
+ Q_{ij}=0\text{ for all other cells, including }Q_{61}=0.
+ \label{eq:properDefect}
+\end{equation}
+Thus $Y_6^++Y_1^-=0$ and
+$X_{41}=Y_4^++Y_1^--\rho$. This locus is defined by cumulative $Q$'s;
+it need not be a single nonzero \emph{local mesh diamond} in the
+Backus--Rodina convention. No such identification is needed.
+
+Exactly one term of \eqref{eq:newmountainidentity} survives:
+\begin{equation}
+ \boxed{(I_6^++I_6^-)\big|_{\mathfrak M_{41}}
+ =\underbrace{\frac{\rho}{Y_4^+Y_1^-X_{41}}}_{J_{41}}
+ A_6^{\ph}(L,1,2,3,4,R)\,A_4^{\ph}(4,5,6,1).}
+ \label{eq:properDefectLoopProduct}
+\end{equation}
+Now take the nonendpoint residue $Y_2^+=0$. The chord $(2,R)$ splits
+the first hexagon into two quadrilaterals. Therefore
+\begin{equation}
+ \boxed{\begin{aligned}
+ A_8^{(2,+)}\big|_{\mathfrak M_{41},Y_2^+=0}
+ ={}&J_{41}\,A_4^{\ph}(Y_2^-,Y_1^+)\,
+             A_4^{\ph}(X_{24},Y_3^+)\,
+             A_4^{\ph}(X_{46},X_{51}) .
+ \end{aligned}}\label{eq:properDefectThreeTrees}
+\end{equation}
+Every lower factor is nontrivial; $A_4^{\ph}(x,y)=1/x+1/y$.
+The prefactor $J_{41}$ is unchanged by this cut.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},>=Stealth]
+ \begin{scope}[xshift=1.8cm]
+  \foreach \k/\lab in {1/L,2/1,3/2,4/3,5/4,6/R}{
+    \pgfmathsetmacro{\ang}{150-60*\k}
+    \coordinate(t\k)at(\ang:1.25);
+    \node at(\ang:1.52){$\lab$};}
+  \filldraw[fill=blue!8](t1)--(t2)--(t3)--(t4)--(t5)--(t6)--cycle;
+  \draw[red!70!black,line width=1.4pt](t3)--(t6)
+      node[pos=.46,above,sloped]{$Y_2^+$};
+  \node at(0,-1.9){$A_6(L,1,2,3,4,R)$};
+ \end{scope}
+ \node at(4.15,0){$\times$};
+ \begin{scope}[xshift=6cm]
+  \foreach \k/\lab in {1/4,2/5,3/6,4/1}{
+   \pgfmathsetmacro{\ang}{135-90*(\k-1)}
+   \coordinate(b\k)at(\ang:1.05);
+   \node at(\ang:1.33){$\lab$};}
+  \filldraw[fill=green!10](b1)--(b2)--(b3)--(b4)--cycle;
+  \node at(0,-1.9){$A_4(4,5,6,1)$};
+ \end{scope}
+ \draw[->,thick](4,-2.35)--node[right]{$\Res_{Y_2^+=0}$}(4,-3.1);
+ \foreach \offset/\aa/\bb/\cc/\dd in {0/L/1/2/R,4/2/3/4/R,8/4/5/6/1}{
+  \begin{scope}[xshift=\offset cm,yshift=-4.5cm]
+   \filldraw[fill=blue!6](-.75,.75)--(.75,.75)--(.75,-.75)--(-.75,-.75)--cycle;
+   \node[above left]at(-.75,.75){$\aa$};
+   \node[above right]at(.75,.75){$\bb$};
+   \node[below right]at(.75,-.75){$\cc$};
+   \node[below left]at(-.75,-.75){$\dd$};
+  \end{scope}}
+ \node at(2,-4.5){$\times$};\node at(6,-4.5){$\times$};
+\end{tikzpicture}
+\caption{The two lower factors of the loop product become three after
+an internal tree residue. The common joining factor $J_{41}$ is omitted
+from the drawing, but multiplies both rows. Each polygon denotes its
+complete amplitude, not just the diagonal drawn in the upper hexagon.}
+\label{fig:mountainThree}
+\end{figure}
+Both \eqref{eq:properDefectLoopProduct} and
+\eqref{eq:properDefectThreeTrees} were checked against independent sums:
+the full six-point loop and the 132-diagram opened eight-point tree,
+respectively, at two regular rational assignments on this locus.
+
+\input{exception}
+
+\page
+\subsection{How the mountain zero becomes a rectangular tree zero}
+For a fully explicit dictionary take the $a_1$ cut and label the opened
+polygon $(1,2,\ldots,n,1',p)$ by $1,\ldots,n+2$. Call its planar
+variables $Z$, as in Backus--Rodina. Compatible channels include
+\begin{align}
+ Z_{h,n+2}&=a_h,&Z_{h,n+1}&=X_{h1}\quad(2\leq h\leq n),\nonumber\\
+ Z_{1,n+1}&=X_{11},&Z_{hk}&=X_{hk}\quad(1\leq h<k\leq n).
+ \label{eq:Zcutmap}
+\end{align}
+Boundary entries are zero, in particular $Z_{1,n+2}=Z_{n,n+1}=0$.
+Then the entire column of tree diamonds obeys the telescoping identity
+\begin{equation}
+ \boxed{c^Z_{h,n+1}
+ =Z_{h,n+1}+Z_{h+1,n+2}-Z_{h,n+2}-Z_{h+1,n+1}
+ =Q_{h+1,1}-Q_{h1},\quad 1\leq h\leq n-1,}
+ \label{eq:QtoTreec}
+\end{equation}
+on $a_1=0$. For $h=1$ the left side is $X_{11}+a_2-X_{21}$;
+for $h=n-1$ it is $X_{n-1,1}+a_n-a_{n-1}$. Thus the endpoints of the
+column are included, rather than silently treated as bulk diamonds.
+
+On the full mountain $Q=0$, equation~\eqref{eq:QtoTreec} is precisely
+the maximal $(n-1)\times1$ rectangle of the $(n+2)$-point tree mesh:
+\begin{equation}
+ c^Z_{1,n+1}=\cdots=c^Z_{n-1,n+1}=0
+ \quad\Longrightarrow\quad A_{n+2}^{(1,+)}=0.
+ \label{eq:rectangularCutZero}
+\end{equation}
+On $\mathfrak M_*$, only the last diamond is turned on:
+$c^Z_{n-1,n+1}=w$; the others vanish. This is a direct variable-level
+explanation of the corresponding near-zero tree splitting. Other
+nonendpoint cuts give other rectangle widths; their general dictionary
+is the mesh intersection in Backus--Rodina, Appendix B.
+
+\input{rectangle_diagram}
+The exceptional endpoint pair is treated separately in the checks of
+12.4. The rectangle statement here is for noncolliding cuts; it is not a
+claim that each original endpoint residue vanishes on the mountain.
+
+\page
+\subsection{NLSM: which residues survive the projection?}
+\textbf{Restrictions that must be kept.}
+The projection below concerns a specified surface representative.
+Keep directed channels distinct; resolve homologically different poles
+before taking residues; retain tadpoles and external bubbles.
+Each loop graph belongs to one radial sector, and the two sectors
+are summed with the prescribed normalization. Mixed $a,b$ poles in the
+auxiliary tree cells cancel in the full unshifted sum, as Appendix A
+proves. A separately added contact term requires a new projection check.
+
+Use precisely the parity prescription (4.2) of the supplied note:
+\begin{equation}
+ X_{ij}^{(\delta)}=X_{ij}+\tfrac\delta2(e_i+e_j),\quad
+ a_i^{(\delta)}=a_i+\tfrac\delta2(e_i-1),\quad
+ b_i^{(\delta)}=b_i+\tfrac\delta2(e_i+1),\qquad e_i=(-1)^i.
+ \label{eq:mountainPionShift}
+\end{equation}
+Each $Q_{ij}$ is unchanged. For even $n$, $a_n$ and $b_1$ are
+unshifted, so $P$ is unchanged. Give $L$ even parity and $R$ odd parity.
+The full sequence $(L,1,\ldots,n,R)$ is alternating, and
+\begin{equation}
+ A_{n+2}^{\ph}(X^{(\delta)})
+   =\delta^{-n}A_{n+2}^{\pi}+O(\delta^{-n-1}).
+\end{equation}
+Multiplying \eqref{eq:nearMountainProduct} by $\delta^n$ therefore gives
+the exact projected near-mountain product
+\begin{equation}
+ \boxed{\Pi_n\big|_{\mathfrak M_*}
+  =\frac{Y_n^++Y_1^-}{Y_n^+Y_1^-}\,
+       A_{n+2}^{\pi}(L,1,\ldots,n,R).}
+ \label{eq:nearMountainPion}
+\end{equation}
+This derivation uses only an alternating full lower tree, not unproved
+bounds for arbitrary composite insertion sectors.
+
+For an internal \emph{even} $r<n$, the pole $a_r$ is unshifted and
+both daughter trees have even multiplicity. Their finite rational
+factorization yields
+\begin{equation}
+ \boxed{\Res_{Y_r^+=0}\Pi_n\big|_{\mathfrak M_*}
+ =P\,A_{r+2}^{\pi}(L,1,\ldots,r,R)
+       A_{n-r+2}^{\pi}(r,\ldots,n,R),\qquad r\text{ even}.}
+ \label{eq:nearMountainPionCut}
+\end{equation}
+For odd $r$, $a_r^{(\delta)}=a_r-\delta$, so this propagator pole moves
+away from $a_r=0$ as $\delta\to\infty$. The corresponding chord of
+the pure-pion tree separates two odd trees and has zero residue.
+One must not commute a fixed-$a_r$ residue with this moving-pole limit.
+Negative radial poles have the opposite parity selection.
+
+For the displayed prescription the finite radial poles are $a_r$ with
+$r$ even and $b_r$ with $r$ odd. An external tree channel $X_{ij}$
+is unshifted only when $i,j$ have opposite parity. Even then, use a
+small contour around that pole only if no other denominator moves
+into it in the limit; the endpoint collision of 12.4 is excluded.
+
+\page
+\paragraph{Transporting the generic HOSF requires more than these cuts.}
+For each proper cell define $J_{ij}=Q_{ij}/(a_ib_jX_{ij})$.
+If its shifted factors have bounds and leading coefficients
+\[
+ J_{ij}^{(\delta)}=\delta^{-r}(J_{ij}^{[0]}+O(\delta^{-1})),\quad
+ T_{ij}^{(\delta)}=\delta^{-p}(T_{ij}^{[0]}+O(\delta^{-1})),\quad
+ B_{ij}^{(\delta)}=\delta^{-q}(B_{ij}^{[0]}+O(\delta^{-1})),
+\]
+with $p+q+r=n$, the leading contribution is their product.
+If this equality or any bound fails, subleading coefficients may
+contribute and cannot be dropped. The always valid formal prescription is
+\begin{equation}
+ \Pi_n=[\delta^{-n}]
+ \left\{\sum_{\rm proper}J_{ij}^{(\delta)}
+ T_{ij}^{(\delta)}B_{ij}^{(\delta)}
+ +P^{(\delta)}T_{n1}^{(\delta)}\right\}.
+ \label{eq:pioncoefficient}
+\end{equation}
+The bounds quoted in the collaborator's summary give a possible route
+to leading products, but their composite-sector proof is separate from
+our cubic induction. Alternating lower polygons give pure pions;
+equal-parity adjacent labels require the appropriate mixed/composite
+insertion sector. It is incorrect to replace those by odd-point pure
+pion amplitudes and set them to zero. Thus the restricted pure-pion
+products below are proved without asserting a new generic pure-pion-only
+cell formula.
+
+The proper six-point defect \eqref{eq:properDefect} gives a still more
+concrete formula. All three attachments in $J_{41}$ are unshifted and
+the two lower polygons are alternating, so
+\begin{equation}
+ \boxed{\Pi_6|_{\mathfrak M_{41}}
+ =J_{41}A_6^{\pi}(L,1,2,3,4,R)A_4^{\pi}(4,5,6,1).}
+ \label{eq:properDefectPion}
+\end{equation}
+Its allowed $Y_2^+$ residue is fully explicit, using
+$A_4^{\pi}(x,y)=-(x+y)$:
+\begin{equation}
+ \boxed{\Res_{Y_2^+=0}\Pi_6|_{\mathfrak M_{41}}
+ =-\frac{\rho\,(Y_2^-+Y_1^+)(X_{24}+Y_3^+)(X_{46}+X_{51})}
+              {Y_4^+Y_1^-X_{41}}.}
+ \label{eq:properDefectPionThree}
+\end{equation}
+The minus sign is the product of three four-point pion signs. We checked
+this expression against the opened eight-point pion amplitude, and
+\eqref{eq:nearMountainPionCut} against the induced tree amplitudes for
+$n=2,4,6,8$ on every allowed positive cut, including the endpoint case.
+
+\page
+\subsection{Comparison with boundary products and final conclusions}
+The supplied boundary formula (1.6) also passes a simple structural
+residue test. Write $P_B=(X_{1,r+1}+X_{nr})/(X_{1,r+1}X_{nr})$ and
+assume the cut lies in the lower loop, is unchanged by the split map,
+and does not collide with another pole. Then
+\begin{equation}
+ \Res_Y\left[P_B A_{r+1}^{\ph} I_{n-r+1}^{(1)}\right]
+   =P_B A_{r+1}^{\ph} A_{n-r+3}^{\ph}.
+ \label{eq:boundaryResidueComparison}
+\end{equation}
+For the pure-pion boundary product (4.10), with odd $r$, the same rule
+holds on an unshifted allowed radial pole:
+\begin{equation}
+ \Res_Y\Pi_n\big|_{\rm boundary\ split}
+   =P_B A_{r+1}^{\pi} A_{n-r+3}^{\pi}.
+ \label{eq:boundaryPionResidueComparison}
+\end{equation}
+Thus boundary splits are not incompatible with the residue program.
+Mountain splits are particularly suited to the current question because
+their generic right side already consists of complete trees, and the
+mountain--rectangle dictionary makes the inherited tree zero explicit.
+
+The collaborator's summary also supplies a generic boundary identity;
+the comparison here only audits its restricted products. It should not
+be read as asserting that no generic cubic boundary formula is known.
+Our independent all-multiplicity proof in this standalone note concerns
+the mountain identity only.
+
+\input{string_completion}
+
+\page
+\subsection{What the residue argument proves and present status}
+
+\textbf{What the residue argument proves.}
+\begin{enumerate}
+ \item The generic mountain identity gives the explicit tree decomposition
+ \eqref{eq:genericResidueDecomposition}. Its internal-pole terms have
+ three complete lower factors, directly by tree unitarity.
+ Eliminating the auxiliary $b$ variables gives precisely the standard
+ tree HOSF \eqref{eq:recoveredStandardHOSF}, not merely an equivalent
+ unsimplified residue sum.
+ \item The peak-defect loop product descends to
+ \eqref{eq:nearMountainTreeProduct}; the proper six-point defect gives
+ the three nontrivial four-point factors in
+ \eqref{eq:properDefectThreeTrees}.
+ \item At nonendpoint cuts, the full mountain induces tree rectangular
+ zeros. Equation~\eqref{eq:QtoTreec} displays an exact telescoping map,
+ not only a geometric analogy.
+ \item The endpoint pole collision is an exception: it compares two
+ nonzero tree amplitudes with opposite residue signs. It cannot be
+ described as an individual tree zero.
+ \item The NLSM projection preserves the displayed restricted products,
+ with the essential restriction to unshifted poles and compatible
+ parity sectors.
+\end{enumerate}
+
+\textbf{What is not proved by residue matching alone.} One needs a stated
+class of candidate loop functions. In the local cubic triangulation
+ansatz every term has at least one radial pole. Matching all single
+radial cuts therefore fixes its coefficients (with the overlapping cuts
+ensuring consistency); there is no allowed radial-pole-free contact
+term in that ansatz. This is stronger than testing one selected cut.
+For a less constrained theory or ansatz, rational terms independent of
+all radial poles can remain and must be fixed separately. This is why
+the same reasoning does not automatically establish the inverse-KLT
+contact completion or a physical string-loop identity.
+All residues here are algebraic coefficients, not Cutkosky
+discontinuities or phase-space integrals.
+
+\textbf{Verification record.} The new script
+\texttt{verify\_mountain\_residues.py} independently constructs cubic loop
+graphs by summing nonempty subsets of radial propagators and attaching
+complete ordered tree currents between consecutive radial endpoints.
+The one-element subsets include tadpoles. It compares this graph sum to
+the supplied mountain formula, to every generic positive radial cut,
+to the near-mountain products, and to the proper six-point example.
+The opened-tree recursion and the pion recursion are computed separately.
+The checks use exact fractions at fixed rational points, with no floating
+point tolerance; all 240 checks pass. The analytic residue identities and the parity argument
+above provide the accompanying derivations.
+The separate recovery script checks every standard tree splitting
+position at $N=4,\ldots,10$, including each individual cell and the
+auxiliary-variable elimination: all 532 additional exact checks pass.
+
+\status{the cubic HOSF is proved by induction and chain cancellation;
+its residue mechanism has an essential endpoint exception}
+This supplies the requested splitting formulas without requiring a new
+strict HOSF ansatz. It also explains precisely when two loop-level lower
+factors turn into three tree-level lower factors, and when they do not.
+\page

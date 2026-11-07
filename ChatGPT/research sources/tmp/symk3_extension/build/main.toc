@@ -1,0 +1,38 @@
+\contentsline {section}{\numberline {1}Observable and conventions}{3}{section.1}%
+\contentsline {section}{\numberline {2}Coefficient extraction from DMVV}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The four traces and their physical sectors}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Closed answer and exact checks}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}What theta and eta factors actually count}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Bundle interpretation and tangent versus normal modes}{5}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Exact theta/eta splitting with physical sector labels}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}All factors on the same torus}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Quarter shifts and the actual finite group}{7}{subsection.4.2}%
+\contentsline {section}{\numberline {5}An explicit specialized $SO(8)_1$ character expansion}{7}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Analytic derivation}{7}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Why the coefficients are not unique bosonic matter sectors}{8}{subsection.5.2}%
+\contentsline {section}{\numberline {6}The Babak et al. result: source, correction, and comparison}{8}{section.6}%
+\contentsline {subsection}{\numberline {6.1}A theta/eta factorization of the actual degree-one answer}{9}{subsection.6.1}%
+\contentsline {section}{\numberline {7}What a genuine $(0,4)$ replacement would require}{9}{section.7}%
+\contentsline {section}{\numberline {8}Audit of the attachment and how to use the result}{10}{section.8}%
+\contentsline {part}{Extension: constructing a chiral boundary theory}{11}{part*.2}%
+\contentsline {section}{\numberline {9}What can be established about the proposed mechanism}{11}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Three claims with different evidential status}{11}{subsection.9.1}%
+\contentsline {section}{\numberline {10}The spectrum ledger and the $(0,2)$ intermediate description}{11}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Why integrating out eight left fermions is not an innocuous mass limit}{12}{subsection.10.1}%
+\contentsline {section}{\numberline {11}What the chiral classifications contribute}{13}{section.11}%
+\contentsline {subsection}{\numberline {11.1}The actual free-fermion criterion}{13}{subsection.11.1}%
+\contentsline {section}{\numberline {12}An explicit relative $(0,4)$ boundary and its index vector}{14}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Ramond zero modes: when the scalar answer is zero}{15}{subsection.12.1}%
+\contentsline {section}{\numberline {13}Bulk CS data and what a slab does}{15}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Extensions, condensation and invertible versus noninvertible bulk}{16}{subsection.13.1}%
+\contentsline {section}{\numberline {14}A direct mechanism: eight free fermions disappear at fixed central charge}{16}{section.14}%
+\contentsline {subsection}{\numberline {14.1}How this can be used with $\operatorname {Sym}^2(K3)$}{17}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}A tangent-coupled candidate with matching local anomalies}{18}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}The geometric Ramond index: an explicit calculation from DMVV}{19}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}What the fibered result says about the bulk}{20}{subsection.14.4}%
+\contentsline {section}{\numberline {15}Actual deletion: a target anomaly and a calculable formal index}{21}{section.15}%
+\contentsline {subsection}{\numberline {15.1}The obstruction is nonzero on $K3^{[2]}$}{21}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}A quantitative deletion diagnostic}{22}{subsection.15.2}%
+\contentsline {section}{\numberline {16}What would identify the intended MSW bulk}{22}{section.16}%
+\contentsline {section}{\numberline {A}Verification and source provenance}{23}{appendix.A}%
+\contentsline {section}{\numberline {B}Checks for the new constructions}{23}{appendix.B}%

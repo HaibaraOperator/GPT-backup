@@ -1,0 +1,12 @@
+Rademacher: https://arxiv.org/pdf/2312.02129
+Boris: https://arxiv.org/pdf/1110.5318
+Oliver lec: https://www.youtube.com/watch?v=QZeOlbhH4CQ
+Kreimer lec: https://www.youtube.com/watch?v=_4zhEfb0RYA&list=PLul8LCT3AJqRD1G4jh97uuc-2EPLTWrOH
+type II sugra app: https://arxiv.org/pdf/1502.06698
+two-loop: https://lib-extopc.kek.jp/preprints/PDF/1986/8608/8608227.pdf
+Gerken: https://arxiv.org/pdf/2011.08647
+special function table: https://personal.math.ubc.ca/~cbm/aands/abramowitz_and_stegun.pdf
+Axel: https://arxiv.org/pdf/1511.04265
+two-loop: https://www.sciencedirect.com/science/article/abs/pii/0370269386901802
+Okada Tsuchiya: https://lib-extopc.kek.jp/preprints/PDF/1989/8907/8907243.pdf
+Okada Tsuchiya: https://lib-extopc.kek.jp/preprints/PDF/1989/8912/8912061.pdf

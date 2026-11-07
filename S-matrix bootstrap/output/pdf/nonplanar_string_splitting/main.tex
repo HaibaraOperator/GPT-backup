@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,mathrsfs,booktabs,array}
+\usepackage{xcolor,tikz,fancyhdr,enumitem,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{183C4C}
+\definecolor{accent}{HTML}{196D78}
+\definecolor{warm}{HTML}{A54137}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Non-planar string splitting: results and obstructions}
+\fancyhead[R]{\small 30 October 2026}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlist{nosep,leftmargin=1.5em}
+\numberwithin{equation}{section}
+\newcommand{\I}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KN}{\mathrm{KN}}
+\newcommand{\scope}[1]{\par\smallskip\noindent\textbf{Scope.} #1\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+{\LARGE\bfseries\color{ink} From Surface-Split Zeros\\[3pt] to Non-Planar String Amplitudes}\par
+{\large Six-, seven-, and eight-point checks; intersection theory; annulus and M\"obius obstructions}\par
+\textit{Research note, 30 October 2026.}
+
+\section{Answer and scope}
+The finite-$\lambda$ six-point identity from the preceding calculation is an identity of a particular \emph{planar scalar surface integrand}. It is not yet an identity of an annulus period. The present work extends the scalar checks to seven and eight points, and examines what is needed to cross that gap.
+
+\begin{center}
+\begin{tabular}{p{.42\linewidth}p{.49\linewidth}}
+\toprule
+Question & Result of this note\\\midrule
+Planar inverse-KLT split through eight points & Six-point symbolic certificate; exact rational checks at seven and eight; order-$\lambda^2$ checks at all three.\\
+All non-planar inverse-KLT amplitudes through eight points & \textbf{Not established.} The specified planar recursion does not define these objects. Non-planar pole-support and worldsheet diagnostics are reported separately.\\
+Does a kernel zero force a string-period zero? & No in general: an explicit, regular four-point counterexample is given in \S\ref{sec:mizera}.\\
+Annulus/M\"obius splitting & State-summed sewing residues are available. A regular, finite-modulus HOSF is not derived. A sufficient period-level criterion is given in \S\ref{sec:criterion}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Terminology matters.} A punctured disk used to organize planar loop graphs is not itself the physical open-string annulus. Moreover, ``non-planar annulus'' means that vertex operators lie on both boundary components. It does not mean a new handle or nonzero intrinsic curvature. The planar and non-planar annuli have the same orientable topology. A M\"obius strip is genuinely different: it is non-orientable and requires an unoriented string theory.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.77,>=Stealth,every node/.style={font=\small}]
+\foreach \x/\lab in {0/{Planar annulus},5.5/{Non-planar annulus}}{
+ \draw[thick] (\x,0) rectangle +(3.7,2.1);
+ \draw[->,accent,thick] (\x,.65)--+(0,.8);
+ \draw[->,accent,thick] (\x+3.7,.65)--+(0,.8);
+ \node at (\x+1.85,-.45){\lab};
+}
+\foreach \x in {.5,1.3,2.2,3.1}{\fill[accent] (\x,0) circle(.065);}
+\foreach \x in {6.1,7.1}{\fill[accent] (\x,0) circle(.065);}
+\foreach \x in {7.9,8.7}{\fill[warm] (\x,2.1) circle(.065);}
+\draw[thick] (11,0) rectangle +(3.7,2.1);
+\draw[->,accent,thick] (11,.65)--+(0,.8);
+\draw[<-,accent,thick] (14.7,.65)--+(0,.8);
+\foreach \x in {11.6,12.4,13.2,14.1}{\fill[accent] (\x,0) circle(.065);}
+\node at (12.85,-.45){M\"obius strip};
+\end{tikzpicture}
+\caption{Fundamental rectangles. The vertical sides are identified with the indicated orientations; horizontal sides form the boundary. Non-planarity of the annulus concerns insertion placement, not the drawing of crossing lines.}
+\end{figure}
+
+For generic Chan--Paton rank, single- and double-trace tensors are independent. A zero of one planar partial amplitude therefore need not be a zero of the full color-dressed answer. Conversely, non-planar checks are not required to establish an identity claimed only for one planar partial amplitude.
+
+\clearpage
+\section{The scalar split through eight points}\label{sec:scalar}
+Set $q(X)=\lambda\cot(\lambda X)$, $k=\lambda^2$, and use $F_{\lambda,3}=1$, $F_{\lambda,4}(s,t)=q(s)+q(t)$. The single-sector loop function is the homology-resolved BKNT recursion \cite{bknt}, normalized by $\lambda^n$ relative to its dimensionless cotangent convention. Its loop contacts are fixed, not adjustable: $\kappa^{(1)}_{2m}=\frac12\binom{2m}{m}\lambda^{2m}$. Tadpole and external-bubble channels remain present.
+
+Put $d=n-1$. Start with lower-loop variables $x_{ij},y_i$ for $1\leq i,j\leq d$, excluding boundary-edge propagators. The generalization of the six-point map is
+\begin{align}
+X_{ij}&=x_{ij}\quad(i,j\leq d,\ (i,j)\ne(d,1)),& X_{d1}&=s,\\
+X_{in}&=x_{id}+t\quad(1\leq i\leq d-2),& X_{d-1,n}&=t,\\
+X_{nj}&=x_{dj}+t\quad(2\leq j\leq d),& X_{nn}&=x_{dd}+2t,\\
+Y_i&=y_i\quad(i\leq d),&Y_n&=y_d+t.
+\label{eq:map}
+\end{align}
+Boundary edges $X_{i,i+1}$ and $X_{n1}$ vanish but are never used as propagators. The lower $x_{d1}$ is a boundary edge; it must not be identified with the parent $X_{d1}=s$. This is the ear-insertion pattern underlying the six-point map in \cite[\S4.1]{af}.
+
+The proposed identity tested here is
+\begin{equation}
+\boxed{\left.\I^{(1)}_{\lambda,n}\right|_{\Sigma_n}
+ =[q(s)+q(t)]\I^{(1)}_{\lambda,n-1}(x,y).}
+\label{eq:split}
+\end{equation}
+Every shifted propagator is replaced algebraically using
+\begin{equation}
+q(a+t)=\frac{q(a)q(t)-k}{q(a)+q(t)},\qquad
+[q(a)+q(t)]q(a+t)+k=q(a)q(t).
+\label{eq:add}
+\end{equation}
+This makes exact rational testing possible without approximating trigonometric functions. At six points the fully symbolic, cleared numerator vanishes; the parent polynomial has 1,219 monomials. Seven- and eight-point results below are exact point tests, \emph{not} all-kinematics symbolic proofs.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & Finite-$k$ split/zero assertions & Coefficient assertions & Status\\\midrule
+6 &18&12& symbolic identity also available\\
+7 &18&12& exact rational samples\\
+8 &18&12& exact rational samples\\\bottomrule
+\end{tabular}
+\end{center}
+There are three seeds, $k=0,1,4/9$, and split plus zero tests per seed and $k$. The coefficient assertions independently check the leading and first corrected terms, and the vanishing of both at $s=-t$.
+
+Writing $\I_{\lambda,n}=I_{n,0}+\lambda^2 I_{n,2}+O(\lambda^4)$, the checked relations are
+\begin{align}
+\left.I_{n,0}\right|_{\Sigma_n}&=\left(\frac1s+\frac1t\right)I_{n-1,0},\\
+\boxed{\left.I_{n,2}\right|_{\Sigma_n}
+ =\left(\frac1s+\frac1t\right)I_{n-1,2}-\frac{s+t}{3}I_{n-1,0}.}
+\label{eq:weighttwo}
+\end{align}
+Thus both coefficients vanish at the regular boundary zero $s=-t$. This is a verified statement about the scalar surface model. It is not an annulus $\alpha'^2$ coefficient. Physical identifications $X_{ij}=X_{ji}$ and vanishing tadpole channels force this particular map toward $s=t=0$, so it does not directly provide a generic regular momentum-space locus.
+
+\clearpage
+\section{What can be audited in non-planar sectors?}\label{sec:cuts}
+\textbf{There is no non-planar recursion specified by the planar BKNT construction.} Off-diagonal \emph{tree} inverse-KLT entries in Mizera's construction are still disk intersection numbers; they are not non-planar one-loop amplitudes. Relabeling the planar recursion would therefore not be a valid non-planar verification.
+
+The ambiguity is concrete: independent double-trace loop contacts leave these planar functions unchanged but can spoil non-planar zeros. Explicit six-, seven- and eight-point examples are given in Appendix~\ref{app:checks}.
+
+A useful necessary-data test is nevertheless available. Consider a cubic matrix-scalar one-loop graph with one external leg at every loop vertex. Fix two oriented trace orders
+\[
+A=(1,\ldots,n-r),\qquad B=(n-r+1,\ldots,n).
+\]
+The loop necklace must preserve the cyclic order of $A$ and the opposite cyclic order of $B$. Fix label 1 first and retain an orientation of the loop. The number of compatible necklaces is
+\begin{equation}
+N_{n,r}=r\binom{n-1}{r}
+       =\frac{(n-1)!}{(r-1)!(n-r-1)!}.
+\label{eq:necklace}
+\end{equation}
+Indeed, choose the $r$ positions occupied by $B$ among the remaining $n-1$ slots, then choose one of its $r$ cyclic rotations. This counts distinct ordered pole supports, not full Feynman diagrams with symmetry factors.
+
+For each necklace $\omega$, the unit-coupling cubic graph contains
+\begin{equation}
+G_\omega(\ell)=\prod_{a=0}^{n-1}\frac1{D_{\omega,a}},\qquad
+D_{\omega,a}=\left(\ell+\sum_{b=1}^{a}p_{\omega_b}\right)^2.
+\label{eq:ring}
+\end{equation}
+Its formal coefficient of the complete $n$-propagator pole is 1. Higher-valency contact vertices cannot change this maximal-pole coefficient. This is an algebraic graph statement in independent channel variables; it is not a claim that every maximal cut has an isolated solution in a fixed spacetime dimension.
+
+\begin{center}
+\begin{tabular}{ccr@{\qquad}ccr}
+\toprule
+$n$ & populations & $N_{n,r}$ & $n$ & populations & $N_{n,r}$\\\midrule
+6&$5|1$&5 &7&$6|1$&6\\
+6&$4|2$&20&7&$5|2$&30\\
+6&$3|3$&30&7&$4|3$&60\\
+8&$7|1$&7 &8&$6|2$&42\\
+8&$5|3$&105&8&$4|4$&140\\\bottomrule
+\end{tabular}
+\end{center}
+The one-leg trace sectors are included formally; they disappear when the chosen Chan--Paton generators are traceless. Reversals and boundary exchange can identify contributions after color dressing. No such quotient was taken in this count.
+
+For example, $A=(1,2,3,4)$, $B=(5,6)$ allows the six-point necklace $(1,5,2,6,3,4)$. Its pole $(\ell+p_1+p_5)^2$ is not one of the canonical radial variables for order $(1,2,3,4,5,6)$. Equation~\eqref{eq:map} does not prescribe how this new pole should split.
+
+\scope{All necklace supports in the table were enumerated. This audits necessary non-planar pole data through eight points, \textbf{not} a full non-planar splitting identity. A completion must specify these channels, their common physical restrictions, and their contact terms before a full test is meaningful.}
+
+\clearpage
+\section{An elliptic obstruction at six to eight points}\label{sec:green}
+For a direct worldsheet diagnostic, take an annulus doubled to a torus with $\tau=iT$, $T>0$, and put $z_i=b_i/2+iT v_i$, where $b_i\in\{0,1\}$. Use the real, doubly periodic Green function
+\begin{equation}
+\mathscr G(z|iT)=-\log\left|\frac{\theta_1(z|iT)}{\theta'_1(0|iT)}\right|^2
+       +\frac{2\pi(\Im z)^2}{T}.
+\label{eq:green}
+\end{equation}
+Overall normalization can be absorbed in the scalar coefficients $s_{ij}$. The distinction between same- and opposite-boundary insertions is the replacement $\theta_1(iT\Delta v)$ by $\theta_2(iT\Delta v)$ \cite{cmt}. In particular,
+\begin{equation}
+\mathscr G_{01}(\Delta v)-\mathscr G_{00}(\Delta v)
+ =-\log\left|\frac{\theta_2(iT\Delta v|iT)}{\theta_1(iT\Delta v|iT)}\right|^2,
+\label{eq:greensdifference}
+\end{equation}
+which is not a constant. A kinematic cancellation of coefficients multiplying different Green functions is therefore not a pointwise cancellation of the Koba--Nielsen exponent.
+
+\paragraph{A balanced contrast that preserves row sums.}
+Choose four distinct labels $a,b,c,d$ and set
+\begin{equation}
+s_{ac}=s_{bd}=\epsilon,\qquad s_{ad}=s_{bc}=-\epsilon,
+\qquad s_{ij}=0\text{ otherwise}.
+\label{eq:contrast}
+\end{equation}
+The symmetric matrix has zero diagonal and $\sum_{j\ne i}s_{ij}=0$. These are the massless momentum-conservation row-sum constraints; real Lorentzian realizability is not assumed. The exponent reduces to $\alpha'\epsilon H$, where
+\begin{equation}
+H=\mathscr G_{ac}-\mathscr G_{ad}-\mathscr G_{bc}+\mathscr G_{bd},\qquad
+\KN=1+\alpha'\epsilon H+\frac{\alpha'^2\epsilon^2}{2}H^2+\cdots.
+\label{eq:contrastH}
+\end{equation}
+Although the relevant pair sums cancel, $H$ is generally nonzero.
+
+The numerical audit fixed $T=1.3$, $v_i=(i/(n+1))^2$, $b_1=0$, and ran over every nonempty assignment of the other labels to boundary 1. For each assignment take $a=1$, $b$ the first label on boundary 1, and $c,d$ the first and last remaining labels. The Green functions were evaluated with 60 decimal digits.
+\begin{center}
+\begin{tabular}{crrc}
+\toprule
+$n$ & boundary assignments & $H\ne0$ & minimum $|H|$\\\midrule
+6&31&31&0.4524620581\\
+7&63&63&0.8076616978\\
+8&127&127&1.1282814239\\\bottomrule
+\end{tabular}
+\end{center}
+For $b=(0,1,\ldots,1)$ the values of $H^2/2$ are approximately $1.695001486$, $2.331844081$, and $2.971577606$ at six, seven, and eight points. Since $H$ is continuous and nonzero at these regular configurations, any sufficiently small compact neighborhood $U$ has
+\begin{equation}
+\left[\alpha'^2\right]\int_U\dd\mu\,e^{\alpha'\epsilon H}
+  =\frac{\epsilon^2}{2}\int_U\dd\mu\,H^2>0
+\label{eq:positive}
+\end{equation}
+for positive scalar measure and real $\epsilon\ne0$.
+\scope{This tests the insufficiency of pair-sum cancellation for the universal worldsheet factor. It is \textbf{not} the previous $\Sigma_n$ locus, not a full amplitude calculation, and not a proof that every possible integrated string zero fails. Polarization factors, other integration regions and twisted integration-by-parts identities remain to be analyzed.}
+
+\clearpage
+\section{Mizera's intersection interpretation: the missing implication}\label{sec:mizera}
+At genus zero let $u=\prod_{i<j}(z_i-z_j)^{\alpha's_{ij}}$, $\omega=\dd\log u$, and let $\Gamma_a$ be loaded twisted cycles. Mizera identifies inverse-KLT entries with twisted \emph{cycle--cycle} intersections, whereas disk integrals pair a cycle with a differential form \cite{miz16,miz17}:
+\begin{equation}
+H_{ab}=\langle\Gamma_a,\Gamma_b^\vee\rangle,
+\qquad Z_a[\varphi]=\int_{\Gamma_a}u\varphi,
+\qquad J=Z_L^{\mathsf T}H^{-1}Z_R.
+\label{eq:pairings}
+\end{equation}
+Normalization factors are suppressed here; in \cite[Eq.~(71)]{miz17}, $H=(i/2)^{n-3}m_{\alpha'}$. The inverse in \eqref{eq:pairings} is a matrix inverse on a valid basis, not the reciprocal of an individual entry. A zero of one intersection is not the assertion that the cycle is zero in twisted homology, nor that its period vanishes.
+
+\paragraph{A regular exact counterexample.}
+Choose the convention $\lambda=\pi\alpha'$ and the four-point scalar disk integral
+\begin{equation}
+Z_4(s,t)=\alpha' B(\alpha's,\alpha't)
+ =\alpha'\frac{\Gamma(\alpha's)\Gamma(\alpha't)}{\Gamma(\alpha'(s+t))}.
+\end{equation}
+At $s=t=1/(2\alpha')$ both cotangents vanish, while the beta integral is convergent:
+\begin{equation}
+\boxed{F_{\lambda,4}(s,t)=0,\qquad Z_4(s,t)=\pi\alpha'\ne0.}
+\label{eq:counterexample}
+\end{equation}
+No matrix inversion is performed at this resonant twist: the displayed meromorphic functions are regular there and are evaluated by continuation from generic kinematics.
+More generally, the sine numerator of $F_4$ vanishes at $\alpha'(s+t)\in\mathbb Z$. Away from numerator gamma poles, $Z_4$ instead vanishes when $\alpha'(s+t)$ is a \emph{nonpositive} integer. Positive-integer kernel zeros are not disk zeros. The field-theory-connected locus $s+t=0$ does survive for both, provided individual channels are regular. Thus the counterexample excludes a universal implication, not that particular common zero.
+
+\paragraph{Even the first corrections are different.}
+The gamma-function expansion gives
+\begin{align}
+Z_4(s,t)&=\left(\frac1s+\frac1t\right)
+ \exp\!\left[\sum_{m\ge2}\frac{(-1)^m\zeta_m\alpha'^m}{m}
+ \big(s^m+t^m-(s+t)^m\big)\right]\nonumber\\
+&=\frac1s+\frac1t-\zeta_2\alpha'^2(s+t)
+  +\zeta_3\alpha'^3(s+t)^2+O(\alpha'^4),\label{eq:betaexp}\\
+F_{\pi\alpha',4}(s,t)&=\frac1s+\frac1t
+ -2\zeta_2\alpha'^2(s+t)+O(\alpha'^4).
+\label{eq:cotexp}
+\end{align}
+At fixed common pole normalization the quadratic coefficients differ by a factor of two. Consequently, matching the scalar inverse-KLT correction cannot certify the string correction.
+
+\paragraph{What the surface-split intuition does establish.}
+If an actual surface \emph{period} is independently proved to factorize into lower periods, any regular zero of either factor induces a zero of the parent. The unsupported step is replacing a period by its intersection pairing. The two types of pairing have different data, and \eqref{eq:counterexample} demonstrates that the distinction is consequential.
+
+\clearpage
+\section{Why genus one adds more than cotangents}\label{sec:genusone}
+A one-loop open-string amplitude contains, schematically but with distinct ingredients,
+\begin{equation}
+\A_{\mathcal T,n}=\int_0^\infty\dd T\,\mu_{\mathcal T}(T)
+ \int_{\Gamma_{\mathcal T}}\dd^{n-1}z\,
+ e^{\alpha'\sum_{i<j}s_{ij}\mathscr G_{\mathcal T}(z_i,z_j;T)}
+ \mathcal K_{\mathcal T,n}(z,T;k_i,\varepsilon_i;\alpha').
+\label{eq:annulusperiod}
+\end{equation}
+$\mathcal T$ labels an annulus boundary distribution or a M\"obius ordering. The measure contains the oscillator partition function and zero modes; $\mathcal K$ contains the vertex-operator and, where appropriate, spin-structure data. A scalar inverse-KLT function specifies none of these by itself.
+
+\paragraph{Non-planar monodromy does not close on boundary periods alone.}
+In the twisted-chain notation of Casali--Mizera--Tourkine \cite[Eqs.~(34)--(38)]{cmt}, a contractible contour gives
+\begin{equation}
+\sum_i\mathbf d_i-\sum_i\mathbf b_i
+ =\mathbf c_+-\mathbf a_+.
+\label{eq:bulkcycles}
+\end{equation}
+The left side runs along physical boundary segments; the right side contains additional bulk paths. Their integrated versions carry monodromy phases and loop-momentum shifts. In non-planar sectors the phases generally prevent cancellation by a simple shift of loop momentum. Discarding the right side would remove precisely data needed for a proposed period identity.
+
+\paragraph{Existing genus-one KLT results are not a multiplicity split.}
+One-loop open/closed relations do exist \cite{stie,maz}. They concern chiral or contour factorization of a torus integral, not an $n$-point amplitude becoming a lower tree times a lower loop on our kinematic locus. In the intersection formulation of \cite[Eqs.~(5.22),(5.25)]{maz}, the relevant kernel has the structure
+\begin{equation}
+\Omega(\xi,\eta)\simeq\Psi(\xi,\eta)\Pi(\xi,\eta),\qquad
+\Psi(\xi,\eta)=\frac{1+e^{2\pi i c_0}}{1-e^{2\pi i c_0}}
+ e^{-2\pi i c_0\Theta(\eta-\xi)}.
+\label{eq:psi}
+\end{equation}
+The displayed $\Psi$ holds in the paper's specified contour configuration, with $c_0$ a loop-momentum-dependent exponent. $\Pi$ supplies local intersection phases; $\Psi$ supplies additional information about cutting the torus. Their discussion explicitly distinguishes these contributions. It would therefore be incorrect to replace the full genus-one object by the scalar cotangent recursion.
+
+\paragraph{M\"obius data are additional theory data.}
+For an unoriented theory the open-channel trace contains a worldsheet-parity insertion,
+\begin{equation}
+\A_{M,n}\ \sim\ \int_0^\infty\frac{\dd T}{2T}
+ \operatorname{Tr}_{\mathcal H_o}\!\left[
+ \Omega_{\rm ws}\,\mathcal P(V_1\cdots V_n)
+ e^{-2\pi T(L_0-a)}\right].
+\label{eq:mobius}
+\end{equation}
+The Chan--Paton action, parity eigenvalues and crosscap normalization must be fixed. An oriented $U(N)$ open-string theory has no M\"obius contribution to add. At the level of suitable $A$-cycle integral building blocks, a M\"obius boundary can be accessed by $\Re\tau=1/2$ \cite{ms}; this does not supply the omitted parity or state sums, and is not the replacement $\cot\to-\tan$ used for the scalar pion deformation.
+
+\clearpage
+\section{Splittings that are available: sewing residues}\label{sec:sewing}
+There is an exact physical tree-times-loop statement for annulus and M\"obius amplitudes: \emph{factorization on an open-string sewing pole}. Let $J$ consist of $r$ consecutive insertions on a single boundary and $P=\sum_{i\in J}p_i$. With propagators and state pairings canonically normalized,
+\begin{equation}
+\boxed{\Res_{P^2+M_N^2=0}\A_{\mathcal T,n}
+ =\sum_{\Psi\in\mathcal H_N}
+ \A_{D,r+1}(J,-P;\Psi)\,
+ \A_{\mathcal T,n-r+1}(P,\bar J;\Psi^\vee).}
+\label{eq:sew}
+\end{equation}
+The sum includes the appropriate physical polarizations and Chan--Paton contraction. For bosonic open strings $M_N^2=(N-1)/\alpha'$ in the conventional mass-shell normalization. One way to see the pole is to introduce a plumbing parameter $\rho$:
+\[
+\int_0^{\rho_0}\frac{\dd\rho}{\rho}\,
+ \rho^{\alpha'(P^2+M_N^2)}
+ =\frac{\rho_0^{\alpha'(P^2+M_N^2)}}{\alpha'(P^2+M_N^2)}.
+\]
+The standard propagator normalization absorbs the displayed $\alpha'$ factor. The regular part is not fixed by this residue. Projection onto a particular color sector can also make individual state sums vanish.
+
+For a three-leg cluster, the six-, seven-, and eight-point versions of \eqref{eq:sew} are
+\begin{equation}
+\Res\A_{\mathcal T,6}=\sum_\Psi\A_{D,4}\A_{\mathcal T,4},\quad
+\Res\A_{\mathcal T,7}=\sum_\Psi\A_{D,4}\A_{\mathcal T,5},\quad
+\Res\A_{\mathcal T,8}=\sum_\Psi\A_{D,4}\A_{\mathcal T,6}.
+\label{eq:sew678}
+\end{equation}
+These apply when the three labels are consecutive on one boundary, including non-planar annuli with other insertions on the opposite boundary. A M\"obius strip has the analogous boundary OPE, with its parity projection retained.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[>=Stealth,scale=.82,every node/.style={font=\small}]
+\draw[thick] (0,0) ellipse (1.1 and .9);
+\draw[thick] (1.1,.16)--(3.0,.16) (1.1,-.16)--(3.0,-.16);
+\draw[thick] (4.3,0) ellipse (1.3 and 1);
+\draw[thick] (4.3,0) ellipse (.48 and .39);
+\node at (0,0){disk};\node at (2.05,.48){$P,\Psi$};
+\node at (4.3,-1.4){annulus or M\"obius remainder};
+\foreach \a in {100,180,260}{\fill (\a:1.05) circle(.05);}
+\node[align=left,anchor=west] at (6.2,0){A shrinking open strip gives a pole.\\The full amplitude also contains\\terms regular in this channel.};
+\end{tikzpicture}
+\caption{Open-channel sewing. A lower tree and a lower loop meet through a state sum, not through an unrestricted scalar joining factor.}
+\end{figure}
+
+\textbf{The multiplicities differ from the surface split:} sewing has $n_L+n_R=n+2$, while $F_4\I_{n-1}$ has $4+(n-1)=n+3$. The latter shares a triangle in the combinatorial construction; it is not ordinary one-propagator worldsheet sewing.
+
+In the closed channel, a long annulus tube instead has the expansion
+\begin{align}
+\A_A^{\alpha|\beta}\big|_{\rm tube}
+&\sim\sum_\Psi B_{\alpha,\Psi}(K)B_{\beta,\Psi^\vee}(-K)
+ \int^{\infty}\dd L\,e^{-L H_\Psi(K)},\\
+H_\Psi(K)&=\frac{\alpha'}2(K^2+M_\Psi^2),\qquad
+\A_M^{\alpha}\big|_{\rm tube}\sim
+\sum_\Psi B_{\alpha,\Psi}C_{\Psi^\vee}\int^{\infty}\dd L\,e^{-L H_\Psi}.
+\label{eq:closedsew}
+\end{align}
+$B$ is a boundary coupling and $C$ a crosscap coupling. For a non-planar annulus $K=\sum_{i\in\alpha}p_i$ need not vanish: closed-string exchange becomes particularly visible. This supports the user's intuition that these sectors expose additional string structure, but that structure is not encoded by a scalar planar kernel alone.
+
+\clearpage
+\section{A sufficient criterion for a genuine period split}\label{sec:criterion}
+The right question is not whether an intersection entry factorizes, but whether the \emph{loaded integration cycle and its integrand} factorize compatibly. At fixed loop modulus, let $\omega_n=\dd\log u_n$ and $\nabla_{\omega_n}=\dd+\omega_n\wedge$.
+
+Assume a restriction $\Sigma$ and a map $\chi$ from the relevant integration region to a disk configuration space times a lower annulus configuration space. A sufficient set of conditions is
+\begin{align}
+\chi_*\Gamma_n&=\Gamma_D\times\Gamma_L
+ \quad\text{as regularized loaded cycles},\\
+u_n\big|_\Sigma&=\chi^*(u_Du_L),\\
+\varphi_n\big|_\Sigma&=\chi^*(\varphi_D\wedge\varphi_L)
+             +\nabla_{\omega_n}\eta,\\
+\int_{\partial\Gamma_n}u_n\eta&=0.
+\label{eq:periodconditions}
+\end{align}
+The final line includes the regulator, collision boundaries and bulk paths. Twisted Stokes and Fubini then give
+\begin{equation}
+\boxed{Z_n\big|_\Sigma=Z_D Z_L.}
+\label{eq:periodsplit}
+\end{equation}
+If the disk factor is modulus-independent and the remaining measure is the lower-loop measure, the same factor can be taken outside the modulus integral. Otherwise only a fixed-modulus statement follows. For a M\"obius strip the map must additionally intertwine the involution and the Chan--Paton/parity projection.
+
+Under a compatible product identification of the full relevant twisted homology, intersection matrices also tensor-factorize (up to the orientation convention). The converse need not hold: equality of some intersections does not determine $\varphi_n$, $u_n$ or $\Gamma_n$. This is the precise gap in transporting \eqref{eq:split} to \eqref{eq:periodsplit}.
+
+\paragraph{A practical differential-equation test.}
+Mafra--Schlotterer's generating integrals obey a modular differential system with the same operator for planar and non-planar cycles, while their initial data differ \cite{ms}. Write the chosen system as
+\begin{equation}
+2\pi i\partial_\tau\mathbf Z_n=D_n\mathbf Z_n.
+\end{equation}
+Here $D_n$ can act on auxiliary generating variables as well as on basis indices. Suppose a candidate splitting map $B$ sends $\mathbf Z_D\otimes\mathbf Z_{n-1}$ into the $n$-point space. Define its defect
+\begin{equation}
+\Delta=D_n\big|_\Sigma B-2\pi i\partial_\tau B
+          -B(1\otimes D_{n-1}).
+\label{eq:defect}
+\end{equation}
+Then, with $\mathbf R=\mathbf Z_n|_\Sigma-B(\mathbf Z_D\otimes\mathbf Z_{n-1})$,
+\begin{equation}
+2\pi i\partial_\tau\mathbf R=D_n\big|_\Sigma\mathbf R
+       +\Delta(\mathbf Z_D\otimes\mathbf Z_{n-1}).
+\end{equation}
+\textbf{If $\Delta=0$ and the complete regularized cusp data give $\mathbf R=0$, uniqueness proves the period split.} The cusp condition must be checked separately for every boundary distribution. A single scalar zero at the cusp is insufficient. For an order-$\alpha'^2$ claim it suffices to verify the source and initial residual through that order, after factoring the chosen leading Laurent powers.
+
+\scope{No such intertwiner $B$ is constructed here for six to eight points. The commonly used generating family has sizes $120,720,5040$ at these multiplicities; its completeness assumptions and regulator must be kept explicit. Equation~\eqref{eq:defect} is a concrete route to a proof, not a claim that the required test has already passed.}
+
+\clearpage
+\section{What the field-theory and quadratic limits mean}\label{sec:limits}
+There are two different limiting procedures. The scalar cotangent model has an ordinary Taylor expansion at fixed channel variables. A physical annulus field-theory limit also probes the modular endpoint: in an open-channel convention one keeps a Schwinger parameter $T_{\rm FT}=2\pi\alpha' T$ fixed while $\alpha'\to0$, $T\to\infty$. Fixed-$T$ expansion alone is not that limit.
+
+\paragraph{The scalar correction, with its interactions displayed.}
+In the normalization of \S\ref{sec:scalar}, the leading coefficient is the cubic surface integrand, not the coefficient of $\alpha'^2$. If $\mathfrak G_{3,n}$ denotes its cubic graphs, the first corrected coefficient is
+\begin{align}
+I_{n,2}={}&-\frac13\sum_{G\in\mathfrak G_{3,n}}
+ \left(\sum_{e\in E(G)}X_e^2\right)\prod_{e\in E(G)}\frac1{X_e}
+ \nonumber\\
+&+\sum_{G\in\mathfrak G_{5,n}^{(1)}}\prod_{e\in E(G)}\frac1{X_e}
+ +\sum_{G\in\mathfrak T_{\kappa_2,n}}\prod_{e\in E(G)}\frac1{X_e}.
+\label{eq:graphcorrection}
+\end{align}
+The second sum contains one tree-level five-valent vertex of weight $\lambda^2$ in a one-loop topology. The third contains a single intrinsic one-loop two-valent vertex of weight $\lambda^2$ inserted into a tree topology. All other vertices are cubic; each surface graph is counted with its defining multiplicity. Radial channels are included among the $X_e$ in the first sum.
+
+Thus $I_{n,2}$ is \emph{not pure $\tr\phi^3$}. It combines propagator corrections and contact interactions. For $\lambda=\pi\alpha'$, its contribution is $\pi^2\alpha'^2 I_{n,2}$. Equation~\eqref{eq:weighttwo}, verified at six, seven and eight points, is the appropriate scalar-model quadratic check.
+
+\paragraph{Actual period coefficients.}
+At fixed modulus and after specifying a regulator, set
+$H=\sum s_{ij}\mathscr G_{ij}$ and $\mathcal K=\mathcal K_0+\alpha'\mathcal K_1+\alpha'^2\mathcal K_2+\cdots$. Then
+\begin{equation}
+\left[\alpha'^2\right]Z_n(T)
+ =\int_{\Gamma(T)}\dd^{n-1}z\,
+ \left(\frac{H^2}{2}\mathcal K_0+H\mathcal K_1+\mathcal K_2\right),
+\label{eq:periodweighttwo}
+\end{equation}
+with any $\alpha'$ dependence of the measure treated as well. This involves elliptic functions, integration cycles and state-dependent correlators, not merely rational functions of $X$. Endpoint divergences can invalidate termwise integration and can generate nonanalytic terms after modulus integration.
+
+The low-energy limit of massless open-string vector amplitudes is a gauge-theory amplitude. Bosonic tachyon amplitudes require extra care because $M_0^2=-1/\alpha'$ does not remain a finite mass in this limit. A scalar disk $Z$-integral or the inverse-KLT toy model can have a cubic-scalar leading term, but this does not identify the full bosonic annulus amplitude with $\tr\phi^3$.
+
+\textbf{Accordingly, no non-planar physical-string $\alpha'^2$ splitting coefficient is claimed.} The verified result is \eqref{eq:weighttwo}; the quantity still to calculate for a specified string theory is \eqref{eq:periodweighttwo}, followed by regulated modulus integration. The mismatch already visible in \eqref{eq:betaexp}--\eqref{eq:cotexp} rules out equating them without an additional map.
+
+\clearpage
+\section{Conclusions and a precise next target}
+The proposed research direction remains meaningful, but the claim should be narrowed before it is tested:
+\begin{enumerate}
+\item \textbf{Scalar surface claim.} Prove \eqref{eq:split} for the planar BKNT representative at arbitrary multiplicity. The six-point symbolic check and seven/eight-point exact samples support this. They do not define a non-planar extension.
+\item \textbf{Non-planar definition.} Choose either a fully specified ribbon-graph scalar completion or the actual genus-one period system. Specify directed and winding channels, trace sectors, loop contacts and, for M\"obius surfaces, orientation-reversing data. Tests cannot be assigned a pass/fail value before this choice.
+\item \textbf{Period claim.} Restrict first to the field-theory-connected zero rather than every periodic cotangent zero. Construct the pullback/cycle map in \eqref{eq:periodconditions}, or an intertwiner satisfying \eqref{eq:defect}. The kernel alone is not sufficient input.
+\item \textbf{First string calculation.} For the six-point sector $(1,2,3)|(4,5,6)$, compute the cusp residual and differential-equation source through $\alpha'^2$, including bulk-cycle terms. This is a well-defined falsifiable test. Seven and eight points should follow only once the six-point map is fixed.
+\item \textbf{Physical amplitude.} Restore state sums, Chan--Paton tensors, oscillator measure and modulus integration. Check open-channel sewing, closed-channel exchange and tadpole/infrared prescriptions. A pointwise or fixed-modulus identity must be established before exchanging limits and integrals.
+\end{enumerate}
+
+\begin{equation}
+\boxed{\begin{gathered}
+\text{Scalar surface splitting is verified in the stated tests;}\\
+\text{a regular non-planar annulus/M\"obius HOSF is not established.}
+\end{gathered}}
+\end{equation}
+The strongest positive physical formulas presently obtained here are the state-summed residue splittings \eqref{eq:sew}--\eqref{eq:sew678}. The strongest negative result is \eqref{eq:counterexample}: a kernel zero cannot by itself guarantee even a disk-period zero. Neither statement rules out a more restrictive, properly formulated genus-one period splitting.
+
+\clearpage
+\appendix
+\section{Reproducibility and limits of the checks}\label{app:checks}
+The computational files live under
+\begin{center}\small\texttt{output/research/klt\_one\_loop\_split/}\end{center}
+in the shared project directory.
+\paragraph{\texttt{check\_split.py}} Implements the tree and homology-resolved loop recursions. Its separate regression suite checks cyclicity, radial residues and the contact coefficients $1,0,3,0,10,0,35$ at $n=2,\ldots,8$ with $\lambda=1$.
+\paragraph{\texttt{symbolic\_check.py}} Constructs the full generic six-point polynomial, makes the rational addition substitutions, and verifies that the common-denominator numerator of the splitting residual is zero. Its report is \texttt{symbolic\_certificate.json}.
+\paragraph{\texttt{nonplanar\_audit.py}} Generates the 54 finite-$k$/zero assertions and 36 coefficient assertions in \S\ref{sec:scalar}. It enumerates the necklace supports in \S\ref{sec:cuts} and evaluates all 221 boundary assignments in \S\ref{sec:green}. The full results, including each necklace and each Green-function sample, are in \texttt{nonplanar\_audit.json}.
+The coefficient calculations use exact jets $a+b k$ modulo $k^2$, with $q(X)=1/X-kX/3$; thus they are not finite-difference estimates. The theta-function calculations are numerical diagnostics at regular positions. Neither numerical category is described as a full non-planar amplitude proof. No annulus/M\"obius amplitude was evaluated through all its puncture and modulus integrations in this work.
+
+\paragraph{An explicit scalar-completion ambiguity.}
+Planar data alone do not fix intrinsically one-loop double-trace contact weights
+\begin{equation}
+\Delta V^{(1)}_{3|3}=g_{33}\lambda^6,\qquad
+\Delta V^{(1)}_{4|4}=g_{44}\lambda^8.
+\label{eq:doubletrace}
+\end{equation}
+These change the six- and eight-point double-trace sectors without changing the specified planar functions. Dressing the six-point contact with one cubic vertex gives seven-point terms proportional to $g_{33}\lambda^6q(X_e)$. None has a radial pole. They are possible scalar-completion ambiguities, not asserted string interactions. Setting them to zero is extra input. At a putative boundary zero the six-point ambiguity remains $g_{33}\lambda^6$.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[scale=.8,every node/.style={font=\small}]
+\foreach \a/\lab in {90/1,30/5,-30/2,-90/6,-150/3,150/4}{
+ \coordinate (v\lab) at (\a:1.05);
+ \draw (\a:1.05)--(\a:1.75) node[pos=1.22]{\lab};
+ \fill (\a:1.05) circle(.04);
+}
+\draw[thick] (v1)--(v5)--(v2)--(v6)--(v3)--(v4)--cycle;
+\node[align=left,anchor=west] at (3,0){An allowed two-boundary ribbon ordering.\\The single-line drawing alone does not\\encode which trace each leg belongs to.};
+\end{tikzpicture}
+\caption{The six-point necklace used in \S\ref{sec:cuts}. A non-planar color sector can have an abstractly planar one-loop graph. Ribbon orientation and trace placement carry the missing information.}
+\end{figure}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bknt} C. Bartsch, K. Kampf, J. Novotn\'y and J. Trnka, \emph{A Surface Integrand for the Inverse KLT Kernel}, \href{https://arxiv.org/abs/2602.15102}{arXiv:2602.15102}. Recursion and equation numbering used here refer to the available v1 HTML, especially \S4.
+\bibitem{af} N. Arkani-Hamed and C. Figueiredo, \emph{All-order splits and multi-soft limits for particle and string amplitudes}, \href{https://arxiv.org/abs/2405.09608}{arXiv:2405.09608}, especially \S4.1.
+\bibitem{miz16} S. Mizera, \emph{Inverse of the String Theory KLT Kernel}, \href{https://arxiv.org/abs/1610.04230}{arXiv:1610.04230v2}, JHEP 06 (2017) 084.
+\bibitem{miz17} S. Mizera, \emph{Combinatorics and Topology of Kawai--Lewellen--Tye Relations}, \href{https://arxiv.org/abs/1706.08527}{arXiv:1706.08527}, JHEP 08 (2017) 097, especially Eqs.~(71)--(74).
+\bibitem{cmt} E. Casali, S. Mizera and P. Tourkine, \emph{Monodromy relations from twisted homology}, \href{https://arxiv.org/abs/1910.08514}{arXiv:1910.08514v2}, especially \S3 and \S5.3.
+\bibitem{stie} S. Stieberger, \emph{A Relation between One-Loop Amplitudes of Closed and Open Strings (One-Loop KLT Relation)}, \href{https://arxiv.org/abs/2212.06816}{arXiv:2212.06816v2}.
+\bibitem{maz} P. Mazloumi and S. Stieberger, \emph{One-loop Double Copy Relation from Twisted (Co)homology}, \href{https://arxiv.org/abs/2403.05208}{arXiv:2403.05208v2}, especially Eqs.~(5.22), (5.25), (5.39) and \S6.
+\bibitem{ms} C. R. Mafra and O. Schlotterer, \emph{One-loop open-string integrals from differential equations: all-order $\alpha'$-expansions at $n$ points}, \href{https://arxiv.org/abs/1908.10830}{arXiv:1908.10830}, JHEP 03 (2020) 007, especially \S1.1, \S2.3 and \S4.
+\end{thebibliography}
+\vfill
+\textit{Reading guide.} Equations \eqref{eq:split} and \eqref{eq:weighttwo} concern the scalar surface model; \eqref{eq:counterexample} separates intersection zeros from period zeros; \eqref{eq:sew} is a genuine physical residue; \eqref{eq:periodconditions} and \eqref{eq:defect} specify the additional data needed for the desired full-period identity.
+\end{document}

@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{xcolor,tikz,fancyhdr,enumitem,hyperref}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{173F4C}
+\definecolor{teal}{HTML}{167D8D}
+\definecolor{red}{HTML}{AF4541}
+\definecolor{pale}{HTML}{DCEEF0}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Universal exact splitting: four draft additions}
+\fancyhead[R]{\small 3 November 2026}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ins}[1]{\par\smallskip\noindent\textbf{Suggested insertion.} \textit{#1}\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+{\LARGE\bfseries\color{ink} Four Additions to\\[3pt] Universal Exact Splitting}\par
+{\large Uniqueness, rectangular sources and $D$-subsets, pion soft limits, and a two-point disk figure}\par
+\textit{Companion to the supplied draft, revised 3 November 2026.}
+
+This note addresses only the four requested annotations in \emph{Universal Exact Splitting at Generic Kinematics} \cite{draft}. References to ``draft Eq.'' use that PDF's numbering. We retain $X_{ij}=(k_i+\cdots+k_{j-1})^2$, $c_{ij}=-2k_i\cdot k_j$, $A_3=1$, and $A_4^\pi=-(X_{13}+X_{24})$. Tree boundary channels vanish; loop surface channels remain independent until a momentum-space identification is explicitly made. All hidden-zero statements are at regular points.
+
+\textbf{Main results.} Power counting alone is not a uniqueness proof; a finite triangular recursion proves the cubic splitting and its $D$-subset refinement. Every fixed-branch subset vanishes on the full associated rectangle. Section~\ref{sec:termwise} establishes the sharper, per-HOSF-term BCFW hierarchy $z^{-2},z^{-3},z^{-4}$; Sec.~\ref{sec:sixBCFW} works out all four six-point terms and their residue moments explicitly. Section~\ref{sec:PRL} collects the uniqueness statement, proof, and connections into three PRL-style paragraphs; the preceding derivations remain as technical support. The pion soft limits and the complete two-point disk example retain the draft's conventions.
+
+\section{Uniqueness and the splitting formulas}
+\subsection{The precise per-term counting}
+For the cubic tree formula, denote its right-hand side at fixed $j$ by
+\begin{equation}
+\R_n^{(j)}=\sum_{a=1}^{j-2}\sum_{k=j+1}^{n}
+R_{ak}\,J[P_L]J[P_R]J[P_O],\qquad
+R_{ak}=X_{aj}+X_{j-1,k}-X_{ak}.
+\label{eq:R}
+\end{equation}
+For a proper outside polygon the three sizes are
+\begin{equation}
+m_L=j-a+1,\quad m_R=k-j+2,\quad m_O=n-k+a+1,
+\qquad m_L+m_R+m_O=n+4.
+\end{equation}
+A cubic $m$-point tree has $m-3$ propagators and homogeneous degree $3-m$ in $X$. Its attached current $J=A_m/X$ has $m-2$ propagators and degree $2-m$. Consequently each expanded product in \eqref{eq:R} has
+\begin{equation}
+\boxed{N_{\rm den}=n-2\quad\hbox{before expanding }R_{ak},
+\qquad \deg_X(R_{ak}J_LJ_RJ_O)=3-n.}
+\label{eq:counts}
+\end{equation}
+The mass dimension, with the unit cubic coupling stripped off, is $-2(n-3)$.
+
+Crucially, the three terms of $R_{ak}$ cancel one of the three explicit attaching denominators:
+\begin{equation}
+\frac{x+y-z}{xyz}=\frac1{yz}+\frac1{xz}-\frac1{xy},
+\qquad(x,y,z)=(X_{aj},X_{j-1,k},X_{ak}).
+\label{eq:cancelone}
+\end{equation}
+Thus every resulting monomial has a \emph{constant numerator and exactly $n-3$ denominator factors}. At $(a,k)=(1,n)$ the outside factor is one, $z=0$ is never a denominator, $m_L+m_R=n+2$, and $(x+y)/(xy)=1/x+1/y$ gives the same count. Some intermediate pole products contain crossing chords; locality is not termwise manifest after this expansion.
+
+\subsection{What the zero-based uniqueness theorems actually require}
+The local cubic theorem fixes a planar cubic ansatz from a sufficient collection of distinct rectangular zeros, up to normalization \cite{rodina}. The stronger all-multiplicity theorem allows arbitrary planar-channel pole products with constant coefficients and at most $n-3$ denominators, but imposes the family of interval zeros \cite{locality}. Equation~\eqref{eq:cancelone} puts our expression in this latter ansatz class.
+
+\textbf{The missing hypothesis is not dimensional: it is the other zeros.} A fixed $\R_n^{(j)}$ manifestly satisfies its chosen rectangle, not automatically every rectangle required by the theorem. The fact that another formula $\R_n^{(j')}$ displays another zero does not establish that the two formulas are equal.
+
+A simple diagnostic at five points is
+\begin{equation}
+Q_5=\frac{c_{13}}{X_{13}X_{24}X_{14}}
+=\frac1{X_{24}X_{14}}+\frac1{X_{13}X_{14}}-\frac1{X_{13}X_{24}}.
+\label{eq:counter}
+\end{equation}
+It has the required degree, denominator count and the $c_{13}=c_{14}=0$ zero, but it is not $A_5$: it has no $X_{25}$ pole. This rules out a proof using only those checks.
+
+\textbf{A complete alternative is available.} Section~\ref{sec:D} proves a finite, triangular recursion for fixed-branch diagram subsets, establishes its unique solution, and derives \eqref{eq:R} by summing its sources. This supplies a non-circular proof of the formula and the missing zeros. One may then invoke zero-based uniqueness as a characterization of the result. It is accurate to say that power counting makes the formula \emph{eligible} for the theorem, not that power counting alone proves it.
+
+\subsection{Scope for inverse KLT, pions, and one loop}
+The same dimensional checks extend, with different uniqueness inputs:
+\begin{center}
+\begin{tabular}{p{.22\linewidth}p{.30\linewidth}p{.40\linewidth}}
+\toprule
+Object & Termwise count & Additional input\\\midrule
+Cubic tree & Degree $3-n$; $n-3$ denominators after \eqref{eq:cancelone} & Sufficient zeros, or the unique path recursion below\\
+Inverse KLT tree & $[\lambda]=-2$; mass dimension $-2(n-3)$ & Functional equation and interactions; not a finite rational pole theorem\\
+Pion tree & Degree $1$ in $X$ & The specified $\delta$ projection of the cubic identity\\
+Cubic surface loop & Degree $-n$; $n$ denominators after numerator expansion & Locality, sector purity and enough mountain zeros, or draft Appendix C\\\bottomrule
+\end{tabular}
+\end{center}
+For a proper loop term, $m_T=i-j+3$, $m_O=n-i+j+1$, and $(m_T-3)+(m_O-2)+2=n+1$ denominators precede numerator cancellation. The peak gives the same count with unit outside factor. Mixed $Y^+,Y^-$ terms must cancel before a sector-pure theorem applies. Backus--Rodina prove local cubic uniqueness, not an all-multiplicity unrestricted-pole or pion theorem \cite{loopzeros}.
+
+For finite $\lambda$, $F_{\lambda,4}+a\lambda^2(X_{13}+X_{24})$ has the same mass dimension and ordinary zero for every $a$. The theory assumptions in draft Sec.~III.C are indispensable. For a recursion-based proof, use the linearized marked-current operator of draft Eq.~(A6), whose inverse terminates at fixed multiplicity. Its source is
+\begin{equation}
+\big[D_\tau(x)+D_\tau(y)-D_\tau(z)+\tau D_\tau(x)D_\tau(y)\big]J_{\tau,L}J_{\tau,R}.
+\end{equation}
+The addition law and $\tau=2i\lambda$ convert this, with its attachments, into draft Eq.~(17). This is uniqueness of the specified recursion, not a new rational zero-bootstrap theorem. The NLSM formula then follows by the coefficient extraction already proved in draft Appendix D.
+
+The compact statement and proof intended for the draft are collected in Sec.~\ref{sec:PRL}.
+
+\clearpage
+\section{Rectangular sources and the zeros of \texorpdfstring{$D$}{D}-subsets}\label{sec:D}
+\subsection{A figure for the cumulative source}
+In the notation of draft Eqs.~(3)--(7),
+\begin{equation}
+\boxed{R_{ak}=\sum_{u=a}^{j-2}\sum_{v=j}^{k-1}c_{uv}.}
+\label{eq:cumulative}
+\end{equation}
+These are anchored subrectangles of one fixed zero rectangle, not independent new full-amplitude zeros. At $n=6,j=4$, the four sources in the order of draft Eq.~(B2) are
+\begin{equation}
+\begin{aligned}
+R_{16}&=c_{14}+c_{15}+c_{24}+c_{25},&R_{15}&=c_{14}+c_{24},\\
+R_{25}&=c_{24},&R_{26}&=c_{24}+c_{25}.
+\end{aligned}
+\end{equation}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \offset/\aa/\kk/\title in {0/1/6/{$R_{16}$},3.8/1/5/{$R_{15}$},7.6/2/5/{$R_{25}$},11.4/2/6/{$R_{26}$}}{
+ \begin{scope}[shift={(\offset,0)},scale=.85]
+ \foreach \u in {1,2}{\foreach \v in {4,5}{
+  \pgfmathtruncatemacro{\yes}{(\u>=\aa)&&(\v<\kk)}
+  \ifnum\yes=1\fill[pale] (\v-4,2-\u) rectangle +(1,1);\fi
+  \draw[gray] (\v-4,2-\u) rectangle +(1,1);
+  \node at (\v-3.5,2.5-\u){$c_{\u\v}$};
+ }}
+ \node at (1,2.45){\title};
+ \node at (.5,-.32){$v=4$};\node at (1.5,-.32){$5$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The shaded cells are exactly the source sums in the six-point, non-skinny HOSF. The two rows are $u=1,2$. Setting all four cells to zero kills all sources. Setting one shaded sum to zero kills that source, not in general an entire $D$-subset.}
+\label{fig:rectangle}
+\end{figure}
+
+\subsection{Definition of the subsets compatible with this rectangle}
+Put $h=j-1$ and distinguish the path from external leg $h$ to external leg $n$ in a cubic tree. Every branch off this path lies entirely in
+\[
+L=(1,\ldots,j-2),\qquad R=(j,\ldots,n-1).
+\]
+Fix the partition of each side into consecutive branches and fix the cubic tree inside each branch. Read the branches from $h$ toward $n$: $\mathsf L_1,\ldots,\mathsf L_r$ on one side, $\mathsf R_1,\ldots,\mathsf R_s$ on the other. A $D$-subset is the sum of all order-preserving interleavings of these two lists. All off-path propagators are held fixed. This agrees with the one-leg insertion definition for a skinny rectangle and retains the off-path refinements needed for larger rectangles \cite{rodina}.
+
+Each subset has $\binom{r+s}{r}$ diagrams. A source term of the HOSF is not one such subset: it can contribute to several subsets after its complete lower functions are expanded. The relation is a regrouping by fixed branches, not a one-to-one identification of terms.
+
+\clearpage
+\subsection{All-multiplicity subset vanishing and a uniqueness proof}
+Let $K_{\mathsf L_a}$ and $K_{\mathsf R_b}$ be the total momenta of the fixed branches, and set
+\begin{equation}
+L_a=\sum_{\alpha=1}^{a}K_{\mathsf L_\alpha},\quad
+R_b=\sum_{\beta=1}^{b}K_{\mathsf R_\beta},\quad
+A_a=(k_h+L_a)^2,\quad B_b=(k_h+R_b)^2,\quad
+C_{ab}=(k_h+L_a+R_b)^2.
+\label{eq:ABC}
+\end{equation}
+The use of $L_a,R_b$ for cumulative momenta in this subsection is separate from the lower polygons $P_L,P_R$. Set $A_0=B_0=C_{00}=0$. Define the cumulative defect
+\begin{equation}
+\rho_{ab}=A_a+B_b-C_{ab}=-2L_a\cdot R_b
+=\sum_{u\in\mathsf L_1\cup\cdots\cup\mathsf L_a}
+  \sum_{v\in\mathsf R_1\cup\cdots\cup\mathsf R_b}c_{uv}.
+\label{eq:rho}
+\end{equation}
+Here the unions mean external-label sets of branches. These sums are precisely \eqref{eq:cumulative} at the corresponding interval endpoints.
+
+Let $G_{ab}$ sum the path propagators of interleavings of the first $a,b$ branches, \emph{including} the outgoing propagator $1/C_{ab}$. With the common off-path product $W_D$ removed, it obeys
+\begin{equation}
+\boxed{C_{ab}G_{ab}=G_{a-1,b}+G_{a,b-1},\qquad
+G_{a0}=f_a=\prod_{\alpha=1}^{a}\frac1{A_\alpha},\quad
+G_{0b}=g_b=\prod_{\beta=1}^{b}\frac1{B_\beta}.}
+\label{eq:lattice}
+\end{equation}
+The empty products are one. The last branch of a word is either $\mathsf L_a$ or $\mathsf R_b$, which proves the recursion. Since each step decreases $a+b$, its solution is unique away from poles. Keep the final leg off shell during this argument and amputate $C_{rs}$ at the end; on the physical tree $C_{rs}=k_n^2=0$.
+
+On the full rectangle all cross contractions vanish and $C_{ab}=A_a+B_b$. The product $f_ag_b$ then solves \eqref{eq:lattice}, because
+\[
+f_{a-1}g_b+f_ag_{b-1}=(A_a+B_b)f_ag_b.
+\]
+Uniqueness implies $G_{ab}=f_ag_b$. After amputation,
+\begin{equation}
+\boxed{D\big|_{\text{rectangle}}
+=\left.W_D(A_r+B_s)f_rg_s\right|_{C_{rs}=0}=0.}
+\label{eq:Dzero}
+\end{equation}
+This requires all displayed denominators to remain finite. It proves the full-rectangle zero separately for every fixed-branch subset, at arbitrary multiplicity. It does not require a sum over different subsets.
+
+For the exact identity at generic kinematics, write $G_{ab}=f_ag_b+\Delta_{ab}$. The same recursion gives
+\begin{equation}
+\boxed{C_{ab}\Delta_{ab}=\rho_{ab}f_ag_b+
+\Delta_{a-1,b}+\Delta_{a,b-1},\qquad \Delta_{a0}=\Delta_{0b}=0.}
+\label{eq:latticesource}
+\end{equation}
+Let $E_{ab}^{rs}$ be the sum over monotone paths from $(a,b)$ to $(r,s)$, with $1/C_{uv}$ for each visited site except the final site $(r,s)$. Thus the starting propagator is included unless $(a,b)=(r,s)$, and $E_{rs}^{rs}=1$. Iterating the unique recursion and amputating gives the exact, $D$-resolved splitting
+\begin{equation}
+\boxed{D=W_D\sum_{a=1}^{r}\sum_{b=1}^{s}
+\rho_{ab}\,f_ag_b\,E_{ab}^{rs}.}
+\label{eq:Dhosf}
+\end{equation}
+The trial product has no outgoing pole. This explains why it drops out after amputation. The last source, at $(r,s)$, has a unit outside response and no $1/C_{rs}$.
+
+Summing \eqref{eq:Dhosf} over fixed branch trees and partitions reconstructs draft Eq.~(4): $f_a$ with its branch factors becomes the complete left current, $g_b$ becomes the complete right current, and the remaining paths and branches become the outside current. The boundary between included and excluded branches fixes the source endpoints uniquely. Conversely, expanding three complete currents in a HOSF term fixes exactly those branch data and an outside path. These inverse assignments give unit weight and no overcounting. This is a proof by uniqueness of a finite recursion, not an assumption that the HOSF already equals the amplitude.
+
+\subsection{Six-point examples and explicit checks}
+For $n=6,j=4$, the path joins legs 3 and 6. The six diagrams with four single-leg branches have left order $(2,1)$ and right order $(4,5)$:
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.72,every node/.style={font=\small}]
+\foreach \word/\labels/\xx/\yy in {LLRR/{2,1,4,5}/0/0,LRLR/{2,4,1,5}/6.9/0,LRRL/{2,4,5,1}/13.8/0,RLLR/{4,2,1,5}/0/-3.6,RLRL/{4,2,5,1}/6.9/-3.6,RRLL/{4,5,2,1}/13.8/-3.6}{
+ \begin{scope}[shift={(\xx,\yy)}]
+ \draw[thick] (0,0)--(5,0);\node[left] at (0,0){$3$};\node[right] at (5,0){$6$};
+ \foreach \lab [count=\ii] in \labels{
+  \fill (\ii,0) circle(.045);
+  \ifnum\lab<3 \draw[teal,thick] (\ii,0)--+(0,.75);\node[teal,above] at (\ii,.75){$\lab$};
+  \else \draw[red,thick] (\ii,0)--+(0,-.75);\node[red,below] at (\ii,-.75){$\lab$};\fi
+ }
+ \node at (2.5,-1.65){\word};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{One complete six-point $D$-subset. Teal branches belong to the left side and red branches to the right. Only their interleaving changes. The drawing fixes the cyclic order; it is not a sum over external permutations. Combining either pair of same-side legs into a fixed cubic branch produces the other three subsets.}
+\label{fig:D}
+\end{figure}
+
+All fourteen diagrams divide into four subsets, classified by their fixed off-path denominators:
+\begin{align}
+D_{13,46}&=\frac1{X_{13}X_{46}}\left(\frac1{X_{14}}+\frac1{X_{36}}\right),\label{eq:D2}\\
+D_{46}&=\frac1{X_{46}}\left(\frac1{X_{26}X_{36}}+\frac1{X_{24}X_{26}}+\frac1{X_{14}X_{24}}\right),\\
+D_{13}&=\frac1{X_{13}}\left(\frac1{X_{35}X_{36}}+\frac1{X_{15}X_{35}}+\frac1{X_{14}X_{15}}\right),\\
+D_{\varnothing}&=\frac1{X_{26}X_{35}X_{36}}+\frac1{X_{25}X_{26}X_{35}}
++\frac1{X_{24}X_{25}X_{26}}\nonumber\\
+&\quad+\frac1{X_{15}X_{25}X_{35}}+\frac1{X_{15}X_{24}X_{25}}
++\frac1{X_{14}X_{15}X_{24}}.\label{eq:D6}
+\end{align}
+The full rectangle implies, with $u=X_{14},v=X_{24},w=X_{35}$,
+\begin{equation}
+X_{36}=-u,\qquad X_{15}=u+w,\qquad X_{25}=v+w,\qquad X_{26}=v-u.
+\label{eq:subs}
+\end{equation}
+Substitution gives $D_{13,46}=D_{46}=D_{13}=D_{\varnothing}=0$. For example, the last subset becomes
+\begin{align*}
+&-\frac1{uw(v-u)}+\frac1{(v+w)(v-u)w}
++\frac1{v(v+w)(v-u)}\\
+&\qquad+\frac1{(u+w)(v+w)w}+\frac1{(u+w)v(v+w)}
++\frac1{u(u+w)v}=0.
+\end{align*}
+The second and third terms combine to $1/[vw(v-u)]$, and the fourth and fifth to $1/[vw(u+w)]$. Combining the first pair and last pair then gives $-1/(uvw)+1/(uvw)=0$.
+
+In contrast, $R_{25}=c_{24}=0$ alone does not kill \eqref{eq:D2}, whose numerator is $X_{14}+X_{36}=R_{16}$. Thus the answer to the red question is \textbf{yes for the full associated rectangle, no for an arbitrary individual cumulative-source equation}.
+
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$n$ & cubic diagrams & $j$ values & number of $D$-subsets, in that order\\\midrule
+4&2&3&1\\
+5&5&3,4&2,2\\
+6&14&3,4,5&5,4,5\\
+7&42&3,4,5,6&14,10,10,14\\
+8&132&3,4,5,6,7&42,28,25,28,42\\\bottomrule
+\end{tabular}
+\end{center}
+The companion code enumerates every triangulation and groups it by the unshifted denominators for the $(k_{j-1},k_n)$ BCFW shift. It verifies 696 subset-zero evaluations at exact rational regular points and 45 generic HOSF evaluations through eight points. All 14 six-point subsets across $j=3,4,5$ were additionally checked symbolically. These are checks of the proof, not a replacement for it.
+
+\subsection{What HOSF says about \texorpdfstring{$D$}{D}-subsets and UV behavior}
+The source resolution \eqref{eq:Dhosf} makes the stronger subset statement explicit. Under the associated shift
+\[
+k_h(z)=k_h+zq,\quad k_n(z)=k_n-zq,\quad q^2=q\cdot k_h=q\cdot k_n=0,
+\]
+off-path propagators and $\rho_{ab}$ are unchanged. Each original diagram in a subset with $r+s$ branches contains $r+s-1$ shifted path propagators and scales generically as $z^{-(r+s-1)}$. In \eqref{eq:Dhosf}, $f_ag_b$ has $a+b$ such factors and $E_{ab}^{rs}$ has $r+s-a-b$; hence every source term scales as $z^{-(r+s)}$:
+\begin{equation}
+\boxed{D(z)=O\big(z^{-(r+s)}\big),}
+\end{equation}
+one power better than the constituent diagrams. This derives the enhanced scaling directly from the exact source formula. Exceptional shift directions with $q\cdot K=0$ for an additional channel require separate treatment.
+
+This subset result can be sharpened to the complete HOSF summands themselves, without first resolving a $D$-subset.
+
+\clearpage
+\subsection{Enhanced BCFW scaling term by term}\label{sec:termwise}
+\paragraph{The associated shift and the meaning of a term.}
+Keep $h=j-1$ and shift $(k_h,k_n)$ as in Sec.~2.5. Define one complete cubic HOSF summand by
+\begin{equation}
+\mathcal T_{ak}(z)=R_{ak}(z)J_L(z)J_R(z)J_O(z),\qquad
+R_{ak}=X_{aj}+X_{hk}-X_{ak}.
+\label{eq:T}
+\end{equation}
+Since neither endpoint of any $c_{uv}$ in the rectangle is shifted,
+\begin{equation}
+R_{ak}(z)=R_{ak}(0),\qquad
+\dot X_{aj}+\dot X_{hk}-\dot X_{ak}=0,
+\quad \dot X=\frac{dX(z)}{dz}.
+\label{eq:Rinvariant}
+\end{equation}
+We take generic shift directions: every channel that separates the two shifted legs has nonzero slope, and unshifted denominators are regular. The claim below concerns the HOSF representation adapted to this shift, not an arbitrary shift of an unrelated representation.
+
+\paragraph{An all-multiplicity bound for each summand.}
+The left and right currents each contain one shifted attaching propagator, so $J_L,J_R=O(z^{-1})$. Let
+\begin{equation}
+d_{ak}=\mathbf1_{a>1}+\mathbf1_{k<n}.
+\end{equation}
+This counts the nonempty outside groups $(1,\ldots,a-1)$ and $(k,\ldots,n-1)$. If neither is present, $J_O=1$. If only one is present, the outside current contains at least its shifted root propagator. If both are present, the effective source leg and leg $n$ are nonadjacent in the outside polygon: every cubic diagram has at least one additional shifted path propagator. Thus $J_O=O(z^{-d_{ak}})$ and
+\begin{equation}
+\boxed{\mathcal T_{ak}(z)=O\!\left(z^{-2-d_{ak}}\right).}
+\label{eq:termwise}
+\end{equation}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+HOSF location & Outside groups & Scaling of the complete summand\\\midrule
+Corner $(1,n)$ & neither & $O(z^{-2})$\\
+Edge $a=1,k<n$ or $a>1,k=n$ & one & $O(z^{-3})$\\
+Interior $a>1,k<n$ & both & $O(z^{-4})$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{No cancellation between distinct $(a,k)$ summands is needed.} Indeed, even a fixed triple of lower cubic diagrams obeys this bound while its source numerator $R_{ak}$ is kept intact. Complete lower amplitudes do not need an additional cancellation to establish the bound. At six points, $j=4$, the terms in draft Eq.~(B2) therefore scale as
+\begin{equation}
+(\mathcal T_{16},\mathcal T_{15},\mathcal T_{25},\mathcal T_{26})
+=\big(O(z^{-2}),O(z^{-3}),O(z^{-4}),O(z^{-3})\big).
+\label{eq:sixpowers}
+\end{equation}
+
+\paragraph{Where the enhancement occurs.}
+Expand the lower currents but retain one source. If that term has $N$ shifted denominators, it scales as $z^{-N}$ because $R_{ak}$ is invariant. Expanding $R_{ak}=x+y-w$ and cancelling an attaching denominator instead produces separate fractions of naive order $z^{-(N-1)}$. Their leading coefficients cancel by $\dot x+\dot y-\dot w=0$. At the corner the same statement uses $w=0$. Thus HOSF packages the improved scaling \emph{inside each source term}. It does not make every fraction obtained by expanding that numerator separately enhanced.
+
+\clearpage
+\paragraph{Exact leading coefficient and generic sharpness.}
+There is a useful analytic check of \eqref{eq:termwise}. Divide the unshifted external legs into four consecutive blocks
+\begin{equation}
+I_L=(a,\ldots,h-1),\quad I_R=(j,\ldots,k-1),\quad
+O_L=(1,\ldots,a-1),\quad O_R=(k,\ldots,n-1).
+\end{equation}
+For a nonempty block $I=(r,\ldots,s)$ define its ordinary unshifted cubic current $\mathcal B(I)=J[r,\ldots,s+1]$ and $\nu_I=2q\cdot\sum_{i\in I}k_i$. A single-leg current is one; an absent block also contributes one and is omitted from products of $\nu$. All these currents are independent of $z$. The minimum-path diagrams give
+\begin{equation}
+\boxed{\mathcal T_{ak}(z)=
+\frac{(-1)^{d_{ak}}R_{ak}}{z^{2+d_{ak}}}
+\frac{\prod_{I\in\{I_L,I_R,O_L,O_R\}}\mathcal B(I)}
+{\prod_{I\ne\varnothing}\nu_I}
++O\!\left(z^{-3-d_{ak}}\right).}
+\label{eq:leadingT}
+\end{equation}
+For the two inside currents this follows by collecting all legs on that side into one fixed branch. One outside branch has attaching slope $-\nu_O$. For two outside branches, write their slopes as $u,v$. Their two possible orders contribute the elementary identity
+\begin{equation}
+\frac1{-u-v}\left(\frac1{-u}+\frac1{-v}\right)=\frac1{uv}.
+\end{equation}
+All longer paths are subleading. This proves \eqref{eq:leadingT}; it also shows that the bounds are generically saturated, not merely upper estimates. Extra zeros of $R_{ak}$ or of a block current can improve an individual term further, but there is no universal additional power.
+
+Only the corner contributes at order $z^{-2}$. With
+$\nu=2q\cdot(k_1+\cdots+k_{h-1})$ and momentum conservation giving $\nu_{I_R}=-\nu$, the full cubic amplitude has
+\begin{equation}
+\boxed{A_n(z)=-\frac{R_{1n}}{z^2\nu^2}
+\mathcal B(1,\ldots,h-1)\mathcal B(j,\ldots,n-1)
++O(z^{-3}).}
+\label{eq:leadingA}
+\end{equation}
+Thus the ordinary nonadjacent $O(z^{-2})$ falloff is already manifest in every HOSF term, and its leading coefficient is localized at one corner. This is stronger organizational information than knowing that a whole $D$-subset gains one power \cite{rodina}.
+
+\paragraph{Termwise bonus relations and checks.}
+Because each $\mathcal T_{ak}(z)$ is rational and decays as in \eqref{eq:termwise}, the residue at infinity of $z^m\mathcal T_{ak}(z)$ vanishes for $0\leq m\leq d_{ak}$. Therefore
+\begin{equation}
+\boxed{\sum_{z_*\ \mathrm{finite}}\Res_{z=z_*}
+\big[z^m\mathcal T_{ak}(z)\big]=0,
+\qquad m=0,\ldots,d_{ak}.}
+\label{eq:bonusT}
+\end{equation}
+Corner, edge and interior terms consequently have one, two and three such residue-moment identities, respectively, without summing over source locations. At generic kinematics the poles can be taken distinct.
+
+An independent exact-arithmetic audit expanded every summand through $z^{-6}$ at three regular rational samples for every $j$ and $4\leq n\leq8$. All 210 leading-coefficient checks passed: 45 corner, 120 edge and 45 interior terms. The 45 sums agreed with the direct cubic amplitude series. The analytic proof supplies the all-multiplicity statement. By cyclic relabeling every nonadjacent pair has an adapted rectangle representation. These results are for cubic trees; finite-$\lambda$ trigonometric functions and pion numerators require their own large-$z$ analysis.
+
+\clearpage
+\subsubsection{Six points: all four sources and their residue moments}\label{sec:sixBCFW}
+\paragraph{The four exact summands.}
+Take $n=6$, $j=4$, so the shifted legs are $3$ and $6$. Write $D_{ij}(z)=X_{ij}(z)$ in this subsubsection; these $D_{ij}$ are shifted channels, not diagram subsets. The two constant channels are $D_{13}=X_{13}$ and $D_{46}=X_{46}$. Expanding only the lower four-point functions gives
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal T_{16}&=\frac{R_{16}}{D_{14}D_{36}}
+ \left(\frac1{X_{13}}+\frac1{D_{24}}\right)
+ \left(\frac1{D_{35}}+\frac1{X_{46}}\right),\\
+\mathcal T_{15}&=\frac{R_{15}}{D_{14}D_{35}D_{15}}
+ \left(\frac1{X_{13}}+\frac1{D_{24}}\right),\\
+\mathcal T_{25}&=\frac{R_{25}}{D_{24}D_{35}D_{25}}
+ \left(\frac1{D_{15}}+\frac1{D_{26}}\right),\\
+\mathcal T_{26}&=\frac{R_{26}}{D_{24}D_{36}D_{26}}
+ \left(\frac1{D_{35}}+\frac1{X_{46}}\right),
+\qquad A_6=\mathcal T_{16}+\mathcal T_{15}+\mathcal T_{25}+\mathcal T_{26}.
+\end{aligned}}
+\label{eq:sixexactT}
+\end{equation}
+The sources are independent of $z$:
+\begin{equation}
+\begin{aligned}
+R_{16}&=X_{14}+X_{36},&R_{15}&=X_{14}+X_{35}-X_{15},\\
+R_{25}&=X_{24}+X_{35}-X_{25},&R_{26}&=X_{24}+X_{36}-X_{26}.
+\end{aligned}
+\label{eq:sixsources}
+\end{equation}
+To see their invariance and the powers explicitly, set
+$\alpha=2q\cdot(k_1+k_2)$, $\beta=2q\cdot k_2$, $\gamma=2q\cdot k_4$.
+Momentum conservation gives $2q\cdot k_5=-\alpha-\gamma$. Thus
+\begin{equation}
+\begin{array}{c|rrrrrrr}
+ij&14&24&35&36&15&25&26\\\hline
+s_{ij}:=\dot D_{ij}&\alpha&\beta&\gamma&-\alpha&\alpha+\gamma&\beta+\gamma&\beta-\alpha
+\end{array},\qquad D_{ij}=X_{ij}+s_{ij}z.
+\label{eq:sixslopes}
+\end{equation}
+Assume all seven slopes are nonzero and all finite pole positions are distinct. Direct expansion of \eqref{eq:sixexactT} yields
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal T_{16}&=-\frac{R_{16}}{\alpha^2X_{13}X_{46}}\,z^{-2}+O(z^{-3}),\\
+\mathcal T_{15}&=\frac{R_{15}}{\alpha\gamma(\alpha+\gamma)X_{13}}\,z^{-3}+O(z^{-4}),\\
+\mathcal T_{25}&=\frac{R_{25}}{\beta\gamma(\alpha+\gamma)(\beta-\alpha)}\,z^{-4}+O(z^{-5}),\\
+\mathcal T_{26}&=-\frac{R_{26}}{\alpha\beta(\beta-\alpha)X_{46}}\,z^{-3}+O(z^{-4}).
+\end{aligned}}
+\label{eq:sixleadingT}
+\end{equation}
+In the third line, $(\alpha+\gamma)^{-1}+(\beta-\alpha)^{-1}
+=(\beta+\gamma)/[(\alpha+\gamma)(\beta-\alpha)]$. Consequently \eqref{eq:leadingA} specializes to
+\begin{equation}
+\boxed{A_6(z)=-\frac{R_{16}}{\alpha^2X_{13}X_{46}}\,z^{-2}+O(z^{-3}).}
+\label{eq:sixleadingA}
+\end{equation}
+Here the two block currents are $1/X_{13}$ and $1/X_{46}$. Only the corner source contributes at $z^{-2}$; no cancellation against $R_{15},R_{25},R_{26}$ is needed.
+
+\clearpage
+\paragraph{Every finite residue, and why its moment sums vanish.}
+Let $z_e=-X_e/s_e$ be the pole associated with channel $e$. For a source label $\sigma\in\{16,15,25,26\}$, write
+\begin{equation}
+\mathcal T_\sigma(z)=\frac{N_\sigma(z)}{\prod_{e\in E_\sigma}D_e(z)}.
+\end{equation}
+The numerator and complete pole list are
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{clcc}
+\toprule
+$\sigma$&$E_\sigma$&$N_\sigma(z)$&$\deg N_\sigma$\\\midrule
+$16$&$\{14,24,35,36\}$&$\dfrac{R_{16}}{X_{13}X_{46}}(D_{24}+X_{13})(D_{35}+X_{46})$&2\\
+$15$&$\{14,24,35,15\}$&$\dfrac{R_{15}}{X_{13}}(D_{24}+X_{13})$&1\\
+$25$&$\{24,35,25,15,26\}$&$R_{25}(D_{15}+D_{26})$&1\\
+$26$&$\{24,35,36,26\}$&$\dfrac{R_{26}}{X_{46}}(D_{35}+X_{46})$&1\\\bottomrule
+\end{tabular}\endgroup
+\end{center}
+Every individual residue is therefore explicitly
+\begin{equation}
+\boxed{r_{\sigma,e}:=\Res_{z=z_e}\mathcal T_\sigma(z)
+=\frac{N_\sigma(z_e)}{s_e\prod_{f\in E_\sigma\setminus\{e\}}D_f(z_e)}
+=\frac{N_\sigma(z_e)}{\big(\prod_{f\in E_\sigma}s_f\big)
+\prod_{f\in E_\sigma\setminus\{e\}}(z_e-z_f)}.}
+\label{eq:sixresidue}
+\end{equation}
+\textbf{These residues generally do not vanish individually.} Equation~\eqref{eq:bonusT} concerns their sums, with $z_e^m$ weights. The four identities are
+\begin{equation}
+\boxed{\begin{aligned}
+\sum_{e\in E_{16}}r_{16,e}&=0,\\
+\sum_{e\in E_{15}}z_e^m r_{15,e}&=0,\qquad m=0,1,\\
+\sum_{e\in E_{25}}z_e^m r_{25,e}&=0,\qquad m=0,1,2,\\
+\sum_{e\in E_{26}}z_e^m r_{26,e}&=0,\qquad m=0,1.
+\end{aligned}}
+\label{eq:sixmoments}
+\end{equation}
+This can be verified algebraically, without appealing again to the large-$z$ bound. For distinct $p$ poles, Lagrange interpolation gives
+\begin{equation}
+\sum_{e=1}^{p}\frac{Q(z_e)}{\prod_{f\ne e}(z_e-z_f)}=0
+\quad\text{if}\quad\deg Q\leq p-2.
+\label{eq:lagrangezero}
+\end{equation}
+Indeed, the left side is the coefficient of $z^{p-1}$ in the interpolation formula for $Q(z)$. Apply this to $Q=z^mN_\sigma$: the four pairs $(p,\deg N)$ are $(4,2),(4,1),(5,1),(4,1)$, giving precisely the ranges in \eqref{eq:sixmoments}.
+
+The connection to \eqref{eq:leadingA} is particularly transparent in partial fractions:
+\begin{equation}
+\mathcal T_\sigma(z)=\sum_{e\in E_\sigma}\frac{r_{\sigma,e}}{z-z_e}
+=\sum_{m\geq0}\frac{M_{\sigma,m}}{z^{m+1}},\qquad
+M_{\sigma,m}:=\sum_{e\in E_\sigma}z_e^m r_{\sigma,e}.
+\label{eq:sixmomentexpansion}
+\end{equation}
+Thus $M_{16,1}=-R_{16}/(\alpha^2X_{13}X_{46})$, whereas
+$M_{15,1}=M_{25,1}=M_{26,1}=0$. The coefficient of $z^{-2}$ in the full amplitude is exactly the first moment of the corner summand alone. The first nonzero moments of the other three summands reproduce their coefficients in \eqref{eq:sixleadingT}.
+
+\clearpage
+\paragraph{An exact numerical example with all residues nonzero.}
+Choose $(\alpha,\beta,\gamma)=(1,3,2)$ and the regular rational point
+\begin{equation}
+\begin{array}{c|rrrrrrrrr}
+ij&13&14&15&24&25&26&35&36&46\\\hline
+X_{ij}&1&-1&-15&-6&-30&-14&-6&4&1
+\end{array}.
+\label{eq:sixsample}
+\end{equation}
+This is a check in independent planar kinematics, not a real-scattering restriction. All original propagators are nonzero at $z=0$, and
+\begin{equation}
+\begin{aligned}
+(z_{14},z_{24},z_{35},z_{36},z_{15},z_{25},z_{26})&=(1,2,3,4,5,6,7),\\
+(R_{16},R_{15},R_{25},R_{26})&=(3,8,18,12).
+\end{aligned}
+\end{equation}
+The complete residue lists, in the displayed pole order, are
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{cccc}
+\toprule
+Summand&Pole positions&Residues&Vanishing moments\\\midrule
+$\mathcal T_{16}$&$(1,2,3,4)$&$\frac14(2,1,4,-7)$&$M_{16,0}=0$\\
+$\mathcal T_{15}$&$(1,2,3,5)$&$\frac1{27}(3,4,-12,5)$&$M_{15,0}=M_{15,1}=0$\\
+$\mathcal T_{25}$&$(2,3,5,6,7)$&$\frac1{600}(-19,35,-20,-5,9)$&$M_{25,0}=M_{25,1}=M_{25,2}=0$\\
+$\mathcal T_{26}$&$(2,3,4,7)$&$\frac1{20}(-2,-5,10,-3)$&$M_{26,0}=M_{26,1}=0$\\\bottomrule
+\end{tabular}\endgroup
+\end{center}
+For the corner, the cancellation is simply $(2+1+4-7)/4=0$. For the two edge summands the unweighted and first weighted sums are
+\begin{align*}
+(M_{15,0},M_{15,1})&=\tfrac1{27}(3+4-12+5,\;3+8-36+25)=(0,0),\\
+(M_{26,0},M_{26,1})&=\tfrac1{20}(-2-5+10-3,\;-4-15+40-21)=(0,0).
+\end{align*}
+The interior term gives three cancellations among its own five residues:
+\begin{equation}
+\begin{aligned}
+600M_{25,0}&=-19+35-20-5+9=0,\\
+600M_{25,1}&=-38+105-100-30+63=0,\\
+600M_{25,2}&=-76+315-500-180+441=0.
+\end{aligned}
+\end{equation}
+The next moments are nonzero:
+\begin{equation}
+\boxed{(M_{16,1},M_{15,2},M_{25,3},M_{26,2})
+=\left(-3,\frac43,\frac12,-2\right).}
+\label{eq:sixfirstmoments}
+\end{equation}
+These are precisely the four leading coefficients in \eqref{eq:sixleadingT}, and $A_6(z)=-3z^{-2}+O(z^{-3})$ follows without using any cancellation between different source locations. This example separates the two statements: the enhanced falloff is manifest in each complete source term, while its equivalent residue-moment identities cancel among the finite poles \emph{within that same term}. No hidden-zero condition has been imposed; all four sources are nonzero.
+
+The companion check verifies the generic leading coefficients symbolically, the interpolation identities, all 17 listed nonzero residues and all eight vanishing moments. It also verifies that the sum of the four rational functions at this point equals the direct sum of the 14 planar cubic diagrams for every $z$.
+
+\clearpage
+\subsection{Three compact paragraphs for the PRL draft}\label{sec:PRL}
+\paragraph{Uniqueness and admissibility.}
+For ordered cubic trees, a sufficient family of regular rectangular zeros fixes the constant-coefficient planar-pole ansatz, with at most $n-3$ denominator factors, up to normalization \cite{rodina,locality}. The proposed splitting belongs to this class: the three attached currents have $n-2$ denominators and degree $2-n$ in $X$, while $R_{ak}=X_{aj}+X_{j-1,k}-X_{ak}$ raises the degree to $3-n$ (mass dimension $-2(n-3)$) and cancels one attaching denominator on expansion. The corner obeys the same counting with unit outside factor. These checks establish admissibility, not uniqueness from one rectangle. To prove the identity without assuming equivalence of its different rectangle representations, we use the unique finite path recursion.
+
+\paragraph{Proof of the splitting.}
+Fix the branches on either side of the path joining legs $h=j-1$ and $n$. For cumulative branch momenta $L_a,R_b$, set $C_{ab}=(k_h+L_a+R_b)^2$, $A_a=C_{a0}$, $B_b=C_{0b}$, $f_a=\prod_{\alpha\leq a}A_\alpha^{-1}$ and $g_b=\prod_{\beta\leq b}B_\beta^{-1}$. The interleaving current uniquely satisfies $C_{ab}G_{ab}=G_{a-1,b}+G_{a,b-1}$, with boundary values $f_a,g_b$. Subtracting their product gives
+\begin{equation*}
+C_{ab}\Delta_{ab}=\rho_{ab}f_ag_b+\Delta_{a-1,b}+\Delta_{a,b-1},
+\qquad \rho_{ab}=A_a+B_b-C_{ab},\quad\Delta_{a0}=\Delta_{0b}=0.
+\end{equation*}
+Iteration terminates. After root amputation it yields $D=W_D\sum_{a,b}\rho_{ab}f_ag_bE_{ab}$, where $W_D$ contains the fixed off-path propagators and $E_{ab}$ sums the remaining path attachments, with unit full-interval response. Summing branch trees and partitions turns $f,g,E$ into the three complete currents and $\rho$ into $R_{ak}$, proving the splitting with unit cubic normalization. No uniqueness assumption about a single displayed zero is required.
+
+\paragraph{Connections.}
+The cumulative sources are the shaded subrectangles of Fig.~\ref{fig:rectangle}; the fixed-branch interleavings are illustrated in Fig.~\ref{fig:D}. On the full rectangle $\rho_{ab}=0$, recursion uniqueness gives $G_{ab}=f_ag_b$, so root amputation annihilates every $D$-subset. This is the corresponding shuffle factorization before amputation. Under the associated $(j-1,n)$ BCFW shift the sources remain invariant, and each HOSF summand already has the enhanced falloff
+\begin{equation*}
+R_{ak}J_LJ_RJ_O=O\!\left(z^{-2-\mathbf1_{a>1}-\mathbf1_{k<n}}\right).
+\end{equation*}
+Thus power counting, subset zeros, shuffle factorization and the termwise BCFW hierarchy follow from the same source construction, while a lone cumulative-source equation need not annihilate a complete subset.
+
+\clearpage
+\section{Pion splitting, the Adler zero, and adjacent double soft}
+\subsection{The six-point identity in the draft's normalization}
+Using draft Eqs.~(28)--(29) at $j=3$, define
+\begin{equation}
+M_5=A^{\rm ext}_5[2^\phi,3^\pi,4^\pi,5^\phi,6^\phi]
+=1-\frac{X_{24}+X_{35}}{X_{25}}-\frac{X_{35}+X_{46}}{X_{36}}.
+\label{eq:M5}
+\end{equation}
+The complete identity is
+\begin{equation}
+\boxed{\begin{aligned}
+A_6^\pi={}&-(c_{13}+c_{14}+c_{15})M_5
+-\frac{c_{13}}{X_{14}}A_4^\pi[4,5,6,1]\\
+&+\frac{c_{13}+c_{14}}{X_{25}}A_4^\pi[2,3,4,5].
+\end{aligned}}
+\label{eq:pion6}
+\end{equation}
+All lower functions use inherited channels, including their attaching diagonals, as in the draft. In particular,
+\begin{align}
+c_{13}&=X_{13}+X_{24}-X_{14},\nonumber\\
+c_{14}&=X_{14}+X_{25}-X_{15}-X_{24},\nonumber\\
+c_{15}&=X_{15}+X_{26}-X_{25},\qquad
+c_{13}+c_{14}+c_{15}=X_{13}+X_{26}.
+\end{align}
+Consequently, at regular kinematics,
+\begin{equation}
+\boxed{A_6^\pi\big|_{c_{13}=c_{14}=0}=-c_{15}M_5,
+\qquad A_6^\pi\big|_{c_{13}=c_{14}=c_{15}=0}=0.}
+\label{eq:restrictedpion}
+\end{equation}
+This is the restricted split previously used in our notes; it is a tree statement and does not require setting a radial channel to zero.
+
+\subsection{The regular single-soft limit}
+Take $k_1=\epsilon p$, with $p^2=0$, and deform the remaining massless momenta smoothly to preserve momentum conservation. At generic hard kinematics $X_{14},X_{25},X_{36}$ have nonzero limits. Since $c_{1v}=-2\epsilon p\cdot k_v$, every coefficient in \eqref{eq:pion6} is $O(\epsilon)$, while the complete lower functions remain finite. Hence
+\begin{equation}
+\boxed{A_6^\pi(\epsilon p,2,3,4,5,6)=O(\epsilon).}
+\end{equation}
+For a general even $n$, the skinny version of draft Eq.~(28) has coefficients $\sum_{v=3}^{k-1}c_{1v}=O(\epsilon)$. The same argument gives the Adler zero whenever its complete attached functions are regular. The four-point seed handles the exceptional lowest multiplicity. Cyclicity gives the corresponding statement for every external pion.
+
+The exact conditions $c_{13}=c_{14}=c_{15}=0$ are stronger than merely being close to a soft point, but do not force $k_1=0$ in general complex kinematics. Along the restricted split $c_{13}=c_{14}=0$, the coefficient of the soft approach is a single mixed amplitude, $-c_{15}M_5$. A generic soft approach retains all three terms in \eqref{eq:pion6}.
+
+\clearpage
+\subsection{Why double soft is nonzero, and its explicit factor}
+Now take adjacent soft legs
+\begin{equation}
+k_1=\epsilon p,\qquad k_2=\epsilon q,\qquad
+p^2=q^2=0,
+\end{equation}
+with generic limiting hard momenta $k_3,k_4,k_5,k_6$. The two relevant factorization channels become small:
+\begin{align}
+X_{14}&=2\epsilon k_3\cdot(p+q)+O(\epsilon^2),&
+X_{36}&=2\epsilon k_6\cdot(p+q)+O(\epsilon^2),\nonumber\\
+c_{13}&=-2\epsilon p\cdot k_3+O(\epsilon^2),&
+c_{13}+c_{14}+c_{15}&=2\epsilon p\cdot k_6+O(\epsilon^2).
+\label{eq:softchannels}
+\end{align}
+Assume $k_3\cdot(p+q)$ and $k_6\cdot(p+q)$ are nonzero, with no further hard-channel singularities. Write $A_H=A_4^\pi[3,4,5,6]$ at $\epsilon=0$. Then
+\begin{equation}
+M_5=\frac{A_H}{X_{36}}+O(1),\qquad
+A_4^\pi[4,5,6,1]=A_H+O(\epsilon).
+\end{equation}
+The first statement follows from \eqref{eq:M5}. For the second, hard momentum conservation gives $X_{51}\to X_{35}$. The last term of \eqref{eq:pion6} is $O(\epsilon)$ because $X_{25}$ remains finite. Substitution yields
+\begin{equation}
+\boxed{A_6^\pi(\epsilon p,\epsilon q,3,4,5,6)
+=\left[\frac{k_3\cdot p}{k_3\cdot(p+q)}
+-\frac{k_6\cdot p}{k_6\cdot(p+q)}\right]A_H+O(\epsilon).}
+\label{eq:doublesoft}
+\end{equation}
+Equivalently the bracket is
+\begin{equation}
+S^{(0)}=\frac12\left[
+\frac{k_3\cdot(p-q)}{k_3\cdot(p+q)}
++\frac{k_6\cdot(q-p)}{k_6\cdot(p+q)}\right].
+\end{equation}
+Its normalization and sign follow directly from $A_4^\pi=-(X_{13}+X_{24})$. The same adjacent-soft pole mechanism gives the usual all-multiplicity factor with $k_6$ replaced by $k_n$ and $A_H$ by $A_{n-2}^\pi[3,\ldots,n]$. Equation~\eqref{eq:doublesoft} is the explicit six-point derivation needed for an insertion into Sec.~IV; general split/soft discussions are given in \cite{af}.
+
+\textbf{The order of limits matters.} A generic double-soft limit reaches the boundary of the regular hidden-zero locus: $c=O(\epsilon)$ and propagators are also $O(\epsilon)$. One must retain their ratios. Imposing all three $c$ conditions exactly along a regular finite-$\epsilon$ family instead gives identically zero; any regular double-soft limit of that family must satisfy the corresponding restriction $S^{(0)}=0$. The restrictions $c_{13}=c_{14}=0$ alone leave a generally nonzero $-c_{15}M_5$, including its pole enhancement. Neither restriction describes arbitrary double-soft directions.
+
+\ins{The skinny form also connects exact splitting to soft behavior. At six points, imposing $c_{13}=c_{14}=0$ leaves $A_6^\pi=-c_{15}A_5^{\rm ext}[2,3,4,5,6]$; the further regular condition $c_{15}=0$ gives the zero. More generally, a single soft pion makes every skinny source vanish linearly while its lower functions remain finite, displaying the Adler zero. Two adjacent soft pions instead approach factorization poles of the lower functions. Keeping the resulting ratios reproduces the double-soft factor, so the regular zero conditions cannot be imposed before this singular limit.}
+
+These statements are deliberately tree-level, matching Sec.~IV. For a loop application one must separately retain the puncture-parity prescription, inherited radial shifts and surface tadpole/bubble conventions of Sec.~V. No equality of integrated loop amplitudes is inferred here.
+
+\clearpage
+\section{A disk figure and the complete two-point example}
+\subsection{Read the integrand directly from the disks}
+Use $a_i=Y_i^+$ and $b_i=Y_i^-$. For one puncture parity $\sigma$, the twice-marked punctured disk has three triangulations contributing to the cubic surface function. Every internal arc in Fig.~\ref{fig:disks} supplies its inverse channel.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.08,every node/.style={font=\small}]
+\foreach \xx in {0,4.5,9}{
+ \draw[thick] (\xx,0) circle(1.35);
+ \fill (\xx-1.35,0) circle(.045);\node[left] at (\xx-1.35,0){$1$};
+ \fill (\xx+1.35,0) circle(.045);\node[right] at (\xx+1.35,0){$2$};
+ \fill[red] (\xx,0) circle(.055);\node[red,above] at (\xx,.05){$z_\sigma$};
+}
+\draw[teal,very thick] (-1.35,0)--(0,0)--(1.35,0);
+\node[teal,below] at (-.7,0){$Y_1^\sigma$};\node[teal,below] at (.7,0){$Y_2^\sigma$};
+\node at (0,-1.85){$\displaystyle\frac1{Y_1^\sigma Y_2^\sigma}$};
+\draw[teal,very thick] (3.15,0)--(4.5,0);\node[teal,below] at (3.85,0){$Y_1^\sigma$};
+\draw[ink,thick] (3.15,0) .. controls (3.7,1.25) and (5.45,1.15) .. (5.45,0)
+ .. controls (5.45,-1.15) and (3.7,-1.25) .. (3.15,0);
+\node[ink,above] at (4.65,.84){$X_{11}$};
+\node at (4.5,-1.85){$\displaystyle\frac1{X_{11}Y_1^\sigma}$};
+\draw[teal,very thick] (9,0)--(10.35,0);\node[teal,below] at (9.65,0){$Y_2^\sigma$};
+\draw[ink,thick] (10.35,0) .. controls (9.8,1.25) and (8.05,1.15) .. (8.05,0)
+ .. controls (8.05,-1.15) and (9.8,-1.25) .. (10.35,0);
+\node[ink,above] at (8.85,.84){$X_{22}$};
+\node at (9,-1.85){$\displaystyle\frac1{X_{22}Y_2^\sigma}$};
+\end{tikzpicture}
+\caption{A disk replacement for draft Fig.~1(a), specialized to the complete two-point example. Left: two radial arcs. Middle and right: a self-folded triangulation with a tadpole loop and its radius. The puncture tag $\sigma=+$ or $-$ is common to all radials in a given disk. The two boundary arcs are not propagators. Each drawing appears in both parity sectors, giving six terms in total.}
+\label{fig:disks}
+\end{figure}
+
+Thus
+\begin{equation}
+\boxed{\I_2^{(1)}=
+\frac1{a_1a_2}+\frac1{X_{11}a_1}+\frac1{X_{22}a_2}
++\frac1{b_1b_2}+\frac1{X_{11}b_1}+\frac1{X_{22}b_2}.}
+\label{eq:I2}
+\end{equation}
+The terms involving $X_{11},X_{22}$ are retained tadpoles. They must not be set to zero in this surface identity. The bubble diagram is the first term of each sector. No term mixes $a$ and $b$ propagators.
+
+For comparison with the original four-point panel, a circular drawing with radials $1z,3z,4z$ and chord $13$ has weight $1/(X_{13}Y_1^\sigma Y_3^\sigma Y_4^\sigma)$, exactly as in the draft. The two-point panel above is preferable for introducing the complete integrand because it displays every term, not only one triangulation.
+
+\subsection{All three zero equations and the peak}
+Specializing draft Eq.~(33), with $X_{21}=0$, gives
+\begin{equation}
+\boxed{\begin{aligned}
+c_{11}^{(1)}&=X_{11}-a_1-b_1,\\
+c_{22}^{(1)}&=X_{22}-a_2-b_2,\\
+c_{21}^{(1)}&=a_1+b_2-X_{11}-X_{22}.
+\end{aligned}}
+\label{eq:mountain2}
+\end{equation}
+In particular $a_2+b_1=-(c_{11}^{(1)}+c_{21}^{(1)}+c_{22}^{(1)})$. The last cell is the peak. The mountain zero is equivalently
+\begin{equation}
+X_{11}=a_1+b_1,\qquad X_{22}=a_2+b_2,\qquad a_2+b_1=0.
+\label{eq:zero2}
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+\fill[pale] (0,0)--(1.4,1.15)--(2.8,0)--cycle;
+\fill[pale] (2.8,0)--(4.2,1.15)--(5.6,0)--cycle;
+\fill[red!12] (1.4,1.15)--(2.8,2.3)--(4.2,1.15)--cycle;
+\draw[thick] (0,0)--(2.8,2.3)--(5.6,0);
+\draw[gray] (0,0)--(5.6,0) (1.4,1.15)--(4.2,1.15) (2.8,0)--(1.4,1.15) (2.8,0)--(4.2,1.15);
+\node at (1.4,.42){$c_{11}^{(1)}$};\node at (4.2,.42){$c_{22}^{(1)}$};
+\node[red] at (2.8,1.5){$c_{21}^{(1)}$};\node[above] at (2.8,2.3){$X_{21}=0$};
+\node[left] at (1.25,1.15){$X_{11}$};\node[right] at (4.35,1.15){$X_{22}$};
+\node[below] at (0,0){$b_1$};\node[below] at (2.3,0){$a_1$};
+\node[below] at (3.3,0){$b_2$};\node[below] at (5.6,0){$a_2$};
+\end{tikzpicture}
+\caption{The three local conditions for the two-point mountain, with its peak highlighted. The baseline labels record the two radial sectors; they are distinct variables even where the schematic base points meet. Equations~\eqref{eq:mountain2} fix the combinations unambiguously.}
+\end{figure}
+
+\subsection{Exact splitting and the cancellation of mixed sectors}
+Draft Eq.~(31), at $n=2$, becomes
+\begin{equation}
+\begin{aligned}
+\I_2^{(1)}={}&\frac{a_1+b_1-X_{11}}{a_1b_1X_{11}}
++\frac{a_2+b_2-X_{22}}{a_2b_2X_{22}}\\
+&+\left(\frac1{a_2}+\frac1{b_1}\right)
+  \left(\frac1{a_1}+\frac1{b_2}\right).
+\end{aligned}
+\label{eq:split2}
+\end{equation}
+The inner four-point tree is $T_{12}=1/b_2+1/a_1$, and the peak outside factor is one. The first two terms contain $-1/(a_1b_1)-1/(a_2b_2)$. Expanding the last product supplies exactly the opposite mixed-sector terms, leaving \eqref{eq:I2}. This explicitly verifies the two-point splitting and shows why sector purity is a property of the sum, not of every source term.
+
+Leaving only the peak unrestricted means $c_{11}^{(1)}=c_{22}^{(1)}=0$, so
+\begin{equation}
+\boxed{\I_2^{(1)}=
+-\frac{c_{21}^{(1)}}{a_2b_1}
+\left(\frac1{a_1}+\frac1{b_2}\right).}
+\end{equation}
+Setting the peak to zero gives the full mountain zero. This occurs regularly, for example, at
+\begin{equation}
+(a_1,b_1,a_2,b_2,X_{11},X_{22})=(2,3,-3,5,5,2),
+\end{equation}
+where the two sectors equal $-7/30$ and $+7/30$ respectively. Neither sector vanishes separately. All six denominators in \eqref{eq:I2} are nonzero. These are independent surface kinematics; this example is not a claim about a physical on-shell two-point scattering amplitude.
+
+\ins{At two points the punctured disk has three triangulations in each puncture-parity sector: one with the two radials, and one self-folded triangulation based at either boundary vertex. Their weights are $1/(Y_1^\sigma Y_2^\sigma)$, $1/(X_{11}Y_1^\sigma)$ and $1/(X_{22}Y_2^\sigma)$. Summing over $\sigma=\pm$ gives the complete surface integrand. The mountain conditions are $X_{11}=Y_1^++Y_1^-$, $X_{22}=Y_2^++Y_2^-$ and $Y_2^++Y_1^-=0$. The exact splitting cancels all mixed-sector propagator products and vanishes when these three conditions hold at a regular point.}
+
+\clearpage
+\section*{Reference guide and reproducibility}
+\textbf{Placement in the draft.} Section~\ref{sec:PRL} is the compact three-paragraph version for the introduction's uniqueness annotation and the discussion after draft Eq.~(7). Figures~\ref{fig:rectangle}--\ref{fig:D} are retained; the longer proofs in Secs.~1--2 can serve as supplementary material. Section~\ref{sec:termwise} gives the new per-term BCFW analysis. Section 3 supplies the pion soft discussion, and Section 4 replaces the polygon illustration by disks with explicit two-point integrand and zero equations. Other red annotations remain outside this note's scope.
+
+\textbf{Which results need further input?} No open step remains in the cubic fixed-branch proof, the six-point soft derivation or the two-point surface check. A proof based solely on dimensions and one displayed zero is unavailable for the reason in \eqref{eq:counter}. A standalone finite-$\lambda$ uniqueness theorem without the draft's theory assumptions is not established here. Nor is a new integrated loop soft theorem claimed.
+
+\textbf{Computational record.} The editable LaTeX source accompanies this PDF. The exact-arithmetic verification is in
+\begin{center}\small\texttt{output/research/universal\_splitting/checks.py}\end{center}
+with results in \texttt{checks.json}. It uses independent planar channels, linear rectangle constraints and nonzero rational denominators. The two-point identity and the leading six-point double-soft limit are checked symbolically. A further 25 exact tests verify the source formula for lattice sizes $1\leq r,s\leq5$. The companion \texttt{bcfw\_checks.py}, with output \texttt{bcfw\_checks.json}, verifies the termwise hierarchy, exact leading coefficients and full-amplitude Laurent series. The six-point residue calculation is checked in \texttt{six\_point\_residue\_checks.py}, with its exact residue lists and moments recorded in the corresponding JSON file. Neither all-multiplicity proof makes a finite-sample extrapolation.
+
+\begin{thebibliography}{9}
+\bibitem{draft} Y. Li, L. Rodina and Z.-Z. Wang,
+\emph{Universal Exact Splitting at Generic Kinematics}, supplied draft \texttt{Universal\_Splitting.pdf}, 13 pages. Relevant locations: pp.~1--2, Sec.~II.A and Eqs.~(4)--(7); p.~4, Sec.~IV; p.~5, Fig.~1 and Eqs.~(31)--(33); p.~9, Appendix B.1. This is the source for notation and the formulas under discussion.
+\bibitem{rodina} L. Rodina, \emph{Hidden zeros are equivalent to enhanced ultraviolet scaling and lead to unique amplitudes in Tr($\phi^3$) theory}, \href{https://arxiv.org/abs/2406.04234}{arXiv:2406.04234}, v5. Sections IV--V define subset scaling and skinny $D$-subsets; Appendix C discusses larger rectangles. The lattice argument here proves the fixed-branch version directly rather than assuming an unproved generalization.
+\bibitem{locality} L. Rodina, G. Sellaroli and Y. Ni, \emph{A Combinatorial Origin of Locality}, \href{https://arxiv.org/abs/2608.23008}{arXiv:2608.23008}, v2. Section III specifies the constant-coefficient, denominator-bounded ansatz and the family of zero constraints. It supplies the precise stronger uniqueness framework, not a theorem for one selected zero.
+\bibitem{loopzeros} J. V. Backus and L. Rodina, \emph{Emergence of Unitarity and Locality from Hidden Zeros at One-Loop Order}, \href{https://arxiv.org/abs/2503.03805}{arXiv:2503.03805}, v2. Section IV proves uniqueness with locality; the nonlocal and NLSM extensions have more limited status. This distinction matters when counting poles in draft Eq.~(31).
+\bibitem{af} N. Arkani-Hamed and C. Figueiredo, \emph{All-order splits and multi-soft limits for particle and string amplitudes}, \href{https://arxiv.org/abs/2405.09608}{arXiv:2405.09608}. Section 8.1 distinguishes the regular single-soft split from the singular even-soft approach and discusses the additional conditions for physical loop statements.
+\end{thebibliography}
+\end{document}

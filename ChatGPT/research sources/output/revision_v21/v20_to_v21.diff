@@ -1,0 +1,719 @@
+--- v20
++++ v21
+@@ -14,7 +14,7 @@
+ \setcounter{secnumdepth}{2}
+ \begin{document}
+ \title{Universal Exact Splitting at Generic Kinematics}
+-% Revision v20: v19 main text; compressed v18 appendices. C and G are temporarily omitted; their main-text references are retained.
++% Revision v21: old C and F removed; old G restored with boundary-dependent passages adapted. Retained appendices A,D,E,G,H are numbered A,B,C,D,E.
+ % Author and affiliation information was absent from the supplied draft.
+ % The authors should insert the finalized byline before submission.
+ \begin{abstract}
+@@ -31,7 +31,7 @@
+ 
+ Restricted smooth splittings and two-splits~\cite{smooth,universal,universaldetailed}, their diagrammatic explanations~\cite{diagrammatic,diagrammaticuniversal}, and their surface extensions~\cite{allsplits,BR} provide the starting point. Exact splitting~\cite{LR} releases every condition of a chosen rectangle simultaneously. The theory relations in Fig.~\ref{fig:theory-map} are known; the question here is which operations also transport the complete splitting identities. We prove that loop residues recover tree splitting and that the resummed disk limit recovers cubic splitting for every rectangle. Transport through the full disk--inverse KLT matrix pairing remains open.
+ 
+-Classically, joining two one-sided solutions leaves a source proportional to the zero conditions. Its complete interacting response supplies the third lower factor. This offers a possible step toward a first-principles derivation of zeros, while leaving their broader occurrence unexplained. Where zeros are equivalent to enhanced BCFW scaling or dual shuffle factorization~\cite{zerosBCFW,dualshuffle}, the construction may also illuminate those properties. Proofs and explicit examples are in the Supplemental Material.
++Classically, joining two one-sided solutions leaves a source proportional to the zero conditions. Its complete interacting response supplies the third lower factor. This offers a possible step toward a first-principles derivation of zeros, while leaving their broader occurrence unexplained. Where zeros are equivalent to enhanced BCFW scaling or dual shuffle factorization~\cite{zerosBCFW,dualshuffle}, the construction may also illuminate those properties. Classical and surface proofs appear in the Supplemental Material.
+ 
+ \begin{figure}[t]
+ \centering
+@@ -93,7 +93,7 @@
+ \end{equation}
+ The complete amplitude $A[P]$ uses the parent channel on every internal diagonal. Its own boundary edges carry no propagators; the closing attachment is the denominator displayed in Eq.~\eqref{current}. At $(a,k)=(1,n)$, the outside factor is one, so no division by $X_{1n}=0$ occurs. These channel assignments also define the lower functions when a subset of parent momenta does not conserve momentum separately.
+ 
+-Appendix~D.4 gives the four-term six-point rectangle; setting one row to zero recovers the restricted split~\cite{JP}.
++Appendix~B.4 gives the four-term six-point rectangle; setting one row to zero recovers the restricted split~\cite{JP}.
+ 
+ \subsection{One loop}\label{sec:one-loop}
+ At one loop, exact splitting expresses the planar surface integrand in terms of complete trees. We work before integration, keeping independent curve channels and retaining tadpoles and external bubbles~\cite{allsplits,BR}. The sum of the two radial sectors obeys
+@@ -115,13 +115,13 @@
+ \end{aligned}
+ \label{looptrees}
+ \end{equation}
+-Here $Y_i^\pm$ are the radial channels and $X_{ij}$ the directed boundary channels. Appendix~E specifies the inherited channels of the two trees and proves the identity.
+-
+-The numerators are the cumulative mountain-zero conditions~\cite{BR}; all remain unrestricted. Keeping only the peak condition nonzero recovers the restricted split. Appendix~D.3 gives the two-point example.
+-
+-\emph{Tree splitting from a loop residue.} Equation~\eqref{loop} also contains the full tree splitting at generic kinematics. Taking the residue at $Y_r^+=0$, with $1\leq r<n$, opens the loop into an $(n+2)$-point tree. The residue is independent of the auxiliary $Y_h^-$ channels, allowing the choice $Y_h^-=X_{rh}$ for $h\leq r$ after the cut. Endpoint terms then vanish, and the remaining terms reproduce the three-current identity~\eqref{tree}. Varying $r$ covers every tree splitting position. This auxiliary choice imposes no constraint on the opened tree kinematics: no mountain-zero condition is needed. Section~\ref{sec:compatibility} and Appendix~E.2 give the channel map.
+-
+-Restricted splittings~\cite{allsplits,BR} and forward-tree recursions~\cite{causal,cut} precede this representation. A complementary boundary-zero identity, with lower loops and opened trees, is proved in Appendix~F. All statements precede physical channel identifications and loop integration.
++Here $Y_i^\pm$ are the radial channels and $X_{ij}$ the directed boundary channels. Appendix~C specifies the inherited channels of the two trees and proves the identity.
++
++The numerators are the cumulative mountain-zero conditions~\cite{BR}; all remain unrestricted. Keeping only the peak condition nonzero recovers the restricted split. Appendix~B.3 gives the two-point example.
++
++\emph{Tree splitting from a loop residue.} Equation~\eqref{loop} also contains the full tree splitting at generic kinematics. Taking the residue at $Y_r^+=0$, with $1\leq r<n$, opens the loop into an $(n+2)$-point tree. The residue is independent of the auxiliary $Y_h^-$ channels, allowing the choice $Y_h^-=X_{rh}$ for $h\leq r$ after the cut. Endpoint terms then vanish, and the remaining terms reproduce the three-current identity~\eqref{tree}. Varying $r$ covers every tree splitting position. This auxiliary choice imposes no constraint on the opened tree kinematics: no mountain-zero condition is needed. Section~\ref{sec:compatibility} and Appendix~C.2 give the channel map.
++
++Restricted splittings~\cite{allsplits,BR} and forward-tree recursions~\cite{causal,cut} precede this representation. The one-loop zeros treated here are mountain zeros. Boundary zeros also lead to splittings involving subsurfaces and the original surface; we leave their detailed treatment to future work. All statements precede physical channel identifications and loop integration.
+ 
+ \section{The inverse string KLT kernel}\label{sec:klt}
+ Inverse string KLT combines trigonometric propagators with a fixed contact tower, testing whether exact splitting survives when both poles and vertices change.
+@@ -149,7 +149,7 @@
+ \end{equation}
+ The numerator is the sine of the sum in Eq.~\eqref{zeros}. Every term vanishes on the rectangular zero when its lower factors and attachments are regular. Its termwise $\lambda\to0$ limit gives Eq.~\eqref{tree}.
+ 
+-The lower amplitudes contain cotangent propagators and the full contact tower; their attachments contain sines. Appendix~A derives both from the classical equation. At five points, the contacts are essential to the cancellation (Appendix~D.1). The monodromy zeros are known~\cite{surfaceKLT,colored}; Eq.~\eqref{finite} reconstructs the answer around any selected rectangle. It also exposes every regular lattice zero $\alpha'c_{uv}\in\mathbb Z$ throughout that rectangle.
++The lower amplitudes contain cotangent propagators and the full contact tower; their attachments contain sines. Appendix~A derives both from the classical equation. At five points, the contacts are essential to the cancellation (Appendix~B.1). The monodromy zeros are known~\cite{surfaceKLT,colored}; Eq.~\eqref{finite} reconstructs the answer around any selected rectangle. It also exposes every regular lattice zero $\alpha'c_{uv}\in\mathbb Z$ throughout that rectangle.
+ 
+ \emph{Zeros select the theory.} For one matrix scalar with momentum-independent ordered couplings $g_m$, an analytic inverse propagator $D$, $D(0)=0$, $D'(0)=1$, and $g_3=1$, all ordinary rectangular zeros imply
+ \begin{equation}
+@@ -182,9 +182,9 @@
+ \qquad 1\leq j\leq i\leq n.
+ \label{sine-loop-zero}
+ \end{equation}
+-Every term vanishes when these conditions hold and its remaining factors are regular. No condition is imposed in Eq.~\eqref{loop-sine}. Its $\lambda\to0$ limit gives the cubic mountain identity term by term. The separate two-point expression, including the loop contact $\lambda^2$ in each sector, is given in Appendix~H.
+-
+-Appendix~H proves Eq.~\eqref{loop-sine} for all multiplicities by comparing complete diagram sums, including propagating diagrams with loop-order contact insertions. The result concerns the scalar surface function with independent channels, rather than an integrated string amplitude or a loop-level KLT matrix inversion. A sine deformation of the wider boundary identity is not asserted here.
++Every term vanishes when these conditions hold and its remaining factors are regular. No condition is imposed in Eq.~\eqref{loop-sine}. Its $\lambda\to0$ limit gives the cubic mountain identity term by term. The separate two-point expression, including the loop contact $\lambda^2$ in each sector, is given in Appendix~E.
++
++Appendix~E proves Eq.~\eqref{loop-sine} for all multiplicities by comparing complete diagram sums, including propagating diagrams with loop-order contact insertions. The result concerns the scalar surface function with independent channels, rather than an integrated string amplitude or a loop-level KLT matrix inversion. Extending the sine construction to boundary zeros remains open.
+ 
+ \section{The nonlinear sigma model}\label{sec:nlsm}
+ The NLSM describes massless Goldstone pions with derivative interactions and contacts at arbitrarily high even multiplicity. Pure-pion amplitudes vanish at odd multiplicity.
+@@ -210,7 +210,7 @@
+ \end{equation}
+ The complete mixed amplitude $A_m^{\rm ext}$ has three biadjoint scalars at $p_1,p_{m-1},p_m$, in that second color-trace order, and pions elsewhere~\cite{extensions}. Its three-point seed is one. Signs refer to the original parent labels.
+ 
+-Appendix~D.2 gives a six-point example including the contact and exchange terms of the mixed factors.
++Appendix~B.2 gives a six-point example including the contact and exchange terms of the mixed factors.
+ 
+ The known shift relation~\cite{NLSM}
+ \begin{equation}
+@@ -225,66 +225,61 @@
+ \J^\pi[P]=\lim_{\delta\to\infty}\delta^{|P|-2}\J[P](X^{(\delta)}).
+ \label{pion-current-limit}
+ \end{equation}
+-Retain parent parity labels and take the limit of each complete lower function; the unit outside factor is separate. Appendix~G proves the projection. Classical pion-current methods~\cite{pionEOM} and hidden-zero recursions~\cite{NLSMzerosrecursion} provide complementary descriptions.
+-
+-The finite-$\lambda$ route in Fig.~\ref{fig:theory-map} shifts same-parity channels by opposite half-periods and rescales by $\lambda^{2-n}$~\cite{colored}. It preserves the zero numerators, converts the sine attachments to signed cosines, and transfers Eq.~\eqref{finite} to the corresponding pion and mixed functions; Appendix~G.1 gives the formulas.
++Retain parent parity labels and take the limit of each complete lower function; the unit outside factor is separate. Appendix~D proves the projection. Classical pion-current methods~\cite{pionEOM} and hidden-zero recursions~\cite{NLSMzerosrecursion} provide complementary descriptions.
++
++The finite-$\lambda$ route in Fig.~\ref{fig:theory-map} shifts same-parity channels by opposite half-periods and rescales by $\lambda^{2-n}$~\cite{colored}. It preserves the zero numerators, converts the sine attachments to signed cosines, and transfers Eq.~\eqref{finite} to the corresponding pion and mixed functions; Appendix~D.1 gives the formulas.
+ 
+ \emph{What the recursion requires.}
+ The cubic and inverse KLT identities close on smaller trees with seeds $A_3=\F_{\lambda,3}=1$. The pion formula also requires mixed lower functions. They are fixed constructively by computing each complete cubic current from its unit seed and then extracting the coefficient in Eq.~\eqref{pion-current-limit}. This determines mixed contacts as well as exchanges; it is not a recursion on pure-pion amplitudes alone. At one loop, the mountain identities instead reduce loop order to complete trees, which may have up to $n+2$ legs.
+ 
+ \subsection{One loop}
+-Apply the parity shift to the cubic surface identities and rescale by $\delta^n$, with either puncture parity~\cite{NLSM}. Complete lower functions retain their inherited signs. In the mountain case,
++Apply the parity shift to the cubic mountain identity and rescale by $\delta^n$, with either puncture parity~\cite{NLSM}. Complete lower functions retain their inherited signs. In the mountain case,
+ \begin{equation}
+  \Pi_n(Y^+,Y^-)=\sum_{1\leq j\leq i\leq n}
+  (Y_i^++Y_j^--X_{ij})\,\mathscr T_{ji}\mathscr J_{ij}.
+  \label{pion-loop}
+ \end{equation}
+-The two attached trees are the leading projections of the complete cubic factors, with their parity-dependent attachments specified in Appendix~G.5. Setting $Y_i^+=Y_i^-=Y_i$ gives the NLSM puncture-parity sum.
+-
+-The lower trees can contain up to two composite insertions of $C=(1-\sqrt{1-4\pi^2})/2$, equivalently generated by a probe coupling $g\Tr[S C(\pi)]$ at the required order in $g$. Appendix~G proves the scaling and identifies these complete functions, including the two-defect sector. It also gives the boundary projection and a two-particle-cut check. Tadpoles and external bubbles are retained throughout; the statements concern surface integrands before integration.
++The two attached trees are the leading projections of the complete cubic factors, with their parity-dependent attachments specified in Appendix~D.5. Setting $Y_i^+=Y_i^-=Y_i$ gives the NLSM puncture-parity sum.
++
++The lower trees can contain up to two composite insertions of $C=(1-\sqrt{1-4\pi^2})/2$, equivalently generated by a probe coupling $g\Tr[S C(\pi)]$ at the required order in $g$. Appendix~D proves the scaling and identifies these complete functions, including the two-defect sector. It also gives a two-particle-cut check. Tadpoles and external bubbles are retained throughout; the statements concern surface integrands before integration.
+ 
+ \section{Scalar string disk splitting}\label{sec:disk}
+-Scalar disks admit an exact expansion with the same explicit zero conditions, but generally infinitely many lower-disk products. We normalize the matching-order disks by
++Scalar disks provide a worldsheet realization of the zero factors. We use the normalization
+ \begin{equation}
+ Z_3=1,\qquad Z_4(\alpha';s,t)=\alpha'\B(\alpha's,\alpha't),
+ \label{disk-seeds}
+ \end{equation}
+-where $\B$ is the Euler beta function. Choose a rectangle
+-$\mathcal R_j=\{(u,v):1\leq u\leq j-2,\ j\leq v\leq n-1\}$
+-and integers $N_{uv}\geq0$. The target zero is $\alpha'c_{uv}=-N_{uv}$.
+-Suppressing the shifted arguments, the splitting has the simple structure
+-\begin{equation}
+-\begin{aligned}
+-Z_n={}&\sum_{\rho\in\mathcal R_j}
+-\underbrace{(\alpha'c_\rho+N_\rho)}_{\text{zero factor}}\\
+-&\quad\times\sum_\nu w_{\rho,\nu}\,
+-\underbrace{[Z_4\,Z_j\,Z_{n-j+2}]_{\rho,\nu}}_{\text{complete lower disks}}.
+-\end{aligned}
+-\label{disk-schematic}
+-\end{equation}
+-Here $3\leq j\leq n-1$. The bracket means a product evaluated at specified shifted channels, not an additional function. The label $\nu$ collects integer indices, and $w_{\rho,\nu}$ is a known kinematic weight. Equation~\eqref{disk-schematic} abbreviates the exact formula in Appendix~C.3. It is assembled in three steps.
+-
+-\emph{1. Expose a zero factor.}
+-Choose one entry $\rho=(u,v)$ in the rectangle and pull out $\alpha'c_\rho+N_\rho$. A finite set of parameter shifts, recorded by $\boldsymbol t$, gives this factor. For the ordinary zero, all $N_{uv}=0$, only $\boldsymbol t=0$ occurs: its weight is $C_0=1/(\alpha'X_{1j})$, so the prefactor simplifies to $c_\rho/X_{1j}$.
+-
+-\emph{2. Form three complete lower disks.}
+-For each integer expansion level $\boldsymbol m$, the four-point factor is
+-\begin{equation}
+-Z_4\!\left(\alpha';
+-X_{1j}+\frac{|\boldsymbol t|+1+|\boldsymbol m|}{\alpha'},
+-X_{j-1,n}\right),
+-\label{disk-four-factor}
+-\end{equation}
+-where $|\boldsymbol v|$ is the sum of the entries of $\boldsymbol v$. The other factors are disks on $(1,\ldots,j)$ and $(1,j,\ldots,n)$. Their internal channels receive integer shifts divided by $\alpha'$, specified in Appendix~C.3. Every factor has fewer than $n$ points for $n\geq5$; Eq.~\eqref{disk-seeds} supplies the seeds. At five points with $j=3$, $Z_3=1$, so each term contains just two four-point disks. At six points with $j=4$, it contains three.
+-
+-\emph{3. Weight and sum these products.}
+-The compact label is $\nu=(\boldsymbol t,\boldsymbol m,\boldsymbol q)$, with weight $w_{\rho,\nu}=C_{\boldsymbol t}D_{\boldsymbol t+\boldsymbol e_\rho,\boldsymbol m,\boldsymbol q}$. The vector $\boldsymbol q$ records the finite binomial expansion and fixes the lower-channel shifts. Appendix~C.3 gives the explicit weights and ranges. Complete the finite $\boldsymbol q$ sum at each fixed $\boldsymbol m$, then sum over $\boldsymbol m$; the $\boldsymbol t$ sum is finite. This ordering defines the schematic sum in Eq.~\eqref{disk-schematic}.
+-
+-The generally infinite series is evaluated in a common convergence region and continued meromorphically. A zero follows when all displayed zero factors vanish and their continued coefficients are regular.
+-
+-Restricted rectangular products and integer zeros~\cite{hidden,allsplits,integerrectangles}, and generic lower-disk recursions~\cite{openstring}, are known. Equation~\eqref{disk-schematic} exposes any prescribed rectangle and integer assignment with every selected contraction unrestricted. Imposing the ordinary rectangle except $c_{1j}=0$ leaves the known single $Z_4Z_jZ_{n-j+2}$ product (Appendix~C.4).
+-
+-Appendix~C derives the fixed-channel $\alpha'\to0$ limit and regroups it into Eq.~\eqref{tree} at every multiplicity. The infinite series must first be resummed: already at five points, its tail has a nonzero limit although each fixed positive level vanishes. Fixed nonzero-integer zero loci move to channels of order $1/\alpha'$.
++where $\B$ is the Euler beta function. In fan coordinates the matching-order disk integral is~\cite{hidden,openstring,stringyforms}
++\begin{equation}
++\begin{aligned}
++Z_n(\alpha';X)={}&(\alpha')^{n-3}
++\int_{\mathbb R_+^{n-3}}\prod_{b=3}^{n-1}
++\frac{dy_b}{y_b}\,y_b^{\alpha'X_{1b}}\\
++&\hspace{15mm}\times\prod_{\substack{3\leq v\leq n-1\\1\leq u\leq v-2}}
++F_{uv}^{-\alpha'c_{uv}},\\
++F_{uv}={}&1+\sum_{h=u+2}^{v}\prod_{w=h}^{v}y_w.
++\end{aligned}
++\label{disk-fan}
++\end{equation}
++The integral is first defined in a convergence region and then continued meromorphically. Choose $3\leq j\leq n-1$ and the rectangle $\mathcal R_j=\{(u,v):1\leq u\leq j-2,\ j\leq v\leq n-1\}$. Only its polynomials depend on $y_j$. Define $\mathcal P_{\boldsymbol\ell}$ by inserting $\prod_{(u,v)\in\mathcal R_j}V_{uv}^{\ell_{uv}}$ into the same integral, where
++\begin{equation}
++ V_{uv}=\frac{y_jF_{u,j-1}\prod_{w=j+1}^{v}y_w}{F_{uv}},
++ \qquad F_{u,u+1}=1.
++ \label{disk-insertion}
++\end{equation}
++A total derivative in $y_j$ gives the ordinary-zero identity
++\begin{equation}
++ Z_n=\frac1{X_{1j}}\sum_{(u,v)\in\mathcal R_j}
++ c_{uv}\mathcal P_{\boldsymbol e_{uv}},
++ \label{disk-ordinary}
++\end{equation}
++with $\boldsymbol e_{uv}$ the unit multi-index. Each insertion is a complete disk with integer shifts of its channel exponents. Equation~\eqref{disk-ordinary} exposes every ordinary rectangular-zero condition without imposing it.
++
++For a prescribed integer zero $\alpha'c_{uv}=-N_{uv}$, $N_{uv}\geq0$, iterating the same parameter-shift relation extracts factors $\alpha'c_{uv}+N_{uv}$. Expanding the shifted integrals then organizes the result into a generally infinite sum of products of complete lower disks, of sizes $4,j,n-j+2$. The products carry shifted channels and kinematic weights. A zero follows when all extracted factors vanish and their continued coefficients are regular. Restricted rectangular products and integer zeros~\cite{hidden,allsplits,integerrectangles}, as well as generic lower-disk recursions~\cite{openstring}, provide the corresponding special cases. Keeping only $c_{1j}$ unrestricted in the ordinary rectangle recovers the single $Z_4Z_jZ_{n-j+2}$ product.
++
++The fixed-channel $\alpha'\to0$ limit recovers Eq.~\eqref{tree} at every multiplicity after resummation and regrouping. Resummation is essential: already at five points, the infinite tail has a nonzero limit although each fixed positive level vanishes. Fixed nonzero-integer zero loci instead move to channels of order $1/\alpha'$.
++
++These disk identities concern tree-level worldsheets. A full annulus amplitude must satisfy further constraints that are not fixed by the scalar surface identities established here. Constructing that amplitude remains a problem for future work.
+ 
+ \section{Classical origin of exact splitting}\label{sec:classical}
+ The three lower factors follow directly from the cubic equation of motion. The derivation has four steps.
+@@ -360,16 +355,16 @@
+  (1,\ldots,r_-,p,r_+,r+1,\ldots,n),\qquad j_*=r+2.
+  \label{residue-bridge-main}
+ \end{equation}
+-Appendix~E.2 proves the channel map and exhibits the four-point-loop to six-point-tree example. The same construction recovers Eq.~\eqref{finite} from the sine loop identity; loop contacts are regular at the cut. No mountain zero is imposed before taking the residue.
+-
+-The disk limit has a complementary mechanism. It first produces a finite sum with an extra intermediate index. The classical source-response operators then regroup that sum into Eq.~\eqref{tree} for every rectangle (Appendix~C.6). This establishes compatibility of the resummed string limit with the tree recursion, without exchanging the limit with the infinite lower-disk sum. The subsequent parity shift gives Eq.~\eqref{pion}.
++Appendix~C.2 proves the channel map and exhibits the four-point-loop to six-point-tree example. The same construction recovers Eq.~\eqref{finite} from the sine loop identity; loop contacts are regular at the cut. No mountain zero is imposed before taking the residue.
++
++The disk limit has a complementary mechanism. It first produces a finite sum with an extra intermediate index. The classical source-response operators then regroup that sum into Eq.~\eqref{tree} for every rectangle. This establishes compatibility of the resummed string limit with the tree recursion, without exchanging the limit with the infinite lower-disk sum. The subsequent parity shift gives Eq.~\eqref{pion}.
+ 
+ \section{Outlook}\label{sec:outlook}
+ Hidden zeros contain information about amplitudes far from the loci on which they vanish. Exact splitting makes this information constructive: the zero conditions weight products of complete lower processes and reconstruct the answer at generic kinematics. The classical derivation explains the three factors as two currents that create a source and a third that supplies its full interacting response. Within the stated nonderivative matrix-scalar class, the zeros also select the inverse KLT family, constraining the dynamics themselves.
+ 
+ These identities remain connected across loop order and theory limits. Radial residues of the cubic and inverse KLT mountain identities recover the full tree splittings, while the resummed low-energy disk expansion yields the cubic identity at every multiplicity. Together, these results show how cancellations at special kinematics can organize complete amplitudes and survive the operations relating them.
+ 
+-The same connections sharpen the open questions. Can the classical source construction be extended directly to pions, polarized theories, and cosmological wavefunctions? Such an extension would test how broadly this mechanism explains zeros. The known ordering-matrix pairing produces inverse KLT from disks at finite $\alpha'$, but its action on the lower-disk splitting has not been established: understanding it would connect the two finite-string-scale constructions directly. Finally, extending the scalar surface identities to complete loop string amplitudes requires additional input. The residue compatibility established here provides a concrete constraint for that still-open construction.
++The same connections sharpen the open questions. Can the classical source construction be extended directly to pions, polarized theories, and cosmological wavefunctions? Such an extension would test how broadly this mechanism explains zeros. The known ordering-matrix pairing produces inverse KLT from disks at finite $\alpha'$, but its action on the lower-disk splitting has not been established: understanding it would connect the two finite-string-scale constructions directly. Finally, the one-loop results concern mountain zeros of scalar surface functions. Boundary zeros also admit splittings involving subsurfaces and the original surface; their detailed treatment remains for future work. The disk construction and radial-residue compatibility give useful starting points for a full annulus amplitude, but many constraints on that amplitude remain unfixed by the present results. We leave this construction to future work.
+ 
+ % CORE-END
+ \begin{thebibliography}{99}
+@@ -569,12 +564,12 @@
+ 
+ If $D$ is further required to be a finite polynomial, comparison of highest powers in Eq.~\eqref{app:class-riccati-D} gives $g_4=g_5-g_4^2=0$, leaving the cubic theory. The zero-cubic branch is free: a first nonzero constant higher contact cannot vanish on a regular rectangle. The selection applies to the stated scalar tree class, not derivative theories, positivity, or the full ordering-matrix bootstrap~\cite{KLTbootstrap}.
+ \setcounter{equation}{0}
+-\renewcommand{\theequation}{D\arabic{equation}}
+-\renewcommand{\theHequation}{D\arabic{equation}}
++\renewcommand{\theequation}{B\arabic{equation}}
++\renewcommand{\theHequation}{B\arabic{equation}}
+ \phantomsection\label{appendix:examples}
+-\section*{Appendix D: Worked examples}
+-
+-\subsection*{D.1. Inverse KLT at four and five points}
++\section*{Appendix B: Worked examples}
++
++\subsection*{B.1. Inverse KLT at four and five points}
+ At four points the two exchange diagrams already display the deformed zero:
+ \begin{equation}
+ \begin{aligned}
+@@ -612,7 +607,7 @@
+ Imposing $X_{13}+X_{24}-X_{14}=0$ removes the second term of Eq.~\eqref{kltfive}, leaving a constrained product. Also imposing $X_{13}+X_{25}=0$ gives the full zero. Both combinations are unrestricted in the exact identity.
+ 
+ 
+-\subsection*{D.2. Pions at six points}
++\subsection*{B.2. Pions at six points}
+ The six-point one-row formula is
+ \begin{equation}
+ \begin{aligned}
+@@ -632,7 +627,7 @@
+ The scalars are $2,5,6$. The mixed factor includes its contact and two exchanges. Such factors are required because the lower polygons can have odd sizes even for a pure-pion parent. The three numerators in Eq.~\eqref{pionsix} are $c_{13}+c_{14}+c_{15}$, $c_{13}$, and $c_{13}+c_{14}$, making the zero explicit.
+ 
+ 
+-\subsection*{D.3. The two-point surface integrand}
++\subsection*{B.3. The two-point surface integrand}
+ At two points,
+ \begin{equation}
+ \begin{aligned}
+@@ -646,7 +641,7 @@
+ The final parenthesis is a complete four-point tree. The mixed-sector products cancel, leaving the six diagrams of the two sectors. 
+ 
+ 
+-\subsection*{D.4. The six-point cubic rectangle}
++\subsection*{B.4. The six-point cubic rectangle}
+ For $n=6$ and $j=4$, the four terms are
+ \begin{equation}
+ \begin{aligned}
+@@ -661,12 +656,12 @@
+ Here $A[1,2,3,4]=X_{13}^{-1}+X_{24}^{-1}$, $A[3,4,5,6]=X_{35}^{-1}+X_{46}^{-1}$, and $A[5,6,1,2]=X_{15}^{-1}+X_{26}^{-1}$. The four numerators are, respectively, $c_{14}+c_{15}+c_{24}+c_{25}$, $c_{14}+c_{24}$, $c_{24}$, and $c_{24}+c_{25}$. Setting $c_{24}=c_{25}=0$ removes the last two terms and gives the corresponding boundary-row split~\cite{JP}. Releasing those equations restores the complete amplitude.
+ 
+ \setcounter{equation}{0}
+-\renewcommand{\theequation}{E\arabic{equation}}
+-\renewcommand{\theHequation}{E\arabic{equation}}
++\renewcommand{\theequation}{C\arabic{equation}}
++\renewcommand{\theHequation}{C\arabic{equation}}
+ \phantomsection\label{appendix:loop-proof}
+-\section*{Appendix E: One-loop splitting and its tree residues}
+-
+-\subsection*{E.1. Sketch of the radial-chain proof}
++\section*{Appendix C: One-loop splitting and its tree residues}
++
++\subsection*{C.1. Sketch of the radial-chain proof}
+ The radial channels $Y_i^\pm$ are independent sector by sector. Directed $X_{ij}$ and $X_{ji}$ are distinct; forward boundary channels vanish and $X_{ii}$ is retained. In $T_{ji}$, chords $Lh$ carry $Y_h^-$ for $j<h\leq i$, and $hR$ carry $Y_h^+$ for $j\leq h<i$; all other chords inherit parent channels. For $i=j$, the outside endpoints are distinct and attach through $X_{ii}$.
+ 
+ Let $C_{ab}$ be the complete tree on the forward arc $a\to b$, divided by $X_{ab}$, with $C_{a,a+1}=1$. An arc with $a=b$ makes one full turn. Thus $B_{ij}=C_{ij}$, including $C_{n1}=1$, and
+@@ -707,7 +702,7 @@
+ 
+ Here $s_{r+1}=s_0$ closes the arc. Each nonempty radial-endpoint set, together with independent boundary triangulations, specifies one punctured-disk triangulation. The two sums are therefore $\I_n^+$ and $\I_n^-$. Singletons retain tadpoles and two-endpoint sets retain bubbles. This proves the generic identity. Setting all mountain numerators to zero except the peak leaves $(1/Y_n^++1/Y_1^-)T_{1n}$, the restricted split~\cite{BR}.
+ 
+-\subsection*{E.2. A radial residue gives the canonical tree splitting}
++\subsection*{C.2. A radial residue gives the canonical tree splitting}
+ The mountain identity contains the rectangular tree identity as a
+ residue, including its three complete lower factors.  Write
+ $a_h=Y_h^+$ and $b_h=Y_h^-$, and choose $1\leq r<n$.
+@@ -860,183 +855,231 @@
+ The channel map~\eqref{app:residue-six-map} makes this precisely
+ the four-term rectangular splitting~\eqref{six}.
+ \setcounter{equation}{0}
+-\renewcommand{\theequation}{F\arabic{equation}}
+-\renewcommand{\theHequation}{F\arabic{equation}}
+-\phantomsection\label{appendix:boundary}
+-\section*{Appendix F: Boundary exact splitting at one loop}
+-
+-\subsection*{F.1. Formula and zero conditions}
+-Work in one radial sector of the complete cubic surface function. The directed $X_{ab}$ and the $Y_a$ are independent, except for the genuine forward boundaries $X_{a,a+1}=0$ cyclically. Tadpoles $X_{aa}$ and external bubbles are retained. An inclusive forward cyclic arc $[u,v]$ contains a single vertex if $u=v$. The full cyclic list $[r,r-1]$ contains all $n$ vertices once. Write $A[u,v]$ and $\I^{(1)}[u,v]$ for the complete tree and loop functions on these arcs, with their own closing boundaries. The one-point seed is $\I^{(1)}[a,a]=1/Y_a$. Define the complete opened tree
+-\begin{equation}
+- T[u,v]=A(p,u,u+1,\ldots,v),\qquad X_{ph}=Y_h
+- \label{app:boundary-opened}
+-\end{equation}
+-on its internal puncture chords. Its edges $(p,u)$ and $(v,p)$ are lower boundaries; their radial attachments are kept outside the tree.
+-
+-For $n\geq4$, $2\leq r\leq n-2$, let
+-$\mathcal B_a=\{r+2,\ldots,n\}\cup\{1,\ldots,a\}$.
+-The unshifted identity is
+-\begin{widetext}
+-\begin{equation}
+-\begin{aligned}
+-\I^{(1)}[1,n]={}&
+-\sum_{a=1}^{r-1}\sum_{b\in\mathcal B_a}
+-\frac{X_{a,r+1}+X_{rb}-X_{ab}}{X_{a,r+1}X_{rb}X_{ab}}
+- A[a,r+1]A[r,b]\I^{(1)}[b,a]\\
+-&+\sum_{a=1}^{r-1}\sum_{\substack{b=r,\ldots,n\\(a,b)\ne(1,n)}}
+-\frac{X_{a,r+1}+X_{br}-X_{ba}}{X_{a,r+1}X_{br}X_{ba}}
+- A[a,r+1]\I^{(1)}[r,b]A[b,a]\\
+-&+\frac{X_{1,r+1}+X_{nr}}{X_{1,r+1}X_{nr}}
+- A[1,r+1]\I^{(1)}[r,n]\\
+-&+\sum_{a=1}^{r-1}
+-\frac{X_{a,r+1}+Y_r-Y_a}{X_{a,r+1}Y_rY_a}
+- A[a,r+1]T[r,a].
+-\end{aligned}
+-\label{app:boundary-full}
+-\end{equation}
+-\end{widetext}
+-No shifted radial differences occur. The exceptional third line is separately amputated; it introduces neither $1/X_{n1}$ nor a two-point tree. Every nonunit lower factor is a complete function with the inherited internal channels. The first two sums contain two trees and one lower loop. The last sum describes connections through the opened puncture.
+-
+-The zero equations are the displayed numerators,
+-\begin{equation}
+-\begin{aligned}
+- X_{a,r+1}+X_{rb}-X_{ab}&=0,& b&\in\mathcal B_a,\\
+- X_{a,r+1}+X_{br}-X_{ba}&=0,& r&\leq b\leq n,\\
+- X_{a,r+1}+Y_r-Y_a&=0,&1&\leq a<r.
+-\end{aligned}
+-\label{app:boundary-zeros}
+-\end{equation}
+-Their number is $2(r-1)(n-r)+r(r+1)/2-1$. They include the external rectangle and its required reverse-channel, tadpole and radial conditions. The formula is valid before imposing any of them. At $r=2$ it is the one-row boundary identity with $2n-2$ terms.
+-
+-\subsection*{F.2. Complete boundary recursions}
+-For a proper linearly ordered arc introduce attached functions
+-\begin{equation}
+- B_{uv}=\frac{A[u,v]}{X_{uv}},\quad
+- L_{uv}=\frac{\I^{(1)}[u,v]}{X_{vu}},\quad
+- H_{uv}=\frac{T[u,v]}{Y_uY_v}.
+-\end{equation}
+-These are functions, not replacements for the channel variables. Set $B_{u,u+1}=1$, $B_{uu}=0$ for a zero-length interval, $L_{uu}=1/(Y_uX_{uu})$, and $H_{uu}=1/Y_u$. A full-turn tree current, used in tadpole diagrams, is different from the zero-length $B_{uu}$. Undefined full-loop attachments never enter a nonzero summand.
+-
+-Removing the triangle adjacent to the closing boundary gives
+-\begin{equation}
+-\I^{(1)}[u,v]=
+-\sum_{u<c\leq v}B_{uc}L_{cv}
+-+\sum_{u\leq c<v}L_{uc}B_{cv}+H_{uv}.
+-\label{app:boundary-triangle}
+-\end{equation}
+-The puncture is on one side, on the other side, or at the third vertex. Tree recursion gives
+-\begin{equation}
+- X_{uv}B_{uv}=\sum_{u<c<v}B_{uc}B_{cv},
+-\label{app:boundary-tree}
+-\end{equation}
+-while the two endpoint recursions of the opened tree are
+-\begin{equation}
+-\begin{aligned}
+- Y_uH_{uv}&=\delta_{uv}+\sum_{u<c\leq v}B_{uc}H_{cv},\\
+- Y_vH_{uv}&=\delta_{uv}+\sum_{u\leq c<v}H_{uc}B_{cv}.
+-\end{aligned}
+-\label{app:boundary-open-rec}
+-\end{equation}
+-They imply the weighted identity
+-\begin{equation}
+-\begin{aligned}
+-0={}&\sum_{u<c\leq v}(X_{uc}-X_{vc})B_{uc}L_{cv}\\
+-&+\sum_{u\leq c<v}(X_{cu}-X_{cv})L_{uc}B_{cv}
+- +(Y_u-Y_v)H_{uv}.
+-\end{aligned}
+-\label{app:boundary-balance}
+-\end{equation}
+-For an explicit verification, let $*$ denote finite convolution over intermediate vertices. Using $X_{uv}B_{uv}=(B*B)_{uv}$ and Eq.~\eqref{app:boundary-triangle}, the first two sums become
+-\begin{equation}
+- (B*B)*L-B*\I^{(1)}+\I^{(1)}*B-L*(B*B)
+- =H*B-B*H.
+-\end{equation}
+-Equation~\eqref{app:boundary-open-rec} makes this $(Y_v-Y_u)H_{uv}$. Endpoint Kronecker terms cancel. This proves Eq.~\eqref{app:boundary-balance} entirely within the stated one-loop convention.
+-
+-\subsection*{F.3. The all-multiplicity cancellation}
+-Remove the common factor $B_{a,r+1}$ from the terms at fixed $a$ on the right of Eq.~\eqref{app:boundary-full}, and call the remaining expression $W_a$. Apply Eq.~\eqref{app:boundary-triangle}, multiplied by $X_{a,r+1}$, and add Eq.~\eqref{app:boundary-balance} to the complement $[r,a]$. The omitted intermediate vertices are precisely $b=1,\ldots,a-1$, giving
+-\begin{equation}
+-\begin{aligned}
+-W_a={}&X_{a,r+1}\I^{(1)}[r,a]\\
+-&-\sum_{b=1}^{a-1}
+- (X_{a,r+1}+X_{br}-X_{ba})L_{rb}B_{ba}.
+-\end{aligned}
+-\label{app:boundary-complement}
+-\end{equation}
+-The required tree identity is
+-\begin{equation}
+-\begin{aligned}
+-&\sum_{a=b+1}^{r-1}(X_{a,r+1}+X_{br}-X_{ba})B_{ba}B_{a,r+1}\\
+-&\hspace{12mm}=X_{br}X_{b,r+1}B_{b,r+1}.
+-\end{aligned}
+-\label{app:boundary-telescope}
+-\end{equation}
+-The part proportional to $X_{br}$ equals
+-$X_{br}(X_{b,r+1}B_{b,r+1}-B_{br})$.
+-Expanding the remaining two inverse-propagator factors by Eq.~\eqref{app:boundary-tree} gives
+-\begin{equation}
+-\begin{aligned}
+-&\sum_{a=b+1}^{r-1}(X_{a,r+1}-X_{ba})B_{ba}B_{a,r+1}\\
+-&=\sum_{b<a<c\leq r}B_{ba}B_{ac}B_{c,r+1}
+- -\sum_{b<c<a<r}B_{bc}B_{ca}B_{a,r+1}\\
+-&=\sum_{b<a<r}B_{ba}B_{ar}=X_{br}B_{br}.
+-\end{aligned}
+-\end{equation}
+-All interior triples cancel; the endpoint $c=r$ gives the last line. Summing Eq.~\eqref{app:boundary-complement} with weight $B_{a,r+1}$ and using Eq.~\eqref{app:boundary-telescope} leaves
+-\begin{equation}
+-\begin{aligned}
+-\sum_{a=1}^{r-1}B_{a,r+1}W_a
+-&=X_{r-1,r+1}B_{r-1,r+1}\I^{(1)}[r,r-1]\\
+-&=\I_n^{(1)}.
+-\end{aligned}
+-\end{equation}
+-The remaining tree is a triangle of amplitude one. This proves Eq.~\eqref{app:boundary-full} for all the stated $n,r$.
+-
+-\subsection*{F.4. The connecting terms and restricted split}
+-At six points with $r=3$, a separating term in Eq.~\eqref{app:boundary-full} is
+-\begin{equation}
+- \frac{X_{14}+X_{36}-X_{16}}{X_{14}X_{36}X_{16}}
+- A[1,2,3,4]A[3,4,5,6]\I^{(1)}[6,1].
+- \label{boundary-example}
+-\end{equation}
+-It contains two complete trees and one lower loop.
+-
+-At $n=6,r=3$, the connecting part is
+-\begin{equation}
+-\begin{aligned}
+-&\frac{X_{14}+Y_3-Y_1}{X_{14}Y_3Y_1}
+- A[1,2,3,4]A(p,3,4,5,6,1)\\
+-&\quad+\frac{X_{24}+Y_3-Y_2}{X_{24}Y_3Y_2}
+- A(p,3,4,5,6,1,2).
+-\end{aligned}
+-\label{app:boundary-connecting-six}
+-\end{equation}
+-The second opened tree contains the fan $1/(Y_4Y_5Y_6Y_1)$. The $X_{24}$ part of its numerator supplies the full hexagon monomial $1/(Y_1Y_2Y_3Y_4Y_5Y_6)$. A separating term has only a proper lower loop and therefore misses at least one parent radial pole. This proves that the connecting sector is needed in addition to the separate loop placements.
+-
+-Keeping all equations in \eqref{app:boundary-zeros} except $X_{1,r+1}+X_{nr}=0$ gives
+-\begin{equation}
+- \I_n^{(1)}\big|_{\rm restricted}
+- =\left(\frac1{X_{1,r+1}}+\frac1{X_{nr}}\right)
+- A[1,r+1]\I^{(1)}[r,n].
+- \label{app:boundary-restricted}
+-\end{equation}
+-The remaining deformation can be finite. At $r=2$ the triangle is one and this is the elementary tree-times-loop boundary split, with the corresponding inherited channel map~\cite{allsplits}.
+-
+-\subsection*{F.5. A four-point two-particle cut}
+-The simultaneous radial residue of the direct cubic loop sum is
++\renewcommand{\theequation}{D\arabic{equation}}
++\renewcommand{\theHequation}{D\arabic{equation}}
++\phantomsection\label{appendix:pion-loop}
++\section*{Appendix D: Complete lower functions for one-loop pion splitting}
++
++\subsection*{D.1. Shift relations and the general bound}
++There is a related finite-string connection~\cite{colored}. At fixed $\lambda$, shifting the same-parity channels by half a trigonometric period gives
++\begin{equation}
++\lambda\cot\!\left[\lambda\left(X_{ij}\mathbin{\pm}\frac{\pi}{2\lambda}\right)\right]
++=-\lambda\tan(\lambda X_{ij}).
++\label{finite-pion-shift}
++\end{equation}
++Opposite-parity channels remain unchanged. The rescaled function $\lambda^{2-n}\F_{\lambda,n}$ at these shifted arguments generates a finite-string pion amplitude whose $\lambda\to0$ limit is $A_n^\pi$. The opposite signs on even--even and odd--odd channels preserve the sums in Eq.~\eqref{zeros}; the sine attachments become signed cosines. Thus the finite identity also transfers to the shifted pion and mixed functions. The large-$\delta$ field-theory limit and this half-period shift are distinct operations; the low-energy limit of an unshifted inverse KLT function gives cubic scalars.
++
++
++Let $P=(p_1,\ldots,p_m)$ be a tree polygon, with signs $s_{p_a}=\pm1$ inherited from the parent. Shift its internal channels by
++\begin{equation}
++ X_{p_ap_b}^{(\delta)}=X_{p_ap_b}
++ +\frac\delta2(s_{p_a}+s_{p_b}).
++ \label{app:pion-color-shift}
++\end{equation}
++Every actual lower boundary is omitted from its propagator sum, including an equal-sign closing edge. Let $d(P)$ count equal-sign neighboring edges, cyclically, and let $p(P)=m-d(P)$ count opposite-sign edges. The number $p(P)$ is even. Then
++\begin{equation}
++ A_m^{\phi^3}(P;X^{(\delta)})
++ =O\!\left(\delta^{-(m-2-d(P))}\right).
++ \label{app:pion-general-bound}
++\end{equation}
++For $p(P)\geq2$, define the finite coefficient
++\begin{equation}
++ \mathscr A(P)=\lim_{\delta\to\infty}
++ \delta^{m-2-d(P)}A_m^{\phi^3}(P;X^{(\delta)}).
++ \label{app:pion-source-tree}
++\end{equation}
++For an all-equal-sign polygon the corresponding scaled coefficient is zero. Unit factors have their separate conventions; this does not define a two-point tree amplitude.
++
++Here is a factorization proof of Eq.~\eqref{app:pion-general-bound}. Write the complete tree as $\sum_{k\geq0}\delta^{-k}F_{m,k}(X)$. Expanding each shifted propagator shows that $F_{m,k}$ has only simple poles on unshifted, opposite-sign chords and has homogeneous degree $k+3-m$ in the channels. On an unshifted cut,
++\begin{equation}
++ p(P_L)+p(P_R)=p(P)+2,\qquad d(P_L)+d(P_R)=d(P).
++\end{equation}
++Inductively its residue starts at order $\delta^{-(p(P)-2)}$. Every possible residue of $F_{m,k}$ therefore vanishes for $k<p(P)-2$. It is then a polynomial. If $d(P)\geq1$, its degree is at most $-d(P)<0$, so it vanishes.
++
++For an alternating polygon, the same argument leaves only a possible constant at $k=m-3$. A one-step cyclic rotation flips all signs and sends $\delta\to-\delta$. Since $m$ is even, this constant equals its own negative and vanishes. The three-point seed with two opposite-sign edges is $A_3=1$ and starts the induction. This proves the bound for every coloring without assuming the NLSM interpretation. The ordinary alternating limit is the known NLSM shift~\cite{NLSM}.
++
++The degree of the leading coefficient is
++\begin{equation}
++ \deg_X\mathscr A(P)=1-d(P).
++ \label{app:pion-source-degree}
++\end{equation}
++In particular, a two-insertion tree has degree $-1$. Once its allowed residues are specified, there is no polynomial contact ambiguity.
++
++\subsection*{D.2. The required composite insertions}
++There is a terminating prescription for every projected lower function used here. Generate the complete ordered cubic current using Eq.~\eqref{cubic-eom} and its unit adjacent seed; amputate when an amplitude is required; apply the inherited parity shifts; and extract the stated Laurent coefficient after summing the complete function. Attach the factors in Eq.~\eqref{app:pion-attachment} only afterward. This fixes exchanges and contact terms together. The local source construction below gives an equivalent interpretation for the required one- and two-defect trees, without identifying the latter with arbitrary four-biadjoint-scalar amplitudes.
++
++In the minimal pion coordinates write
++\begin{equation}
++\begin{aligned}
++ U&=1-2C+2i\pi,\\
++ C(\pi)&=\frac{1-\sqrt{1-4\pi^2}}2
++ =\pi^2+\pi^4+2\pi^6+\cdots.
++\end{aligned}
++ \label{app:pion-composite}
++\end{equation}
++The normalization of the ordinary NLSM is $A_4^\pi=-(X_{13}+X_{24})$. The leading function in Eq.~\eqref{app:pion-source-tree} is a complete connected tree response with a pion on each opposite-sign edge and a $C$ insertion on each equal-sign edge. Composite insertions have no artificial external propagator.
++
++An equivalent local realization uses a matrix probe scalar $S$,
++\begin{equation}
++ \mathcal L_{\pi,S}=\mathcal L_{\rm NLSM}
++ +\frac12\Tr(\partial S)^2+g\Tr[S C(\pi)].
++ \label{app:pion-probe-action}
++\end{equation}
++Take the coefficient of $g^{d(P)}$ with exactly $d(P)$ external probes. Each source vertex has one $S$, so at that order there are no internal $S$ propagators: any such propagator would require two additional vertices and two extra powers of $g$. The ordered vertices are
++\begin{equation}
++ V_{S\pi^{2h}}=\frac1h\binom{2h-2}{h-1},\qquad h\geq1.
++ \label{app:pion-probe-vertices}
++\end{equation}
++All remaining vertices are the ordinary minimal-NLSM ones. This specifies complete amplitudes at a coupling order. In particular, no $S^3$ or multi-$S$ contact is present. This auxiliary realization is different from assigning arbitrary four-biadjoint-scalar amplitudes to the two-insertion sector.
++
++The source interpretation follows by retaining diagonal sources in the known two-color cubic realization of the shift~\cite{NLSM}. Its formal equation can be normalized as
++\begin{equation}
++ D\Phi+\frac\delta2\{\Gamma,\Phi\}=\Phi^2,
++ \qquad D=-\Box,\quad \Gamma^2=1.
++\end{equation}
++For $\Phi=\delta F$, the leading algebraic equation is $\{\Gamma,F\}=2F^2$. On the branch analytic in the off-diagonal pion field, the two diagonal blocks are $C(\pi\pi^\dagger)$ and $-C(\pi^\dagger\pi)$. Eliminating them gives the minimal-NLSM kinetic action with overall factor $\delta^2$. A diagonal external leg has inverse propagator $s\delta$ at leading order, while its eliminated field is $s\delta C$; the signs cancel after amputation.
++
++Normalize an external diagonal source with this inverse propagator before eliminating the diagonal fields. Its leading effective coupling is linear in $C$. More explicitly, the potential scales as $\delta^3$, whereas a normalized linear source scales as $\delta^2$. The source changes the stationary diagonal solution by $O(\delta^{-1})$. A local term with two sources is therefore at most $O(\delta)$, and one with $q$ sources is at most $O(\delta^{3-q})$. Only the linear $\delta^2\Tr(jC)$ term survives at the leading order. Multiple source insertions consequently interact through ordinary pion propagation and vertices. A connected tree has overall factor $\delta^2$ and one $\delta^{-1}$ per canonically normalized pion, giving $\delta^{2-p(P)}$, exactly the power in Eq.~\eqref{app:pion-general-bound}. This establishes the leading source realization, including contacts. It is a generating-theory argument, without an assumption of a positive-norm completion for the shifted diagonal fields.
++
++Alternatively, after the zero- and one-insertion identifications, all $d\geq2$ sectors follow by residues and Eq.~\eqref{app:pion-source-degree}. An unshifted cut carries a pion and distributes the actual insertions between its two sides. The difference from the local source theory has no poles and negative degree, and hence vanishes.
++
++For four-point cyclic signs $(-,-,-,+)$ and $(+,+,-,-)$, respectively,
++\begin{equation}
++ \mathscr A(S,S,\pi,\pi)=\frac1{X_{24}},\qquad
++ \mathscr A(S,\pi,S,\pi)=\frac1{X_{13}}+\frac1{X_{24}}.
++ \label{app:pion-two-probe-four}
++\end{equation}
++The difference in allowed poles is fixed by the probe positions. For the opened polygon $(p,3,4,5,6,1)$ with $p$ odd, the complete two-insertion function is
++\begin{equation}
++\begin{aligned}
++ \mathscr A(p,3,4,5,6,1)={}&\frac1{Y_4}+\frac1{Y_6}
++ -\frac{Y_5+X_{46}}{Y_4Y_6}\\
++ &-\frac{X_{35}+X_{46}}{X_{36}Y_6}
++ -\frac{X_{46}+X_{51}}{X_{41}Y_4}.
++\end{aligned}
++\label{app:pion-two-probe-six}
++\end{equation}
++Its first two terms use $S\pi^4$ and $S\pi^2$ vertices. Its remaining three terms use two $S\pi^2$ vertices and a four-pion vertex. Thus all five diagrams follow from Eq.~\eqref{app:pion-probe-action}.
++
++\subsection*{D.3. The loop bound and the precise surface representative}
++For a lower loop polygon $P$ of $m$ vertices, assign puncture sign $\epsilon=\pm1$ and shift
++\begin{equation}
++ Y_i^{(\delta,\epsilon)}=Y_i+\frac\delta2(s_i+\epsilon).
++\end{equation}
++The complete one-sector surface function satisfies
++\begin{equation}
++\begin{aligned}
++ \I^{(1)}(P;\delta)&=O\!\left(\delta^{-(m-d(P))}\right),\\
++ \mathscr L_\epsilon(P)&=\lim_{\delta\to\infty}
++ \delta^{m-d(P)}\I^{(1)}(P;\delta).
++\end{aligned}
++\label{app:pion-loop-bound}
++\end{equation}
++To prove this, use the exact forward-tree representation~\cite{causal}
++\begin{equation}
++ \I^{(1)}(P)=\sum_{i\in P}\frac1{Y_i}
++ A_{m+2}(C_i;\widehat X^{(i)}),\qquad
++ \widehat X^{(i)}_{p_i j}=Y_j-Y_i.
++ \label{app:pion-forward}
++\end{equation}
++Here $C_i=(p_i,i,\ldots,i^-)$ has two copies of the cut boundary vertex, with all other directed channels inherited. On each diagram the identity is the partial-fraction decomposition of its product of radial propagators; summing all cuts at fixed $i$ gives the complete tree. It is first evaluated at distinct radials and then continued rationally.
++
++After the shift, the cut chord changes by $\delta(s_j-s_i)/2$. Assigning $s_{p_i}=-s_i$ makes this precisely the ordinary tree shift. The two new boundary edges are opposite-sign, so $p(C_i)=p(P)+2$ and $d(C_i)=d(P)$. Equation~\eqref{app:pion-general-bound} proves Eq.~\eqref{app:pion-loop-bound}, and gives
++\begin{equation}
++ \mathscr L_\epsilon(P)=
++ \sum_{\substack{i\in P\\s_i=-\epsilon}}
++ \frac1{Y_i}\mathscr A(C_i;\widehat X^{(i)}).
++ \label{app:pion-loop-leading}
++\end{equation}
++Only the unshifted radial attachments contribute at leading order. The rational continuation defines coincident radial values. An odd consecutive lower polygon has $d=1$ and uses a one-insertion loop representative, not a pure odd-pion amplitude. The one-vertex seed is $1/Y_a$ if $s_a=-\epsilon$ and zero otherwise.
++
++For an alternating even parent the sum over $\epsilon$ is the established shifted NLSM surface representative~\cite{NLSM}. The lower loops in Eq.~\eqref{app:pion-loop-leading} are specified by this surface prescription. A comparison to loop diagrams from another action or subtraction scheme must retain or explicitly track scaleless terms; the tree probe realization by itself does not prove equality of every conventional loop representative.
++
++\subsection*{D.4. Why the projection contains only leading products}
++The mountain numerator is invariant under the shifts used in D.5:
++\begin{equation}
++ \Delta_\delta(Y_i^++Y_j^--X_{ij})
++ =\frac\delta2\bigl[(s_i-1)+(s_j+1)-(s_i+s_j)\bigr]=0.
++\end{equation}
++Let $h_{uv}$ equal one when the channel endpoints have equal signs and zero otherwise. This integer counts powers of $\delta$; it is not a channel variable. Each explicit attaching propagator obeys
++\begin{equation}
++ \lim_{\delta\to\infty}\frac{\delta^{h_{uv}}}
++ {X_{uv}+\frac\delta2(s_u+s_v)}
++ =\begin{cases}1/X_{uv},&s_u\ne s_v,\\s_u,&s_u=s_v.\end{cases}
++ \label{app:pion-attachment}
++\end{equation}
++For a radial, replace $X_{uv}$ by $Y_u$ and $s_v$ by $\epsilon$.
++
++For a mountain term, the inner tree is $(L,j,\ldots,i,R)$ with $s_L=+1,s_R=-1$. Its defect count is
++\begin{equation}
++ d_T=\mathbf1_{j\,\mathrm{even}}+\mathbf1_{i\,\mathrm{odd}},
++ \qquad d_O=\mathbf1_{i\equiv j\pmod2}.
++\end{equation}
++The two sizes sum to $n+4$ and the three attachment exponents to $d_T+d_O$. The peak has an alternating $(n+2)$-point tree and two unshifted attachments. Every term therefore starts at order $\delta^{-n}$ or later. Its coefficient at that order is one product of leading complete functions. No convolution of subleading coefficients, or cancellation of earlier orders between different source terms, is needed.
++
++\subsection*{D.5. The projected mountain identity and a cut check}
++Lower polygons retain their parent signs. If $d(P)$ counts equal-parity boundary edges of a polygon with $m$ vertices, its complete tree and loop functions obey
++\begin{equation}
++\begin{aligned}
++ A_m(X^{(\delta)})&=O(\delta^{-(m-2-d(P))}),\\
++ \I_m^{(1)}(\delta)&=O(\delta^{-(m-d(P))}).
++\end{aligned}
++ \label{pion-bound}
++\end{equation}
++
++For the mountain use independent copies
++\begin{equation}
++\begin{aligned}
++ (Y_i^+)^{(\delta)}&=Y_i^++\frac\delta2[(-1)^i-1],\\
++ (Y_j^-)^{(\delta)}&=Y_j^-+\frac\delta2[(-1)^j+1].
++\end{aligned}
++\end{equation}
++Put $P_T=(L,j,\ldots,i,R)$ with $s_L=+1,s_R=-1$ and $P_E=(i,\ldots,n,1,\ldots,j)$. The final identity is Eq.~\eqref{pion-loop} in the main text, where the complete attached functions are
++\begin{equation}
++\begin{aligned}
++\mathscr T_{ji}&=\mathscr A[P_T]
++ \begin{cases}
++ (Y_i^+Y_j^-)^{-1},&i\ \mathrm{even},\ j\ \mathrm{odd},\\
++ (Y_i^+)^{-1},&i,j\ \mathrm{even},\\
++ -(Y_j^-)^{-1},&i,j\ \mathrm{odd},\\
++ -1,&i\ \mathrm{odd},\ j\ \mathrm{even},
++ \end{cases}\\
++\mathscr J_{ij}&=\mathscr A[P_E]
++ \begin{cases}
++ X_{ij}^{-1},&i\not\equiv j\pmod2,\\
++ (-1)^i,&i\equiv j\pmod2.
++ \end{cases}
++\end{aligned}
++\label{pion-loop-factors}
++\end{equation}
++The full-boundary peak has $\mathscr J_{n1}=1$. All unshown lower arguments are fixed by the same inherited maps as in the cubic mountain formula. Only the inner opened tree can have two insertions; the outside tree has at most one. The coefficient of the peak is unchanged.
++
++At four points, the term $(i,j)=(3,2)$ is
++\begin{equation}
++ -\frac{Y_3^++Y_2^--X_{32}}{X_{32}}
++ \left(\frac1{Y_2^+}+\frac1{Y_3^-}\right)
++ A_4^\pi[3,4,1,2].
++\end{equation}
++The inner amplitude is the separated-probe amplitude in Eq.~\eqref{app:pion-two-probe-four}; omitting it loses a nonzero source term.
++
++For a four-point parent, the direct cubic sum has the simultaneous radial residue
+ \begin{equation}
+  \mathop{\rm Res}_{Y_1=0}\mathop{\rm Res}_{Y_3=0}\I_4^{(1)}
+  =\left(\frac1{X_{13}}+\frac1{Y_2}\right)
+   \left(\frac1{X_{31}}+\frac1{Y_4}\right).
+- \label{app:boundary-doublecut}
+-\end{equation}
+-Only radial subsets containing $1,3$ survive. Between these two cut points each remaining boundary region is independently filled, giving the two complete four-point trees in Eq.~\eqref{app:boundary-doublecut}. This is also the cut of Eq.~\eqref{app:boundary-full}, since the identities are rational in independent surface channels. A physical loop-momentum assignment turns these into the usual cut tree amplitudes. This check concerns the integrand; it does not imply that its hidden zero survives integration.
++\end{equation}
++The radial subsets containing $1,3$ leave two independent four-point trees. Only the even-puncture sector keeps both cut channels unshifted. Applying the parity shift and the $\delta^4$ rescaling gives
++\begin{equation}
++ \mathop{\rm Res}_{Y_1=0}\mathop{\rm Res}_{Y_3=0}\Pi_4
++ =(X_{13}+Y_2)(X_{31}+Y_4),
++\end{equation}
++the product of its two complete four-pion trees. This verifies the expected cut within the retained surface convention and does not infer an integrated hidden zero.
+ 
+ \setcounter{equation}{0}
+-\renewcommand{\theequation}{H\arabic{equation}}
+-\renewcommand{\theHequation}{H\arabic{equation}}
++\renewcommand{\theequation}{E\arabic{equation}}
++\renewcommand{\theHequation}{E\arabic{equation}}
+ \phantomsection\label{appendix:sine-loop}
+-\section*{Appendix H: Sketch of the one-loop sine-splitting proof}
++\section*{Appendix E: Sketch of the one-loop sine-splitting proof}
+ \providecommand{\tr}{\operatorname{tr}}
+ \providecommand{\one}{\mathbf 1}
+ \providecommand{\bC}{\mathbf C}
+@@ -1051,8 +1094,8 @@
+ \providecommand{\bA}{\mathbf A}
+ \providecommand{\bD}{\mathbf D}
+ 
+-\subsection*{H.1. Diagram rules and normalization}
+-We prove Eq.~\eqref{loop-sine} for $n\geq2$ with the inherited channels of E.1 and independent radial sectors. The full-boundary outside factor is one. Tadpoles, external bubbles, and complete trees with one loop-order contact are retained. The tree propagator is $\lambda\cot(\lambda X)$, the odd tree vertices are $C_h\lambda^{2h}$ with $C_h=(h+1)^{-1}\binom{2h}{h}$, and the even loop contacts in each sector are
++\subsection*{E.1. Diagram rules and normalization}
++We prove Eq.~\eqref{loop-sine} for $n\geq2$ with the inherited channels of C.1 and independent radial sectors. The full-boundary outside factor is one. Tadpoles, external bubbles, and complete trees with one loop-order contact are retained. The tree propagator is $\lambda\cot(\lambda X)$, the odd tree vertices are $C_h\lambda^{2h}$ with $C_h=(h+1)^{-1}\binom{2h}{h}$, and the even loop contacts in each sector are
+ \begin{equation}
+ w_{2h}=(2h-1)C_{h-1}\lambda^{2h}
+ =\frac12\binom{2h}{h}\lambda^{2h},\qquad w_{2h+1}=0.
+@@ -1083,7 +1126,7 @@
+ 
+ The full-boundary coefficient is $\lambda\cot(\lambda Y_n^+)+\lambda\cot(\lambda Y_1^-)$. It suffices to compare polynomials in independent propagators and $\lambda^2$.
+ 
+-\subsection*{H.2. Complete currents and the loop sum}
++\subsection*{E.2. Complete currents and the loop sum}
+ Fix the seam between $n$ and $1$. Let $\bC$ be the strictly upper-triangular matrix of attached trees $\lambda\cot(\lambda X_{ab})\F_\lambda[a,\ldots,b]$ on arcs $a<b$, with $\bC_{a,a+1}=1$. Its lower-triangular counterpart $\dot{\bC}$ contains arcs crossing the seam once, including full turns on the diagonal and $\dot{\bC}_{n1}=1$. Let $\bF_{ab}=\F_\lambda[a,\ldots,b]$ for $b\geq a+2$, and zero otherwise. Root recursion gives $\bF=\bC^2+\lambda^2\bF^2$. Define
+ \begin{equation}
+ \bB=\sum_{h\geq0}C_h\lambda^{2h}\bC^{2h+1},\qquad
+@@ -1116,7 +1159,7 @@
+ 
+ Replace $\bU$ by $\bV$ for the other sector. The coefficient of one seam crossing includes every propagating diagram and every tree with a loop-contact insertion. At fixed multiplicity the coefficient is finite.
+ 
+-\subsection*{H.3. Matching the splitting sum}
++\subsection*{E.3. Matching the splitting sum}
+ The trigonometric identity~\eqref{sineloop:local} writes the right side of Eq.~\eqref{loop-sine} as
+ \begin{equation}
+ \mathscr S_n=\tr\!\left[
+@@ -1153,6 +1196,6 @@
+ \label{sineloop:proved}
+ \end{equation}
+ 
+-The same coefficient follows directly by differentiating the two loop traces~\eqref{sineloop:looptrace}. The last term in $\mathbf M$ is their complete loop-contact contribution, including attached propagating trees. This proves the identity at every multiplicity. At $\lambda=0$, $\bB=\bC$ and $\bQ=\one$, recovering E.1. The lattice zeros and peak-relaxation limit follow from the sine numerators, while E.2 supplies the radial-residue map to tree splitting.
++The same coefficient follows directly by differentiating the two loop traces~\eqref{sineloop:looptrace}. The last term in $\mathbf M$ is their complete loop-contact contribution, including attached propagating trees. This proves the identity at every multiplicity. At $\lambda=0$, $\bB=\bC$ and $\bQ=\one$, recovering C.1. The lattice zeros and peak-relaxation limit follow from the sine numerators, while C.2 supplies the radial-residue map to tree splitting.
+ 
+ \end{document}
